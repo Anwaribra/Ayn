@@ -24,6 +24,7 @@ import {
 import { useUiLanguage } from "@/lib/ui-language-context"
 import { cn } from "@/lib/utils"
 import { AynLogo } from "@/components/ayn-logo"
+import { BuiltByThinker } from "@/components/built-by-thinker"
 import { useAuth } from "@/lib/auth-context"
 import { AnimatedThemeToggle } from "@/components/platform/animated-theme-toggle"
 import { LanguageToggle } from "@/components/platform/language-toggle"
@@ -262,7 +263,11 @@ function PlatformSidebarComponent({ open, onToggle }: SidebarProps) {
           </div>
         </div>
 
-
+        {!isCollapsed && (
+          <div className="z-10 px-3 pb-3 text-foreground">
+            <BuiltByThinker className="w-full justify-center text-[12px]" />
+          </div>
+        )}
       </div>
     </aside>
   )

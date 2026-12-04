@@ -6,19 +6,18 @@ import { AuthProvider } from "@/lib/auth-context"
 import { Toaster } from "@/components/ui/sonner"
 import { ThemeProvider } from "@/components/theme-provider"
 import { UiLanguageProvider } from "@/lib/ui-language-context"
-import { Plus_Jakarta_Sans } from "next/font/google"
+import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google"
 import "./globals.css"
 
-const jakarta = Plus_Jakarta_Sans({ 
-  subsets: ["latin"],
-  variable: "--font-sans",
-})
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" })
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" })
+const headline = Space_Grotesk({ subsets: ["latin"], variable: "--font-thinker-headline", display: "swap" })
 
 
 const siteDescription =
   "Powered by Horus Engine for ISO 21001 & NAQAAE Standards. The comprehensive platform for educational quality assurance and compliance excellence."
 const siteTitle = "Ayn | AI-Powered Quality & Compliance"
-const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://ayn-edu.com"
+const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://aynplatform.app"
 
 export const viewport = {
   width: "device-width",
@@ -60,7 +59,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body suppressHydrationWarning className={`font-sans antialiased ${jakarta.variable} ${jakarta.className}`}>
+      <body suppressHydrationWarning className={`font-sans antialiased ${geist.variable} ${geistMono.variable} ${headline.variable} ${geist.className}`}>
         <AuthProvider>
           <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange storageKey="ayn-theme">
             <UiLanguageProvider>

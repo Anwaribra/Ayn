@@ -80,7 +80,7 @@ function HorusOperationsContent() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold bg-gradient-to-r from-primary to-blue-500 bg-clip-text text-transparent">
-            {isArabic ? "عمليات حورس (V2)" : "Horus Operations (V2)"}
+            {isArabic ? "عمليات حورس" : "Horus Operations"}
           </h1>
           <p className="text-muted-foreground mt-1">
             {isArabic ? "محرك التنسيق والامتثال الذاتي" : "Autonomous Compliance Orchestration Engine"}

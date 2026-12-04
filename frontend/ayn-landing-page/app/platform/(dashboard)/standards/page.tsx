@@ -512,7 +512,7 @@ export default function StandardsPage() {
                   </div>
 
                   <div className="space-y-3">
-                    <h1 className="text-3xl font-black tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+                    <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
                       {isArabic
                         ? "أطر عالمية مع مؤشرات جاهزية مباشرة."
                         : "Global frameworks with live readiness signals."}

@@ -1,0 +1,127 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  max-width: 100%;
+}
+.dock {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 999px;
+  background: var(--tg-fill);
+  -webkit-backdrop-filter: var(--tg-bf);
+  backdrop-filter: var(--tg-bf);
+  box-shadow: var(--tg-rim-shadow);
+}
+.item {
+  font: inherit;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ui-muted);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform 0.5s var(--tg-spring),
+    background-color 0.3s,
+    box-shadow 0.3s,
+    color 0.3s;
+}
+.item[aria-pressed="true"] {
+  color: var(--ui-text);
+  background: var(--tg-thumb);
+  box-shadow:
+    inset 0 0 0 0.5px var(--tg-edge),
+    inset 0 1.5px 0 -0.5px var(--tg-lit),
+    0 1px 2px var(--tg-drop),
+    0 6px 14px -4px var(--tg-drop-far);
+}
+.item:hover {
+  transform: translateY(-6px) scale(1.08);
+  color: var(--ui-text);
+}
+.item:active {
+  transform: scale(0.9);
+  transition-duration: 0.1s;
+}
+.item:focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: 3px;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+.icon svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 1.7;
+}
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + 18px);
+  left: 50%;
+  transform: translate(-50%, 6px) scale(0.92);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  font: 550 11.5px/1.3 var(--font-geist), system-ui, sans-serif;
+  color: var(--ui-text);
+  background: var(--tg-fill-strong);
+  -webkit-backdrop-filter: var(--tg-bf);
+  backdrop-filter: var(--tg-bf);
+  padding: 8px 13px;
+  border-radius: 999px;
+  box-shadow: var(--tg-rim-shadow-sm);
+  transition:
+    opacity 0.2s,
+    transform 0.35s var(--tg-spring);
+}
+.item:hover .tooltip,
+.item:focus-visible .tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+.label {
+  font: 13px/1.5 var(--font-geist), system-ui, sans-serif;
+  color: var(--ui-muted);
+  margin: 0;
+  text-align: center;
+}
+@media (max-width: 400px) {
+  .dock {
+    gap: 2px;
+    padding: 6px;
+  }
+  .item {
+    width: 46px;
+    height: 46px;
+  }
+  .icon {
+    width: 21px;
+    height: 21px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .tooltip {
+    transition: none;
+  }
+  .item:hover,
+  .item:active {
+    transform: none;
+  }
+}

@@ -1,0 +1,212 @@
+.object {
+  position: relative;
+  perspective: 1000px;
+  width: 360px;
+  max-width: 100%;
+  font: 12px/1.7 system-ui;
+  color: #37372e;
+  padding: 0 10px 25px;
+  box-sizing: border-box;
+  --rx: 0deg;
+  --ry: 0deg;
+}
+.paper {
+  position: relative;
+  min-height: 410px;
+  padding: 26px;
+  background: linear-gradient(130deg, var(--tg-fill-hi), var(--tg-fill));
+  border-radius: 25px;
+  box-shadow:
+    inset 1px 2px 2px #fff,
+    0 2px 0 var(--tg-edge),
+    0 5px 0 var(--tg-edge),
+    0 8px 0 var(--tg-edge),
+    0 11px 0 #9c8e71,
+    0 30px 28px -14px #0007;
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) rotate(-4deg);
+  transition: transform 0.5s cubic-bezier(0.2, 1.2, 0.3, 1);
+  isolation: isolate;
+  box-sizing: border-box;
+}
+.paper:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 30% 15%, #fff8, transparent 70%);
+  z-index: -1;
+}
+.paperEdge {
+  position: absolute;
+  inset: 15px;
+  pointer-events: none;
+  border-radius: 17px;
+  background: linear-gradient(135deg, #fff5, transparent 30%);
+  z-index: -1;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  font-size: 9px;
+  color: #79705e;
+}
+.content {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+}
+.content h3 {
+  font:
+    38px/1.06 var(--font-outfit),
+    system-ui !important;
+  letter-spacing: -1.7px;
+  color: #37372e !important;
+  margin: 34px 0 0;
+  overflow-wrap: anywhere;
+  max-height: 163px;
+  overflow: auto;
+  position: relative;
+  z-index: 2;
+}
+.sculpture {
+  height: 128px;
+  position: relative;
+  margin: 15px 0 0;
+  perspective: 400px;
+}
+.sculpture i {
+  position: absolute;
+  left: calc(50% - 30px);
+  top: 10px;
+  width: 65px;
+  height: 86px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, var(--tg-fill-hi), var(--tg-fill));
+  box-shadow:
+    inset 1px 2px 2px #fff,
+    0 7px 0 #aa9b7b,
+    0 22px 18px #0003;
+  transform: rotateY(-20deg) rotateZ(-12deg);
+  animation: float 6s ease-in-out infinite;
+}
+.sculpture i:first-child {
+  left: calc(50% - 75px);
+  transform: rotateY(-25deg) rotateZ(-25deg);
+  background: linear-gradient(140deg, #787469, #34372e);
+  animation-delay: -2s;
+}
+.sculpture i:last-child {
+  left: calc(50% + 12px);
+  transform: rotateY(25deg) rotateZ(22deg);
+  animation-delay: -4s;
+}
+.tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: auto 0 20px;
+}
+.tags span {
+  font-size: 9px;
+  padding: 5px 11px;
+  background: #9d927b26;
+  border-radius: 20px;
+  line-height: 1.7;
+}
+.paper > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 15px;
+  border-radius: 20px;
+  background: #5d5c4c17;
+  color: #4d4b3c;
+  border: 0;
+  cursor: pointer;
+  font: 11px system-ui;
+}
+.paper > button span {
+  font-size: 20px;
+  transition: transform 0.5s;
+}
+.paper > button:hover span {
+  transform: rotate(90deg);
+}
+.reverseTitle {
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  margin: 30px 0 20px;
+}
+.content dl {
+  margin: 0;
+  font-size: 11px;
+}
+.content dl > div {
+  margin: 0 0 17px;
+}
+.content dt {
+  font-size: 9px;
+  color: #867a63;
+  margin-bottom: 3px;
+}
+.content dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.local {
+  font-size: 9px;
+  color: #81765e;
+  line-height: 1.8;
+  margin: 0 0 20px;
+}
+.flipped .paper {
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) rotate(3deg);
+}
+.paper > button:focus-visible {
+  outline: 2px solid #625b45;
+  outline-offset: 4px;
+}
+@keyframes float {
+  50% {
+    translate: 0 -8px;
+  }
+}
+@media (max-width: 500px) {
+  .paper {
+    padding: 24px 21px;
+  }
+  .content h3 {
+    font-size: 32px !important;
+  }
+  .object {
+    padding: 0 9px 25px;
+  }
+  .top {
+    font-size: 8px;
+  }
+  .content {
+    min-height: 300px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paper,
+  .paper > button span {
+    transition: none;
+  }
+  .sculpture i {
+    animation: none;
+  }
+  .paper,
+  .flipped .paper {
+    transform: rotate(-3deg);
+  }
+}
+.content h3:focus-visible {
+  outline: 2px solid #625b45;
+  outline-offset: 4px;
+  border-radius: 5px;
+}

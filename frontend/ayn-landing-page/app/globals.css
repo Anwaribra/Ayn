@@ -255,7 +255,7 @@ html {
   --font-arabic: "Noto Sans Arabic", "Arial", sans-serif;
   --font-cairo: "Cairo", var(--font-arabic);
   --font-display:
-    var(--font-thinker-headline), var(--font-geist), "Inter", "Segoe UI", sans-serif;
+    var(--font-outfit), var(--font-geist), "Inter", "Segoe UI", sans-serif;
 
   /* Layer System Exposure */
   --color-layer-0: var(--layer-0);

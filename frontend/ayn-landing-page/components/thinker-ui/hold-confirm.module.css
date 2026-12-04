@@ -1,0 +1,50 @@
+/* Hold to confirm. Material comes from the --tg-* tokens in theme.css. */
+.button {
+  --fill: 0;
+  --press: 0;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 190px;
+  min-height: 52px;
+  padding: 0 30px;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--tg-fill);
+  -webkit-backdrop-filter: var(--tg-bf);
+  backdrop-filter: var(--tg-bf);
+  box-shadow: var(--tg-rim-shadow-sm);
+  color: var(--ui-text);
+  font: 600 14px/1.4 var(--font-geist), system-ui, sans-serif;
+  letter-spacing: -0.1px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+  transform: scale(calc(1 - var(--press) * 0.035));
+  transition: transform 0.35s var(--tg-spring, ease), box-shadow 0.3s;
+}
+.button:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 4px; }
+.button:disabled { cursor: not-allowed; opacity: 0.45; }
+.fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tg-accent) 92%, #fff), var(--tg-accent) 60%, color-mix(in srgb, var(--tg-accent) 82%, var(--tg-accent-2)));
+  transform-origin: left center;
+  transform: scaleX(var(--fill));
+  /* the leading edge is soft, so the fill reads as liquid moving in */
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 14px), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 14px), transparent);
+  will-change: transform;
+}
+.button[data-confirmed] .fill { -webkit-mask-image: none; mask-image: none; }
+.label { display: inline-flex; align-items: center; gap: 0; transition: color 0.2s; color: color-mix(in srgb, var(--ui-text) calc((1 - var(--fill)) * 100%), var(--tg-accent-ink)); }
+.check { width: 0; height: 18px; opacity: 0; transition: width 0.35s var(--tg-spring, ease), opacity 0.2s, margin 0.35s var(--tg-spring, ease); }
+.button[data-confirmed] .check { width: 18px; opacity: 1; margin-right: 8px; }
+.text { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .button, .check { transition: none; } }

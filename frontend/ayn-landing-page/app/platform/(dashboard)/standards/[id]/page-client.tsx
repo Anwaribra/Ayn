@@ -236,7 +236,7 @@ export function StandardDetailPageClient() {
                       {isArabic ? "الفئة" : "Category"}
                     </span>
                     <span className="text-sm font-semibold text-foreground">
-                      {formatValue(standard.category)}
+                      {formatValue(standard.category, isArabic ? "غير محددة" : "Unspecified")}
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--glass-border-subtle)] bg-[var(--glass-bg)] px-3 py-2.5">
@@ -245,7 +245,7 @@ export function StandardDetailPageClient() {
                       {isArabic ? "المنطقة" : "Region"}
                     </span>
                     <span className="text-sm font-semibold text-foreground">
-                      {formatValue(standard.region, "Global")}
+                      {formatValue(standard.region, isArabic ? "عالمي" : "Global")}
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--glass-border-subtle)] bg-[var(--glass-bg)] px-3 py-2.5">
@@ -254,7 +254,7 @@ export function StandardDetailPageClient() {
                       {isArabic ? "المصدر" : "Source"}
                     </span>
                     <span className="text-sm font-semibold capitalize text-foreground">
-                      {formatValue(standard.source, "Manual")}
+                      {formatValue(standard.source, isArabic ? "يدوي" : "Manual")}
                     </span>
                   </div>
                 </div>

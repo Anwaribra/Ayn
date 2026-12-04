@@ -1,6 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
+import { LandingFooter } from "@/components/landing/LandingFooter"
 import { LandingNavbar } from "@/components/landing/LandingNavbar"
 import { useUiLanguage } from "@/lib/ui-language-context"
 import { cn } from "@/lib/utils"
@@ -104,7 +105,7 @@ export default function TermsOfServicePage() {
 
           <div className="mt-8 pt-6 border-t border-border flex items-center gap-3">
             <Mail className="h-4 w-4 text-muted-foreground" />
-            <a href="mailto:hello@ayn-edu.com" className="text-sm text-primary hover:underline font-medium">hello@ayn-edu.com</a>
+            <a href="mailto:anwarmousa100@gmail.com" className="text-sm text-primary hover:underline font-medium">anwarmousa100@gmail.com</a>
           </div>
         </motion.div>
 
@@ -115,6 +116,12 @@ export default function TermsOfServicePage() {
           </Link>
         </div>
       </main>
+
+      <div className="mt-auto px-3 py-4 md:px-5">
+        <div data-section-theme="dark" style={{ borderRadius: "1.75rem", overflow: "hidden", backgroundColor: "#050810" }}>
+          <LandingFooter />
+        </div>
+      </div>
     </div>
   )
 }

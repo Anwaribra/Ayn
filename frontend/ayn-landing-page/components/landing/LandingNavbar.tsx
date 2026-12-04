@@ -3,10 +3,9 @@
 import { useRef, useState, useEffect } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Plus_Jakarta_Sans } from "next/font/google"
+import { AynLogo } from "@/components/ayn-logo"
 import { motion, AnimatePresence } from "framer-motion"
 
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"] })
 import { Menu, X, LogOut, LogIn, LayoutDashboard, ChevronDown, ArrowRight, Home, Sparkles, Calendar, Brain, HelpCircle, Layers, CalendarDays, CreditCard, Workflow, FileCheck, Microscope, Scale, Shield } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
@@ -311,15 +310,7 @@ export function LandingNavbar({
           {/* ── Logo (Left) ── */}
           <div className="flex shrink-0 min-w-[3.25rem]">
             <Link href="/" aria-label="Ayn home" className="group block py-0.5">
-              <span
-                className={cn(
-                  "text-[1.5rem] font-bold tracking-tighter leading-none flex items-center",
-                  jakarta.className,
-                  isOverDark ? "text-white" : "text-black",
-                )}
-              >
-                Ayn<span className="text-primary">.</span>
-              </span>
+              <AynLogo size="nav" variant={isOverDark ? "on-dark" : "on-light"} />
             </Link>
           </div>
 

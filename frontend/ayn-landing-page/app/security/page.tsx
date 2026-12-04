@@ -1,6 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
+import { LandingFooter } from "@/components/landing/LandingFooter"
 import { LandingNavbar } from "@/components/landing/LandingNavbar"
 import { useUiLanguage } from "@/lib/ui-language-context"
 import { cn } from "@/lib/utils"
@@ -136,7 +137,7 @@ export default function SecurityPage() {
               : "We take security seriously. Reach out for questions or to report a vulnerability."}
           </p>
           <a
-            href="mailto:hello@ayn-edu.com"
+            href="mailto:anwarmousa100@gmail.com"
             className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-6 py-3 text-sm font-semibold text-foreground transition-all hover:border-primary/30 hover:bg-accent"
           >
             <Mail className="h-4 w-4" />
@@ -144,6 +145,12 @@ export default function SecurityPage() {
           </a>
         </motion.div>
       </main>
+
+      <div className="mt-auto px-3 py-4 md:px-5">
+        <div data-section-theme="dark" style={{ borderRadius: "1.75rem", overflow: "hidden", backgroundColor: "#050810" }}>
+          <LandingFooter />
+        </div>
+      </div>
 
     </div>
   )

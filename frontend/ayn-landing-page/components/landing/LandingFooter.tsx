@@ -5,6 +5,8 @@ import Link from "next/link"
 import { motion } from "framer-motion"
 import { Mail, Loader2 } from "lucide-react"
 import { toast } from "sonner"
+import { BuiltByThinker } from "@/components/built-by-thinker"
+import { AynLogo } from "@/components/ayn-logo"
 
 const CONTACT_EMAIL = "anwarmousa100@gmail.com"
 
@@ -83,9 +85,7 @@ export function LandingFooter({
         <div className="mb-12 grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-6">
           <div className="lg:col-span-3">
             <Link href="/" className="group mb-6 inline-block transition-opacity hover:opacity-90">
-              <span className="text-4xl font-bold tracking-tighter text-white flex items-center leading-none">
-                Ayn<span className="text-primary">.</span>
-              </span>
+              <AynLogo size="md" variant="on-dark" />
             </Link>
 
             <p className="mb-6 max-w-md text-[14px] font-light leading-relaxed text-white/50">
@@ -151,9 +151,10 @@ export function LandingFooter({
         </div>
 
         <div className="flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-8 sm:flex-row">
-          <p className="text-[13px] font-light text-white/40">
-            © {new Date().getFullYear()} Ayn Platform. All rights reserved.
-          </p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-light text-white/40">
+            <p>© {new Date().getFullYear()} Ayn Platform. All rights reserved.</p>
+            <BuiltByThinker className="text-white" />
+          </div>
           <div className="flex items-center gap-6 text-[13px] font-light text-white/40">
             <Link href="/privacy" className="transition-colors hover:text-white">
               Privacy Policy

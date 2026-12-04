@@ -248,14 +248,14 @@ html {
 
 @theme inline {
   --font-sans:
-    var(--font-inter), var(--font-geist), "Inter", "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", "Geist Mono", monospace;
+    var(--font-geist), "Inter", "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), "JetBrains Mono", monospace;
   --font-serif: var(--font-instrument), "Instrument Serif", serif;
   --font-dmsans: var(--font-dmsans), "DM Sans", sans-serif;
   --font-arabic: "Noto Sans Arabic", "Arial", sans-serif;
   --font-cairo: "Cairo", var(--font-arabic);
   --font-display:
-    var(--font-display), "Sora", var(--font-inter), "Inter", "Segoe UI", sans-serif;
+    var(--font-thinker-headline), var(--font-geist), "Inter", "Segoe UI", sans-serif;
 
   /* Layer System Exposure */
   --color-layer-0: var(--layer-0);

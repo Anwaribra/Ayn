@@ -2,6 +2,7 @@
 
 import React, { useState } from "react"
 import { motion } from "framer-motion"
+import { LandingFooter } from "@/components/landing/LandingFooter"
 import { LandingNavbar } from "@/components/landing/LandingNavbar"
 import { DemoModal } from "@/components/landing/DemoModal"
 import { Check, X } from "lucide-react"
@@ -232,6 +233,12 @@ export default function PricingPage() {
         </motion.div>
       </main>
 
+
+      <div className="mt-auto px-3 py-4 md:px-5">
+        <div data-section-theme="dark" style={{ borderRadius: "1.75rem", overflow: "hidden", backgroundColor: "#050810" }}>
+          <LandingFooter />
+        </div>
+      </div>
       <DemoModal isOpen={demoOpen} onClose={() => setDemoOpen(false)} defaultType="pricing" />
     </div>
   )

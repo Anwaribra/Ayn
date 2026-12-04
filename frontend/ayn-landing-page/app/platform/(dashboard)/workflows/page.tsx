@@ -255,7 +255,7 @@ export default function WorkflowsPage() {
                     {isArabic ? "بيتا" : "Beta"}
                   </span>
                 </div>
-                <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground">{isArabic ? "الأتمتة" : "Automation"}</h1>
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground">{isArabic ? "الأتمتة" : "Automation"}</h1>
                 <p className="text-sm text-muted-foreground max-w-xl leading-relaxed">
                   {isArabic
                     ? "المشغلات، القوالب، وسجل التشغيل المدعوم من مساحة عملك—ابدأ تشغيلاً يدوياً أو احفظ أتمتة مخصصة (بيتا)."

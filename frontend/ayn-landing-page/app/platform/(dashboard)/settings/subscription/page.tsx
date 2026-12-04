@@ -99,7 +99,7 @@ function SubscriptionContent() {
       </Link>
 
       <header className="mb-10">
-        <h1 className="text-3xl font-black tracking-tight text-[var(--text-primary)]">
+        <h1 className="text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
           {isArabic ? "الاشتراك" : "Subscription"} <span className="text-[var(--text-tertiary)] font-light">{isArabic ? "الطبقة" : "Layer"}</span>
         </h1>
         <p className="text-[var(--text-secondary)] text-sm mt-1">

@@ -825,7 +825,7 @@ function ActionCenterContent() {
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <h1 className="text-2xl font-black tracking-tight text-foreground">
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground">
               {isArabic ? "مركز الإجراءات" : "Action Center"}
             </h1>
             {usingLegacy && (
@@ -893,7 +893,7 @@ function ActionCenterContent() {
             summary.overall_readiness >= 80 ? "text-emerald-400" :
             summary.overall_readiness >= 60 ? "text-amber-400" : "text-red-400"
           )}>
-            {Math.round(summary.overall_readiness)}%
+            {Math.round(Number(summary.overall_readiness) || 0)}%
           </span>
         </div>
         <div className="h-2 rounded-full bg-white/[0.06] overflow-hidden">

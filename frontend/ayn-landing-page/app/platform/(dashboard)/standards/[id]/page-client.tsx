@@ -299,7 +299,7 @@ export function StandardDetailPageClient() {
                 )}
               >
                 <GitBranch className="h-3.5 w-3.5" />
-                {isArabic ? "شجرة V2" : "Tree (V2)"}
+                {isArabic ? "شجرة" : "Tree"}
               </button>
               <button
                 onClick={() => setCriteriaView("list")}

@@ -47,7 +47,7 @@ function EvidencePageWithTabs() {
             )}
           >
             <Table2 className="h-3.5 w-3.5" />
-            {isArabic ? "جدول V2" : "Table (V2)"}
+            {isArabic ? "جدول" : "Table"}
           </button>
           <button
             onClick={() => setViewMode("gallery")}
@@ -557,7 +557,7 @@ function EvidenceContent() {
         <div className="relative overflow-hidden rounded-[28px] sm:rounded-[32px] border border-border bg-card p-5 sm:p-7 shadow-sm">
           <div className="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-foreground">
+              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
                 {copy.title}
               </h1>
               <p className="mt-1 text-sm text-muted-foreground">

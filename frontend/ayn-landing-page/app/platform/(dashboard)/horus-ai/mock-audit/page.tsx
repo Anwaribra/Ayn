@@ -84,7 +84,7 @@ function MockAuditChat({ isArabic }: { isArabic: boolean }) {
         <div className="w-24 h-24 bg-primary/10 rounded-[2rem] flex items-center justify-center mb-8 border border-primary/20">
           <ShieldCheck className="w-12 h-12 text-primary" />
         </div>
-        <h1 className="text-4xl font-black italic text-[var(--text-primary)] mb-4">
+        <h1 className="text-4xl font-semibold text-[var(--text-primary)] mb-4">
           {isArabic ? "مدقق" : "Virtual"} <span className="text-[var(--text-tertiary)] not-italic font-light">{isArabic ? "افتراضي" : "Auditor"}</span>
         </h1>
         <p className="max-w-xl text-[var(--text-secondary)] text-lg mb-10 leading-relaxed font-medium">

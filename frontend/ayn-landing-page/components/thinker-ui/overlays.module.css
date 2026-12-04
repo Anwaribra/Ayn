@@ -1,0 +1,362 @@
+.dialog {
+  font: 14px/1.7 var(--font-geist), system-ui;
+  width: 440px;
+  max-width: calc(100vw - 36px);
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
+  border: 0;
+  padding: 28px;
+  border-radius: 40px;
+  background: var(--tg-fill-strong);
+  -webkit-backdrop-filter: var(--tg-bf);
+  backdrop-filter: var(--tg-bf);
+  color: var(--ui-text);
+  box-shadow: var(--tg-rim-shadow), 0 40px 100px -20px rgb(0 0 0 / 0.5);
+  box-sizing: border-box;
+  animation: modalIn 0.5s var(--tg-spring);
+}
+.dialog::backdrop {
+  background: rgb(8 12 24 / 0.32);
+  -webkit-backdrop-filter: blur(6px) saturate(1.2);
+  backdrop-filter: blur(6px) saturate(1.2);
+}
+.modalTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+.modalGlyph {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tg-accent) 90%, #fff), var(--tg-accent));
+  color: var(--tg-accent-ink);
+  font-size: 24px;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    inset 0 1.5px 0 -0.5px rgb(255 255 255 / 0.75),
+    0 8px 18px -6px var(--tg-accent-glow);
+}
+.dialog .close {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--tg-hover);
+  color: var(--ui-muted);
+  font: 22px system-ui;
+  cursor: pointer;
+}
+.dialog h2 {
+  font: 600 30px/1.1 var(--font-geist), system-ui;
+  letter-spacing: -1.1px;
+  max-width: 330px;
+  margin: 0 0 14px;
+  color: inherit;
+}
+.description,
+.modalBody {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--ui-muted);
+}
+.modalBody {
+  margin-top: 22px;
+}
+.modalBody button,
+.trigger,
+.popover button {
+  font: 550 13px var(--font-geist), system-ui;
+  border: 0;
+  border-radius: 999px;
+  min-height: 46px;
+  padding: 11px 22px;
+  cursor: pointer;
+  background: var(--tg-hover);
+  color: var(--ui-text);
+  box-shadow: inset 0 0 0 0.5px var(--tg-edge), inset 0 1.5px 0 -0.5px var(--tg-lit);
+  transition: transform 0.4s var(--tg-spring), background-color 0.2s;
+}
+.modalBody button:active,
+.trigger:active,
+.popover button:active {
+  transform: scale(0.95);
+}
+.modalBody label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 550;
+  margin: 0 0 8px 6px;
+}
+.modalBody input {
+  box-sizing: border-box;
+  width: 100%;
+  font: 14px var(--font-geist), system-ui;
+  padding: 0 20px;
+  border-radius: 999px;
+  min-height: 48px;
+  border: 0;
+  background: var(--tg-well);
+  box-shadow: var(--tg-well-shadow);
+  color: var(--ui-text);
+  margin-bottom: 18px;
+}
+.modalBody input:focus-visible {
+  outline: none;
+  box-shadow: var(--tg-well-shadow), 0 0 0 3px color-mix(in srgb, var(--tg-accent) 45%, transparent);
+}
+.modalBody p {
+  margin: 0 0 18px;
+}
+.modalBody .save {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tg-accent) 90%, #fff), var(--tg-accent) 60%, color-mix(in srgb, var(--tg-accent) 80%, var(--tg-accent-2)));
+  color: var(--tg-accent-ink);
+  width: 100%;
+  box-shadow:
+    inset 0 1.5px 0 -0.5px rgb(255 255 255 / 0.75),
+    inset 0 -2px 3px -1px rgb(0 0 0 / 0.18),
+    0 10px 24px -8px var(--tg-accent-glow);
+}
+.drawer {
+  margin: 14px 14px 14px auto;
+  height: calc(100dvh - 28px);
+  max-height: none;
+  max-width: calc(100vw - 28px);
+  border-radius: 36px;
+  animation: drawerIn 0.55s var(--tg-spring);
+}
+.confirmActions {
+  display: flex;
+  gap: 10px;
+  margin-top: 30px;
+}
+.confirmActions button {
+  flex: 1;
+}
+.confirmActions button:last-child {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tg-accent) 90%, #fff), var(--tg-accent) 60%, color-mix(in srgb, var(--tg-accent) 80%, var(--tg-accent-2)));
+  color: var(--tg-accent-ink);
+}
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  background: var(--tg-fill);
+  -webkit-backdrop-filter: var(--tg-bf);
+  backdrop-filter: var(--tg-bf);
+  box-shadow: var(--tg-rim-shadow-sm);
+}
+.popover {
+  font: 12px/1.8 var(--font-geist), system-ui;
+  position: fixed;
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  max-width: calc(100vw - 40px);
+  width: 300px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 32px;
+  padding: 22px;
+  background: var(--tg-fill-strong);
+  -webkit-backdrop-filter: var(--tg-bf);
+  backdrop-filter: var(--tg-bf);
+  color: var(--ui-text);
+  box-shadow: var(--tg-rim-shadow);
+  animation: modalIn 0.4s var(--tg-spring);
+}
+.popover::backdrop {
+  background: rgb(8 12 24 / 0.12);
+}
+.popover h3 {
+  font: 600 20px/1.2 var(--font-geist), system-ui;
+  letter-spacing: -0.5px;
+  margin: 0 0 14px;
+}
+.popover p {
+  font-size: 12.5px;
+  color: var(--ui-muted);
+}
+.popover button {
+  margin-top: 8px;
+}
+.tooltipWrap {
+  display: inline-flex;
+  position: relative;
+}
+.tooltipButton {
+  display: grid;
+  place-items: center;
+  min-width: 52px;
+  min-height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--tg-fill);
+  -webkit-backdrop-filter: var(--tg-bf);
+  backdrop-filter: var(--tg-bf);
+  color: var(--ui-text);
+  box-shadow: var(--tg-rim-shadow-sm);
+  cursor: pointer;
+  font: 21px system-ui;
+  transition: transform 0.45s var(--tg-spring);
+}
+.tooltipButton:active {
+  transform: scale(0.92);
+}
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  transform: translate(-50%, 6px) scale(0.94);
+  width: max-content;
+  max-width: 210px;
+  padding: 10px 16px;
+  background: var(--tg-fill-strong);
+  -webkit-backdrop-filter: var(--tg-bf);
+  backdrop-filter: var(--tg-bf);
+  color: var(--ui-text);
+  border-radius: 20px;
+  font: 12px/1.6 var(--font-geist), system-ui;
+  box-shadow: var(--tg-rim-shadow-sm);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.18s, transform 0.4s var(--tg-spring);
+  pointer-events: none;
+  z-index: 5;
+}
+.tooltipOpen {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0) scale(1);
+}
+.dialog :is(button, input):focus-visible,
+.trigger:focus-visible,
+.popover button:focus-visible,
+.tooltipButton:focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: 3px;
+}
+.drawerNote {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px;
+  background: var(--tg-hover);
+  border-radius: 26px;
+  margin-bottom: 20px;
+}
+.drawerNote span {
+  font-size: 22px;
+}
+.drawerNote p {
+  margin: 0;
+}
+.drawerList {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+}
+.drawerList li {
+  padding: 12px 4px;
+  color: var(--ui-muted);
+}
+.drawerList strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ui-text);
+}
+.demoActions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.previewStatus {
+  font: 11px/1.8 system-ui;
+  color: var(--ui-muted, #b9b2a3);
+  text-align: center;
+  max-width: 270px;
+}
+.dialog [hidden] {
+  display: none;
+}
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    scale: 0.94;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+@keyframes drawerIn {
+  from {
+    opacity: 0.3;
+    translate: 40px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (max-width: 380px) {
+  .dialog {
+    padding: 25px;
+  }
+  .dialog h2 {
+    font-size: 28px;
+  }
+  .confirmActions {
+    gap: 8px;
+  }
+  .confirmActions button {
+    padding: 10px 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dialog,
+  .drawer,
+  .popover {
+    animation: none;
+  }
+  .tooltip {
+    transition: none;
+  }
+}
+.dialog {
+  margin: auto;
+}
+.dialog.drawer {
+  margin: 16px 16px 16px auto;
+}
+.tooltip {
+  position: fixed;
+  bottom: auto;
+  left: auto;
+  width: 210px;
+  box-sizing: border-box;
+  transform: translateY(5px);
+}
+.tooltipOpen {
+  transform: translateY(0);
+}
+/* Additional hover content must remain reachable by the pointer. */
+.tooltipOpen {
+  pointer-events: auto;
+}
+.tooltip {
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}

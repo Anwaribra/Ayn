@@ -1,9 +1,8 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }],
   "functions": {
-    "api/index.py": {
+    "main.py": {
       "maxDuration": 60,
-      "includeFiles": "{vendor/**,app/**,v2/**,prisma/**,main.py}"
+      "includeFiles": "{vendor/**,app/**,v2/**,prisma/**}"
     }
   }
 }

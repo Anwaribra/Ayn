@@ -1,4 +1,16 @@
 """Pytest configuration and fixtures."""
+
+import sys
+from pathlib import Path
+
+# main.py imports _prisma_boot before anything touches prisma. Tests import the
+# app modules directly, so do the same here: without it `from prisma import
+# Prisma` resolves to the installed package, which has no generated client, and
+# collection dies with "The Client hasn't been generated yet".
+BACKEND_ROOT = Path(__file__).resolve().parents[1]
+if str(BACKEND_ROOT) not in sys.path:
+    sys.path.insert(0, str(BACKEND_ROOT))
+import _prisma_boot  # noqa: E402,F401
 import os
 import pytest
 from unittest.mock import AsyncMock, MagicMock, patch

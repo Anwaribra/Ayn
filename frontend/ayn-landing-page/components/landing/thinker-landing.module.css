@@ -150,6 +150,61 @@
   gap: 10px;
 }
 
+.menuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--tg-hover);
+  box-shadow: inset 0 0 0 0.5px var(--tg-edge);
+  cursor: pointer;
+}
+
+.menuIcon {
+  position: relative;
+  width: 14px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: var(--ui-text);
+  transition: background-color 0.2s;
+}
+
+.menuIcon::before,
+.menuIcon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 14px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: var(--ui-text);
+  transition: transform 0.22s ease, opacity 0.18s ease;
+}
+
+.menuIcon::before {
+  top: -5px;
+}
+
+.menuIcon::after {
+  top: 5px;
+}
+
+.menuIconOpen {
+  background: transparent;
+}
+
+.menuIconOpen::before {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.menuIconOpen::after {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
 .ghostLink {
   font-size: 12.5px;
   font-weight: 500;
@@ -355,8 +410,8 @@
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: var(--tg-ok);
-  box-shadow: 0 0 10px var(--tg-ok);
+  background: var(--tg-accent);
+  box-shadow: 0 0 10px var(--tg-accent-glow);
 }
 
 .compareRow {
@@ -513,20 +568,25 @@
     gap: 10px;
   }
   .nav {
-    display: flex;
-    gap: 2px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  .nav::-webkit-scrollbar {
     display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding-top: 6px;
+    border-top: 1px solid var(--tg-edge);
+  }
+  .navOpen {
+    display: flex;
   }
   .nav a {
     white-space: nowrap;
-    min-height: 30px;
-    padding: 0 10px;
-    font-size: 12px;
+    min-height: 42px;
+    padding: 0 12px;
+    font-size: 13.5px;
+    border-radius: 14px;
+  }
+  .menuButton {
+    display: inline-flex;
   }
   .display {
     font-size: 32px;

@@ -112,6 +112,7 @@ const faqs = [
 
 export default function ThinkerLanding() {
   const [active, setActive] = useState("readiness")
+  const [menuOpen, setMenuOpen] = useState(false)
   const [framework, setFramework] = useState("iso")
   const [step, setStep] = useState("upload")
   const [ask, setAsk] = useState("")
@@ -155,15 +156,35 @@ export default function ThinkerLanding() {
                 Book a demo
               </MaterialButton>
             </span>
+            <button
+              type="button"
+              className={s.menuButton}
+              aria-expanded={menuOpen}
+              aria-controls="landing-nav"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              onClick={() => setMenuOpen((v) => !v)}
+            >
+              <span className={menuOpen ? `${s.menuIcon} ${s.menuIconOpen}` : s.menuIcon} aria-hidden="true" />
+            </button>
           </div>
         </div>
-        <nav className={s.nav} aria-label="Sections">
-          <a href="#readiness">Readiness</a>
-          <a href="#standards">Standards</a>
-          <a href="#how-it-works">How it works</a>
-          <a href="#horus">Horus</a>
-          <a href="#product">Product</a>
-          <a href="#faq">FAQ</a>
+        <nav
+          id="landing-nav"
+          className={menuOpen ? `${s.nav} ${s.navOpen}` : s.nav}
+          aria-label="Sections"
+        >
+          {[
+            ["readiness", "Readiness"],
+            ["standards", "Standards"],
+            ["how-it-works", "How it works"],
+            ["horus", "Horus"],
+            ["product", "Product"],
+            ["faq", "FAQ"],
+          ].map(([id, label]) => (
+            <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>
+              {label}
+            </a>
+          ))}
         </nav>
       </header>
 

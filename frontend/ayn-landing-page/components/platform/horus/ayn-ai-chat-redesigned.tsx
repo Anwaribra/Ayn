@@ -1,5 +1,6 @@
 "use client"
 
+import { useUiLanguage } from "@/lib/ui-language-context"
 import { useState, useRef, useEffect, useCallback, useMemo } from "react"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
@@ -851,7 +852,8 @@ export default function HorusAIChat() {
   const fileStatuses = activeAssistantMsg?.fileStatuses ?? EMPTY_FILE_STATUSES
   const lastUserMessage = [...messages].reverse().find((m) => m.role === "user")
   const lastUserHasAttachments = !!lastUserMessage?.attachments?.length
-  const preferArabicUi = containsArabic(lastUserMessage?.content) || messages.some((message) => containsArabic(message.content))
+  const { isArabic: uiLanguageIsArabic } = useUiLanguage()
+  const preferArabicUi = uiLanguageIsArabic || containsArabic(lastUserMessage?.content) || messages.some((message) => containsArabic(message.content))
 
   const currentHour = new Date().getHours()
   const greeting = preferArabicUi 

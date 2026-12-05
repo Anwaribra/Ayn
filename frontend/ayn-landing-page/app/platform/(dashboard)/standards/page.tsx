@@ -803,7 +803,7 @@ export default function StandardsPage() {
                                   own direction instead of putting the ellipsis on the right. */}
                               <h3
                                 dir="auto"
-                                className="line-clamp-3 break-words text-xl font-black leading-tight text-foreground transition-colors group-hover:text-primary sm:text-2xl"
+                                className="line-clamp-3 text-xl font-black leading-tight text-foreground transition-colors group-hover:text-primary sm:text-2xl"
                               >
                                 {getStandardDisplayTitle(standard, isArabic)}
                               </h3>
@@ -813,7 +813,7 @@ export default function StandardsPage() {
                         </div>
 
                         {standard.description && (
-                          <p dir="auto" className="mt-3 line-clamp-3 break-words text-sm leading-relaxed text-foreground/70">
+                          <p dir="auto" className="mt-3 line-clamp-3 text-sm leading-relaxed text-foreground/70">
                             {extractLocalizedText(standard.description, isArabic)}
                           </p>
                         )}

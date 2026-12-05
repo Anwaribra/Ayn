@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
 import { api } from "@/lib/api"
-import { DarkCardNeuralBg } from "@/components/landing/dark-card-neural-bg"
+import "@/app/platform/platform.css"
 import { AynLogo } from "@/components/ayn-logo"
 import { useAuth } from "@/lib/auth-context"
 import {
@@ -85,28 +85,28 @@ function OnboardingPreview({
   const initials = instName ? getInitials(instName) : "AYN"
 
   return (
-    <div className="relative w-full h-[540px] flex flex-col rounded-[24px] border border-white/10 bg-white/[0.02] shadow-[0_24px_50px_-12px_rgba(0,0,0,0.5)] backdrop-blur-xl overflow-hidden font-dmsans select-none group">
-      <div className="absolute inset-0 border border-white/5 rounded-[24px] pointer-events-none" />
+    <div className="relative w-full h-[540px] flex flex-col rounded-[24px] border border-slate-900/10 bg-slate-900/[0.02] shadow-[0_24px_50px_-12px_rgba(15,23,42,0.12)] backdrop-blur-xl overflow-hidden font-dmsans select-none group">
+      <div className="absolute inset-0 border border-slate-900/5 rounded-[24px] pointer-events-none" />
       
       {/* Top Header */}
-      <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-white/[0.03]">
+      <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-900/10 bg-slate-900/[0.03]">
         <div className="flex items-center gap-1.5 w-1/4">
-          <div className="w-2.5 h-2.5 rounded-full bg-white/20" />
-          <div className="w-2.5 h-2.5 rounded-full bg-white/20" />
-          <div className="w-2.5 h-2.5 rounded-full bg-white/20" />
+          <div className="w-2.5 h-2.5 rounded-full bg-slate-900/20" />
+          <div className="w-2.5 h-2.5 rounded-full bg-slate-900/20" />
+          <div className="w-2.5 h-2.5 rounded-full bg-slate-900/20" />
         </div>
 
         <div className="flex items-center justify-center w-2/4">
-          <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-black/40 border border-white/5 text-[10px] text-white/50 font-mono truncate max-w-[280px]">
+          <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-900/5 border border-slate-900/5 text-[10px] text-foreground/50 font-mono truncate max-w-[280px]">
             <Globe className="w-3 h-3 text-primary shrink-0" />
             <span>{slug}</span>
-            <span className="text-white/20">.ayn.qa</span>
+            <span className="text-foreground/20">.ayn.qa</span>
             <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0 ml-0.5" />
           </div>
         </div>
 
         <div className="flex justify-end items-center gap-2 w-1/4">
-          <span className="text-[10px] text-white/40 font-semibold uppercase tracking-wider hidden sm:inline">Active Setup</span>
+          <span className="text-[10px] text-foreground/40 font-semibold uppercase tracking-wider hidden sm:inline">Active Setup</span>
           <div className="w-5 h-5 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center text-[9px] font-bold text-primary">
             {initials}
           </div>
@@ -116,26 +116,26 @@ function OnboardingPreview({
       {/* Main Workspace Frame */}
       <div className="flex-1 flex overflow-hidden">
         {/* Left Sidebar Mock */}
-        <div className="w-[52px] border-r border-white/10 bg-white/[0.01] flex flex-col items-center py-4 gap-4">
+        <div className="w-[52px] border-r border-slate-900/10 bg-slate-900/[0.01] flex flex-col items-center py-4 gap-4">
           <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
             <LayoutDashboard className="w-4 h-4" />
           </div>
-          <div className="w-8 h-8 rounded-lg flex items-center justify-center text-white/20 hover:text-white/40 transition-colors">
+          <div className="w-8 h-8 rounded-lg flex items-center justify-center text-foreground/20 hover:text-foreground/40 transition-colors">
             <FileText className="w-4 h-4" />
           </div>
-          <div className="w-8 h-8 rounded-lg flex items-center justify-center text-white/20 hover:text-white/40 transition-colors">
+          <div className="w-8 h-8 rounded-lg flex items-center justify-center text-foreground/20 hover:text-foreground/40 transition-colors">
             <BookOpen className="w-4 h-4" />
           </div>
-          <div className="w-8 h-8 rounded-lg flex items-center justify-center text-white/20 hover:text-white/40 transition-colors">
+          <div className="w-8 h-8 rounded-lg flex items-center justify-center text-foreground/20 hover:text-foreground/40 transition-colors">
             <Activity className="w-4 h-4" />
           </div>
-          <div className="mt-auto w-8 h-8 rounded-lg flex items-center justify-center text-white/20 hover:text-white/40 transition-colors">
+          <div className="mt-auto w-8 h-8 rounded-lg flex items-center justify-center text-foreground/20 hover:text-foreground/40 transition-colors">
             <Settings className="w-4 h-4" />
           </div>
         </div>
 
         {/* Dynamic Canvas Area */}
-        <div className="flex-1 p-6 overflow-y-auto flex flex-col justify-between bg-black/20">
+        <div className="flex-1 p-6 overflow-y-auto flex flex-col justify-between bg-slate-900/[0.03]">
           
           <AnimatePresence mode="wait">
             <motion.div
@@ -153,17 +153,17 @@ function OnboardingPreview({
                   <div className="relative mb-6">
                     <div className="absolute inset-0 bg-primary/25 blur-xl rounded-full scale-125 animate-pulse" />
                     <div className="relative w-14 h-14 rounded-full bg-gradient-to-tr from-primary to-blue-400 p-0.5 shadow-lg flex items-center justify-center">
-                      <div className="w-full h-full rounded-full bg-black/90 flex items-center justify-center">
+                      <div className="w-full h-full rounded-full bg-background flex items-center justify-center">
                         <Sparkles className="w-6 h-6 text-primary animate-pulse" />
                       </div>
                     </div>
                   </div>
-                  <h3 className="text-sm font-bold text-white mb-2">Horus QA Core Ready</h3>
-                  <p className="text-[11px] text-white/50 leading-relaxed">
+                  <h3 className="text-sm font-bold text-foreground mb-2">Horus QA Core Ready</h3>
+                  <p className="text-[11px] text-foreground/50 leading-relaxed">
                     Welcome to Ayn&apos;s setup workspace. Configure your institution profile to dynamically generate syllabus structures, department portals, and compliance mappings.
                   </p>
                   <div className="mt-4 flex gap-1.5">
-                    <div className="px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[9px] text-white/40">Status: Standby</div>
+                    <div className="px-2 py-0.5 rounded-full bg-slate-900/5 border border-slate-900/10 text-[9px] text-foreground/40">Status: Standby</div>
                     <div className="px-2 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-[9px] text-primary">Horus V2</div>
                   </div>
                 </div>
@@ -172,26 +172,26 @@ function OnboardingPreview({
               {/* STEP 1: Institution Name */}
               {step === 1 && (
                 <div className="flex-1 flex flex-col justify-center">
-                  <div className="p-4 rounded-xl border border-white/10 bg-white/[0.03] max-w-md mx-auto w-full shadow-lg">
+                  <div className="p-4 rounded-xl border border-slate-900/10 bg-slate-900/[0.03] max-w-md mx-auto w-full shadow-lg">
                     <div className="flex items-center justify-between mb-4">
-                      <span className="text-[10px] text-white/40 uppercase tracking-wider font-semibold">Workspace Configuration</span>
+                      <span className="text-[10px] text-foreground/40 uppercase tracking-wider font-semibold">Workspace Configuration</span>
                       <div className="w-2 h-2 rounded-full bg-yellow-500 animate-pulse" />
                     </div>
                     <div className="space-y-3">
                       <div>
-                        <label className="text-[9px] text-white/40 block mb-1">Institution Registered Name</label>
-                        <div className="h-9 px-3 rounded-lg bg-black/40 border border-white/5 flex items-center text-xs font-semibold text-white/80 transition-all truncate">
-                          {instName || <span className="text-white/20 font-normal italic">Enter name on left...</span>}
+                        <label className="text-[9px] text-foreground/40 block mb-1">Institution Registered Name</label>
+                        <div className="h-9 px-3 rounded-lg bg-slate-900/5 border border-slate-900/5 flex items-center text-xs font-semibold text-foreground/80 transition-all truncate">
+                          {instName || <span className="text-foreground/20 font-normal italic">Enter name on left...</span>}
                         </div>
                       </div>
                       <div className="grid grid-cols-2 gap-2 text-[10px]">
-                        <div className="p-2.5 rounded-lg bg-white/[0.02] border border-white/5">
-                          <p className="text-white/40 text-[9px]">Workspace URL</p>
-                          <p className="font-semibold text-white/80 truncate mt-0.5">{slug}.ayn.qa</p>
+                        <div className="p-2.5 rounded-lg bg-slate-900/[0.02] border border-slate-900/5">
+                          <p className="text-foreground/40 text-[9px]">Workspace URL</p>
+                          <p className="font-semibold text-foreground/80 truncate mt-0.5">{slug}.ayn.qa</p>
                         </div>
-                        <div className="p-2.5 rounded-lg bg-white/[0.02] border border-white/5">
-                          <p className="text-white/40 text-[9px]">Server Region</p>
-                          <p className="font-semibold text-white/80 mt-0.5">ayn-node-east-01</p>
+                        <div className="p-2.5 rounded-lg bg-slate-900/[0.02] border border-slate-900/5">
+                          <p className="text-foreground/40 text-[9px]">Server Region</p>
+                          <p className="font-semibold text-foreground/80 mt-0.5">ayn-node-east-01</p>
                         </div>
                       </div>
                     </div>
@@ -208,64 +208,64 @@ function OnboardingPreview({
                         <TypeIcon className="w-4 h-4 animate-bounce animate-duration-1000" />
                       </div>
                       <div>
-                        <h4 className="text-xs font-bold text-white capitalize">{instType || "Configure Type"} Layout</h4>
-                        <p className="text-[9px] text-white/40">Custom workspace blueprint activated</p>
+                        <h4 className="text-xs font-bold text-foreground capitalize">{instType || "Configure Type"} Layout</h4>
+                        <p className="text-[9px] text-foreground/40">Custom workspace blueprint activated</p>
                       </div>
                     </div>
 
                     <div className="grid grid-cols-3 gap-2">
                       {instType === "university" ? (
                         <>
-                          <div className="p-3 rounded-lg border border-white/10 bg-white/[0.02] text-left">
+                          <div className="p-3 rounded-lg border border-slate-900/10 bg-slate-900/[0.02] text-left">
                             <GraduationCap className="w-4 h-4 text-primary mb-1.5" />
-                            <p className="text-[10px] font-semibold text-white/80 leading-none">Faculties</p>
-                            <p className="text-[8px] text-white/40 mt-1">Academic degree mappings</p>
+                            <p className="text-[10px] font-semibold text-foreground/80 leading-none">Faculties</p>
+                            <p className="text-[8px] text-foreground/40 mt-1">Academic degree mappings</p>
                           </div>
-                          <div className="p-3 rounded-lg border border-white/10 bg-white/[0.02] text-left">
+                          <div className="p-3 rounded-lg border border-slate-900/10 bg-slate-900/[0.02] text-left">
                             <BookOpen className="w-4 h-4 text-emerald-400 mb-1.5" />
-                            <p className="text-[10px] font-semibold text-white/80 leading-none">Curriculums</p>
-                            <p className="text-[8px] text-white/40 mt-1">Course specifications</p>
+                            <p className="text-[10px] font-semibold text-foreground/80 leading-none">Curriculums</p>
+                            <p className="text-[8px] text-foreground/40 mt-1">Course specifications</p>
                           </div>
-                          <div className="p-3 rounded-lg border border-white/10 bg-white/[0.02] text-left">
+                          <div className="p-3 rounded-lg border border-slate-900/10 bg-slate-900/[0.02] text-left">
                             <Users className="w-4 h-4 text-blue-400 mb-1.5" />
-                            <p className="text-[10px] font-semibold text-white/80 leading-none">Council</p>
-                            <p className="text-[8px] text-white/40 mt-1">Academic review board</p>
+                            <p className="text-[10px] font-semibold text-foreground/80 leading-none">Council</p>
+                            <p className="text-[8px] text-foreground/40 mt-1">Academic review board</p>
                           </div>
                         </>
                       ) : instType === "school" ? (
                         <>
-                          <div className="p-3 rounded-lg border border-white/10 bg-white/[0.02] text-left">
+                          <div className="p-3 rounded-lg border border-slate-900/10 bg-slate-900/[0.02] text-left">
                             <School className="w-4 h-4 text-primary mb-1.5" />
-                            <p className="text-[10px] font-semibold text-white/80 leading-none">Grades</p>
-                            <p className="text-[8px] text-white/40 mt-1">Classroom scheduling</p>
+                            <p className="text-[10px] font-semibold text-foreground/80 leading-none">Grades</p>
+                            <p className="text-[8px] text-foreground/40 mt-1">Classroom scheduling</p>
                           </div>
-                          <div className="p-3 rounded-lg border border-white/10 bg-white/[0.02] text-left">
+                          <div className="p-3 rounded-lg border border-slate-900/10 bg-slate-900/[0.02] text-left">
                             <BookOpen className="w-4 h-4 text-emerald-400 mb-1.5" />
-                            <p className="text-[10px] font-semibold text-white/80 leading-none">Syllabus</p>
-                            <p className="text-[8px] text-white/40 mt-1">Weekly lesson plans</p>
+                            <p className="text-[10px] font-semibold text-foreground/80 leading-none">Syllabus</p>
+                            <p className="text-[8px] text-foreground/40 mt-1">Weekly lesson plans</p>
                           </div>
-                          <div className="p-3 rounded-lg border border-white/10 bg-white/[0.02] text-left">
+                          <div className="p-3 rounded-lg border border-slate-900/10 bg-slate-900/[0.02] text-left">
                             <Users className="w-4 h-4 text-blue-400 mb-1.5" />
-                            <p className="text-[10px] font-semibold text-white/80 leading-none">Staff</p>
-                            <p className="text-[8px] text-white/40 mt-1">Teacher registry & load</p>
+                            <p className="text-[10px] font-semibold text-foreground/80 leading-none">Staff</p>
+                            <p className="text-[8px] text-foreground/40 mt-1">Teacher registry & load</p>
                           </div>
                         </>
                       ) : (
                         <>
-                          <div className="p-3 rounded-lg border border-white/10 bg-white/[0.02] text-left">
+                          <div className="p-3 rounded-lg border border-slate-900/10 bg-slate-900/[0.02] text-left">
                             <Building2 className="w-4 h-4 text-primary mb-1.5" />
-                            <p className="text-[10px] font-semibold text-white/80 leading-none">Units</p>
-                            <p className="text-[8px] text-white/40 mt-1">Organizational division</p>
+                            <p className="text-[10px] font-semibold text-foreground/80 leading-none">Units</p>
+                            <p className="text-[8px] text-foreground/40 mt-1">Organizational division</p>
                           </div>
-                          <div className="p-3 rounded-lg border border-white/10 bg-white/[0.02] text-left">
+                          <div className="p-3 rounded-lg border border-slate-900/10 bg-slate-900/[0.02] text-left">
                             <FileText className="w-4 h-4 text-emerald-400 mb-1.5" />
-                            <p className="text-[10px] font-semibold text-white/80 leading-none">Standards</p>
-                            <p className="text-[8px] text-white/40 mt-1">Quality audits setup</p>
+                            <p className="text-[10px] font-semibold text-foreground/80 leading-none">Standards</p>
+                            <p className="text-[8px] text-foreground/40 mt-1">Quality audits setup</p>
                           </div>
-                          <div className="p-3 rounded-lg border border-white/10 bg-white/[0.02] text-left">
+                          <div className="p-3 rounded-lg border border-slate-900/10 bg-slate-900/[0.02] text-left">
                             <Users className="w-4 h-4 text-blue-400 mb-1.5" />
-                            <p className="text-[10px] font-semibold text-white/80 leading-none">Auditors</p>
-                            <p className="text-[8px] text-white/40 mt-1">Peer reviews roster</p>
+                            <p className="text-[10px] font-semibold text-foreground/80 leading-none">Auditors</p>
+                            <p className="text-[8px] text-foreground/40 mt-1">Peer reviews roster</p>
                           </div>
                         </>
                       )}
@@ -279,7 +279,7 @@ function OnboardingPreview({
                 <div className="flex-1 flex flex-col justify-center">
                   <div className="max-w-md mx-auto w-full space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] text-white/40 font-semibold uppercase tracking-wider">Department Map preview</span>
+                      <span className="text-[10px] text-foreground/40 font-semibold uppercase tracking-wider">Department Map preview</span>
                       <span className="text-[10px] px-2 py-0.5 rounded-full bg-primary/20 border border-primary/40 text-primary font-bold">{deptCount} Active Nodes</span>
                     </div>
                     
@@ -292,7 +292,7 @@ function OnboardingPreview({
                             animate={{ scale: 1, opacity: 1 }}
                             exit={{ scale: 0.85, opacity: 0 }}
                             transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                            className="flex items-center gap-1.5 p-2 rounded-lg bg-white/5 border border-white/10 text-[9px] text-white/70"
+                            className="flex items-center gap-1.5 p-2 rounded-lg bg-slate-900/5 border border-slate-900/10 text-[9px] text-foreground/70"
                           >
                             <div className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
                             <span className="truncate">Department {i + 1}</span>
@@ -300,7 +300,7 @@ function OnboardingPreview({
                         ))}
                       </AnimatePresence>
                       {deptCount > 12 && (
-                        <div className="flex items-center justify-center p-2 rounded-lg bg-white/5 border border-white/10 text-[9px] text-primary font-semibold">
+                        <div className="flex items-center justify-center p-2 rounded-lg bg-slate-900/5 border border-slate-900/10 text-[9px] text-primary font-semibold">
                           + {deptCount - 12} more
                         </div>
                       )}
@@ -314,8 +314,8 @@ function OnboardingPreview({
                 <div className="flex-1 flex flex-col justify-center">
                   <div className="max-w-md mx-auto w-full space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] text-white/40 font-semibold uppercase tracking-wider">Accreditation Shields</span>
-                      <span className="text-[10px] text-white/40 font-semibold">{selectedStandards.length} Selected</span>
+                      <span className="text-[10px] text-foreground/40 font-semibold uppercase tracking-wider">Accreditation Shields</span>
+                      <span className="text-[10px] text-foreground/40 font-semibold">{selectedStandards.length} Selected</span>
                     </div>
 
                     <div className="grid grid-cols-2 gap-2">
@@ -327,14 +327,14 @@ function OnboardingPreview({
                             className={cn(
                               "flex items-center gap-2 p-2.5 rounded-lg border transition-all duration-300",
                               isSelected
-                                ? "bg-primary/10 border-primary/40 text-white shadow-[0_0_12px_rgba(59,130,246,0.15)]"
-                                : "bg-white/5 border-white/10 text-white/40"
+                                ? "bg-primary/10 border-primary/40 text-foreground shadow-[0_0_12px_rgba(59,130,246,0.15)]"
+                                : "bg-slate-900/5 border-slate-900/10 text-foreground/40"
                             )}
                           >
                             <div
                               className={cn(
                                 "w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-bold shrink-0",
-                                isSelected ? "bg-primary text-white" : "bg-white/15 text-white/40"
+                                isSelected ? "bg-primary text-white" : "bg-slate-900/15 text-foreground/40"
                               )}
                             >
                               {isSelected ? <Check className="w-2.5 h-2.5" /> : "•"}
@@ -356,7 +356,7 @@ function OnboardingPreview({
                 <div className="flex-1 flex flex-col justify-center">
                   <div className="max-w-md mx-auto w-full space-y-3.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] text-white/40 font-semibold uppercase tracking-wider">Dashboard Active Live-Feed</span>
+                      <span className="text-[10px] text-foreground/40 font-semibold uppercase tracking-wider">Dashboard Active Live-Feed</span>
                       <span className="flex items-center gap-1 text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
                         Audit Ready
@@ -364,30 +364,30 @@ function OnboardingPreview({
                     </div>
 
                     <div className="grid grid-cols-2 gap-2">
-                      <div className="p-3 rounded-lg border border-white/10 bg-white/[0.03] flex flex-col justify-between">
-                        <span className="text-[9px] text-white/40">Compliance Progress</span>
-                        <span className="text-xl font-bold text-white mt-1">100%</span>
-                        <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden mt-2">
+                      <div className="p-3 rounded-lg border border-slate-900/10 bg-slate-900/[0.03] flex flex-col justify-between">
+                        <span className="text-[9px] text-foreground/40">Compliance Progress</span>
+                        <span className="text-xl font-bold text-foreground mt-1">100%</span>
+                        <div className="w-full h-1 bg-slate-900/10 rounded-full overflow-hidden mt-2">
                           <div className="h-full bg-emerald-400 rounded-full w-full" />
                         </div>
                       </div>
-                      <div className="p-3 rounded-lg border border-white/10 bg-white/[0.03] flex flex-col justify-between">
-                        <span className="text-[9px] text-white/40">Mapped Standards</span>
+                      <div className="p-3 rounded-lg border border-slate-900/10 bg-slate-900/[0.03] flex flex-col justify-between">
+                        <span className="text-[9px] text-foreground/40">Mapped Standards</span>
                         <span className="text-xl font-bold text-primary mt-1">{selectedStandards.length} Mapped</span>
-                        <span className="text-[8px] text-white/30 mt-2 truncate">
+                        <span className="text-[8px] text-foreground/30 mt-2 truncate">
                           {selectedStandards.map(s => s.toUpperCase()).join(", ")}
                         </span>
                       </div>
                     </div>
 
-                    <div className="p-3 rounded-lg border border-white/10 bg-gradient-to-r from-primary/10 to-blue-500/10 flex items-start gap-2.5">
+                    <div className="p-3 rounded-lg border border-slate-900/10 bg-gradient-to-r from-primary/10 to-blue-500/10 flex items-start gap-2.5">
                       <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-primary shrink-0 mt-0.5">
                         <Sparkles className="w-3.5 h-3.5 animate-spin" />
                       </div>
                       <div>
-                        <p className="text-[10px] font-bold text-white">Horus AI Assistant</p>
-                        <p className="text-[9px] text-white/60 mt-0.5 leading-relaxed">
-                          &quot;I have generated the workspace blueprints for <strong className="text-white">{instName || "your institution"}</strong> with {deptCount} departments. Press &apos;Create Workspace&apos; to initialize!&quot;
+                        <p className="text-[10px] font-bold text-foreground">Horus AI Assistant</p>
+                        <p className="text-[9px] text-foreground/60 mt-0.5 leading-relaxed">
+                          &quot;I have generated the workspace blueprints for <strong className="text-foreground">{instName || "your institution"}</strong> with {deptCount} departments. Press &apos;Create Workspace&apos; to initialize!&quot;
                         </p>
                       </div>
                     </div>
@@ -399,7 +399,7 @@ function OnboardingPreview({
           </AnimatePresence>
 
           {/* Footer */}
-          <div className="pt-3 border-t border-white/5 flex items-center justify-between text-[8px] text-white/30 font-mono">
+          <div className="pt-3 border-t border-slate-900/5 flex items-center justify-between text-[8px] text-foreground/30 font-mono">
             <span className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
               Blueprints configured
@@ -496,17 +496,15 @@ export default function OnboardingPage() {
   if (authLoading || !user) return null
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden bg-[#0A0A0A]">
-      <DarkCardNeuralBg />
-      <div className="dark-card-edge-glow" aria-hidden="true" />
+    <div className="relative min-h-screen w-full overflow-hidden bg-background text-foreground" data-section="platform" data-platform-theme="light">
 
       <div className="relative z-10 mx-auto flex min-h-screen max-w-6xl xl:max-w-7xl flex-col px-4 sm:px-8">
         {/* Top bar */}
         <div className="flex items-center justify-between pt-5 pb-2 sm:pb-4">
-          <Link href="/" className="text-white/50 hover:text-white transition-colors">
+          <Link href="/" className="text-foreground/50 hover:text-foreground transition-colors">
             <ArrowLeft className="h-5 w-5" />
           </Link>
-          <AynLogo size="nav" withGlow={false} variant="on-dark" isArabic={false} />
+          <AynLogo size="nav" withGlow={false} variant="on-light" isArabic={false} />
           <div className="w-5" />
         </div>
 
@@ -514,7 +512,7 @@ export default function OnboardingPage() {
         <div className="w-full max-w-lg mx-auto mb-4 sm:mb-8">
           <div className="flex items-center gap-1.5 mb-2">
             {STEPS.map((s, i) => (
-              <div key={i} className="flex-1 h-1 rounded-full bg-white/10 overflow-hidden">
+              <div key={i} className="flex-1 h-1 rounded-full bg-slate-900/10 overflow-hidden">
                 <motion.div
                   initial={{ width: "0%" }}
                   animate={{ width: i <= step ? "100%" : "0%" }}
@@ -525,8 +523,8 @@ export default function OnboardingPage() {
             ))}
           </div>
           <div className="flex justify-between px-0.5">
-            <p className="text-xs text-white/50 font-medium">{STEPS[step].subtitle}</p>
-            <p className="text-xs text-white/40 font-medium tabular-nums">{step + 1} / {STEPS.length}</p>
+            <p className="text-xs text-foreground/50 font-medium">{STEPS[step].subtitle}</p>
+            <p className="text-xs text-foreground/40 font-medium tabular-nums">{step + 1} / {STEPS.length}</p>
           </div>
         </div>
 
@@ -556,13 +554,13 @@ export default function OnboardingPage() {
                     >
                       <Rocket className="w-7 h-7 text-primary" />
                     </motion.div>
-                    <h1 className="text-3xl sm:text-4xl font-bold text-white mb-3 tracking-tight">
+                    <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-3 tracking-tight">
                       Welcome to Ayn
                     </h1>
-                    <p className="text-white/60 text-base leading-relaxed max-w-md mx-auto mb-2">
+                    <p className="text-foreground/60 text-base leading-relaxed max-w-md mx-auto mb-2">
                       Let&apos;s set up your workspace. We&apos;ll ask a few questions to tailor Ayn to your institution.
                     </p>
-                    <p className="text-white/30 text-sm">
+                    <p className="text-foreground/30 text-sm">
                       Takes about 2 minutes.
                     </p>
                   </div>
@@ -574,8 +572,8 @@ export default function OnboardingPage() {
                     <div className="w-12 h-12 rounded-xl bg-primary/15 border border-primary/25 flex items-center justify-center mx-auto mb-5">
                       <Building2 className="w-5 h-5 text-primary" />
                     </div>
-                    <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2">Name your institution</h2>
-                    <p className="text-white/50 text-sm mb-6">This will be your workspace name.</p>
+                    <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">Name your institution</h2>
+                    <p className="text-foreground/50 text-sm mb-6">This will be your workspace name.</p>
                     <input
                       autoFocus
                       type="text"
@@ -583,7 +581,7 @@ export default function OnboardingPage() {
                       onChange={e => setInstName(e.target.value)}
                       onKeyDown={e => e.key === "Enter" && canProceed && goNext()}
                       placeholder="e.g., Cairo University"
-                      className="w-full max-w-sm mx-auto px-4 py-3.5 rounded-xl bg-white/10 border border-white/15 text-white text-base outline-none focus:border-primary/50 focus:bg-white/[0.12] transition-all placeholder:text-white/25"
+                      className="w-full max-w-sm mx-auto px-4 py-3.5 rounded-xl bg-white border border-slate-900/15 text-foreground text-base outline-none focus:border-primary/50 focus:bg-white transition-all placeholder:text-foreground/25"
                     />
                   </div>
                 )}
@@ -592,8 +590,8 @@ export default function OnboardingPage() {
                 {step === 2 && (
                   <div>
                     <div className="text-center mb-6">
-                      <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2">What best describes you?</h2>
-                      <p className="text-white/50 text-sm">Select your institution type.</p>
+                      <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">What best describes you?</h2>
+                      <p className="text-foreground/50 text-sm">Select your institution type.</p>
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-md mx-auto">
                       {INSTITUTION_TYPES.map(t => {
@@ -607,8 +605,8 @@ export default function OnboardingPage() {
                             className={cn(
                               "flex flex-col items-center gap-2.5 p-5 rounded-xl border transition-all duration-300 cursor-pointer",
                               isSelected
-                                ? "bg-primary/15 border-primary/40 text-white"
-                                : "bg-white/[0.06] border-white/10 text-white/60 hover:bg-white/[0.1] hover:border-white/20 hover:text-white/80"
+                                ? "bg-primary/15 border-primary/40 text-foreground"
+                                : "bg-slate-900/[0.06] border-slate-900/10 text-foreground/60 hover:bg-slate-900/[0.1] hover:border-slate-900/20 hover:text-foreground/80"
                             )}
                           >
                             <Icon className="w-6 h-6" />
@@ -626,8 +624,8 @@ export default function OnboardingPage() {
                     <div className="w-12 h-12 rounded-xl bg-primary/15 border border-primary/25 flex items-center justify-center mx-auto mb-5">
                       <Library className="w-5 h-5 text-primary" />
                     </div>
-                    <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2">How many departments?</h2>
-                    <p className="text-white/50 text-sm mb-8">Approximate number of faculties or departments.</p>
+                    <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">How many departments?</h2>
+                    <p className="text-foreground/50 text-sm mb-8">Approximate number of faculties or departments.</p>
                     <div className="max-w-xs mx-auto">
                       <motion.div
                         key={deptCount}
@@ -643,9 +641,9 @@ export default function OnboardingPage() {
                         max={30}
                         value={deptCount}
                         onChange={e => setDeptCount(Number(e.target.value))}
-                        className="w-full h-1.5 rounded-lg bg-white/10 appearance-none cursor-pointer accent-primary focus:outline-none"
+                        className="w-full h-1.5 rounded-lg bg-slate-900/10 appearance-none cursor-pointer accent-primary focus:outline-none"
                       />
-                      <div className="flex justify-between text-xs text-white/30 mt-1.5">
+                      <div className="flex justify-between text-xs text-foreground/30 mt-1.5">
                         <span>1</span>
                         <span>15</span>
                         <span>30</span>
@@ -658,8 +656,8 @@ export default function OnboardingPage() {
                 {step === 4 && (
                   <div>
                     <div className="text-center mb-6">
-                      <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2">Compliance standards</h2>
-                      <p className="text-white/50 text-sm">Select the frameworks you work with.</p>
+                      <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">Compliance standards</h2>
+                      <p className="text-foreground/50 text-sm">Select the frameworks you work with.</p>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg mx-auto">
                       {STANDARDS.map(s => {
@@ -673,23 +671,23 @@ export default function OnboardingPage() {
                               "flex items-start gap-3 p-4 rounded-xl border text-left transition-all duration-300 cursor-pointer",
                               isSelected
                                 ? "bg-primary/15 border-primary/40"
-                                : "bg-white/[0.06] border-white/10 hover:bg-white/[0.1] hover:border-white/20"
+                                : "bg-slate-900/[0.06] border-slate-900/10 hover:bg-slate-900/[0.1] hover:border-slate-900/20"
                             )}
                           >
                             <div className={cn(
                               "w-5 h-5 mt-0.5 rounded-md border-2 flex items-center justify-center shrink-0 transition-all",
-                              isSelected ? "bg-primary border-primary" : "border-white/30"
+                              isSelected ? "bg-primary border-primary" : "border-slate-900/30"
                             )}>
                               {isSelected && <Check className="w-3 h-3 text-white" />}
                             </div>
                             <div>
                               <p className={cn(
                                 "text-sm font-semibold",
-                                isSelected ? "text-white" : "text-white/70"
+                                isSelected ? "text-foreground" : "text-foreground/70"
                               )}>{s.label}</p>
                               <p className={cn(
                                 "text-xs",
-                                isSelected ? "text-white/50" : "text-white/40"
+                                isSelected ? "text-foreground/50" : "text-foreground/40"
                               )}>{s.desc}</p>
                             </div>
                           </button>
@@ -712,30 +710,30 @@ export default function OnboardingPage() {
                         >
                           <Sparkles className="w-7 h-7 text-primary" />
                         </motion.div>
-                        <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3">Ready to launch</h2>
-                        <p className="text-white/50 text-sm mb-6 max-w-sm mx-auto">
+                        <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-3">Ready to launch</h2>
+                        <p className="text-foreground/50 text-sm mb-6 max-w-sm mx-auto">
                           We&apos;ll create your workspace with the settings below.
                         </p>
 
-                        <div className="bg-white/[0.06] border border-white/10 rounded-xl p-5 text-left max-w-sm mx-auto mb-8 space-y-3">
+                        <div className="bg-slate-900/[0.06] border border-slate-900/10 rounded-xl p-5 text-left max-w-sm mx-auto mb-8 space-y-3">
                           <div className="flex items-center justify-between">
-                            <span className="text-white/40 text-xs font-medium uppercase tracking-wider">Institution</span>
-                            <span className="text-white text-sm font-semibold">{instName}</span>
+                            <span className="text-foreground/40 text-xs font-medium uppercase tracking-wider">Institution</span>
+                            <span className="text-foreground text-sm font-semibold">{instName}</span>
                           </div>
-                          <div className="h-px bg-white/10" />
+                          <div className="h-px bg-slate-900/10" />
                           <div className="flex items-center justify-between">
-                            <span className="text-white/40 text-xs font-medium uppercase tracking-wider">Type</span>
-                            <span className="text-white text-sm capitalize">{instType}</span>
+                            <span className="text-foreground/40 text-xs font-medium uppercase tracking-wider">Type</span>
+                            <span className="text-foreground text-sm capitalize">{instType}</span>
                           </div>
-                          <div className="h-px bg-white/10" />
+                          <div className="h-px bg-slate-900/10" />
                           <div className="flex items-center justify-between">
-                            <span className="text-white/40 text-xs font-medium uppercase tracking-wider">Departments</span>
-                            <span className="text-white text-sm">{deptCount}</span>
+                            <span className="text-foreground/40 text-xs font-medium uppercase tracking-wider">Departments</span>
+                            <span className="text-foreground text-sm">{deptCount}</span>
                           </div>
-                          <div className="h-px bg-white/10" />
+                          <div className="h-px bg-slate-900/10" />
                           <div className="flex items-center justify-between">
-                            <span className="text-white/40 text-xs font-medium uppercase tracking-wider">Standards</span>
-                            <span className="text-white text-sm">{selectedStandards.length}</span>
+                            <span className="text-foreground/40 text-xs font-medium uppercase tracking-wider">Standards</span>
+                            <span className="text-foreground text-sm">{selectedStandards.length}</span>
                           </div>
                         </div>
 
@@ -746,7 +744,7 @@ export default function OnboardingPage() {
                           className={cn(
                             "inline-flex items-center gap-2 px-8 py-3.5 rounded-xl text-base font-bold transition-all duration-300 cursor-pointer",
                             isCreating
-                              ? "bg-primary/50 text-white/70 cursor-wait"
+                              ? "bg-primary/50 text-foreground/70 cursor-wait"
                               : "bg-primary text-white hover:bg-primary/90 hover:scale-[1.02] shadow-[0_8px_24px_rgba(59,130,246,0.3)]"
                           )}
                         >
@@ -772,8 +770,8 @@ export default function OnboardingPage() {
                         <div className="w-20 h-20 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center mx-auto mb-6">
                           <Check className="w-9 h-9 text-emerald-400" />
                         </div>
-                        <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2">You&apos;re all set!</h2>
-                        <p className="text-white/50 text-sm">Redirecting to your dashboard...</p>
+                        <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">You&apos;re all set!</h2>
+                        <p className="text-foreground/50 text-sm">Redirecting to your dashboard...</p>
                       </motion.div>
                     )}
                   </div>
@@ -789,7 +787,7 @@ export default function OnboardingPage() {
                     <button
                       type="button"
                       onClick={goBack}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white/60 hover:text-white bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 transition-all duration-300 cursor-pointer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-foreground/60 hover:text-foreground bg-slate-900/[0.06] hover:bg-slate-900/[0.1] border border-slate-900/10 transition-all duration-300 cursor-pointer"
                     >
                       <ArrowLeft className="w-4 h-4" />
                       Back
@@ -806,7 +804,7 @@ export default function OnboardingPage() {
                         if (step === 2) setInstType("other")
                         goNext()
                       }}
-                      className="px-4 py-2.5 rounded-xl text-sm font-medium text-white/40 hover:text-white/70 transition-colors cursor-pointer"
+                      className="px-4 py-2.5 rounded-xl text-sm font-medium text-foreground/40 hover:text-foreground/70 transition-colors cursor-pointer"
                     >
                       Skip
                     </button>
@@ -819,7 +817,7 @@ export default function OnboardingPage() {
                       "inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-300",
                       canProceed
                         ? "bg-primary text-white hover:bg-primary/90 hover:scale-[1.02] shadow-[0_4px_16px_rgba(59,130,246,0.25)] cursor-pointer"
-                        : "bg-white/10 text-white/30 cursor-not-allowed"
+                        : "bg-slate-900/10 text-foreground/30 cursor-not-allowed"
                     )}
                   >
                     {step === 4 ? "Review" : "Continue"}

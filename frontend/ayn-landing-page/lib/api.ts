@@ -248,6 +248,10 @@ class ApiClient {
     return this.request<{ status: string; mapped: number; total: number }>(`/standards/${standardId}/mappings/status`)
   }
 
+  async getBatchMappingsStatus() {
+    return this.request<{ standardId: string; status: string; mapped: number; total: number }[]>(`/standards/mappings-status/batch`)
+  }
+
   async getStandardMappings(standardId: string) {
     return this.request<any>(`/standards/${standardId}/mappings`)
   }

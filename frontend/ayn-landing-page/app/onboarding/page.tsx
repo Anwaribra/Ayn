@@ -611,6 +611,9 @@ export default function OnboardingPage() {
                             onClick={() => { setInstType(t.id); setTimeout(goNext, 200) }}
                             className={cn(
                               "flex flex-col items-center gap-2.5 p-5 rounded-xl border transition-all duration-300 cursor-pointer",
+                              INSTITUTION_TYPES.length % 2 === 1 &&
+                                t.id === INSTITUTION_TYPES[INSTITUTION_TYPES.length - 1].id &&
+                                "col-span-2 sm:col-span-1",
                               isSelected
                                 ? "bg-primary/15 border-primary/40 text-foreground"
                                 : "bg-slate-900/[0.06] border-slate-900/10 text-foreground/60 hover:bg-slate-900/[0.1] hover:border-slate-900/20 hover:text-foreground/80"

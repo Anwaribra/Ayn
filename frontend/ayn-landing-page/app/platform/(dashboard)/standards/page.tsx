@@ -165,21 +165,22 @@ export default function StandardsPage() {
   const { data: standardInsights, isLoading: insightsLoading } = useSWR<StandardInsight[]>(
     publicStandards.length ? ["standards-insights", ...publicStandards.map((standard) => standard.id)] : null,
     async () => {
-      // Batch coverage in a single call instead of N individual calls
-      const [batchCoverage, ...mappingResults] = await Promise.all([
+      // Two batched calls for the whole library, never one call per standard.
+      const [batchCoverage, batchMappings] = await Promise.all([
         api.getBatchCoverage().catch(() => [] as { standardId: string; totalCriteria: number; coveredCriteria: number; coveragePct: number }[]),
-        ...publicStandards.map((standard) =>
-          api.getStandardMappingsStatus(standard.id).catch(() => null)
-        ),
+        api.getBatchMappingsStatus().catch(() => [] as { standardId: string; status: string; mapped: number; total: number }[]),
       ])
 
       const coverageMap = new Map(
         (batchCoverage ?? []).map((c) => [c.standardId, c])
       )
+      const mappingMap = new Map(
+        (batchMappings ?? []).map((m) => [m.standardId, m])
+      )
 
-      return publicStandards.map((standard, idx) => {
+      return publicStandards.map((standard) => {
         const coverage = coverageMap.get(standard.id) ?? null
-        const mapping = mappingResults[idx] as { status: string; mapped: number; total: number } | null
+        const mapping = mappingMap.get(standard.id) ?? null
 
         const totalCriteria = coverage?.totalCriteria ?? standard.criteriaCount ?? 0
         const coveredCriteria = coverage?.coveredCriteria ?? 0
@@ -231,7 +232,13 @@ export default function StandardsPage() {
 
   const weakestStandard = useMemo(() => {
     if (!publicStandards.length || !standardInsights?.length) return null
-    const weakest = [...standardInsights].sort((a, b) => a.coveragePct - b.coveragePct)[0]
+    // A framework only counts as mapped once this institution has actually linked
+    // something to it; the seeded library on a fresh institution is inventory, not coverage.
+    const mappedFrameworks = standardInsights.filter(
+      (entry) => (entry.mapped ?? 0) > 0 || (entry.coveredCriteria ?? 0) > 0,
+    )
+    if (!mappedFrameworks.length) return null
+    const weakest = [...mappedFrameworks].sort((a, b) => a.coveragePct - b.coveragePct)[0]
     return publicStandards.find((standard) => standard.id === weakest.standardId) ?? null
   }, [publicStandards, standardInsights])
 
@@ -527,7 +534,7 @@ export default function StandardsPage() {
                   <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                     <div className="rounded-2xl border border-border bg-card/60 p-4 shadow-sm dark:bg-white/[0.02] dark:border-white/8">
                       <p className="text-xs font-black uppercase tracking-[0.18em] text-foreground/70">
-                        {isArabic ? "معايير نشطة" : "Active Standards"}
+                        {isArabic ? "أطر المكتبة" : "Library frameworks"}
                       </p>
                       <p className="mt-2 text-2xl font-black text-foreground">{publicStandards.length}</p>
                     </div>

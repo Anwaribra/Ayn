@@ -771,7 +771,7 @@ function EvidenceContent() {
               </div>
               <div className="min-w-0">
                 <h3 className="font-semibold text-sm text-foreground truncate leading-tight">
-                  {selectedEvidence.title || selectedEvidence.originalFilename}
+                  <bdi>{selectedEvidence.title || selectedEvidence.originalFilename}</bdi>
                 </h3>
                 <span className={cn(
                   "mt-0.5 inline-block rounded px-1.5 py-px text-xs font-semibold capitalize border",

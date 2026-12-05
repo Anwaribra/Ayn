@@ -516,7 +516,7 @@ export default function ThinkerLanding() {
             <h4>{c.footer.standards}</h4>
             <a href="#standards">ISO 21001</a>
             <a href="#standards">NCAAA</a>
-            <a href="#standards">NAGAE</a>
+            <a href="#standards">NAQAAE</a>
             <a href="#standards">MSC</a>
           </div>
           <div className={s.footerCol}>

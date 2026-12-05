@@ -23,5 +23,23 @@ export default async function globalSetup() {
     }
   }
 
+  // With QA credentials, sign in once here and save the session for the
+  // authenticated spec. The login endpoint sets a session cookie, so the
+  // browser context - not localStorage - is what has to be carried over.
+  const email = process.env.QA_EMAIL
+  const password = process.env.QA_PASSWORD
+  if (email && password) {
+    const context = await browser.newContext({ baseURL })
+    const page = await context.newPage()
+    await page.goto(`${baseURL}/login`, { waitUntil: 'domcontentloaded' })
+    await page.locator('input[type="email"], input[name="email"]').first().fill(email)
+    await page.locator('input[type="password"]').first().fill(password)
+    await page.locator('button[type="submit"]').first().click()
+    await page.waitForURL((url) => /^\/(platform|onboarding)/.test(url.pathname), { timeout: 45_000 })
+    await page.waitForTimeout(1_500)
+    await context.storageState({ path: 'e2e/.auth/qa.json' })
+    await context.close()
+  }
+
   await browser.close()
 }

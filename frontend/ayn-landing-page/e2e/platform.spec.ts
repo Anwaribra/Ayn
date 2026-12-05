@@ -27,22 +27,33 @@ async function signIn(page: Page) {
   await page.locator('input[type="email"], input[name="email"]').first().fill(EMAIL!)
   await page.locator('input[type="password"]').first().fill(PASSWORD!)
   await page.locator('button[type="submit"]').first().click()
-  await page.waitForURL(/\/platform|\/onboarding/, { timeout: 45_000 })
+  // Match the path, not the URL: the host is aynplatform.app, so a bare
+  // /platform/ regex matches the login page and returns before auth is stored.
+  await page.waitForURL((url) => /^\/(platform|onboarding)/.test(url.pathname), { timeout: 45_000 })
+  // The token is written by the login handler; poll for it rather than
+  // racing the redirect.
+  let token: string | null = null
+  for (let i = 0; i < 40 && !token; i += 1) {
+    token = await page.evaluate(() => window.localStorage.getItem('access_token'))
+    if (!token) await page.waitForTimeout(500)
+  }
 }
 
 test.describe('platform interaction states', () => {
   test.skip(!EMAIL || !PASSWORD, 'needs QA_EMAIL and QA_PASSWORD')
 
+  // The session comes from global setup (storageState); each test only pins
+  // the Arabic UI.
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {
       window.localStorage.setItem('ayn-ui-language', 'ar')
     })
-    await signIn(page)
   })
 
   for (const [route, heading] of ROUTES) {
     test(`${route} answers hover, focus and keeps its layout`, async ({ page }) => {
       await page.goto(route)
+      await page.waitForLoadState('networkidle').catch(() => {})
       await expect(page.getByRole('heading').first()).toBeVisible()
       await expect(page.locator('body')).toContainText(heading)
 
@@ -82,7 +93,7 @@ test.describe('platform interaction states', () => {
 
   test('dark mode keeps the same interaction language', async ({ page }) => {
     await page.addInitScript(() => {
-      window.localStorage.setItem('theme', 'dark')
+      window.localStorage.setItem('ayn-theme', 'dark')
     })
     await page.goto('/platform/dashboard')
     const dark = await page.evaluate(() => document.documentElement.classList.contains('dark'))

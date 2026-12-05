@@ -34,6 +34,19 @@ function EvidencePageWithTabs() {
 
   return (
     <div>
+      {/* Page header: the vault view renders its own toolbar but no title, so
+          the page itself carries the h1 for screen readers and the tab order. */}
+      <div className="mb-5 flex flex-col gap-1">
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
+          {isArabic ? "محور الأدلة" : "Evidence Vault"}
+        </h1>
+        <p className="text-sm text-muted-foreground">
+          {isArabic
+            ? "ارفع الأدلة واربطها بالمعايير وتابع حالة التحقق منها."
+            : "Upload evidence, link it to standards, and track its validation."}
+        </p>
+      </div>
+
       {/* View mode toggle */}
       <div className="flex items-center justify-end mb-4 px-1">
         <div className="flex items-center gap-1 rounded-xl border border-border bg-card p-1">

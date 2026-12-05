@@ -15,6 +15,12 @@ export default defineConfig({
     timeout: 60_000,
     use: {
         baseURL,
+        // When a QA account is supplied, sign in once in global setup and
+        // reuse that saved session (the app authenticates with a cookie, so
+        // the pages need the cookie, not just localStorage).
+        ...(process.env.QA_EMAIL && process.env.QA_PASSWORD
+            ? { storageState: 'e2e/.auth/qa.json' }
+            : {}),
         trace: 'on-first-retry',
         screenshot: 'only-on-failure',
         video: 'retain-on-failure',

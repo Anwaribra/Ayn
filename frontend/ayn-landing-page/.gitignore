@@ -80,3 +80,6 @@ logs
 
 # Scripts (optional - remove if you want to keep them)
 *.sh
+
+# Playwright saved sessions (contain a live session cookie)
+/e2e/.auth

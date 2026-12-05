@@ -2,7 +2,7 @@
  * Global setup: warm up the dev server before any tests run.
  * Next.js lazily compiles pages; hitting them once avoids cold-start timeouts.
  */
-import { chromium } from '@playwright/test'
+import { chromium, request } from '@playwright/test'
 
 export default async function globalSetup() {
   const browser = await chromium.launch()
@@ -23,22 +23,31 @@ export default async function globalSetup() {
     }
   }
 
-  // With QA credentials, sign in once here and save the session for the
-  // authenticated spec. The login endpoint sets a session cookie, so the
-  // browser context - not localStorage - is what has to be carried over.
+  // With QA credentials, sign in once through the API and save the session.
+  // The login endpoint sets the ayn_session cookie, which is what actually
+  // authenticates the platform pages; the form is not needed here.
   const email = process.env.QA_EMAIL
   const password = process.env.QA_PASSWORD
   if (email && password) {
-    const context = await browser.newContext({ baseURL })
-    const page = await context.newPage()
-    await page.goto(`${baseURL}/login`, { waitUntil: 'domcontentloaded' })
-    await page.locator('input[type="email"], input[name="email"]').first().fill(email)
-    await page.locator('input[type="password"]').first().fill(password)
-    await page.locator('button[type="submit"]').first().click()
-    await page.waitForURL((url) => /^\/(platform|onboarding)/.test(url.pathname), { timeout: 45_000 })
-    await page.waitForTimeout(1_500)
-    await context.storageState({ path: 'e2e/.auth/qa.json' })
-    await context.close()
+    const api = await request.newContext({ baseURL })
+    const response = await api.post('/api/auth/login', { data: { email, password } })
+    if (!response.ok()) throw new Error(`QA login failed: ${response.status()}`)
+    const body = await response.json()
+    const state = await api.storageState()
+    await api.dispose()
+
+    const fs = await import('node:fs')
+    fs.mkdirSync('e2e/.auth', { recursive: true })
+    state.origins = [
+      {
+        origin: baseURL,
+        localStorage: [
+          { name: 'user', value: JSON.stringify(body.user ?? {}) },
+          { name: 'ayn-ui-language', value: 'ar' },
+        ],
+      },
+    ]
+    fs.writeFileSync('e2e/.auth/qa.json', JSON.stringify(state, null, 2))
   }
 
   await browser.close()

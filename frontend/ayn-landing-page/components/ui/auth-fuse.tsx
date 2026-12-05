@@ -12,7 +12,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { api } from "@/lib/api";
 import { AynLogo } from "@/components/ayn-logo";
-import { DarkCardNeuralBg } from "@/components/landing/dark-card-neural-bg";
+import "@/app/platform/platform.css";
 import { useUiLanguage } from "@/lib/ui-language-context";
 
 // Magnetic button wrapper
@@ -401,7 +401,7 @@ function SignUpForm(props: {
 
 export function AuthUI({ defaultMode = "signin" }: { defaultMode?: "signin" | "signup" }) {
     const { isArabic } = useUiLanguage();
-    const logoVariant = "on-dark";
+    const logoVariant = "on-light";
     const [isSignIn, setIsSignIn] = useState(defaultMode === "signin");
     const [isLoading, setIsLoading] = useState(false);
     const prefersReducedMotion = useReducedMotion();
@@ -440,11 +440,10 @@ export function AuthUI({ defaultMode = "signin" }: { defaultMode?: "signin" | "s
         return (
             <div className="relative min-h-screen w-full overflow-hidden" style={{ backgroundColor: "transparent" }}>
                 <div
-                    className="min-h-screen relative flex min-h-screen w-full flex-col bg-[#0A0A0A]"
-                    data-section-theme="dark"
+                    className="min-h-screen relative flex min-h-screen w-full flex-col bg-background text-foreground"
+                    data-section="platform"
+                    data-platform-theme="light"
                 >
-                    <DarkCardNeuralBg />
-                    <div className="dark-card-edge-glow" aria-hidden="true" />
 
                 {/* Back — top of card, standard UX placement */}
                 <div className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 pt-5 sm:px-8 lg:px-12 lg:pt-6">

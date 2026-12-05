@@ -18,6 +18,14 @@ import json
 
 logger = logging.getLogger(__name__)
 
+async def _zero() -> int:
+    return 0
+
+
+async def _no_rows() -> list:
+    return []
+
+
 class DashboardService:
     """Service for dashboard analytics business logic."""
     
@@ -51,20 +59,18 @@ class DashboardService:
                         count_distinct_criteria_with_evidence(db, evidence_where=None),
                     )
                 else:
-                    evidence_count = await db.evidence.count(where={"uploadedById": user_id})
-                    total_gap_analyses = await db.gapanalysis.count(where={"institutionId": institution_id}) if institution_id else 0
+                    evidence_count, total_gap_analyses, institution_standards = await asyncio.gather(
+                        db.evidence.count(where={"uploadedById": user_id}),
+                        db.gapanalysis.count(where={"institutionId": institution_id}) if institution_id else _zero(),
+                        db.institutionstandard.find_many(where={"institutionId": institution_id}) if institution_id else _no_rows(),
+                    )
 
                     # Aligned criteria for this institution
                     if institution_id:
-                        institution_standards = await db.institutionstandard.find_many(where={"institutionId": institution_id})
                         standard_ids = [s.standardId for s in institution_standards]
-                        if standard_ids:
-                            total_criteria = await db.criterion.count(where={"standardId": {"in": standard_ids}})
-                        else:
-                            total_criteria = 0
-
-                        inst_members = await db.user.find_many(
-                            where={"institutionId": institution_id},
+                        total_criteria, inst_members = await asyncio.gather(
+                            db.criterion.count(where={"standardId": {"in": standard_ids}}) if standard_ids else _zero(),
+                            db.user.find_many(where={"institutionId": institution_id}),
                         )
                         member_ids = [u.id for u in inst_members]
                         ev_scope = institution_evidence_visibility_filter(
@@ -115,13 +121,19 @@ class DashboardService:
             try:
                 from app.platform_state.service import StateService
                 state_service = StateService(db)
-                await state_service.record_metric_update(
+                # Recording the score is bookkeeping for Horus, not part of this answer:
+                # let it finish in the background instead of holding the response open.
+                state_task = asyncio.create_task(state_service.record_metric_update(
                     user_id=user_id,
                     metric_id=f"compliance_score_{user_id}",
                     name="Compliance Alignment Score",
                     value=alignment_percentage,
                     source_module="dashboard"
-                )
+                ))
+                try:
+                    await asyncio.wait_for(asyncio.shield(state_task), timeout=1.5)
+                except asyncio.TimeoutError:
+                    pass
             except Exception as se:
                 logger.error(f"Failed to update platform state metric: {se}")
             

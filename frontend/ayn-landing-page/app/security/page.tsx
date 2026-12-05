@@ -20,8 +20,8 @@ const securityFeatures = [
     icon: Key,
     title: { en: "Authentication", ar: "المصادقة" },
     desc: {
-      en: "JWT-based auth with secure token rotation. Google OAuth and RBAC across the platform.",
-      ar: "مصادقة JWT مع تدوير آمن للرمز. دعم Google OAuth والصلاحيات المبنية على الأدوار.",
+      en: "Email and password sign-in with signed session tokens, and role-based access across the platform.",
+      ar: "تسجيل الدخول بالبريد وكلمة المرور مع رموز جلسة موقّعة، وصلاحيات مبنية على الأدوار عبر المنصة.",
     },
   },
   {

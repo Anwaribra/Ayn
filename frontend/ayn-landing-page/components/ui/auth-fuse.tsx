@@ -10,28 +10,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { supabase } from "@/lib/supabase";
 import { api } from "@/lib/api";
 import { AynLogo } from "@/components/ayn-logo";
 import { DarkCardNeuralBg } from "@/components/landing/dark-card-neural-bg";
 import { useUiLanguage } from "@/lib/ui-language-context";
-
-// Google Icon
-const GoogleIcon = (props: React.ComponentProps<"svg">) => (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" {...props}>
-        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
-        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
-        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
-        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
-    </svg>
-);
-
-// Filled GitHub Icon
-const GithubIcon = (props: React.ComponentProps<"svg">) => (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" {...props}>
-        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-    </svg>
-);
 
 // Magnetic button wrapper
 function Magnetic({ children }: { children: React.ReactNode }) {
@@ -149,15 +131,11 @@ FloatingPasswordInput.displayName = "FloatingPasswordInput";
 
 // Sign In Form
 function SignInForm(props: {
-    handleGoogle: () => void;
-    handleGithub: () => void;
     handleEmail: (email: string, password: string) => void;
     loading: boolean;
     err: string | null;
     toggle: () => void;
 }) {
-    const [showEmailLogin, setShowEmailLogin] = useState(false);
-
     const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         if (props.loading) return;
@@ -187,52 +165,7 @@ function SignInForm(props: {
                 </div>
             )}
 
-            {!showEmailLogin ? (
-                <>
-                    <div className="flex flex-col gap-3">
-                        <Magnetic>
-                            <Button
-                                variant="outline"
-                                type="button"
-                                onClick={props.handleGoogle}
-                                aria-label="Continue with Google"
-                                className="auth-glass-button group relative w-full h-11 overflow-hidden rounded-xl border text-foreground justify-center font-medium font-dmsans transition-all duration-200 hover:scale-[0.99] active:scale-[0.985]"
-                            >
-                                <GoogleIcon className="mr-2 h-4 w-4 transition-transform duration-300 group-hover:scale-105" />
-                                Continue with Google
-                            </Button>
-                        </Magnetic>
-                        <Magnetic>
-                            <Button
-                                variant="outline"
-                                type="button"
-                                onClick={props.handleGithub}
-                                aria-label="Continue with GitHub"
-                                className="auth-glass-button group relative w-full h-11 overflow-hidden rounded-xl border text-foreground justify-center font-medium font-dmsans transition-all duration-200 hover:scale-[0.99] active:scale-[0.985]"
-                            >
-                                <GithubIcon className="mr-2 h-4 w-4 text-foreground fill-foreground transition-transform duration-300 group-hover:scale-105" />
-                                Continue with GitHub
-                            </Button>
-                        </Magnetic>
-                    </div>
-
-                    <div className="relative flex items-center gap-4 py-1 mt-1">
-                    <span className="flex-1 border-t border-border" />
-                    <span className="text-muted-foreground uppercase tracking-[0.2em] text-xs font-semibold whitespace-nowrap font-sans">Or</span>
-                    <span className="flex-1 border-t border-border" />
-                    </div>
-
-                    <div className="text-center">
-                        <button
-                            type="button"
-                            className="text-xs font-medium text-muted-foreground transition-colors"
-                            onClick={() => setShowEmailLogin(true)}
-                        >
-                            Sign in with email and password instead
-                        </button>
-                    </div>
-                </>
-            ) : (
+            {(
                 <>
                     <div className="grid gap-4">
                         <FloatingInput
@@ -283,16 +216,6 @@ function SignInForm(props: {
                             </AnimatePresence>
                         </Button>
                     </div>
-
-                    <div className="text-center mt-1">
-                        <button
-                            type="button"
-                            className="text-xs font-semibold text-muted-foreground transition-colors"
-                            onClick={() => setShowEmailLogin(false)}
-                        >
-                            Back to social sign-in
-                        </button>
-                    </div>
                 </>
             )}
 
@@ -308,8 +231,6 @@ function SignInForm(props: {
 
 // Sign Up Form
 function SignUpForm(props: {
-    handleGoogle: () => void;
-    handleGithub: () => void;
     handleEmail: (name: string, email: string, password: string, role?: string) => void;
     loading: boolean;
     err: string | null;
@@ -486,74 +407,6 @@ export function AuthUI({ defaultMode = "signin" }: { defaultMode?: "signin" | "s
     const prefersReducedMotion = useReducedMotion();
     const [error, setError] = useState<string | null>(null);
 
-    React.useEffect(() => {
-        if (!supabase) return;
-        const client = supabase;
-        let hasProcessed = false;
-        
-        const { data: { subscription } } = client.auth.onAuthStateChange(async (event, session) => {
-            if (event === "SIGNED_IN" && session?.access_token && !hasProcessed) {
-                hasProcessed = true;
-                setIsLoading(true);
-                setError(null);
-                try {
-                    await api.syncWithSupabase(session.access_token);
-                    await client.auth.signOut();
-                    const redirectPath = sessionStorage.getItem("redirectAfterLogin");
-                    sessionStorage.removeItem("redirectAfterLogin");
-                    window.location.href = redirectPath || "/platform/dashboard";
-                } catch (err) {
-                    setError(err instanceof Error ? err.message : "Authentication failed");
-                    setIsLoading(false);
-                    hasProcessed = false;
-                }
-            }
-        });
-        return () => subscription.unsubscribe();
-    }, []);
-
-    const handleGoogleSignIn = async () => {
-        if (!supabase) {
-            setError("Google sign-in is temporarily unavailable.");
-            return;
-        }
-        const client = supabase;
-        setError(null);
-        setIsLoading(true);
-        try {
-            const redirectPath = isSignIn ? "/login/" : "/signup/";
-            const { error } = await client.auth.signInWithOAuth({
-                provider: "google",
-                options: { redirectTo: `${window.location.origin}${redirectPath}` },
-            });
-            if (error) throw error;
-        } catch (err) {
-            setError(err instanceof Error ? err.message : "Google sign-in failed");
-            setIsLoading(false);
-        }
-    };
-
-    const handleGithubSignIn = async () => {
-        if (!supabase) {
-            setError("GitHub sign-in is temporarily unavailable.");
-            return;
-        }
-        const client = supabase;
-        setError(null);
-        setIsLoading(true);
-        try {
-            const redirectPath = isSignIn ? "/login/" : "/signup/";
-            const { error } = await client.auth.signInWithOAuth({
-                provider: "github",
-                options: { redirectTo: `${window.location.origin}${redirectPath}` },
-            });
-            if (error) throw error;
-        } catch (err) {
-            setError(err instanceof Error ? err.message : "GitHub sign-in failed");
-            setIsLoading(false);
-        }
-    };
-
     const onEmailSignIn = async (email: string, password: string) => {
         setError(null);
         setIsLoading(true);
@@ -686,9 +539,7 @@ export function AuthUI({ defaultMode = "signin" }: { defaultMode?: "signin" | "s
                                             className="w-full max-w-[92vw] sm:max-w-[420px]"
                                         >
                                             <SignInForm
-                                                handleGoogle={handleGoogleSignIn}
-                                                handleGithub={handleGithubSignIn}
-                                                handleEmail={onEmailSignIn}
+                                                                handleEmail={onEmailSignIn}
                                                 loading={isLoading}
                                                 err={error}
                                                 toggle={() => setIsSignIn(false)}
@@ -704,9 +555,7 @@ export function AuthUI({ defaultMode = "signin" }: { defaultMode?: "signin" | "s
                                             className="w-full max-w-[92vw] sm:max-w-[460px]"
                                         >
                                             <SignUpForm
-                                                handleGoogle={handleGoogleSignIn}
-                                                handleGithub={handleGithubSignIn}
-                                                handleEmail={onEmailSignUp}
+                                                                handleEmail={onEmailSignUp}
                                                 loading={isLoading}
                                                 err={error}
                                                 toggle={() => setIsSignIn(true)}

@@ -26,7 +26,7 @@ const links = {
   ],
   Company: [
     { label: "About", href: "/#about" },
-    { label: "Security", href: "/#security" },
+    { label: "Security", href: "/security" },
     { label: "FAQ", href: "/faq" },
     { label: "Contact", href: `mailto:${CONTACT_EMAIL}` },
     { label: "Log in", href: "/login" },

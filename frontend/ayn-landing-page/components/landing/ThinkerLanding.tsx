@@ -56,24 +56,44 @@ const steps = [
     label: "Upload",
     title: "Drop in policies, course files and reports",
     body: "Horus reads every document, tags what each one proves, and keeps the original file one click away.",
+    points: [
+      "PDF, Word and scanned files",
+      "The original stays attached to its criterion",
+      "Nothing is edited or rewritten on the way in",
+    ],
   },
   {
     id: "map",
     label: "Map",
     title: "Every file lands on a criterion",
     body: "Documents map to the criteria of ISO 21001, NCAAA, NAGAE or your own framework, with the source kept attached.",
+    points: [
+      "ISO 21001, NCAAA, NAGAE and custom frameworks",
+      "Each claim points back to the file and the page",
+      "You confirm or move a mapping at any time",
+    ],
   },
   {
     id: "gaps",
     label: "Find gaps",
     title: "See weak coverage before an external review",
     body: "Missing and thin evidence surface as a ranked list, so the review team sees what is not covered yet.",
+    points: [
+      "Criteria with no evidence, ranked first",
+      "Thin coverage flagged separately from missing",
+      "Readiness moves as evidence lands",
+    ],
   },
   {
     id: "act",
     label: "Act",
     title: "Horus drafts the follow-up",
     body: "It writes the request, assigns the owner and asks before anything changes. You approve, it records.",
+    points: [
+      "A request drafted for the missing evidence",
+      "Owner and deadline attached",
+      "Sent only after you approve it",
+    ],
   },
 ]
 
@@ -128,6 +148,11 @@ export default function ThinkerLanding() {
           <div className={s.stack}>
             <h3 className={s.cardTitle}>{item.title}</h3>
             <p className={s.cardBody}>{item.body}</p>
+            <ul className={s.stepPoints}>
+              {item.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
           </div>
         ),
       })),
@@ -407,9 +432,11 @@ export default function ThinkerLanding() {
                   tone="success"
                 />
                 <div className={s.actions} style={{ marginTop: 0 }}>
-                  <MaterialButton variant="graphite" onClick={() => setAsk("")}>
-                    Approve draft
-                  </MaterialButton>
+                  <span className={s.primaryCta}>
+                    <MaterialButton variant="graphite" onClick={() => setAsk("")}>
+                      Approve draft
+                    </MaterialButton>
+                  </span>
                 </div>
               </div>
             </div>

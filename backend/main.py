@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import _prisma_boot  # noqa: F401  (must run before any prisma import)
+
 import logging
 from contextlib import asynccontextmanager
 

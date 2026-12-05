@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "main.py": {
+      "maxDuration": 60,
+      "includeFiles": "{vendor/**,app/**,v2/**,prisma/**}"
+    }
+  }
+}

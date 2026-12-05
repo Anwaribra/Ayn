@@ -77,7 +77,7 @@ async def main():
             "description": "Quality Assurance Agency for Higher Education standards used across UK universities.",
             "region": "United Kingdom",
             "icon": "Award",
-            "color": "from-purple-600 to-violet-600",
+            "color": "from-blue-600 to-indigo-600",
             "features": ["Academic Standards", "Quality Enhancement", "Student Voice", "Research Integrity"],
             "estimatedSetup": "4-6 days",
             "criteria_count": 28

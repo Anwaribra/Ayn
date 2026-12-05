@@ -454,8 +454,8 @@ async def get_workflows(
             "trigger": "On New Notifications",
             "lastRun": _workflow_time_ago(last_notification.createdAt) if last_notification else "Never",
             "icon": "Clock",
-            "color": "text-purple-500",
-            "bg": "bg-purple-500/10"
+            "color": "text-sky-500",
+            "bg": "bg-sky-500/10"
         },
     ]
 

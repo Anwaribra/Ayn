@@ -660,7 +660,7 @@ function AnalyticsContent() {
                   idx === 0 && "bg-gradient-to-br from-blue-500 to-transparent",
                   idx === 1 && "bg-gradient-to-br from-amber-500 to-transparent",
                   idx === 2 && "bg-gradient-to-br from-emerald-500 to-transparent",
-                  idx === 3 && "bg-gradient-to-br from-purple-500 to-transparent"
+                  idx === 3 && "bg-gradient-to-br from-indigo-500 to-transparent"
                 )} />
                 
                 <div className="relative z-10 flex min-h-[7.5rem] flex-col justify-between">

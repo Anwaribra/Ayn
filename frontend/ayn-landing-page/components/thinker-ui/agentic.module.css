@@ -55,7 +55,7 @@
 .badge-review { color: #2563eb; background: #eaf1fe; }
 .badge-pending { color: #a16207; background: #fdf3d9; }
 .badge-blocked { color: #dc2626; background: #fdeaea; }
-.badge-new { color: #7c3aed; background: #f2ebfe; }
+.badge-new { color: #3b6fd9; background: #e8f0fe; }
 :global(html[data-thinker-theme="dark"]) .badge-active { color: #7ee2a8; background: #14301f; }
 :global(html[data-thinker-theme="dark"]) .badge-review { color: #8fb6ff; background: #152238; }
 :global(html[data-thinker-theme="dark"]) .badge-pending { color: #f0cd6e; background: #332a12; }

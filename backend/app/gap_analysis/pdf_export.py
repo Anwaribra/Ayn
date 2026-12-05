@@ -24,8 +24,8 @@ from reportlab.platypus import (
 
 # ─── Color Palette ────────────────────────────────────────────────────────────
 BRAND_DARK = colors.HexColor("#0F172A")       # Slate 900
-BRAND_PRIMARY = colors.HexColor("#6366F1")    # Indigo 500
-BRAND_ACCENT = colors.HexColor("#8B5CF6")     # Violet 500
+BRAND_PRIMARY = colors.HexColor("#3B6FD9")    # Ayn accent
+BRAND_ACCENT = colors.HexColor("#3B6FD9")     # Ayn accent
 BRAND_SUCCESS = colors.HexColor("#10B981")    # Emerald 500
 BRAND_WARNING = colors.HexColor("#F59E0B")    # Amber 500
 BRAND_DANGER = colors.HexColor("#EF4444")     # Red 500
@@ -216,7 +216,7 @@ def generate_pdf_report(report) -> bytes:
             priority_color = PRIORITY_COLORS.get(priority, BRAND_MUTED)
 
             gap_cell = Paragraph(
-                f"<b>Gap:</b> {gap_text}<br/><font color='#6366F1'><b>Rec:</b></font> {recommendation}",
+                f"<b>Gap:</b> {gap_text}<br/><font color='#3B6FD9'><b>Rec:</b></font> {recommendation}",
                 styles["SmallMuted"]
             )
 

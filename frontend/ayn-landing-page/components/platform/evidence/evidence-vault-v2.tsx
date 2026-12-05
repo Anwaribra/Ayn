@@ -117,7 +117,7 @@ function FileIcon({ mime, filename, className }: { mime?: string | null; filenam
     )
   if (category === "image")
     return (
-      <div className={cn("flex items-center justify-center rounded-lg bg-purple-500/10 text-purple-400", className)}>
+      <div className={cn("flex items-center justify-center rounded-lg bg-sky-500/10 text-sky-400", className)}>
         <File className="h-4 w-4" />
       </div>
     )

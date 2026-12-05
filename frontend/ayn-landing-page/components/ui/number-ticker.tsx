@@ -156,7 +156,7 @@ export function StatCard({
       )}
     >
       {/* Background gradient on hover */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-purple-500/5 opacity-0 transition-opacity duration-500 hover:opacity-100" />
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-primary/5 opacity-0 transition-opacity duration-500 hover:opacity-100" />
       
       <div className="relative">
         <div className="flex items-start justify-between">

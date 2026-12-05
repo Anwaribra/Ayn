@@ -227,7 +227,7 @@ export function FileUpload({
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="absolute inset-0 rounded-2xl bg-gradient-to-r from-primary/20 via-purple-500/20 to-primary/20"
+            className="absolute inset-0 rounded-2xl bg-gradient-to-r from-primary/20 via-primary/30 to-primary/20"
             style={{ zIndex: -1, filter: "blur(8px)" }}
           />
         )}

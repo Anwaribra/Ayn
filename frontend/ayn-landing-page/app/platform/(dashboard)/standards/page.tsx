@@ -799,7 +799,12 @@ export default function StandardsPage() {
                                   </span>
                                 )}
                               </div>
-                              <h3 className="line-clamp-2 text-2xl font-black leading-tight text-foreground transition-colors group-hover:text-primary">
+                              {/* dir="auto" so an LTR code like "ISO 21001:2018" clamps in its
+                                  own direction instead of putting the ellipsis on the right. */}
+                              <h3
+                                dir="auto"
+                                className="line-clamp-3 break-words text-xl font-black leading-tight text-foreground transition-colors group-hover:text-primary sm:text-2xl"
+                              >
                                 {getStandardDisplayTitle(standard, isArabic)}
                               </h3>
                             </div>
@@ -808,19 +813,23 @@ export default function StandardsPage() {
                         </div>
 
                         {standard.description && (
-                          <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-foreground/70">
+                          <p dir="auto" className="mt-3 line-clamp-3 break-words text-sm leading-relaxed text-foreground/70">
                             {extractLocalizedText(standard.description, isArabic)}
                           </p>
                         )}
 
                         <div className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-muted-foreground">
                           <span className="font-bold text-foreground/80">{standard.criteriaCount} {copy.criteriaLabel}</span>
-                          {standard.category && (
-                            <>
-                              <span className="opacity-60">·</span>
-                              <span>{formatFilterLabel(standard.category)}</span>
-                            </>
-                          )}
+                          {/* One label per value: "International" as both category and
+                              region used to print twice on the same line. */}
+                          {standard.category &&
+                            formatFilterLabel(standard.category) !==
+                              formatFilterLabel(standard.region, "Global") && (
+                              <>
+                                <span className="opacity-60">·</span>
+                                <span>{formatFilterLabel(standard.category)}</span>
+                              </>
+                            )}
                           {standard.region && (
                             <>
                               <span className="opacity-60">·</span>
@@ -1057,17 +1066,22 @@ export default function StandardsPage() {
                         <GraduationCap className="h-6 w-6 sm:h-10 sm:w-10" />
                       </div>
                       <div className="min-w-0">
-                        <h3 className="truncate text-xl font-black text-foreground sm:text-3xl">
+                        <h3 dir="auto" className="line-clamp-2 break-words text-xl font-black text-foreground sm:text-3xl">
                           {selectedStandard.title}
                         </h3>
                         <div className="mt-1.5 flex flex-wrap items-center gap-2 sm:gap-3 opacity-90">
                           <span className="text-xs font-black uppercase tracking-[0.2em] text-primary">
                             {selectedStandard.code || "STD-LIB"}
                           </span>
-                          <div className="hidden sm:block h-1 w-1 rounded-full bg-border" />
-                          <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground break-keep">
-                            {formatFilterLabel(selectedStandard.category)}
-                          </span>
+                          {formatFilterLabel(selectedStandard.category) !==
+                            formatFilterLabel(selectedStandard.region, "Global") && (
+                            <>
+                              <div className="hidden sm:block h-1 w-1 rounded-full bg-border" />
+                              <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground break-keep">
+                                {formatFilterLabel(selectedStandard.category)}
+                              </span>
+                            </>
+                          )}
                           <div className="hidden sm:block h-1 w-1 rounded-full bg-border" />
                           <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground break-keep">
                             {formatFilterLabel(selectedStandard.region, "Global")}

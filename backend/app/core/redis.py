@@ -1,6 +1,7 @@
 
 import asyncio
 import os
+import time
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 from typing import Optional
 
@@ -10,6 +11,8 @@ from upstash_redis import Redis
 # when that host is unreachable the client can block for many seconds. Every call is
 # therefore bounded: past this budget the call is treated as a cache miss.
 CACHE_TIMEOUT_SECONDS = float(os.environ.get("UPSTASH_TIMEOUT_SECONDS", "0.75"))
+# How long to leave the cache alone after it fails, so every request is not paying for it.
+CACHE_COOLDOWN_SECONDS = float(os.environ.get("UPSTASH_COOLDOWN_SECONDS", "60"))
 
 class RedisClient:
     """
@@ -30,17 +33,23 @@ class RedisClient:
             self.redis = None
 
         self._executor = ThreadPoolExecutor(max_workers=4, thread_name_prefix="redis-cache")
+        # When the cache host stops answering, stop paying for it: skip calls for a while.
+        self._skip_until = 0.0
 
     def _call(self, fn, *args, **kwargs):
         """Run one Redis call with a hard time budget, returning None when it runs out."""
         if not self.enabled:
             return None
+        if time.monotonic() < self._skip_until:
+            return None
         try:
             return self._executor.submit(fn, *args, **kwargs).result(timeout=CACHE_TIMEOUT_SECONDS)
         except FutureTimeout:
-            print("Redis call timed out; treating as a cache miss.")
+            self._skip_until = time.monotonic() + CACHE_COOLDOWN_SECONDS
+            print("Redis call timed out; skipping the cache for a while.")
             return None
         except Exception as e:
+            self._skip_until = time.monotonic() + CACHE_COOLDOWN_SECONDS
             print(f"Redis call error: {e}")
             return None
 

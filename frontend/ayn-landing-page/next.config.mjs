@@ -24,6 +24,10 @@ const nextConfig = {
     root: __dirname,
   },
   allowedDevOrigins: ["127.0.0.1", "localhost"],
+  // The router's own trailing-slash redirect would answer /api/... with a 308
+  // before middleware can proxy it to the backend. Middleware keeps the page
+  // canon instead (see middleware.ts).
+  skipTrailingSlashRedirect: true,
 
   async rewrites() {
     const backendUrl = normalizeBackendUrl(

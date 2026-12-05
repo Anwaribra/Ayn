@@ -1,7 +1,15 @@
 
+import asyncio
 import os
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 from typing import Optional
+
 from upstash_redis import Redis
+
+# A cache is an optimisation, never a dependency. Upstash is reached over HTTP, and
+# when that host is unreachable the client can block for many seconds. Every call is
+# therefore bounded: past this budget the call is treated as a cache miss.
+CACHE_TIMEOUT_SECONDS = float(os.environ.get("UPSTASH_TIMEOUT_SECONDS", "0.75"))
 
 class RedisClient:
     """
@@ -21,37 +29,48 @@ class RedisClient:
             self.enabled = False
             self.redis = None
 
-    def get(self, key: str) -> Optional[str]:
-        """Get value from Redis."""
+        self._executor = ThreadPoolExecutor(max_workers=4, thread_name_prefix="redis-cache")
+
+    def _call(self, fn, *args, **kwargs):
+        """Run one Redis call with a hard time budget, returning None when it runs out."""
         if not self.enabled:
             return None
         try:
-            return self.redis.get(key)
-        except Exception as e:
-            print(f"Redis GET error: {e}")
+            return self._executor.submit(fn, *args, **kwargs).result(timeout=CACHE_TIMEOUT_SECONDS)
+        except FutureTimeout:
+            print("Redis call timed out; treating as a cache miss.")
             return None
+        except Exception as e:
+            print(f"Redis call error: {e}")
+            return None
+
+    async def aget(self, key: str) -> Optional[str]:
+        """Non-blocking get for request handlers."""
+        return await asyncio.to_thread(self.get, key)
+
+    async def aset(self, key: str, value: str, ex: int = 300) -> bool:
+        """Non-blocking set for request handlers."""
+        return await asyncio.to_thread(self.set, key, value, ex)
+
+    async def adelete(self, key: str) -> bool:
+        """Non-blocking delete for request handlers."""
+        return await asyncio.to_thread(self.delete, key)
+
+    def get(self, key: str) -> Optional[str]:
+        """Get value from Redis."""
+        return self._call(self.redis.get, key) if self.enabled else None
 
     def set(self, key: str, value: str, ex: int = 300) -> bool:
         """Set value in Redis with expiration (default 5 mins)."""
         if not self.enabled:
             return False
-        try:
-            self.redis.set(key, value, ex=ex)
-            return True
-        except Exception as e:
-            print(f"Redis SET error: {e}")
-            return False
+        return bool(self._call(self.redis.set, key, value, ex=ex))
 
     def delete(self, key: str) -> bool:
         """Delete key from Redis."""
         if not self.enabled:
             return False
-        try:
-            self.redis.delete(key)
-            return True
-        except Exception as e:
-            print(f"Redis DELETE error: {e}")
-            return False
+        return bool(self._call(self.redis.delete, key))
             
     def delete_pattern(self, match: str):
         """
@@ -64,13 +83,9 @@ class RedisClient:
         if not self.enabled:
             return
             
-        try:
-            # Get keys (be careful with large datasets)
-            keys = self.redis.keys(match)
-            if keys:
-                self.redis.delete(*keys)
-        except Exception as e:
-            print(f"Redis DELETE PATTERN error: {e}")
+        keys = self._call(self.redis.keys, match)
+        if keys:
+            self._call(self.redis.delete, *keys)
 
     def invalidate_dashboard_cache(self):
         """Invalidate cached dashboard metrics."""

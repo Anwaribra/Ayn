@@ -1585,3 +1585,58 @@ html[data-ui-language="ar"] body {
   animation: blink 0.8s step-end infinite;
 }
 
+/* ==========================================================================
+   Interaction language
+   One hover / focus / active / disabled treatment for the whole product.
+   Colour comes from the single accent, depth from one soft shadow, and every
+   transition runs on the same two easings. Reduced motion keeps the colour
+   feedback and drops the movement.
+   ========================================================================== */
+:root {
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.5, 1);
+  --motion-fast: 130ms;
+  --motion-base: 200ms;
+  --motion-slow: 320ms;
+  --hover-tint: color-mix(in srgb, var(--primary) 7%, transparent);
+  --hover-tint-soft: color-mix(in srgb, var(--primary) 4%, transparent);
+  --hover-edge: color-mix(in srgb, var(--primary) 30%, var(--border));
+  --hover-lift: 0 10px 26px -18px color-mix(in srgb, var(--primary) 70%, rgb(15 23 42 / 0.5));
+  --focus-ring: 0 0 0 2px var(--background), 0 0 0 4px color-mix(in srgb, var(--primary) 45%, transparent);
+}
+
+@layer utilities {
+  .ui-motion {
+    transition-property: color, background-color, border-color, box-shadow, transform, opacity, filter;
+    transition-duration: var(--motion-base);
+    transition-timing-function: var(--ease-soft);
+  }
+  .ui-focusable:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+  .ui-hover-tint:hover { background-color: var(--hover-tint); }
+  .ui-hover-edge:hover { border-color: var(--hover-edge); }
+  .ui-hover-lift:hover { transform: translateY(-1px); box-shadow: var(--hover-lift); }
+  .ui-press:active { transform: scale(0.985); }
+  .ui-press-soft:active { transform: scale(0.995); }
+  .ui-disabled:disabled,
+  .ui-disabled[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+}
+
+@keyframes uiPageIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.ui-page-enter {
+  animation: uiPageIn 260ms var(--ease-soft) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-motion { transition-duration: 1ms; }
+  .ui-hover-lift:hover,
+  .ui-press:active,
+  .ui-press-soft:active { transform: none; }
+  .ui-page-enter { animation: none; }
+}

@@ -37,7 +37,7 @@ export function FinalCtaSection({ onOpenDemo }: { onOpenDemo?: (type: "demo" | "
           <button
             type="button"
             onClick={() => onOpenDemo?.("demo")}
-            className="inline-flex items-center gap-2 rounded-full bg-[#0A0A0A] px-6 py-3 text-sm font-semibold text-white shadow-[0_4px_20px_rgba(0,0,0,0.1)] transition-all hover:scale-[1.02] hover:bg-black"
+            className="inline-flex items-center gap-2 rounded-full bg-[#0A0A0A] px-6 py-3 text-sm font-semibold text-white shadow-[0_4px_20px_rgba(0,0,0,0.1)] ui-motion hover:scale-[1.02] hover:bg-black"
           >
             Book a Demo
             <ArrowRight className="h-4 w-4" />

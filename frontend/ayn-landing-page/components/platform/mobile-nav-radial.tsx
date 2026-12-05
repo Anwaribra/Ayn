@@ -227,7 +227,7 @@ export function MobileNavRadial() {
           "flex items-center justify-center",
           "h-14 w-[22px] rounded-l-2xl",
           "right-0 border-y border-l",
-          "transition-all duration-300 ease-out cursor-pointer overflow-hidden",
+          "ui-motion duration-300 ease-out cursor-pointer overflow-hidden",
           isOpen
             ? "bg-primary/20 border-primary/30 text-primary"
             : isDark

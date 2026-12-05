@@ -74,7 +74,7 @@ export function WorkflowDetailsDrawer({
                 <button
                   key={run.id}
                   type="button"
-                  className="w-full flex items-center justify-between gap-3 p-2.5 rounded-xl glass-button hover:bg-[var(--surface)] transition-all text-left"
+                  className="w-full flex items-center justify-between gap-3 p-2.5 rounded-xl glass-button hover:bg-[var(--surface)] ui-motion text-left"
                   onClick={() => onOpenRun(run)}
                 >
                   <div>

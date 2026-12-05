@@ -169,7 +169,7 @@ export function MobileBottomNav() {
                           router.push(item.href)
                         }}
                         className={cn(
-                          "flex shrink-0 items-center gap-2.5 rounded-full border px-4 py-2 shadow-sm backdrop-blur-xl transition-all duration-200",
+                          "flex shrink-0 items-center gap-2.5 rounded-full border px-4 py-2 shadow-sm backdrop-blur-xl ui-motion duration-200",
                           isArabic && "flex-row-reverse",
                           active
                             ? "border-primary/50 bg-primary text-primary-foreground"
@@ -199,7 +199,7 @@ export function MobileBottomNav() {
               exit={{ opacity: 0, y: 30, scale: 0.9, pointerEvents: "none" }}
               transition={DOCK_SPRING}
               className={cn(
-                "fixed bottom-6 z-[100] pointer-events-auto select-none lg:hidden transition-all duration-500 ease-out",
+                "fixed bottom-6 z-[100] pointer-events-auto select-none lg:hidden ui-motion duration-500 ease-out",
                 dockCollapsed
                   ? menuOnStart
                     ? "left-6 translate-x-0"

@@ -36,7 +36,7 @@ export function WorkflowTemplateStrip({
               type="button"
               onClick={() => onFilterChange(category)}
               className={cn(
-                "px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all",
+                "px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase tracking-widest ui-motion",
                 templateFilter === category ? "bg-primary text-primary-foreground" : "glass-button text-muted-foreground",
               )}
             >

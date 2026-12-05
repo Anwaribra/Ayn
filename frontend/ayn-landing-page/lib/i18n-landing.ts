@@ -71,14 +71,14 @@ export const LANDING_COPY = {
       frameworks: [
         { value: "iso", label: "ISO 21001" },
         { value: "ncaaa", label: "NCAAA" },
-        { value: "nagae", label: "NAGAE" },
+        { value: "nagae", label: "NAQAAE" },
         { value: "msc", label: "MSC Framework" },
         { value: "own", label: "Your own framework" },
       ],
       rows: [
         { id: "iso", name: "ISO 21001", category: "Quality management", progress: 82 },
         { id: "ncaaa", name: "NCAAA", category: "National accreditation", progress: 64 },
-        { id: "nagae", name: "NAGAE", category: "Institutional review", progress: 71 },
+        { id: "nagae", name: "NAQAAE", category: "Institutional review", progress: 71 },
         { id: "msc", name: "MSC Framework", category: "Programme standards", progress: 45 },
         { id: "custom", name: "Custom framework", category: "Your own criteria", progress: 38 },
       ],
@@ -103,9 +103,9 @@ export const LANDING_COPY = {
           id: "map",
           label: "Map",
           title: "Every file lands on a criterion",
-          body: "Documents map to the criteria of ISO 21001, NCAAA, NAGAE or your own framework, with the source kept attached.",
+          body: "Documents map to the criteria of ISO 21001, NCAAA, NAQAAE or your own framework, with the source kept attached.",
           points: [
-            "ISO 21001, NCAAA, NAGAE and custom frameworks",
+            "ISO 21001, NCAAA, NAQAAE and custom frameworks",
             "Each claim points back to the file and the page",
             "You confirm or move a mapping at any time",
           ],
@@ -202,7 +202,7 @@ export const LANDING_COPY = {
           id: "standards",
           title: "Which standards can we run?",
           content:
-            "ISO 21001, NCAAA, NAGAE and the MSC framework come mapped. You can also load a custom framework and define its criteria yourself.",
+            "ISO 21001, NCAAA, NAQAAE and the MSC framework come mapped. You can also load a custom framework and define its criteria yourself.",
         },
         {
           id: "approval",
@@ -307,14 +307,14 @@ export const LANDING_COPY = {
       frameworks: [
         { value: "iso", label: "ISO 21001" },
         { value: "ncaaa", label: "NCAAA" },
-        { value: "nagae", label: "NAGAE" },
+        { value: "nagae", label: "NAQAAE" },
         { value: "msc", label: "إطار MSC" },
         { value: "own", label: "إطارك الخاص" },
       ],
       rows: [
         { id: "iso", name: "ISO 21001", category: "إدارة الجودة", progress: 82 },
         { id: "ncaaa", name: "NCAAA", category: "اعتماد وطني", progress: 64 },
-        { id: "nagae", name: "NAGAE", category: "مراجعة مؤسسية", progress: 71 },
+        { id: "nagae", name: "NAQAAE", category: "مراجعة مؤسسية", progress: 71 },
         { id: "msc", name: "إطار MSC", category: "معايير البرامج", progress: 45 },
         { id: "custom", name: "إطار مخصص", category: "معاييرك الخاصة", progress: 38 },
       ],
@@ -339,9 +339,9 @@ export const LANDING_COPY = {
           id: "map",
           label: "ربط",
           title: "كل ملف يصل إلى معياره",
-          body: "تُربط المستندات بمعايير ISO 21001 أو NCAAA أو NAGAE أو إطارك الخاص، مع الاحتفاظ بالمصدر.",
+          body: "تُربط المستندات بمعايير ISO 21001 أو NCAAA أو NAQAAE أو إطارك الخاص، مع الاحتفاظ بالمصدر.",
           points: [
-            "ISO 21001 وNCAAA وNAGAE والأطر المخصصة",
+            "ISO 21001 وNCAAA وNAQAAE والأطر المخصصة",
             "كل إثبات يعود إلى الملف والصفحة",
             "تؤكد الربط أو تنقله في أي وقت",
           ],
@@ -438,7 +438,7 @@ export const LANDING_COPY = {
           id: "standards",
           title: "أي المعايير يمكننا تشغيلها؟",
           content:
-            "ISO 21001 وNCAAA وNAGAE وإطار MSC تأتي مربوطة. ويمكنك أيضًا رفع إطار مخصص وتحديد معاييره بنفسك.",
+            "ISO 21001 وNCAAA وNAQAAE وإطار MSC تأتي مربوطة. ويمكنك أيضًا رفع إطار مخصص وتحديد معاييره بنفسك.",
         },
         {
           id: "approval",

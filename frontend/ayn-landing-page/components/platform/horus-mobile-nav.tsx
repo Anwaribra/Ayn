@@ -207,7 +207,7 @@ export function HorusMobileNav() {
                             }, 250)
                           }}
                           className={cn(
-                            "flex items-center gap-2.5 p-2 w-[135px] rounded-2xl transition-all duration-300 active:scale-95 outline-none",
+                            "flex items-center gap-2.5 p-2 w-[135px] rounded-2xl ui-motion duration-300 active:scale-95 outline-none",
                             active 
                               ? cn(
                                   "bg-primary/25 border border-primary/40 shadow-sm shadow-primary/5",
@@ -219,7 +219,7 @@ export function HorusMobileNav() {
                           )}
                         >
                           <div className={cn(
-                            "flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-all duration-300",
+                            "flex h-7 w-7 shrink-0 items-center justify-center rounded-full ui-motion duration-300",
                             active ? "bg-primary text-primary-foreground shadow-md shadow-primary/20 scale-105" : "bg-foreground/10 text-foreground"
                           )}>
                             <item.icon className="h-3.5 w-3.5" strokeWidth={active ? 2.5 : 2} />

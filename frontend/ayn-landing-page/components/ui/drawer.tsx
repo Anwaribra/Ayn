@@ -74,7 +74,7 @@ function DrawerContent({
         {showCloseButton && (
           <DrawerPrimitive.Close
             data-slot="drawer-close"
-            className="absolute right-4 top-4 rounded-xl p-2 text-muted-foreground opacity-70 transition-all duration-200 hover:bg-black/5 hover:text-foreground hover:opacity-100 disabled:pointer-events-none dark:hover:bg-white/10"
+            className="absolute right-4 top-4 rounded-xl p-2 text-muted-foreground opacity-70 ui-motion duration-200 hover:bg-black/5 hover:text-foreground hover:opacity-100 disabled:pointer-events-none dark:hover:bg-white/10"
           >
             <XIcon className="h-4 w-4" />
             <span className="sr-only">Close</span>

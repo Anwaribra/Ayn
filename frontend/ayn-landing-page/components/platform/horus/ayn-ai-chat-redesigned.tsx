@@ -605,12 +605,12 @@ function FilePreview({ file, onRemove }: { file: AttachedFile; onRemove: () => v
 
   if (isImage) {
     return (
-      <div className="group relative flex h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-background shadow-sm transition-all hover:border-primary/40 sm:h-24 sm:w-24">
+      <div className="group relative flex h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-background shadow-sm ui-motion hover:border-primary/40 sm:h-24 sm:w-24">
         <img src={file.preview} alt={file.file.name} className="h-full w-full object-cover" />
         <div className="absolute inset-0 bg-black/40 opacity-0 transition-opacity group-hover:opacity-100" />
         <button
           onClick={onRemove}
-          className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-black/50 text-white opacity-0 backdrop-blur-md transition-all hover:bg-destructive hover:text-white group-hover:opacity-100"
+          className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-black/50 text-white opacity-0 backdrop-blur-md ui-motion hover:bg-destructive hover:text-white group-hover:opacity-100"
           aria-label={`Remove ${file.file.name}`}
         >
           <X className="h-3.5 w-3.5" />
@@ -620,7 +620,7 @@ function FilePreview({ file, onRemove }: { file: AttachedFile; onRemove: () => v
   }
 
   return (
-    <div className="group relative flex items-center gap-3 rounded-xl border border-border/60 bg-background/92 p-2.5 pr-10 shadow-sm transition-all hover:border-primary/30 hover:bg-muted/40 w-fit max-w-[280px]">
+    <div className="group relative flex items-center gap-3 rounded-xl border border-border/60 bg-background/92 p-2.5 pr-10 shadow-sm ui-motion hover:border-primary/30 hover:bg-muted/40 w-fit max-w-[280px]">
       <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/8 bg-primary/10 text-primary">
         <FileText className="h-4 w-4" />
       </div>
@@ -688,7 +688,7 @@ function ThoughtBlock({ thought, isThinking, isArabic }: { thought: string; isTh
   }, [isThinking])
 
   return (
-    <div className="mb-3 overflow-hidden rounded-xl border border-white/5 bg-white/[0.015] dark:bg-black/[0.05] transition-all duration-300">
+    <div className="mb-3 overflow-hidden rounded-xl border border-white/5 bg-white/[0.015] dark:bg-black/[0.05] ui-motion duration-300">
       <button
         onClick={() => !isThinking && setIsOpen(!isOpen)}
         disabled={isThinking}
@@ -1498,7 +1498,7 @@ export default function HorusAIChat() {
             variant="ghost"
             size="sm"
             onClick={(e) => copySessionLink(currentChatId, e as unknown as React.MouseEvent)}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/80 bg-background/30 shadow-sm backdrop-blur-md hover:bg-background/60 text-foreground transition-all duration-200 p-0"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/80 bg-background/30 shadow-sm backdrop-blur-md hover:bg-background/60 text-foreground ui-motion duration-200 p-0"
             title="Copy active chat link"
           >
             {copiedSessionId === currentChatId ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
@@ -1508,7 +1508,7 @@ export default function HorusAIChat() {
           variant="ghost"
           size="sm"
           onClick={newChat}
-          className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/80 bg-background/30 shadow-sm backdrop-blur-md hover:bg-background/60 text-foreground transition-all duration-200 p-0"
+          className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/80 bg-background/30 shadow-sm backdrop-blur-md hover:bg-background/60 text-foreground ui-motion duration-200 p-0"
           title="New chat (⌘N)"
         >
           <PlusCircle className="h-4 w-4" />
@@ -1518,7 +1518,7 @@ export default function HorusAIChat() {
             <Button
               variant="ghost"
               size="sm"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/80 bg-background/30 shadow-sm backdrop-blur-md hover:bg-background/60 text-foreground transition-all duration-200 p-0"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/80 bg-background/30 shadow-sm backdrop-blur-md hover:bg-background/60 text-foreground ui-motion duration-200 p-0"
               title="History"
               onClick={() => setHistorySheetOpen(true)}
             >
@@ -1559,7 +1559,7 @@ export default function HorusAIChat() {
                       key={session.id}
                       onClick={() => handleHistorySessionSelect(session.id)}
                       className={cn(
-                        "group relative cursor-pointer rounded-xl border px-3.5 py-3 transition-all",
+                        "group relative cursor-pointer rounded-xl border px-3.5 py-3 ui-motion",
                         currentChatId === session.id
                           ? "border-primary/35 bg-primary/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]"
                           : "border-white/8 bg-white/[0.02] hover:border-white/14 hover:bg-white/[0.035]"
@@ -1580,7 +1580,7 @@ export default function HorusAIChat() {
                               togglePinChat(session.id)
                             }}
                             className={cn(
-                              "rounded-md p-1.5 transition-all hover:bg-white/[0.04]",
+                              "rounded-md p-1.5 ui-motion hover:bg-white/[0.04]",
                               pinnedChats.has(session.id) ? "text-primary hover:text-primary/80" : "text-muted-foreground/45 hover:text-foreground"
                             )}
                             title={pinnedChats.has(session.id) ? "Unpin chat" : "Pin chat"}
@@ -1589,14 +1589,14 @@ export default function HorusAIChat() {
                           </button>
                           <button
                             onClick={(e) => copySessionLink(session.id, e)}
-                            className="rounded-md p-1.5 text-muted-foreground/45 transition-all hover:bg-white/[0.04] hover:text-foreground"
+                            className="rounded-md p-1.5 text-muted-foreground/45 ui-motion hover:bg-white/[0.04] hover:text-foreground"
                             title="Copy chat link"
                           >
                             {copiedSessionId === session.id ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                           </button>
                           <button
                             onClick={(e) => deleteSession(session.id, e)}
-                            className="rounded-md p-1.5 text-muted-foreground/45 transition-all hover:bg-white/[0.04] hover:text-destructive"
+                            className="rounded-md p-1.5 text-muted-foreground/45 ui-motion hover:bg-white/[0.04] hover:text-destructive"
                             title="Delete chat"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -1664,7 +1664,7 @@ export default function HorusAIChat() {
                       <button
                         key={idx}
                         onClick={() => handleSendMessage(item.prompt)}
-                        className="flex flex-col items-start gap-0.5 rounded-lg border border-white/10 bg-white/[0.02] px-3 py-2 text-left transition-all hover:bg-white/[0.04] hover:border-primary/30 active:scale-[0.98]"
+                        className="flex flex-col items-start gap-0.5 rounded-lg border border-white/10 bg-white/[0.02] px-3 py-2 text-left ui-motion hover:bg-white/[0.04] hover:border-primary/30 active:scale-[0.98]"
                       >
                         <span className="text-xs font-medium text-foreground/90">{item.title}</span>
                         <span className="text-[10px] text-muted-foreground/60 line-clamp-1">{item.prompt}</span>

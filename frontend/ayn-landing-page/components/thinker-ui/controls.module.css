@@ -91,6 +91,12 @@
   box-shadow: var(--tg-well-shadow);
   transition: box-shadow 0.25s;
 }
+.inputWell:hover {
+  box-shadow:
+    var(--tg-well-shadow),
+    0 0 0 2px color-mix(in srgb, var(--tg-accent) 16%, transparent);
+}
+
 .inputWell:focus-within {
   box-shadow:
     var(--tg-well-shadow),

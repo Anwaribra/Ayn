@@ -317,7 +317,7 @@ export function StandardDetailPageClient() {
               <button
                 onClick={() => setCriteriaView("tree")}
                 className={cn(
-                  "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all",
+                  "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ui-motion",
                   criteriaView === "tree"
                     ? "bg-primary text-primary-foreground shadow-sm"
                     : "text-muted-foreground hover:text-foreground",
@@ -329,7 +329,7 @@ export function StandardDetailPageClient() {
               <button
                 onClick={() => setCriteriaView("list")}
                 className={cn(
-                  "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all",
+                  "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ui-motion",
                   criteriaView === "list"
                     ? "bg-primary text-primary-foreground shadow-sm"
                     : "text-muted-foreground hover:text-foreground",

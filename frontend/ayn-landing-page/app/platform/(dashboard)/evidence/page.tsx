@@ -40,7 +40,7 @@ function EvidencePageWithTabs() {
           <button
             onClick={() => setViewMode("table")}
             className={cn(
-              "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all",
+              "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ui-motion",
               viewMode === "table"
                 ? "bg-primary text-primary-foreground shadow-sm"
                 : "text-muted-foreground hover:text-foreground",
@@ -52,7 +52,7 @@ function EvidencePageWithTabs() {
           <button
             onClick={() => setViewMode("gallery")}
             className={cn(
-              "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all",
+              "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ui-motion",
               viewMode === "gallery"
                 ? "bg-primary text-primary-foreground shadow-sm"
                 : "text-muted-foreground hover:text-foreground",
@@ -566,7 +566,7 @@ function EvidenceContent() {
             </div>
 
             <label className={cn(
-              "group relative shrink-0 overflow-hidden rounded-2xl bg-primary text-primary-foreground px-6 py-3 font-semibold text-sm cursor-pointer hover:bg-primary/90 transition-all flex items-center gap-2 active:scale-95 self-start",
+              "group relative shrink-0 overflow-hidden rounded-2xl bg-primary text-primary-foreground px-6 py-3 font-semibold text-sm cursor-pointer hover:bg-primary/90 ui-motion flex items-center gap-2 active:scale-95 self-start",
               isUploading && "opacity-70 cursor-not-allowed"
             )}>
               <input
@@ -715,9 +715,9 @@ function EvidenceContent() {
                 key={evidence.id}
                 onClick={() => setSelectedEvidence(evidence)}
                 className={cn(
-                  "group cursor-pointer relative rounded-[28px] overflow-hidden border border-border bg-card shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md",
+                  "group cursor-pointer relative rounded-[28px] overflow-hidden border border-border bg-card shadow-sm ui-motion duration-200 hover:-translate-y-1 hover:shadow-md",
                   selectedEvidenceIds.includes(evidence.id) && "ring-2 ring-primary ring-offset-2 ring-offset-background",
-                  (highlightId === evidence.id || highlightId === evidence.originalFilename || highlightId === evidence.title) && "ring-2 ring-primary ring-offset-4 ring-offset-background animate-pulse transition-all"
+                  (highlightId === evidence.id || highlightId === evidence.originalFilename || highlightId === evidence.title) && "ring-2 ring-primary ring-offset-4 ring-offset-background animate-pulse ui-motion"
                 )}
               >
                 <button
@@ -727,7 +727,7 @@ function EvidenceContent() {
                     toggleEvidenceSelection(evidence.id)
                   }}
                   className={cn(
-                    "absolute start-3 top-3 z-10 flex h-7 w-7 items-center justify-center rounded-full border transition-all",
+                    "absolute start-3 top-3 z-10 flex h-7 w-7 items-center justify-center rounded-full border ui-motion",
                     selectedEvidenceIds.includes(evidence.id)
                       ? "border-primary bg-primary text-primary-foreground"
                       : "border-border bg-card text-transparent hover:border-primary/40",
@@ -932,7 +932,7 @@ function EvidenceContent() {
                     <div
                       key={criterion.id || idx}
                       className={cn(
-                        "p-4 rounded-2xl border transition-all cursor-pointer hover:bg-muted",
+                        "p-4 rounded-2xl border ui-motion cursor-pointer hover:bg-muted",
                         activeHighlightId === criterion.id
                           ? "border-primary bg-primary/5"
                           : "border-border bg-card"

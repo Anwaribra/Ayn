@@ -71,7 +71,7 @@ function CommandItem({
       onClick={onSelect}
       onMouseEnter={onHighlight}
       className={cn(
-        "w-full flex items-center gap-3 px-4 py-3 text-left transition-all duration-150",
+        "w-full flex items-center gap-3 px-4 py-3 text-left ui-motion duration-150",
         "hover:bg-accent/50 focus:bg-accent/50 focus:outline-none",
         isSelected && "bg-accent/80"
       )}
@@ -532,7 +532,7 @@ export function CommandPaletteTrigger() {
       onClick={toggle}
       className={cn(
         "flex items-center gap-2 rounded-lg border border-border/50 bg-muted/50 px-3 py-1.5",
-        "text-sm text-muted-foreground transition-all hover:bg-accent hover:text-foreground",
+        "text-sm text-muted-foreground ui-motion hover:bg-accent hover:text-foreground",
         "focus:outline-none focus:ring-2 focus:ring-[var(--brand)]/50"
       )}
     >

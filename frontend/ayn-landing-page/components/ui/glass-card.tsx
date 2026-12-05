@@ -23,7 +23,7 @@ export function GlassCard({
         <div
             className={cn(
                 "glass-card rounded-3xl p-6 flex flex-col relative overflow-hidden",
-                hoverEffect && "hover:shadow-md transition-all duration-200 ease-out",
+                hoverEffect && "hover:shadow-md ui-motion duration-200 ease-out",
                 shine && "before:absolute before:inset-0 before:bg-gradient-to-tr before:from-white/5 before:to-transparent before:pointer-events-none",
                 gradient && "after:absolute after:inset-0 after:bg-gradient-to-br after:from-white/10 after:to-transparent after:pointer-events-none dark:after:from-white/5",
                 className

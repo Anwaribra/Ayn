@@ -185,7 +185,7 @@ function OnboardingPreview({
                     <div className="space-y-3">
                       <div>
                         <label className="text-[9px] text-foreground/40 block mb-1">{c.previewRegisteredName}</label>
-                        <div className="h-9 px-3 rounded-lg bg-slate-900/5 border border-slate-900/5 flex items-center text-xs font-semibold text-foreground/80 transition-all truncate">
+                        <div className="h-9 px-3 rounded-lg bg-slate-900/5 border border-slate-900/5 flex items-center text-xs font-semibold text-foreground/80 ui-motion truncate">
                           {instName || <span className="text-foreground/20 font-normal italic">{c.previewNamePlaceholder}</span>}
                         </div>
                       </div>
@@ -330,7 +330,7 @@ function OnboardingPreview({
                           <div
                             key={s.id}
                             className={cn(
-                              "flex items-center gap-2 p-2.5 rounded-lg border transition-all duration-300",
+                              "flex items-center gap-2 p-2.5 rounded-lg border ui-motion duration-300",
                               isSelected
                                 ? "bg-primary/10 border-primary/40 text-foreground shadow-[0_0_12px_rgba(59,130,246,0.15)]"
                                 : "bg-slate-900/5 border-slate-900/10 text-foreground/40"
@@ -588,7 +588,7 @@ export default function OnboardingPage() {
                       onChange={e => setInstName(e.target.value)}
                       onKeyDown={e => e.key === "Enter" && canProceed && goNext()}
                       placeholder={c.namePlaceholder}
-                      className="w-full max-w-sm mx-auto px-4 py-3.5 rounded-xl bg-white border border-slate-900/15 text-foreground text-base outline-none focus:border-primary/50 focus:bg-white transition-all placeholder:text-foreground/25"
+                      className="w-full max-w-sm mx-auto px-4 py-3.5 rounded-xl bg-white border border-slate-900/15 text-foreground text-base outline-none focus:border-primary/50 focus:bg-white ui-motion placeholder:text-foreground/25"
                     />
                   </div>
                 )}
@@ -610,7 +610,7 @@ export default function OnboardingPage() {
                             type="button"
                             onClick={() => { setInstType(t.id); setTimeout(goNext, 200) }}
                             className={cn(
-                              "flex flex-col items-center gap-2.5 p-5 rounded-xl border transition-all duration-300 cursor-pointer",
+                              "flex flex-col items-center gap-2.5 p-5 rounded-xl border ui-motion duration-300 cursor-pointer",
                               INSTITUTION_TYPES.length % 2 === 1 &&
                                 t.id === INSTITUTION_TYPES[INSTITUTION_TYPES.length - 1].id &&
                                 "col-span-2 sm:col-span-1",
@@ -678,14 +678,14 @@ export default function OnboardingPage() {
                             type="button"
                             onClick={() => toggleStandard(s.id)}
                             className={cn(
-                              "flex items-start gap-3 p-4 rounded-xl border text-left transition-all duration-300 cursor-pointer",
+                              "flex items-start gap-3 p-4 rounded-xl border text-left ui-motion duration-300 cursor-pointer",
                               isSelected
                                 ? "bg-primary/15 border-primary/40"
                                 : "bg-slate-900/[0.06] border-slate-900/10 hover:bg-slate-900/[0.1] hover:border-slate-900/20"
                             )}
                           >
                             <div className={cn(
-                              "w-5 h-5 mt-0.5 rounded-md border-2 flex items-center justify-center shrink-0 transition-all",
+                              "w-5 h-5 mt-0.5 rounded-md border-2 flex items-center justify-center shrink-0 ui-motion",
                               isSelected ? "bg-primary border-primary" : "border-slate-900/30"
                             )}>
                               {isSelected && <Check className="w-3 h-3 text-white" />}
@@ -752,7 +752,7 @@ export default function OnboardingPage() {
                           onClick={handleCreate}
                           disabled={isCreating}
                           className={cn(
-                            "inline-flex items-center gap-2 px-8 py-3.5 rounded-xl text-base font-bold transition-all duration-300 cursor-pointer",
+                            "inline-flex items-center gap-2 px-8 py-3.5 rounded-xl text-base font-bold ui-motion duration-300 cursor-pointer",
                             isCreating
                               ? "bg-primary/50 text-foreground/70 cursor-wait"
                               : "bg-primary text-white hover:bg-primary/90 hover:scale-[1.02] shadow-[0_8px_24px_rgba(59,130,246,0.3)]"
@@ -797,7 +797,7 @@ export default function OnboardingPage() {
                     <button
                       type="button"
                       onClick={goBack}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-foreground/60 hover:text-foreground bg-slate-900/[0.06] hover:bg-slate-900/[0.1] border border-slate-900/10 transition-all duration-300 cursor-pointer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-foreground/60 hover:text-foreground bg-slate-900/[0.06] hover:bg-slate-900/[0.1] border border-slate-900/10 ui-motion duration-300 cursor-pointer"
                     >
                       <ArrowLeft className={cn("w-4 h-4", isArabic && "rotate-180")} />
                       {c.back}
@@ -824,7 +824,7 @@ export default function OnboardingPage() {
                     onClick={goNext}
                     disabled={!canProceed}
                     className={cn(
-                      "inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-300",
+                      "inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-bold ui-motion duration-300",
                       canProceed
                         ? "bg-primary text-white hover:bg-primary/90 hover:scale-[1.02] shadow-[0_4px_16px_rgba(59,130,246,0.25)] cursor-pointer"
                         : "bg-slate-900/10 text-foreground/30 cursor-not-allowed"

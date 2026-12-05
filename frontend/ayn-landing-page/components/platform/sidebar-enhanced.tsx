@@ -144,7 +144,7 @@ function PlatformSidebarComponent({ open, onToggle }: SidebarProps) {
     <aside
       aria-label={isArabic ? "التنقل الرئيسي" : "Main navigation"}
       className={cn(
-        "lg:flex hidden fixed inset-y-0 start-0 z-50 flex-col transition-all duration-300 ease-out lg:relative bg-transparent border-none shadow-none",
+        "lg:flex hidden fixed inset-y-0 start-0 z-50 flex-col ui-motion duration-300 ease-out lg:relative bg-transparent border-none shadow-none",
         open ? "w-[var(--sidebar-width)]" : "w-[var(--sidebar-collapsed)]"
       )}
     >
@@ -154,7 +154,7 @@ function PlatformSidebarComponent({ open, onToggle }: SidebarProps) {
 
       {/* Floating Curved Glass Sidebar Dock */}
       <div className={cn(
-        "relative flex-1 flex flex-col my-4 mx-2.5 backdrop-blur-2xl border shadow-[0_8px_32px_rgba(0,0,0,0.15)] transition-all duration-300 z-10 overflow-hidden",
+        "relative flex-1 flex flex-col my-4 mx-2.5 backdrop-blur-2xl border shadow-[0_8px_32px_rgba(0,0,0,0.15)] ui-motion duration-300 z-10 overflow-hidden",
         isCollapsed ? "rounded-2xl" : isArabic ? "rounded-r-2xl rounded-l-[100px]" : "rounded-l-2xl rounded-r-[100px]",
         isDark 
           ? "bg-black/15 border-white/5 shadow-black/60" 
@@ -216,14 +216,14 @@ function PlatformSidebarComponent({ open, onToggle }: SidebarProps) {
                 <Link
                   href={item.href}
                   className={cn(
-                    "flex items-center gap-3 p-2 transition-all duration-300 outline-none border",
+                    "flex items-center gap-3 p-2 ui-motion duration-300 outline-none border",
                     isCollapsed ? "w-10 h-10 justify-center rounded-full" : "w-full justify-start rounded-xl",
                     active 
                       ? "bg-primary/10 border-primary/20 shadow-sm" 
                       : "border-transparent hover:bg-foreground/[0.04] dark:hover:bg-white/5"
                   )}>
                   <div className={cn(
-                    "flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-all duration-300",
+                    "flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ui-motion duration-300",
                     active ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground"
                   )}>
                     <item.icon className="h-4 w-4" strokeWidth={active ? 2.5 : 2} />

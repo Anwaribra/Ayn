@@ -1,5 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
+// Point the suite at a running deployment with BASE_URL, or let it start the
+// dev server itself. Same tests either way, so a live smoke run is one env var.
+const baseURL = process.env.BASE_URL || 'http://localhost:3000'
+
 export default defineConfig({
     testDir: './e2e',
     globalSetup: './e2e/global-setup.ts',
@@ -10,7 +14,7 @@ export default defineConfig({
     reporter: [['html', { open: 'never' }], ['list']],
     timeout: 60_000,
     use: {
-        baseURL: 'http://localhost:3000',
+        baseURL,
         trace: 'on-first-retry',
         screenshot: 'only-on-failure',
         video: 'retain-on-failure',
@@ -25,13 +29,15 @@ export default defineConfig({
         {
             name: 'mobile-chrome',
             use: { ...devices['Pixel 5'] },
-            testMatch: '**/horus.spec.ts',
+            testMatch: ['**/horus.spec.ts', '**/landing.spec.ts'],
         },
     ],
-    webServer: {
-        command: 'pnpm dev',
-        url: 'http://localhost:3000',
-        reuseExistingServer: !process.env.CI,
-        timeout: 120_000,
-    },
+    webServer: process.env.BASE_URL
+        ? undefined
+        : {
+              command: 'pnpm dev',
+              url: 'http://localhost:3000',
+              reuseExistingServer: !process.env.CI,
+              timeout: 120_000,
+          },
 });

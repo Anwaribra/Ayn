@@ -94,7 +94,7 @@ function MockAuditChat({ isArabic }: { isArabic: boolean }) {
         <button
           onClick={handleStartAudit}
           disabled={isStarting}
-          className="group relative flex items-center gap-3 px-8 py-4 bg-primary text-primary-foreground rounded-2xl font-bold text-sm hover:scale-105 active:scale-95 transition-all shadow-xl shadow-primary/20 overflow-hidden"
+          className="group relative flex items-center gap-3 px-8 py-4 bg-primary text-primary-foreground rounded-2xl font-bold text-sm hover:scale-105 active:scale-95 ui-motion shadow-xl shadow-primary/20 overflow-hidden"
         >
           <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform" />
           {isStarting ? (
@@ -211,7 +211,7 @@ function MockAuditChat({ isArabic }: { isArabic: boolean }) {
           <button
             type="submit"
             disabled={!input.trim() || isLoading}
-            className="absolute end-3 top-3 bottom-3 aspect-square bg-primary text-primary-foreground rounded-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:scale-100 disabled:hover:scale-100 shadow-md"
+            className="absolute end-3 top-3 bottom-3 aspect-square bg-primary text-primary-foreground rounded-xl flex items-center justify-center hover:scale-105 active:scale-95 ui-motion disabled:opacity-50 disabled:scale-100 disabled:hover:scale-100 shadow-md"
           >
             {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
           </button>

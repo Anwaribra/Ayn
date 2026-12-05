@@ -103,7 +103,7 @@ export function SystemLog({
             return (
               <div
                 key={log.id}
-                className="group flex items-start gap-3 rounded-[24px] border border-[var(--glass-border-subtle)] bg-[var(--glass-bg)] p-3.5 transition-all hover:border-[var(--glass-border)] hover:bg-[var(--glass-soft-bg)] sm:gap-4 sm:p-4"
+                className="group flex items-start gap-3 rounded-[24px] border border-[var(--glass-border-subtle)] bg-[var(--glass-bg)] p-3.5 ui-motion hover:border-[var(--glass-border)] hover:bg-[var(--glass-soft-bg)] sm:gap-4 sm:p-4"
               >
                 <div className={cn(
                   "w-10 h-10 rounded-[14px] flex items-center justify-center flex-shrink-0 border",

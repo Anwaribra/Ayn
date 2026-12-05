@@ -195,7 +195,7 @@ export default function RadialOrbitalTimeline({
                             <div
                                 key={item.id}
                                 ref={(el) => { nodeRefs.current[item.id] = el }}
-                                className="absolute transition-all duration-700 cursor-pointer"
+                                className="absolute ui-motion duration-700 cursor-pointer"
                                 style={nodeStyle}
                                 onClick={(e) => {
                                     e.stopPropagation();
@@ -230,7 +230,7 @@ export default function RadialOrbitalTimeline({
                                                 ? "border-primary animate-pulse"
                                                 : "border-border"
                                         }
-                  transition-all duration-300 transform
+                  ui-motion duration-300 transform
                   ${isExpanded ? "scale-150" : ""}
                 `}
                                 >
@@ -241,7 +241,7 @@ export default function RadialOrbitalTimeline({
                                     className={`
                   absolute top-12 left-1/2 -translate-x-1/2 whitespace-nowrap
                   text-[10px] font-bold tracking-wider uppercase
-                  transition-all duration-300
+                  ui-motion duration-300
                   ${isExpanded ? "text-foreground scale-110" : "text-muted-foreground"}
                 `}
                                 >
@@ -303,7 +303,7 @@ export default function RadialOrbitalTimeline({
                                                             return (
                                                                 <button
                                                                     key={relatedId}
-                                                                    className="flex items-center h-5 px-1.5 text-[8px] font-bold rounded bg-muted hover:bg-primary/10 text-muted-foreground hover:text-primary transition-all border border-border"
+                                                                    className="flex items-center h-5 px-1.5 text-[8px] font-bold rounded bg-muted hover:bg-primary/10 text-muted-foreground hover:text-primary ui-motion border border-border"
                                                                     onClick={(e) => {
                                                                         e.stopPropagation();
                                                                         toggleItem(relatedId);

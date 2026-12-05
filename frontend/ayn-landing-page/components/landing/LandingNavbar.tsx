@@ -136,7 +136,7 @@ export function LandingNavbar({
 
   const demoBtnClass = (overDark: boolean) =>
     cn(
-      "inline-flex items-center justify-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold transition-all duration-300 hover:scale-[1.02]",
+      "inline-flex items-center justify-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold ui-motion duration-300 hover:scale-[1.02]",
       overDark
         ? "border-white bg-white text-black hover:bg-white/90 shadow-[0_0_20px_rgba(255,255,255,0.15)]"
         : "border-black bg-black text-white hover:bg-[#0A0A0A] shadow-[0_4px_20px_rgba(0,0,0,0.14)]",
@@ -267,7 +267,7 @@ export function LandingNavbar({
       <Link
         href="/platform/dashboard"
         className={cn(
-          "hidden md:inline-flex items-center rounded-full px-4 py-2 text-sm font-semibold transition-all duration-300 hover:scale-[1.02]",
+          "hidden md:inline-flex items-center rounded-full px-4 py-2 text-sm font-semibold ui-motion duration-300 hover:scale-[1.02]",
           isOverDark
             ? "bg-white text-black hover:bg-white/90 shadow-[0_0_20px_rgba(255,255,255,0.15)]"
             : "bg-[#0A0A0A] text-white hover:bg-black shadow-[0_4px_20px_rgba(0,0,0,0.1)]"
@@ -297,7 +297,7 @@ export function LandingNavbar({
         <motion.div
           layout
           className={cn(
-            "pointer-events-auto relative grid w-full items-center transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
+            "pointer-events-auto relative grid w-full items-center ui-motion duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
             "grid-cols-[auto_minmax(0,1fr)_auto] gap-3 lg:gap-5",
             isCompact
               ? "max-w-[900px] p-1.5 pl-5 pr-1.5 rounded-full"
@@ -318,7 +318,7 @@ export function LandingNavbar({
           <div className="hidden lg:flex min-w-0 justify-center px-1">
             <nav
               className={cn(
-                "flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full px-1.5 py-1 transition-all duration-500 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+                "flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full px-1.5 py-1 ui-motion duration-500 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
                 isOverDark
                   ? "bg-white/[0.06] border border-white/[0.08]"
                   : "bg-black/[0.04] border border-black/[0.06]"
@@ -487,7 +487,7 @@ const BottomTab = ({
         onClick={onClick}
         type="button"
         className={cn(
-          "transition-all duration-300 flex items-center justify-center relative cursor-pointer outline-none select-none shrink-0 z-10 rounded-full",
+          "ui-motion duration-300 flex items-center justify-center relative cursor-pointer outline-none select-none shrink-0 z-10 rounded-full",
           active
             ? "w-10 h-10 text-primary scale-110 drop-shadow-[0_0_8px_rgba(0,122,255,0.4)]"
             : "w-10 h-10 text-white/50 hover:text-white active:scale-90"
@@ -534,7 +534,7 @@ const DemoButton = ({ label, onClick }: { label: string; onClick: () => void }) 
       <button
         onClick={onClick}
         type="button"
-        className="w-10 h-10 flex items-center justify-center bg-primary/10 text-primary shadow-[inset_0_1px_4px_rgba(255,255,255,0.05)] border border-primary/20 active:scale-95 hover:bg-primary/20 transition-all duration-300 cursor-pointer outline-none select-none shrink-0"
+        className="w-10 h-10 flex items-center justify-center bg-primary/10 text-primary shadow-[inset_0_1px_4px_rgba(255,255,255,0.05)] border border-primary/20 active:scale-95 hover:bg-primary/20 ui-motion duration-300 cursor-pointer outline-none select-none shrink-0"
         style={{ WebkitTapHighlightColor: "transparent", borderRadius: "9999px" }}
       >
         <CalendarDays className="w-5 h-5 drop-shadow-[0_0_8px_rgba(0,122,255,0.4)]" />

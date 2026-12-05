@@ -130,7 +130,7 @@ export default function SecurityPage() {
           </p>
           <a
             href="mailto:anwarmousa100@gmail.com"
-            className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-6 py-3 text-sm font-semibold text-foreground transition-all hover:border-primary/30 hover:bg-accent"
+            className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-6 py-3 text-sm font-semibold text-foreground ui-motion hover:border-primary/30 hover:bg-accent"
           >
             <Mail className="h-4 w-4" />
             {isArabic ? "اتصل بفريق الأمان" : "Contact Security Team"}

@@ -180,7 +180,7 @@ function StatCard({
     <motion.div variants={cardVariants}>
       <GlassCard
         className={cn(
-          "cursor-pointer p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg",
+          "cursor-pointer p-5 ui-motion duration-200 hover:-translate-y-0.5 hover:shadow-lg",
           isActive && "ring-1 ring-white/20"
         )}
         hoverEffect
@@ -262,7 +262,7 @@ function StatusDropdown({
         onClick={() => setOpen((p) => !p)}
         disabled={updating}
         className={cn(
-          "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider border transition-all hover:opacity-80 cursor-pointer",
+          "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider border ui-motion hover:opacity-80 cursor-pointer",
           STATUS_STYLES[task.status]
         )}
       >
@@ -325,7 +325,7 @@ function TaskRow({
     <motion.div
       variants={listItemVariants}
       className={cn(
-        "group flex items-center gap-3 px-4 py-3.5 rounded-xl border border-transparent transition-all duration-200",
+        "group flex items-center gap-3 px-4 py-3.5 rounded-xl border border-transparent ui-motion duration-200",
         "hover:bg-white/[0.03] hover:border-[var(--border-subtle)]",
         overdue && "border-s-2 border-s-red-500/50 rounded-s-none ps-3"
       )}
@@ -509,7 +509,7 @@ function CreateTaskDialog({
                     value={form.title}
                     onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
                     placeholder={isArabic ? "عنوان المهمة..." : "Task title..."}
-                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-white/[0.04] px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-primary/50 transition-all"
+                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-white/[0.04] px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-primary/50 ui-motion"
                   />
                 </div>
 
@@ -523,7 +523,7 @@ function CreateTaskDialog({
                     onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
                     placeholder={isArabic ? "وصف اختياري..." : "Optional description..."}
                     rows={3}
-                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-white/[0.04] px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-primary/50 transition-all resize-none"
+                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-white/[0.04] px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-primary/50 ui-motion resize-none"
                   />
                 </div>
 
@@ -536,7 +536,7 @@ function CreateTaskDialog({
                     <select
                       value={form.priority}
                       onChange={(e) => setForm((f) => ({ ...f, priority: e.target.value as TaskPriority }))}
-                      className="w-full rounded-xl border border-[var(--border-subtle)] bg-white/[0.04] px-3 py-2.5 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary/50 transition-all appearance-none cursor-pointer"
+                      className="w-full rounded-xl border border-[var(--border-subtle)] bg-white/[0.04] px-3 py-2.5 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary/50 ui-motion appearance-none cursor-pointer"
                     >
                       <option value="critical">{isArabic ? "حرج" : "Critical"}</option>
                       <option value="high">{isArabic ? "عالية" : "High"}</option>
@@ -552,7 +552,7 @@ function CreateTaskDialog({
                       type="date"
                       value={form.due_date}
                       onChange={(e) => setForm((f) => ({ ...f, due_date: e.target.value }))}
-                      className="w-full rounded-xl border border-[var(--border-subtle)] bg-white/[0.04] px-3 py-2.5 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary/50 transition-all"
+                      className="w-full rounded-xl border border-[var(--border-subtle)] bg-white/[0.04] px-3 py-2.5 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary/50 ui-motion"
                     />
                   </div>
                 </div>
@@ -565,7 +565,7 @@ function CreateTaskDialog({
                   <select
                     value={form.reference_type}
                     onChange={(e) => setForm((f) => ({ ...f, reference_type: e.target.value }))}
-                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-white/[0.04] px-3 py-2.5 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary/50 transition-all appearance-none cursor-pointer"
+                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-white/[0.04] px-3 py-2.5 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary/50 ui-motion appearance-none cursor-pointer"
                   >
                     <option value="">{isArabic ? "بدون مرجع" : "No reference"}</option>
                     <option value="risk">{isArabic ? "مخاطرة" : "Risk"}</option>
@@ -588,7 +588,7 @@ function CreateTaskDialog({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="flex items-center gap-2 px-5 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-bold transition-all hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="flex items-center gap-2 px-5 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-bold ui-motion hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     {submitting ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -845,7 +845,7 @@ function ActionCenterContent() {
         <button
           type="button"
           onClick={() => setDialogOpen(true)}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-bold transition-all hover:bg-primary/90 hover:-translate-y-0.5 shadow-lg shadow-primary/20"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-bold ui-motion hover:bg-primary/90 hover:-translate-y-0.5 shadow-lg shadow-primary/20"
         >
           <Plus className="w-4 h-4" />
           {isArabic ? "مهمة جديدة" : "New Task"}
@@ -918,7 +918,7 @@ function ActionCenterContent() {
             type="button"
             onClick={() => setActiveFilter(tab.id)}
             className={cn(
-              "flex-shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 whitespace-nowrap",
+              "flex-shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold ui-motion duration-200 whitespace-nowrap",
               activeFilter === tab.id
                 ? "bg-primary text-primary-foreground shadow-sm shadow-primary/30"
                 : "text-muted-foreground hover:text-foreground hover:bg-white/5"
@@ -984,7 +984,7 @@ function ActionCenterContent() {
                 <button
                   type="button"
                   onClick={() => setDialogOpen(true)}
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-bold transition-all hover:bg-primary/90"
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-bold ui-motion hover:bg-primary/90"
                 >
                   <Plus className="w-3 h-3" />
                   {isArabic ? "إنشاء مهمة" : "Create Task"}

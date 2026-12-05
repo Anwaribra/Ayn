@@ -300,7 +300,7 @@ export const AIChatInput = ({
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         className={cn(
-          "relative border border-[var(--chat-input-border)] rounded-xl px-3 py-2.5 flex items-end gap-2 bg-[var(--chat-input-bg)] transition-all duration-200 shadow-[var(--chat-input-shadow)]",
+          "relative border border-[var(--chat-input-border)] rounded-xl px-3 py-2.5 flex items-end gap-2 bg-[var(--chat-input-bg)] ui-motion duration-200 shadow-[var(--chat-input-shadow)]",
           isDragging && "border-primary/50 bg-primary/5"
         )}
       >
@@ -436,7 +436,7 @@ export const AIChatInput = ({
           {isLoading ? (
             <button
               onClick={onStop}
-              className="w-7 h-7 rounded-full border border-border/60 flex items-center justify-center hover:bg-muted/50 transition-all duration-150 text-destructive"
+              className="w-7 h-7 rounded-full border border-border/60 flex items-center justify-center hover:bg-muted/50 ui-motion duration-150 text-destructive"
               type="button"
               title={isArabic ? "إيقاف الإنشاء" : "Stop generation"}
               aria-label={isArabic ? "إيقاف الإنشاء" : "Stop generation"}
@@ -448,7 +448,7 @@ export const AIChatInput = ({
               disabled={!hasDraft || isLoading}
               onClick={handleSend}
               className={cn(
-                "w-7 h-7 rounded-md flex items-center justify-center transition-all duration-150",
+                "w-7 h-7 rounded-md flex items-center justify-center ui-motion duration-150",
                 hasDraft
                   ? "bg-foreground text-background hover:opacity-90 active:scale-95"
                   : "bg-muted/50 text-muted-foreground opacity-40"

@@ -262,7 +262,7 @@ export default function UploadEvidencePage() {
                 </div>
                 <div className="h-2 bg-[var(--surface)] rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-primary rounded-full transition-all duration-300"
+                    className="h-full bg-primary rounded-full ui-motion duration-300"
                     style={{
                       width: `${(uploadedCount / files.length) * 100}%`,
                     }}

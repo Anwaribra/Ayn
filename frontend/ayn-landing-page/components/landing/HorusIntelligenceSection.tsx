@@ -174,7 +174,7 @@ function Card({ icon: Icon, title, desc, index }: { icon: React.ComponentType<{ 
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ delay: index * 0.06, duration: 0.4 }}
-      className="rounded-2xl border border-border/60 bg-card/50 p-5 text-center hover:bg-card/80 hover:-translate-y-0.5 transition-all"
+      className="rounded-2xl border border-border/60 bg-card/50 p-5 text-center hover:bg-card/80 hover:-translate-y-0.5 ui-motion"
     >
       <div className="w-9 h-9 rounded-xl bg-primary/[0.06] border border-primary/10 flex items-center justify-center mx-auto mb-3">
         <Icon className="w-4 h-4 text-primary" />

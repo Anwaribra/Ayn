@@ -357,7 +357,7 @@ export default function WorkflowsPage() {
                 type="button"
                 onClick={() => setTab(item.key)}
                 className={cn(
-                  "px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-widest transition-all flex items-center gap-2",
+                  "px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-widest ui-motion flex items-center gap-2",
                   tab === item.key ? "bg-primary text-primary-foreground shadow-lg" : "glass-button text-muted-foreground",
                 )}
               >

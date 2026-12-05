@@ -345,7 +345,7 @@ const MenuButton = memo(({
       type="button"
       onClick={toggleMenu}
       aria-label="Menu options"
-      className="h-8 w-8 flex items-center justify-center rounded-full bg-muted hover:bg-muted/80 transition-all ml-1 mr-1"
+      className="h-8 w-8 flex items-center justify-center rounded-full bg-muted hover:bg-muted/80 ui-motion ml-1 mr-1"
       style={{ color: textColor }}
     >
       <Plus size={16} />
@@ -491,7 +491,7 @@ export default function PromptInputDynamicGrow({
     <ChatInputContext.Provider value={contextValue}>
       <form
         onSubmit={handleSubmit}
-        className={`flex flex-col min-h-12 ${baseWidthClass} ${focusWidthClass} transition-all ease-out`}
+        className={`flex flex-col min-h-12 ${baseWidthClass} ${focusWidthClass} ui-motion ease-out`}
         style={{ transitionDuration: `${animationDuration}ms` }}
       >
         <div

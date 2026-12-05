@@ -1,9 +1,8 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import Link from "next/link"
 import {
-  Brain,
   FileStack,
   Layers3,
   ShieldCheck,
@@ -62,6 +61,28 @@ export default function ThinkerLanding() {
     [c]
   )
 
+  // Keep the nav and the dock on the section the reader is actually looking at.
+  useEffect(() => {
+    const ids = ["readiness", "product", "standards", "how-it-works", "horus", "evidence", "comparison", "security", "faq"]
+    const sections = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el))
+    if (!sections.length) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+        if (visible?.target.id) setActive(visible.target.id)
+      },
+      { rootMargin: "-45% 0px -45% 0px", threshold: [0, 0.25, 0.5, 0.75] },
+    )
+
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
+
   const scrollTo = (id: string) => {
     setActive(id)
     const el = document.getElementById(id)
@@ -112,7 +133,16 @@ export default function ThinkerLanding() {
           aria-label={c.navLabel}
         >
           {navLinks.map(([id, label]) => (
-            <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>
+            <a
+              key={id}
+              href={`#${id}`}
+              data-active={active === id}
+              aria-current={active === id ? "true" : undefined}
+              onClick={() => {
+                setActive(id)
+                setMenuOpen(false)
+              }}
+            >
               {label}
             </a>
           ))}
@@ -498,9 +528,18 @@ export default function ThinkerLanding() {
           </div>
           <div className={s.footerBottom}>
             <span>{c.footer.rights}</span>
-            <span className={s.credit}>
-              <Brain size={13} aria-hidden="true" /> {c.footer.builtBy}
-            </span>
+            <a
+              className={s.creditLink}
+              href="https://www.thinkerlab.tech"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className={s.creditMark} aria-hidden="true" />
+              {c.footer.builtBy}
+              <span className={s.creditArrow} aria-hidden="true">
+                ↗
+              </span>
+            </a>
           </div>
         </footer>
       </main>

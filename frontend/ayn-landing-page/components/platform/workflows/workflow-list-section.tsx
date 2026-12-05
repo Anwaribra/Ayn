@@ -89,7 +89,7 @@ export function WorkflowListSection({
                   type="button"
                   onClick={() => onStatusFilterChange(s)}
                   className={cn(
-                    "px-3 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all capitalize",
+                    "px-3 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest ui-motion capitalize",
                     statusFilter === s ? "bg-primary text-primary-foreground" : "glass-button text-muted-foreground",
                   )}
                 >
@@ -103,7 +103,7 @@ export function WorkflowListSection({
                 <button
                   type="button"
                   className={cn(
-                    "px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all",
+                    "px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase tracking-widest ui-motion",
                     triggerFilter === "all" ? "bg-primary text-primary-foreground" : "glass-button text-muted-foreground",
                   )}
                   onClick={() => onTriggerFilterChange("all")}
@@ -115,7 +115,7 @@ export function WorkflowListSection({
                     key={trigger}
                     type="button"
                     className={cn(
-                      "px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all",
+                      "px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase tracking-widest ui-motion",
                       triggerFilter === trigger ? "bg-primary text-primary-foreground" : "glass-button text-muted-foreground",
                     )}
                     onClick={() => onTriggerFilterChange(trigger)}
@@ -181,7 +181,7 @@ export function WorkflowListSection({
               <button
                 key={workflow.id}
                 type="button"
-                className="glass-panel p-5 rounded-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-4 group hover:bg-[var(--surface)] transition-all glass-border text-left w-full"
+                className="glass-panel p-5 rounded-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-4 group hover:bg-[var(--surface)] ui-motion glass-border text-left w-full"
                 onClick={() => onSelectWorkflow(workflow)}
               >
                 <div className="flex items-start gap-4">
@@ -213,7 +213,7 @@ export function WorkflowListSection({
                   <button
                     type="button"
                     className={cn(
-                      "px-3 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all flex items-center gap-1.5",
+                      "px-3 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest ui-motion flex items-center gap-1.5",
                       isRunning ? "glass-button text-muted-foreground opacity-60 pointer-events-none" : "glass-button text-muted-foreground hover:text-foreground",
                     )}
                     onClick={() => onStartRun(workflow)}
@@ -223,7 +223,7 @@ export function WorkflowListSection({
                   </button>
                   <button
                     type="button"
-                    className="px-3 py-2 rounded-xl glass-button text-muted-foreground text-[10px] font-bold uppercase tracking-widest hover:text-foreground transition-all flex items-center gap-1.5"
+                    className="px-3 py-2 rounded-xl glass-button text-muted-foreground text-[10px] font-bold uppercase tracking-widest hover:text-foreground ui-motion flex items-center gap-1.5"
                     onClick={() => onEditWorkflow(workflow)}
                   >
                     <Pencil className="w-3 h-3" />

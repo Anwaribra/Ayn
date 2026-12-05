@@ -50,7 +50,7 @@ export function DocumentEditor({ open, onOpenChange, draftContent, onSave, isSav
           <button
             disabled={isSaving || !content}
             onClick={() => onSave(content)}
-            className="flex items-center gap-2 rounded-[var(--radius-md)] bg-primary px-6 py-2 text-sm font-bold text-primary-foreground transition-all hover:scale-105 active:scale-95 disabled:scale-100 disabled:opacity-50"
+            className="flex items-center gap-2 rounded-[var(--radius-md)] bg-primary px-6 py-2 text-sm font-bold text-primary-foreground ui-motion hover:scale-105 active:scale-95 disabled:scale-100 disabled:opacity-50"
           >
             {isSaving ? (
               <span className="w-4 h-4 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full animate-spin" />

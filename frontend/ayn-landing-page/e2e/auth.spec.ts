@@ -1,32 +1,23 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Authentication Flow', () => {
-    test('should load the landing page', async ({ page }) => {
+test.describe('Authentication flow', () => {
+    test('the landing page loads with its shell', async ({ page }) => {
         await page.goto('/');
         await expect(page).toHaveTitle(/Ayn/);
-        await expect(page.getByText('Framework Ready')).toBeVisible();
+        await expect(page.locator('header').first()).toBeVisible();
+        await expect(page.locator('footer').first()).toBeVisible();
     });
 
-    test('should navigate to login page', async ({ page }) => {
-        await page.goto('/');
-        // Find the login link/button. Based on UI, there might be a "Sign In" or "Get Started" button.
-        // I'll try to find a link with "In" (Sign In / Login)
-        const loginBtn = page.getByRole('link', { name: /log in|sign in/i }).first();
-        if (await loginBtn.isVisible()) {
-            await loginBtn.click();
-            await expect(page).toHaveURL(/\/login/);
-        } else {
-            await page.goto('/login');
-        }
-        await expect(page.getByText(/sign in to ayn/i)).toBeVisible();
-    });
-
-    test('should show signup form', async ({ page }) => {
+    test('the login page offers the sign-in form', async ({ page }) => {
         await page.goto('/login');
-        const signupBtn = page.getByRole('button', { name: /create account|sign up/i }).first();
-        if (await signupBtn.isVisible()) {
-            await signupBtn.click();
-            await expect(page.getByPlaceholder(/full name/i)).toBeVisible();
-        }
+        await expect(page.locator('input[type="email"], input[name="email"]').first()).toBeVisible();
+        await expect(page.locator('input[type="password"]').first()).toBeVisible();
+        await expect(page.locator('button[type="submit"]').first()).toBeVisible();
+    });
+
+    test('the signup page offers account creation', async ({ page }) => {
+        await page.goto('/signup');
+        await expect(page.locator('input[type="email"], input[name="email"]').first()).toBeVisible();
+        await expect(page.locator('input[type="password"]').first()).toBeVisible();
     });
 });

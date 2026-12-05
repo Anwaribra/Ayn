@@ -258,7 +258,7 @@ function HorusOperationsContent() {
                   
                   <div className="w-full bg-[var(--glass-border)] h-2.5 rounded-full overflow-hidden">
                     <div 
-                      className="bg-primary h-full transition-all duration-500" 
+                      className="bg-primary h-full ui-motion duration-500" 
                       style={{ width: `${auditResult.report_payload.overall_score * 100}%` }}
                     />
                   </div>

@@ -186,7 +186,7 @@ function HorusLockedUI({
             <Button
               onClick={handleRequestAccess}
               disabled={isSubmitting}
-              className="w-full rounded-2xl bg-primary py-6 text-base font-semibold text-primary-foreground shadow-lg shadow-primary/25 ring-1 ring-inset ring-white/15 transition-all hover:bg-primary/95 active:scale-[0.98]"
+              className="w-full rounded-2xl bg-primary py-6 text-base font-semibold text-primary-foreground shadow-lg shadow-primary/25 ring-1 ring-inset ring-white/15 ui-motion hover:bg-primary/95 active:scale-[0.98]"
             >
               {isSubmitting ? (
                 <div className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />

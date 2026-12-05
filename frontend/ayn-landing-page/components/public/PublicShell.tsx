@@ -2,10 +2,10 @@
 
 import Link from "next/link"
 import { useState } from "react"
-import { Brain } from "lucide-react"
 
 import s from "@/components/landing/thinker-landing.module.css"
 import { MaterialButton } from "@/components/thinker-ui/MaterialControls"
+import { BuiltByThinker } from "@/components/built-by-thinker"
 import { LanguagePill } from "@/components/language-pill"
 import { useUiLanguage } from "@/lib/ui-language-context"
 import { publicCopy } from "@/lib/i18n-public"
@@ -116,7 +116,7 @@ export function PublicShell({
         <div className={s.footerBottom}>
           <span>{c.footer.rights}</span>
           <span className={s.credit}>
-            <Brain size={13} aria-hidden="true" /> {c.footer.builtBy}
+            <BuiltByThinker className="text-current" />
           </span>
         </div>
       </footer>

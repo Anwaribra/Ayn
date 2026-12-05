@@ -66,14 +66,14 @@ const FloatingInput = React.forwardRef<HTMLInputElement, FloatingInputProps>(
                     id={id}
                     ref={ref}
                     className={cn(
-                        "auth-glass-input peer h-14 w-full rounded-2xl border px-4 pt-5 pb-2 text-foreground outline-none transition-all duration-200 focus:border-primary/50 placeholder:text-transparent relative z-10 font-dmsans focus:ring-0",
+                        "auth-glass-input peer h-14 w-full rounded-2xl border px-4 pt-5 pb-2 text-foreground outline-none ui-motion duration-200 focus:border-primary/50 placeholder:text-transparent relative z-10 font-dmsans focus:ring-0",
                         className
                     )}
                     {...props}
                 />
                 <Label
                     htmlFor={id}
-                    className={cn("absolute start-4 top-1/2 -translate-y-1/2 text-sm text-muted-foreground transition-all duration-200 ease-out pointer-events-none z-20 peer-focus:top-2.5 peer-focus:-translate-y-0 peer-focus:text-[10px] peer-focus:text-primary peer-[:not(:placeholder-shown)]:top-2.5 peer-[:not(:placeholder-shown)]:-translate-y-0 peer-[:not(:placeholder-shown)]:text-[10px] font-dmsans", !isArabic && "peer-focus:tracking-[0.08em] peer-focus:uppercase peer-[:not(:placeholder-shown)]:tracking-[0.08em] peer-[:not(:placeholder-shown)]:uppercase")}
+                    className={cn("absolute start-4 top-1/2 -translate-y-1/2 text-sm text-muted-foreground ui-motion duration-200 ease-out pointer-events-none z-20 peer-focus:top-2.5 peer-focus:-translate-y-0 peer-focus:text-[10px] peer-focus:text-primary peer-[:not(:placeholder-shown)]:top-2.5 peer-[:not(:placeholder-shown)]:-translate-y-0 peer-[:not(:placeholder-shown)]:text-[10px] font-dmsans", !isArabic && "peer-focus:tracking-[0.08em] peer-focus:uppercase peer-[:not(:placeholder-shown)]:tracking-[0.08em] peer-[:not(:placeholder-shown)]:uppercase")}
                 >
                     {label}
                 </Label>
@@ -104,21 +104,21 @@ const FloatingPasswordInput = React.forwardRef<HTMLInputElement, FloatingPasswor
                     type={showPassword ? "text" : "password"}
                     ref={ref}
                     className={cn(
-                        "auth-glass-input peer pe-12 h-14 w-full rounded-2xl border px-4 pt-5 pb-2 text-foreground outline-none transition-all duration-200 focus:border-primary/50 placeholder:text-transparent relative z-10 font-dmsans focus:ring-0",
+                        "auth-glass-input peer pe-12 h-14 w-full rounded-2xl border px-4 pt-5 pb-2 text-foreground outline-none ui-motion duration-200 focus:border-primary/50 placeholder:text-transparent relative z-10 font-dmsans focus:ring-0",
                         className
                     )}
                     {...props}
                 />
                 <Label
                     htmlFor={id}
-                    className={cn("absolute start-4 top-1/2 -translate-y-1/2 text-sm text-muted-foreground transition-all duration-200 ease-out pointer-events-none z-20 peer-focus:top-2.5 peer-focus:-translate-y-0 peer-focus:text-[10px] peer-focus:text-primary peer-[:not(:placeholder-shown)]:top-2.5 peer-[:not(:placeholder-shown)]:-translate-y-0 peer-[:not(:placeholder-shown)]:text-[10px] font-dmsans", !isArabic && "peer-focus:tracking-[0.08em] peer-focus:uppercase peer-[:not(:placeholder-shown)]:tracking-[0.08em] peer-[:not(:placeholder-shown)]:uppercase")}
+                    className={cn("absolute start-4 top-1/2 -translate-y-1/2 text-sm text-muted-foreground ui-motion duration-200 ease-out pointer-events-none z-20 peer-focus:top-2.5 peer-focus:-translate-y-0 peer-focus:text-[10px] peer-focus:text-primary peer-[:not(:placeholder-shown)]:top-2.5 peer-[:not(:placeholder-shown)]:-translate-y-0 peer-[:not(:placeholder-shown)]:text-[10px] font-dmsans", !isArabic && "peer-focus:tracking-[0.08em] peer-focus:uppercase peer-[:not(:placeholder-shown)]:tracking-[0.08em] peer-[:not(:placeholder-shown)]:uppercase")}
                 >
                     {label}
                 </Label>
                 <button
                     type="button"
                     onClick={togglePasswordVisibility}
-                    className="absolute inset-y-0 end-0 z-20 flex h-full w-12 items-center justify-center rounded-2xl text-muted-foreground transition-all hover:bg-accent hover:text-foreground/90 focus-visible:outline-none"
+                    className="absolute inset-y-0 end-0 z-20 flex h-full w-12 items-center justify-center rounded-2xl text-muted-foreground ui-motion hover:bg-accent hover:text-foreground/90 focus-visible:outline-none"
                     aria-label={showPassword ? authCopy(isArabic).hidePassword : authCopy(isArabic).showPassword}
                 >
                     {showPassword ? (
@@ -192,7 +192,7 @@ function SignInForm(props: {
                         <Button
                             type="submit"
                             className={cn(
-                                "auth-cta-button relative overflow-hidden transition-all duration-200 h-12 rounded-xl bg-primary text-primary-foreground hover:bg-primary/95 active:scale-[0.98] font-semibold mt-2 font-dmsans shadow-sm",
+                                "auth-cta-button relative overflow-hidden ui-motion duration-200 h-12 rounded-xl bg-primary text-primary-foreground hover:bg-primary/95 active:scale-[0.98] font-semibold mt-2 font-dmsans shadow-sm",
                                 props.loading ? "cursor-wait opacity-90" : "cursor-pointer"
                             )}
                         >
@@ -308,7 +308,7 @@ function SignUpForm(props: {
                             disabled={props.loading}
                         >
                             <SelectTrigger
-                                className="auth-glass-input h-12 w-full rounded-xl border text-foreground/90 focus:ring-0 [&>span]:line-clamp-1 relative z-10 font-dmsans focus:border-primary/50 transition-all"
+                                className="auth-glass-input h-12 w-full rounded-xl border text-foreground/90 focus:ring-0 [&>span]:line-clamp-1 relative z-10 font-dmsans focus:border-primary/50 ui-motion"
                             >
                                 <SelectValue placeholder={t.selectRole} />
                             </SelectTrigger>
@@ -366,7 +366,7 @@ function SignUpForm(props: {
                 <Button
                     type="submit"
                     className={cn(
-                        "auth-cta-button relative overflow-hidden transition-all duration-200 h-12 rounded-xl bg-primary text-primary-foreground hover:bg-primary/95 active:scale-[0.98] font-semibold mt-2 font-dmsans shadow-sm",
+                        "auth-cta-button relative overflow-hidden ui-motion duration-200 h-12 rounded-xl bg-primary text-primary-foreground hover:bg-primary/95 active:scale-[0.98] font-semibold mt-2 font-dmsans shadow-sm",
                         props.loading ? "cursor-wait opacity-90" : "cursor-pointer"
                     )}
                 >

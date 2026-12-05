@@ -86,14 +86,14 @@ export function PricingSection({ onOpenDemo }: { onOpenDemo?: (type: "demo" | "p
               <button
                 type="button"
                 onClick={() => onOpenDemo?.("demo")}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-foreground px-7 py-3.5 text-sm font-semibold text-background shadow-[0_0_20px_rgba(255,255,255,0.08)] transition-all hover:scale-[1.02] hover:bg-foreground/90 active:scale-[0.98]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-foreground px-7 py-3.5 text-sm font-semibold text-background shadow-[0_0_20px_rgba(255,255,255,0.08)] ui-motion hover:scale-[1.02] hover:bg-foreground/90 active:scale-[0.98]"
               >
                 Book a Demo
                 <ArrowRight className="h-4 w-4" />
               </button>
               <Link
                 href="/pricing"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-border/50 bg-card/50 px-6 py-3 text-sm font-semibold text-foreground transition-all hover:scale-[1.02] hover:border-foreground/30 hover:bg-card/80 active:scale-[0.98]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-border/50 bg-card/50 px-6 py-3 text-sm font-semibold text-foreground ui-motion hover:scale-[1.02] hover:border-foreground/30 hover:bg-card/80 active:scale-[0.98]"
               >
                 View Pricing Plans
               </Link>

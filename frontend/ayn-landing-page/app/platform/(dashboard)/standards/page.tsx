@@ -665,7 +665,7 @@ export default function StandardsPage() {
                     type="button"
                     onClick={() => setActiveTab(tab.id)}
                     className={cn(
-                      "rounded-2xl border px-3 py-1.5 text-xs font-semibold transition-all",
+                      "rounded-2xl border px-3 py-1.5 text-xs font-semibold ui-motion",
                       activeTab === tab.id
                         ? "border-primary/40 bg-primary/10 text-primary"
                         : "border-[var(--glass-border-subtle)] bg-[var(--glass-soft-bg)] text-muted-foreground hover:border-primary/25 hover:text-foreground",
@@ -758,7 +758,7 @@ export default function StandardsPage() {
                       hoverEffect
                       shine
                       className={cn(
-                        "group cursor-pointer rounded-[32px] p-6 transition-all border border-border bg-card shadow-sm hover:border-primary/30 hover:shadow-md dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-primary/40",
+                        "group cursor-pointer rounded-[32px] p-6 ui-motion border border-border bg-card shadow-sm hover:border-primary/30 hover:shadow-md dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-primary/40",
                         isUnmapped && "opacity-70",
                       )}
                     >
@@ -932,7 +932,7 @@ export default function StandardsPage() {
               <GlassCard
                 variant={3}
                 className={cn(
-                  "relative w-full max-w-lg overflow-hidden rounded-[40px] p-10 shadow-2xl transition-all duration-300 glass-border",
+                  "relative w-full max-w-lg overflow-hidden rounded-[40px] p-10 shadow-2xl ui-motion duration-300 glass-border",
                   isDragOver && "scale-[1.02] border-primary/50 ring-4 ring-primary/20 shadow-primary/20",
                 )}
               >
@@ -960,7 +960,7 @@ export default function StandardsPage() {
                     }}
                     onDrop={handleDrop}
                     className={cn(
-                      "group relative flex w-full cursor-pointer flex-col items-center rounded-[32px] border-2 border-dashed p-8 transition-all duration-300",
+                      "group relative flex w-full cursor-pointer flex-col items-center rounded-[32px] border-2 border-dashed p-8 ui-motion duration-300",
                       isDragOver ? "border-primary/50 bg-primary/5" : "glass-border glass-button",
                     )}
                   >
@@ -1041,7 +1041,7 @@ export default function StandardsPage() {
                   {/* Close button absolutely positioned on mobile to save space from the top */}
                   <button
                     onClick={() => setIsDetailsOpen(false)}
-                    className="absolute end-4 top-4 sm:hidden glass-button h-9 w-9 rounded-xl flex items-center justify-center p-0 transition-all z-10"
+                    className="absolute end-4 top-4 sm:hidden glass-button h-9 w-9 rounded-xl flex items-center justify-center p-0 ui-motion z-10"
                   >
                     <X className="h-4 w-4 text-muted-foreground" />
                   </button>
@@ -1123,7 +1123,7 @@ export default function StandardsPage() {
                     </Button>
                     <button
                       onClick={() => setIsDetailsOpen(false)}
-                      className="hidden sm:flex glass-button h-[44px] w-[44px] rounded-2xl items-center justify-center p-0 transition-all"
+                      className="hidden sm:flex glass-button h-[44px] w-[44px] rounded-2xl items-center justify-center p-0 ui-motion"
                     >
                       <X className="h-5 w-5 text-muted-foreground" />
                     </button>

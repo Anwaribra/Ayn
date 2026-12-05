@@ -72,7 +72,7 @@ export function HowItWorksSection() {
                   onFocus={() => setActiveStep(idx)}
                   onClick={() => setActiveStep(idx)}
                   className={cn(
-                    "flex w-full gap-5 rounded-2xl border p-5 text-left transition-all duration-300",
+                    "flex w-full gap-5 rounded-2xl border p-5 text-left ui-motion duration-300",
                     isActive
                       ? "border-border/80 bg-card/70 shadow-[0_12px_40px_rgba(0,0,0,0.04)]"
                       : "border-transparent bg-transparent hover:border-border/50 hover:bg-card/40"
@@ -129,7 +129,7 @@ export function HowItWorksSection() {
             <div className="relative z-10 flex w-full max-w-sm flex-col items-center gap-6">
               <div
                 className={cn(
-                  "light-card relative w-full rounded-2xl border px-6 py-4 text-center transition-all duration-500",
+                  "light-card relative w-full rounded-2xl border px-6 py-4 text-center ui-motion duration-500",
                   activeStep === 0
                     ? "border-foreground/20 bg-card/80 shadow-lg"
                     : "border-border/60 bg-card/50"
@@ -141,7 +141,7 @@ export function HowItWorksSection() {
                 </span>
                 <Database
                   className={cn(
-                    "absolute -right-2 -top-2 h-6 w-6 transition-all",
+                    "absolute -right-2 -top-2 h-6 w-6 ui-motion",
                     activeStep === 0 ? "text-foreground" : "text-muted-foreground/30"
                   )}
                 />
@@ -151,7 +151,7 @@ export function HowItWorksSection() {
 
               <div
                 className={cn(
-                  "light-card relative w-full rounded-2xl border px-6 py-4 text-center transition-all duration-500",
+                  "light-card relative w-full rounded-2xl border px-6 py-4 text-center ui-motion duration-500",
                   activeStep === 1
                     ? "border-foreground/20 bg-card/80 shadow-lg"
                     : "border-border/60 bg-card/50"
@@ -163,7 +163,7 @@ export function HowItWorksSection() {
                 </span>
                 <Brain
                   className={cn(
-                    "absolute -left-2 top-1/2 h-6 w-6 -translate-y-1/2 transition-all",
+                    "absolute -left-2 top-1/2 h-6 w-6 -translate-y-1/2 ui-motion",
                     activeStep === 1 ? "text-foreground" : "text-muted-foreground/30"
                   )}
                 />
@@ -176,7 +176,7 @@ export function HowItWorksSection() {
                   <div
                     key={label}
                     className={cn(
-                      "light-card flex-1 rounded-xl border px-3 py-3 text-center transition-all duration-500",
+                      "light-card flex-1 rounded-xl border px-3 py-3 text-center ui-motion duration-500",
                       activeStep >= 2 + i
                         ? "border-foreground/20 bg-card/80 shadow-md"
                         : "border-border/60 bg-card/50"

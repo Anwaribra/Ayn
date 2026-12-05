@@ -367,13 +367,13 @@ export function HorusChat() {
               placeholder="Message Horus about ISO 21001, NAQAAE, or Evidence..."
               disabled={isLoading}
               rows={1}
-              className="w-full bg-layer-1 border border-border rounded-2xl py-3 pl-14 pr-14 focus:outline-none focus:ring-2 focus:ring-primary/50 shadow-sm text-foreground disabled:opacity-50 transition-all resize-none min-h-[50px] overflow-y-auto scrollbar-thin"
+              className="w-full bg-layer-1 border border-border rounded-2xl py-3 pl-14 pr-14 focus:outline-none focus:ring-2 focus:ring-primary/50 shadow-sm text-foreground disabled:opacity-50 ui-motion resize-none min-h-[50px] overflow-y-auto scrollbar-thin"
             />
             
             <button
               type="submit"
               disabled={isLoading || (!input.trim() && attachedFiles.length === 0)}
-              className="absolute right-3 bottom-3 p-2 text-white bg-primary hover:bg-primary/90 rounded-xl transition-all disabled:opacity-50 disabled:bg-muted disabled:text-muted-foreground z-10 flex items-center justify-center scale-95 hover:scale-100"
+              className="absolute right-3 bottom-3 p-2 text-white bg-primary hover:bg-primary/90 rounded-xl ui-motion disabled:opacity-50 disabled:bg-muted disabled:text-muted-foreground z-10 flex items-center justify-center scale-95 hover:scale-100"
               aria-label="Send message"
             >
               <Send size={18} />

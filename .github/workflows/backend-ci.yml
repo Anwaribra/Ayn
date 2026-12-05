@@ -28,7 +28,9 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        # requirements-dev.txt pulls in requirements.txt plus pytest,
+        # pytest-asyncio and psycopg2-binary, so the test step has a runner.
+        run: pip install -r requirements-dev.txt
 
       - name: Generate Prisma Client
         run: prisma generate

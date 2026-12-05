@@ -186,7 +186,7 @@ function ArchiveContent() {
         </div>
       </header>
 
-      <div className="flex gap-2 px-4 mb-6 overflow-x-auto no-scrollbar pb-2">
+      <div className="flex flex-wrap gap-2 px-4 mb-6 pb-2">
         {["all", "evidence", "record", "gap_analysis"].map((type) => (
           <button
             key={type}

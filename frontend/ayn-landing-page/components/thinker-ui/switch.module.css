@@ -45,6 +45,12 @@
   outline: 2px solid var(--ui-focus);
   outline-offset: 4px;
 }
+.label {
+  font: 600 13px/1.5 var(--font-geist), system-ui, sans-serif;
+  color: var(--ui-text);
+  max-width: 300px;
+  text-align: center;
+}
 .description {
   font: 13px/1.5 var(--font-geist), system-ui, sans-serif;
   color: var(--ui-muted);

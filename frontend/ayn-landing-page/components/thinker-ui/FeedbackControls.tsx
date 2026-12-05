@@ -68,11 +68,13 @@ export function StorageMeter({
   total,
   unit = "GB",
   label,
+  usedSuffix = "used",
 }: {
   used: number;
   total: number;
   unit?: string;
   label: string;
+  usedSuffix?: string;
 }) {
   const ratio =
     total > 0 ? Math.max(0, Math.min(100, (used / total) * 100)) : 0;
@@ -88,7 +90,7 @@ export function StorageMeter({
         </strong>
       </div>
       <meter min={0} max={total || 1} value={used} aria-label={label} />
-      <p>{Math.round(ratio)}% used</p>
+      <p>{Math.round(ratio)}% {usedSuffix}</p>
     </div>
   );
 }

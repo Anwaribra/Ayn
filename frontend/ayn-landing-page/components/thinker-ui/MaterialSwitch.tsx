@@ -10,11 +10,13 @@ export function MaterialSwitch({
   onChange,
   label = "Material mode",
   description,
+  showLabel = false,
 }: {
   checked: boolean;
   onChange: (checked: boolean) => void;
   label?: string;
   description?: string;
+  showLabel?: boolean;
 }) {
   const descriptionId = useId();
   const thumb = useRef<HTMLSpanElement>(null);
@@ -79,6 +81,7 @@ export function MaterialSwitch({
       >
         <span ref={thumb} className={styles.thumb} />
       </button>
+      {showLabel && <span className={styles.label}>{label}</span>}
       {description && (
         <span id={descriptionId} className={styles.description}>
           {description}

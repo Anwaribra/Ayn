@@ -20,6 +20,13 @@ import { WorkflowTemplatePreviewModal } from "@/components/platform/workflows/wo
 import { WorkflowRunDetailsModal } from "@/components/platform/workflows/workflow-run-details-modal"
 import { WorkflowBuilderDialog } from "@/components/platform/workflows/workflow-builder-dialog"
 
+const PIPELINE_LABELS: Record<string, { name: string; description: string }> = {
+  "wf-001": { name: "مزامنة أدلة الامتثال", description: "مزامنة ملفات الأدلة إلى التخزين السحابي وتحديث الفهارس" },
+  "wf-002": { name: "خط مزامنة الأدلة", description: "مزامنة أصول الأدلة المؤسسية" },
+  "wf-003": { name: "مولّد تقرير التوافق", description: "إنشاء تقارير التوافق والفجوات من آخر الأدلة" },
+  "wf-004": { name: "ملخص الإشعارات", description: "إرسال ملخص الإشعارات لأحداث المنصة المعلّقة" },
+}
+
 export default function WorkflowsPage() {
   const { isArabic } = useUiLanguage()
   const [tab, setTab] = useState<"workflows" | "runs">("workflows")
@@ -63,9 +70,19 @@ export default function WorkflowsPage() {
   )
 
   const workflowsList = localWorkflows ?? workflows ?? []
-  const activeCount = workflowsList.filter((w: WorkflowData) => w.status === "active").length
-  const pausedCount = workflowsList.filter((w: WorkflowData) => w.status === "paused").length
-  const totalCount = workflowsList.length
+  // Platform pipelines are run by Ayn for every institution; they are shown apart
+  // from the institution's own automations and never counted as theirs.
+  const platformPipelines = useMemo(
+    () => workflowsList.filter((w: WorkflowData) => w.kind === "pipeline"),
+    [workflowsList]
+  )
+  const institutionAutomations = useMemo(
+    () => workflowsList.filter((w: WorkflowData) => w.kind !== "pipeline"),
+    [workflowsList]
+  )
+  const activeCount = institutionAutomations.filter((w: WorkflowData) => w.status === "active").length
+  const pausedCount = institutionAutomations.filter((w: WorkflowData) => w.status === "paused").length
+  const totalCount = institutionAutomations.length
 
   const runsList = workflowRuns ?? []
   const successCount = runsList.filter((run) => run.status === "success").length
@@ -89,14 +106,14 @@ export default function WorkflowsPage() {
   })()
 
   const filteredWorkflows = useMemo(() => {
-    return workflowsList.filter((w) => {
+    return institutionAutomations.filter((w) => {
       const matchesQuery =
         !query.trim() || w.name.toLowerCase().includes(query.toLowerCase()) || w.description.toLowerCase().includes(query.toLowerCase())
       const matchesStatus = statusFilter === "all" ? true : w.status === statusFilter
       const matchesTrigger = triggerFilter === "all" ? true : w.trigger === triggerFilter
       return matchesQuery && matchesStatus && matchesTrigger
     })
-  }, [workflowsList, query, statusFilter, triggerFilter])
+  }, [institutionAutomations, query, statusFilter, triggerFilter])
 
   const filteredTemplates = useMemo(() => {
     if (templateFilter === "all") return templates
@@ -104,9 +121,9 @@ export default function WorkflowsPage() {
   }, [templates, templateFilter])
 
   const availableTriggers = useMemo(() => {
-    const triggers = Array.from(new Set(workflowsList.map((w) => w.trigger))).filter(Boolean)
+    const triggers = Array.from(new Set(institutionAutomations.map((w) => w.trigger))).filter(Boolean)
     return triggers.length ? triggers : ["On Upload", "On Evidence Update", "On Analysis Request"]
-  }, [workflowsList])
+  }, [institutionAutomations])
 
   const selectedWorkflowRuns = useMemo(() => {
     if (!selectedWorkflow) return []
@@ -277,6 +294,52 @@ export default function WorkflowsPage() {
         </div>
 
         <div className="px-4 md:px-6 space-y-6">
+          {platformPipelines.length > 0 && (
+            <div className="glass-panel glass-border rounded-2xl p-4">
+              <div className="mb-1 flex items-center gap-2">
+                <Activity className="h-4 w-4 text-primary" />
+                <h2 className="text-sm font-semibold text-foreground">
+                  {isArabic ? "خطوط المنصة" : "Platform pipelines"}
+                </h2>
+              </div>
+              <p className="mb-3 text-xs leading-relaxed text-muted-foreground">
+                {isArabic
+                  ? "خطوط تشغيل تديرها عين لكل مؤسسة. ليست أتمتة أنشأتها أنت، ولا تُحتسب في أعدادك."
+                  : "Pipelines Ayn runs for every institution. They are not automations you created, and they are not counted in your numbers."}
+              </p>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {platformPipelines.map((p) => {
+                  const ar = PIPELINE_LABELS[p.id]
+                  return (
+                    <div
+                      key={p.id}
+                      className="flex items-center justify-between gap-3 rounded-xl border border-border/60 bg-[var(--layer-3)] px-3 py-2"
+                    >
+                      <div className="min-w-0">
+                        <p dir="auto" className="truncate text-xs font-semibold text-foreground">
+                          {isArabic && ar ? ar.name : p.name}
+                        </p>
+                        <p dir="auto" className="truncate text-[11px] text-muted-foreground">
+                          {isArabic && ar ? ar.description : p.description}
+                        </p>
+                      </div>
+                      <span
+                        className={cn(
+                          "shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider",
+                          p.status === "active"
+                            ? "bg-[var(--status-success)]/10 text-[var(--status-success)]"
+                            : "bg-muted text-muted-foreground"
+                        )}
+                      >
+                        {p.status === "active" ? (isArabic ? "يعمل" : "running") : (isArabic ? "متوقف" : "idle")}
+                      </span>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+          )}
+
           <WorkflowStatsRow
             activeCount={activeCount}
             pausedCount={pausedCount}

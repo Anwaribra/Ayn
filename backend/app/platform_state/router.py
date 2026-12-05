@@ -411,6 +411,7 @@ async def get_workflows(
     system_workflows = [
         {
             "id": "wf-001",
+            "kind": "pipeline",
             "name": "Evidence Compliance Sync",
             "description": "Sync evidence files to cloud storage and update indices",
             "status": sync_status,
@@ -422,6 +423,7 @@ async def get_workflows(
         },
         {
             "id": "wf-002",
+            "kind": "pipeline",
             "name": "Evidence Sync Pipeline",
             "description": "Synchronize institutional evidence assets",
             "status": evidence_status,
@@ -433,6 +435,7 @@ async def get_workflows(
         },
         {
             "id": "wf-003",
+            "kind": "pipeline",
             "name": "Alignment Report Generator",
             "description": "Generate alignment and gap reports from latest evidence",
             "status": report_status,
@@ -444,6 +447,7 @@ async def get_workflows(
         },
         {
             "id": "wf-004",
+            "kind": "pipeline",
             "name": "Notification Digest",
             "description": "Deliver notification digest for pending platform events",
             "status": digest_status,
@@ -459,6 +463,7 @@ async def get_workflows(
     last_runs = await _load_last_runs(db, user_id)
     for wf in custom:
         wf["lastRun"] = _workflow_time_ago(last_runs.get(wf["name"]))
+        wf.setdefault("kind", "automation")
     return system_workflows + custom
 
 

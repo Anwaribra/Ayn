@@ -83,7 +83,8 @@ export default function NotificationsPage() {
     const t = (n.title || "").trim()
     if (/^Evidence Uploaded$/i.test(t)) {
       const m = (n.message || "").match(/File ['"](.+?)['"]/)
-      return { title: "تم رفع دليل", message: m ? `تم رفع الملف «${m[1]}».` : "تم رفع ملف جديد إلى مخزن الأدلة." }
+      const name = m ? `\u2066${m[1]}\u2069` : null
+      return { title: "تم رفع دليل", message: name ? `تم رفع الملف «${name}».` : "تم رفع ملف جديد إلى مخزن الأدلة." }
     }
     if (/^Metric Updated$/i.test(t)) {
       const m = (n.message || "").match(/([\d.]+)\s*$/)

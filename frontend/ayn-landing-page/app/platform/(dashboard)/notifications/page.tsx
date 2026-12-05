@@ -78,13 +78,16 @@ export default function NotificationsPage() {
 
   // Group by date logic could be added here
 
-  const localizeNotification = (n: Notification) => {
+  const localizeNotification = (n: Notification): { title: string; message: string; fileName?: string } => {
     if (!isArabic) return { title: n.title, message: n.message }
     const t = (n.title || "").trim()
     if (/^Evidence Uploaded$/i.test(t)) {
       const m = (n.message || "").match(/File ['"](.+?)['"]/)
-      const name = m ? `\u2066${m[1]}\u2069` : null
-      return { title: "تم رفع دليل", message: name ? `تم رفع الملف «${name}».` : "تم رفع ملف جديد إلى مخزن الأدلة." }
+      return {
+        title: "تم رفع دليل",
+        message: m ? "تم رفع الملف إلى مخزن الأدلة:" : "تم رفع ملف جديد إلى مخزن الأدلة.",
+        fileName: m ? m[1] : undefined,
+      }
     }
     if (/^Metric Updated$/i.test(t)) {
       const m = (n.message || "").match(/([\d.]+)\s*$/)
@@ -207,6 +210,11 @@ export default function NotificationsPage() {
                 <p dir="auto" className={cn("mt-1 text-sm leading-relaxed", !n.isRead ? "text-foreground/80" : "text-muted-foreground")}>
                   {localizeNotification(n).message}
                 </p>
+                {localizeNotification(n).fileName && (
+                  <p dir="ltr" className="mt-1 max-w-full truncate text-start font-mono text-xs text-muted-foreground">
+                    {localizeNotification(n).fileName}
+                  </p>
+                )}
               </div>
               {!n.isRead && (
                 <div className="mt-4 h-2 w-2 self-start rounded-full bg-primary" />

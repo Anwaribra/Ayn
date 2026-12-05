@@ -685,7 +685,7 @@ function AnalyticsContent() {
                     </p>
                     <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
                       <div className="h-1 w-1 rounded-full bg-primary" />
-                      <span className="text-xs font-semibold uppercase tracking-wider text-primary/70">Live</span>
+                      <span className="text-xs font-semibold uppercase tracking-wider text-primary/70">{isArabic ? "مباشر" : "Live"}</span>
                     </div>
                   </div>
                 </div>

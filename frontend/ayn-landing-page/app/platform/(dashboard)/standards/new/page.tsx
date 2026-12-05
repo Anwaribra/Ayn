@@ -262,25 +262,25 @@ export default function NewStandardPage() {
 
                 <div className="mt-5 space-y-3">
                   <div className="flex items-center justify-between rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-bg)] px-3 py-2.5">
-                    <span className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">Code</span>
+                    <span className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">{isArabic ? "الرمز" : "Code"}</span>
                     <span className="text-sm font-semibold text-foreground">{summary.code}</span>
                   </div>
                   <div className="flex items-center justify-between rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-bg)] px-3 py-2.5">
                     <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
                       <Layers3 className="h-3.5 w-3.5" />
-                      Category
+                      {isArabic ? "الفئة" : "Category"}
                     </span>
                     <span className="text-sm font-semibold text-foreground">{summary.category}</span>
                   </div>
                   <div className="flex items-center justify-between rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-bg)] px-3 py-2.5">
                     <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
                       <Globe className="h-3.5 w-3.5" />
-                      Region
+                      {isArabic ? "المنطقة" : "Region"}
                     </span>
                     <span className="text-sm font-semibold text-foreground">{summary.region}</span>
                   </div>
                   <div className="flex items-center justify-between rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-bg)] px-3 py-2.5">
-                    <span className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">Setup</span>
+                    <span className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">{isArabic ? "وقت الإعداد" : "Setup"}</span>
                     <span className="text-sm font-semibold text-foreground">{summary.estimatedSetup}</span>
                   </div>
                 </div>

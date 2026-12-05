@@ -987,11 +987,12 @@ html {
 
 /* ─── Typography Utils ─── */
 .font-arabic {
-  font-family: "Noto Sans Arabic", "Arial", sans-serif;
+  font-family: var(--font-noto-arabic), "Noto Sans Arabic", "Arial", sans-serif;
 }
 
 html[data-ui-language="ar"] body {
   font-family:
+    var(--font-noto-arabic),
     var(--font-arabic),
     var(--font-inter),
     var(--font-geist),

@@ -560,7 +560,7 @@ function AnalyticsContent() {
               )}
             >
               <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2 sm:flex-1 sm:gap-2">
-                <div className="flex max-w-full flex-nowrap items-stretch gap-1 overflow-x-auto rounded-2xl border border-[var(--glass-border-subtle)] bg-[var(--glass-soft-bg)] p-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+                <div className="flex max-w-full flex-wrap items-stretch gap-1 rounded-2xl border border-[var(--glass-border-subtle)] bg-[var(--glass-soft-bg)] p-1">
                   {PERIOD_OPTIONS.map((option) => (
                     <button
                       key={option.key}

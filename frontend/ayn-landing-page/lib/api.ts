@@ -30,7 +30,10 @@ class ApiClient {
 
     if (!response.ok) {
       log(`[API Error] ${response.status} ${response.statusText} for ${fullUrl}`)
-      if (response.status === 401) {
+      // A wrong password on the login or signup call is an answer, not an expired session.
+      // Redirecting here reloads /login and wipes the error the user needs to read.
+      const isCredentialCall = endpoint === "/auth/login" || endpoint === "/auth/register"
+      if (response.status === 401 && !isCredentialCall) {
         localStorage.removeItem("user")
         if (typeof window !== "undefined") {
           window.dispatchEvent(new CustomEvent("auth:unauthorized"))
@@ -64,35 +67,6 @@ class ApiClient {
       body: JSON.stringify({ email, password }),
     })
     localStorage.setItem("user", JSON.stringify(response.user))
-    return response
-  }
-
-  async loginWithGoogle(idToken: string) {
-    const response = await this.request<{
-      user: import("./types").User
-      access_token: string
-      token_type: string
-    }>("/auth/google", {
-      method: "POST",
-      body: JSON.stringify({ id_token: idToken }),
-    })
-    localStorage.setItem("user", JSON.stringify(response.user))
-    return response
-  }
-
-  async syncWithSupabase(supabaseToken: string) {
-    log("[API] Syncing with Supabase...")
-    const response = await this.request<{
-      user: import("./types").User
-      access_token: string
-      token_type: string
-    }>("/auth/supabase-sync", {
-      method: "POST",
-      body: JSON.stringify({ access_token: supabaseToken }),
-    })
-    log("[API] Supabase sync successful, storing tokens...")
-    localStorage.setItem("user", JSON.stringify(response.user))
-    log("[API] User logged in:", response.user.email)
     return response
   }
 

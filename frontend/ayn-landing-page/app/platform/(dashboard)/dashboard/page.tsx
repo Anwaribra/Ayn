@@ -247,7 +247,7 @@ function DashboardContent() {
           </div>
           <div className="mt-3">
             <h2 className="text-base font-bold text-foreground">
-              {greeting}, <span className="font-normal text-muted-foreground">{user?.name?.split(" ")[0] || "Officer"}</span>
+              {greeting}, <span className="font-normal text-muted-foreground">{user?.name || (isArabic ? "أيها المسؤول" : "Officer")}</span>
             </h2>
             <p className="text-sm text-muted-foreground/85 mt-1 leading-relaxed">
               {isArabic ? (
@@ -372,11 +372,17 @@ function DashboardContent() {
               {isArabic ? "صحة الامتثال" : "Compliance Health"}
             </h3>
           </div>
-          {v2Summary && (
-            <span className="text-xs text-muted-foreground">
-              {v2Summary.covered_requirements_count ?? 0}/{(v2Summary.covered_requirements_count ?? 0) + (v2Summary.partial_requirements_count ?? 0) + (v2Summary.missing_requirements_count ?? 0)} {isArabic ? "متطلب" : "requirements"}
-            </span>
-          )}
+          {v2Summary && (() => {
+            const covered = v2Summary.covered_requirements_count ?? 0
+            const total = covered + (v2Summary.partial_requirements_count ?? 0) + (v2Summary.missing_requirements_count ?? 0)
+            return (
+              <span className="text-xs text-muted-foreground">
+                {total > 0
+                  ? `${covered}/${total} ${isArabic ? "متطلب" : "requirements"}`
+                  : (isArabic ? "لا توجد متطلبات متتبَّعة بعد" : "No requirements tracked yet")}
+              </span>
+            )
+          })()}
         </div>
         <ComplianceHealthBar
           covered={v2Summary?.covered_requirements_count ?? 0}

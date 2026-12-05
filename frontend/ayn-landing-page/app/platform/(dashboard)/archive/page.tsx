@@ -52,6 +52,9 @@ function ArchiveContent() {
   const modalRef = useFocusTrap(isPurging, () => setIsPurging(false))
 
   const formatDate = (dateStr: string) => {
+    if (!dateStr || Number.isNaN(new Date(dateStr).getTime())) {
+      return isArabic ? "تاريخ غير صالح" : "Invalid Date"
+    }
     return new Date(dateStr).toLocaleDateString(isArabic ? "ar-EG" : "en-US", {
       month: "short",
       day: "2-digit",

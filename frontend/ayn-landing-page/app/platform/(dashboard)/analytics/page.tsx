@@ -278,7 +278,7 @@ function AnalyticsContent() {
 
   const handleExplainPage = async () => {
     if (!analytics) {
-      toast.info("Analytics data is still loading.")
+      toast.info(isArabic ? "بيانات التحليلات لا تزال قيد التحميل." : "Analytics data is still loading.")
       return
     }
     setExplainOpen(true)

@@ -223,7 +223,7 @@ export const AIChatInput = ({
       return
     }
     if (typeof window !== "undefined" && !window.isSecureContext && location.hostname !== "localhost") {
-      toast.error("Voice input requires HTTPS.")
+      toast.error(isArabic ? "يتطلب الإدخال الصوتي اتصالاً آمناً (HTTPS)." : "Voice input requires HTTPS.")
       return
     }
     try {
@@ -267,7 +267,7 @@ export const AIChatInput = ({
             requestAnimationFrame(() => textareaRef.current?.focus())
           }
         } catch {
-          toast.error("Voice transcription failed.")
+          toast.error(isArabic ? "فشل تحويل الصوت إلى نص." : "Voice transcription failed.")
         } finally {
           setIsTranscribing(false)
         }
@@ -276,7 +276,7 @@ export const AIChatInput = ({
       recorder.start()
       setIsListening(true)
     } catch {
-      toast.error("Could not access microphone.")
+      toast.error(isArabic ? "تعذر الوصول إلى الميكروفون." : "Could not access microphone.")
       setIsListening(false)
     }
   }, [isListening, isTranscribing])

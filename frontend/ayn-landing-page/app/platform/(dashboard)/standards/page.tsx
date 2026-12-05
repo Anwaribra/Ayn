@@ -248,7 +248,7 @@ export default function StandardsPage() {
     if (file && file.type === "application/pdf") {
       setSelectedFile(file)
     } else if (file) {
-      toast.error("Please upload a PDF file.")
+      toast.error(isArabic ? "يرجى رفع ملف PDF." : "Please upload a PDF file.")
     }
   }
 

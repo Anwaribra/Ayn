@@ -4,6 +4,7 @@ import { Layers } from "lucide-react"
 import { cn } from "@/lib/utils"
 import type { WorkflowTemplate } from "./types"
 import { useUiLanguage } from "@/lib/ui-language-context"
+import { arTemplate, arCategory } from "./ar-steps"
 
 export function WorkflowTemplateStrip({
   filteredTemplates,
@@ -21,20 +22,6 @@ export function WorkflowTemplateStrip({
   const { isArabic } = useUiLanguage()
   const categoryLabel = (c: "all" | "Evidence" | "Reporting" | "Gaps") =>
     !isArabic ? c : c === "all" ? "الكل" : c === "Evidence" ? "الأدلة" : c === "Reporting" ? "التقارير" : "الفجوات"
-  const templateCopy: Record<string, { title: string; description: string }> = {
-    "auto-tag": {
-      title: "وسم الأدلة تلقائياً",
-      description: "يضع وسوماً على الأدلة الجديدة تلقائياً بحسب تغطية المعايير.",
-    },
-    "weekly-summary": {
-      title: "ملخص الامتثال الأسبوعي",
-      description: "ينشئ ملخصاً أسبوعياً بفروق الدرجات والتنبيهات.",
-    },
-    "gap-watch": {
-      title: "رصد الفجوات",
-      description: "يرصد الفجوات المكتشفة حديثاً ويوجهها إلى المسؤولين.",
-    },
-  }
   return (
     <div className="space-y-4">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -74,9 +61,9 @@ export function WorkflowTemplateStrip({
                   <tpl.icon className="w-4 h-4 text-primary" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">{isArabic ? categoryLabel(tpl.category as "Evidence") : tpl.category}</div>
-                  <h3 className="text-sm font-bold text-foreground leading-tight">{isArabic ? templateCopy[tpl.id]?.title ?? tpl.title : tpl.title}</h3>
-                  <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{isArabic ? templateCopy[tpl.id]?.description ?? tpl.description : tpl.description}</p>
+                  <div className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">{arCategory(tpl.category, isArabic)}</div>
+                  <h3 className="text-sm font-bold text-foreground leading-tight">{arTemplate(tpl, isArabic).title}</h3>
+                  <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{arTemplate(tpl, isArabic).description}</p>
                 </div>
               </div>
               <div className="relative z-10 flex flex-wrap gap-2">

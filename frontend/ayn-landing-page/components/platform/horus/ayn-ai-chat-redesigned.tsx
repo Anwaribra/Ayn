@@ -1201,7 +1201,7 @@ export default function HorusAIChat() {
       setCopiedMsgId(msgId)
       setTimeout(() => setCopiedMsgId(null), 2000)
     } catch {
-      toast.error("Clipboard unavailable")
+      toast.error(preferArabicUi ? "الحافظة غير متاحة" : "Clipboard unavailable")
     }
   }, [])
 
@@ -1260,7 +1260,7 @@ export default function HorusAIChat() {
     a.download = `horus-chat-${new Date().toISOString().slice(0,10)}.txt`
     a.click()
     URL.revokeObjectURL(url)
-    toast.success("Chat exported")
+    toast.success(preferArabicUi ? "تم تصدير المحادثة" : "Chat exported")
   }, [messages])
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -1271,7 +1271,7 @@ export default function HorusAIChat() {
     const files = Array.from(e.target.files || [])
 
     if (files.length + attachedFiles.length > 5) {
-      toast.error("Maximum 5 files can be attached at once.")
+      toast.error(preferArabicUi ? "يمكن إرفاق 5 ملفات كحد أقصى في المرة الواحدة." : "Maximum 5 files can be attached at once.")
       return
     }
 
@@ -1353,11 +1353,11 @@ export default function HorusAIChat() {
   const handleDeepResearch = useCallback(async () => {
     const prompt = draftMessage.trim()
     if (!prompt) {
-      toast.error("Write a research prompt first.")
+      toast.error(preferArabicUi ? "اكتب طلب البحث أولاً." : "Write a research prompt first.")
       return
     }
     if (!deepagentsStatus?.enabled || !deepagentsStatus?.provider_ready) {
-      toast.error("Deep Research is not ready yet.")
+      toast.error(preferArabicUi ? "البحث العميق غير جاهز بعد." : "Deep Research is not ready yet.")
       return
     }
     if (isProcessing || deepResearchRunning) return
@@ -1386,7 +1386,7 @@ export default function HorusAIChat() {
       appendMessages(researchMessages)
       setDraftMessage("")
       setInputResetKey((prev) => prev + 1)
-      toast.success("Deep Research finished")
+      toast.success(preferArabicUi ? "انتهى البحث العميق" : "Deep Research finished")
     } catch (error: any) {
       toast.error(error?.message || "Deep Research failed")
     } finally {
@@ -1421,9 +1421,9 @@ export default function HorusAIChat() {
       await api.deleteChat(id)
       mutateHistory()
       if (currentChatId === id) newChat()
-      toast.success("Thread deleted")
+      toast.success(preferArabicUi ? "تم حذف المحادثة" : "Thread deleted")
     } catch (err) {
-      toast.error("Failed to delete.")
+      toast.error(preferArabicUi ? "فشل الحذف." : "Failed to delete.")
     }
   }
 
@@ -1480,9 +1480,9 @@ export default function HorusAIChat() {
       await navigator.clipboard.writeText(url)
       setCopiedSessionId(sessionId)
       setTimeout(() => setCopiedSessionId((current) => current === sessionId ? null : current), 1800)
-      toast.success("Chat link copied")
+      toast.success(preferArabicUi ? "تم نسخ رابط المحادثة" : "Chat link copied")
     } catch {
-      toast.error("Failed to copy chat link")
+      toast.error(preferArabicUi ? "فشل نسخ رابط المحادثة" : "Failed to copy chat link")
     }
   }, [pathname])
 

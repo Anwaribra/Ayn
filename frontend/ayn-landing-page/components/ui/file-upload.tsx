@@ -3,6 +3,7 @@
 import { useState, useCallback, useRef } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { cn } from "@/lib/utils"
+import { useUiLanguage } from "@/lib/ui-language-context"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 import {
@@ -56,6 +57,7 @@ export function FileUpload({
   maxFiles = 10,
   className,
 }: FileUploadProps) {
+  const { isArabic } = useUiLanguage()
   const [isDragging, setIsDragging] = useState(false)
   const [files, setFiles] = useState<UploadedFile[]>([])
   const inputRef = useRef<HTMLInputElement>(null)
@@ -163,7 +165,7 @@ export function FileUpload({
       <motion.div
         role="button"
         tabIndex={0}
-        aria-label="Upload files"
+        aria-label={isArabic ? "رفع ملفات" : "Upload files"}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault()
@@ -192,7 +194,7 @@ export function FileUpload({
           accept={accept}
           onChange={handleInputChange}
           className="hidden"
-          aria-label="File upload input"
+          aria-label={isArabic ? "حقل رفع الملفات" : "File upload input"}
         />
 
         <div className="flex flex-col items-center justify-center text-center">
@@ -210,13 +212,13 @@ export function FileUpload({
           </motion.div>
 
           <h3 className="mb-2 text-lg font-semibold">
-            {isDragging ? "Drop files here" : "Drag & drop files"}
+            {isArabic ? (isDragging ? "أفلت الملفات هنا" : "اسحب الملفات وأفلتها") : isDragging ? "Drop files here" : "Drag & drop files"}
           </h3>
           <p className="mb-4 text-sm text-muted-foreground">
-            or click to browse from your computer
+            {isArabic ? "أو انقر للاختيار من جهازك" : "or click to browse from your computer"}
           </p>
           <p className="text-xs text-muted-foreground">
-            Supports: PDF, Images, Docs (Max {maxSize}MB)
+            {isArabic ? `يدعم: PDF والصور والمستندات (بحد أقصى ${maxSize}MB)` : <>Supports: PDF, Images, Docs (Max {maxSize}MB)</>}
           </p>
         </div>
 
@@ -308,7 +310,7 @@ export function FileUpload({
                       size="icon"
                       className="h-8 w-8 shrink-0"
                       onClick={() => removeFile(file.id)}
-                      aria-label={`Remove ${file.file.name}`}
+                      aria-label={isArabic ? `إزالة ${file.file.name}` : `Remove ${file.file.name}`}
                     >
                       <X className="h-4 w-4" />
                     </Button>

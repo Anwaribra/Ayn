@@ -142,7 +142,7 @@ function PlatformSidebarComponent({ open, onToggle }: SidebarProps) {
 
   return (
     <aside
-      aria-label="Main navigation"
+      aria-label={isArabic ? "التنقل الرئيسي" : "Main navigation"}
       className={cn(
         "lg:flex hidden fixed inset-y-0 start-0 z-50 flex-col transition-all duration-300 ease-out lg:relative bg-transparent border-none shadow-none",
         open ? "w-[var(--sidebar-width)]" : "w-[var(--sidebar-collapsed)]"

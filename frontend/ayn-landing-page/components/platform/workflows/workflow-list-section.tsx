@@ -163,14 +163,14 @@ export function WorkflowListSection({
         ) : filteredWorkflows.length === 0 ? (
           <div className="glass-panel rounded-2xl p-10 glass-border text-center">
             <Workflow className="w-8 h-8 text-muted-foreground mx-auto mb-3" />
-            <h4 className="text-sm font-bold text-foreground">No automations yet</h4>
-            <p className="text-xs text-muted-foreground mt-1 mb-4">Create one from scratch or use a template above.</p>
+            <h4 className="text-sm font-bold text-foreground">{isArabic ? "لا توجد أتمتة بعد" : "No automations yet"}</h4>
+            <p className="text-xs text-muted-foreground mt-1 mb-4">{isArabic ? "أنشئ واحدة من الصفر أو استخدم قالباً من الأعلى." : "Create one from scratch or use a template above."}</p>
             <button
               type="button"
               className="px-4 py-2 rounded-xl bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-widest"
               onClick={onNewWorkflow}
             >
-              New automation
+              {isArabic ? "أتمتة جديدة" : "New automation"}
             </button>
           </div>
         ) : (

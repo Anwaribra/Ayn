@@ -2260,17 +2260,17 @@ export default function HorusAIChat() {
                     <DropdownMenuTrigger asChild>
                       <button
                         className="flex h-7 items-center justify-center gap-1.5 rounded-md border border-border/50 px-2 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-muted/50 mr-1.5"
-                        title="Select AI Provider"
+                        title={preferArabicUi ? "اختر مزود الذكاء الاصطناعي" : "Select AI Provider"}
                       >
                         <Cpu className="h-3.5 w-3.5" />
                         <span className="max-w-[60px] truncate">
-                          {aiProviderPref === "auto" ? "Auto" : aiProviderPref === "gemini" ? "Gemini" : aiProviderPref === "openrouter" ? "OpenRouter" : "Alt LLM"}
+                          {aiProviderPref === "auto" ? (preferArabicUi ? "تلقائي" : "Auto") : aiProviderPref === "gemini" ? "Gemini" : aiProviderPref === "openrouter" ? "OpenRouter" : "Alt LLM"}
                         </span>
                       </button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="w-48 border-[var(--glass-border)] bg-background/95 backdrop-blur-xl">
                       <DropdownMenuItem onClick={() => { setStoredAiProviderPref("auto"); setAiProviderPref("auto") }} className="text-xs">
-                        <span className={cn(aiProviderPref === "auto" ? "font-semibold" : "")}>Auto</span>
+                        <span className={cn(aiProviderPref === "auto" ? "font-semibold" : "")}>{preferArabicUi ? "تلقائي" : "Auto"}</span>
                       </DropdownMenuItem>
                       <DropdownMenuItem disabled className="text-xs flex justify-between items-center opacity-50">
                         <span>Gemini</span>

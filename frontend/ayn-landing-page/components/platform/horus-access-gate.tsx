@@ -139,7 +139,7 @@ function HorusLockedUI({
             
             {/* Premium Badge */}
             {status === "none" && (
-              <span className="absolute -top-2.5 -right-2 rounded-full bg-gradient-to-r from-primary to-purple-600 px-2 py-0.5 text-[9px] font-bold text-white shadow-sm">
+              <span className="absolute -top-2.5 -right-2 rounded-full bg-primary px-2 py-0.5 text-[9px] font-bold text-primary-foreground shadow-sm ring-1 ring-inset ring-white/25">
                 PRO
               </span>
             )}
@@ -186,7 +186,7 @@ function HorusLockedUI({
             <Button
               onClick={handleRequestAccess}
               disabled={isSubmitting}
-              className="w-full rounded-2xl bg-gradient-to-r from-primary to-purple-600 py-6 text-base font-semibold text-white shadow-lg shadow-primary/20 transition-all hover:brightness-105 active:scale-[0.98]"
+              className="w-full rounded-2xl bg-primary py-6 text-base font-semibold text-primary-foreground shadow-lg shadow-primary/25 ring-1 ring-inset ring-white/15 transition-all hover:bg-primary/95 active:scale-[0.98]"
             >
               {isSubmitting ? (
                 <div className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />

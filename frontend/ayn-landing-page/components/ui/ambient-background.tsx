@@ -39,7 +39,7 @@ export function AmbientBackground() {
         className="absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] bg-teal-500/10 dark:bg-teal-600/15 rounded-full blur-[140px] mix-blend-multiply dark:mix-blend-screen"
       />
 
-      {/* Orb 3: Violet Accent */}
+      {/* Orb 3: Primary Accent */}
       <motion.div
         animate={{
           x: [0, 50, -50, 0],
@@ -51,7 +51,7 @@ export function AmbientBackground() {
           ease: "easeInOut",
           delay: 5,
         }}
-        className="absolute top-[30%] left-[30%] w-[30vw] h-[30vw] bg-violet-500/10 dark:bg-violet-600/20 rounded-full blur-[100px] mix-blend-multiply dark:mix-blend-screen"
+        className="absolute top-[30%] left-[30%] w-[30vw] h-[30vw] bg-blue-500/10 dark:bg-blue-600/20 rounded-full blur-[100px] mix-blend-multiply dark:mix-blend-screen"
       />
 
       {/* Noise Overlay */}

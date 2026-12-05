@@ -223,7 +223,7 @@ const GlowEffects = memo(({ glowIntensity, mousePosition, animationDuration, ena
           background: `radial-gradient(circle 120px at ${mousePosition.x}% ${mousePosition.y}%, rgba(147,51,234,0.08) 0%, rgba(236,72,153,0.05) 30%, rgba(59,130,246,0.04) 60%, transparent 100%)`,
         }}
       />
-      <div className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-15 group-focus-within:opacity-10 transition-opacity duration-300 bg-gradient-to-r from-purple-400/5 via-pink-400/5 to-blue-400/5 blur-sm" />
+      <div className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-15 group-focus-within:opacity-10 transition-opacity duration-300 bg-gradient-to-r from-primary/5 via-primary/10 to-blue-400/5 blur-sm" />
     </>
   )
 })
@@ -238,7 +238,7 @@ const RippleEffects = memo(({ ripples, enabled }: RippleEffectsProps) => {
           className="absolute pointer-events-none blur-sm"
           style={{ left: ripple.x - 25, top: ripple.y - 25, width: 50, height: 50 }}
         >
-          <div className="w-full h-full rounded-full bg-gradient-to-r from-purple-400/15 via-pink-400/10 to-blue-400/15 animate-ping" />
+          <div className="w-full h-full rounded-full bg-gradient-to-r from-primary/15 via-primary/10 to-blue-400/15 animate-ping" />
         </div>
       ))}
     </>

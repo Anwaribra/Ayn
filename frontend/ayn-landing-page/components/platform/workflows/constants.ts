@@ -53,7 +53,7 @@ export function getDefaultWorkflowTemplates(): WorkflowTemplate[] {
       description: "Generates a weekly digest with score deltas and alerts.",
       category: "Reporting",
       icon: BarChart3,
-      glow: "from-blue-500/20 to-purple-500/10",
+      glow: "from-blue-500/20 to-sky-500/10",
       steps: [
         { label: "Schedule", detail: "Every Monday at 09:00" },
         { label: "Collect", detail: "Aggregate scores and gaps" },

@@ -18,7 +18,7 @@ const bannerVariants = cva(
 					'bg-amber-50 border-amber-200 text-amber-900 dark:bg-amber-900/20 dark:border-amber-800 dark:text-amber-100',
 				info: 'bg-blue-50 border-blue-200 text-blue-900 dark:bg-blue-900/20 dark:border-blue-800 dark:text-blue-100',
 				premium:
-					'bg-gradient-to-r from-purple-50 to-pink-50 border-purple-200 text-purple-900 dark:from-purple-900/20 dark:to-pink-900/20 dark:border-purple-800 dark:text-purple-100',
+					'bg-gradient-to-r from-primary/5 to-primary/10 border-primary/25 text-foreground dark:from-primary/15 dark:to-primary/10 dark:border-primary/30 dark:text-foreground',
 				gradient:
 					'bg-slate-50 border-slate-200 text-slate-900 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100',
 			},

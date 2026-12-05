@@ -305,7 +305,7 @@ class StandardService:
                     "category": data.get("category", "Imported"),
                     "description": data.get("description"),
                     "icon": "FileCheck",
-                    "color": "from-indigo-600 to-purple-600",
+                    "color": "from-blue-600 to-indigo-600",
                 }
             )
             

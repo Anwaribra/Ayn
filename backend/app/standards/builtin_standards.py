@@ -141,7 +141,7 @@ BUILT_IN_STANDARDS = [
             "description": "Quality Assurance Agency for Higher Education standards used across UK universities.",
             "region": "United Kingdom",
             "icon": "Award",
-            "color": "from-purple-600 to-violet-600",
+            "color": "from-blue-600 to-indigo-600",
             "estimatedSetup": "4-6 days",
             "criteria": [
                 # Theme A – Setting and Maintaining Academic Standards (5)

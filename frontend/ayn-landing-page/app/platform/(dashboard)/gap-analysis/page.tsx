@@ -184,7 +184,7 @@ const PRIORITY_STYLES: Record<TaskPriority, string> = {
 
 const STATUS_STYLES: Record<TaskStatus, string> = {
   open: "bg-blue-500/15 text-blue-400 border border-blue-500/30",
-  in_progress: "bg-purple-500/15 text-purple-400 border border-purple-500/30",
+  in_progress: "bg-sky-500/15 text-sky-400 border border-sky-500/30",
   blocked: "bg-red-500/15 text-red-400 border border-red-500/30",
   done: "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30",
   archived: "bg-slate-500/15 text-slate-400 border border-slate-500/30",
@@ -1809,7 +1809,7 @@ function StatusDropdown({
               >
                 <span className={cn("w-1.5 h-1.5 rounded-full", {
                   "bg-blue-400": s === "open",
-                  "bg-purple-400": s === "in_progress",
+                  "bg-sky-400": s === "in_progress",
                   "bg-red-400": s === "blocked",
                   "bg-emerald-400": s === "done",
                 })} />

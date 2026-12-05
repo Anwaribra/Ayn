@@ -1442,3 +1442,24 @@
     white-space: nowrap;
   }
 }
+
+/* Demo controls from the Thinker library ship at a fixed width. Inside the
+   landing panels they fill the column, and their labels align with the text. */
+.panel :global([class*="__accordion"]) {
+  width: 100%;
+}
+
+.panel :global([class*="__notice"]) {
+  max-width: 720px;
+}
+
+.panel :global([class*="__control"]) {
+  align-items: flex-start;
+  width: 100%;
+}
+
+.panel :global([class*="__label"]),
+.panel :global([class*="__description"]) {
+  text-align: start;
+  max-width: none;
+}

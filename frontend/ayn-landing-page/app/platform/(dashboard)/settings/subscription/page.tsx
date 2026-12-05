@@ -44,7 +44,7 @@ function SubscriptionContent() {
     { refreshInterval: 60000 }
   )
 
-  const isLoading = metricsLoading || stateLoading || analyticsLoading
+  const isLoading = metricsLoading || stateLoading
   const error = metricsError || stateError || analyticsError
 
   const evidenceCount = metrics?.evidenceCount ?? 0
@@ -100,7 +100,13 @@ function SubscriptionContent() {
 
       <header className="mb-10">
         <h1 className="text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
-          {isArabic ? "الاشتراك" : "Subscription"} <span className="text-[var(--text-tertiary)] font-light">{isArabic ? "الطبقة" : "Layer"}</span>
+          {isArabic ? (
+            "الاشتراك والخطة"
+          ) : (
+            <>
+              Subscription <span className="text-[var(--text-tertiary)] font-light">Layer</span>
+            </>
+          )}
         </h1>
         <p className="text-[var(--text-secondary)] text-sm mt-1">
           {isArabic ? "مقاييس مساحة العمل المباشرة لبيئة هوروس الحالية" : "Live workspace metrics for your current Horus environment"}

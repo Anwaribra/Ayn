@@ -347,3 +347,50 @@ async def get_mapping_status(
             "mapped": mapped_count,
             "total": total
         }
+
+
+@router.get("/mappings-status/batch")
+async def get_mappings_status_batch(
+    current_user: dict = Depends(get_current_user)
+):
+    """Counts/status for every standard in one call.
+
+    List views poll this instead of firing one mappings/status request per standard.
+    """
+    institution_id = current_user.get("institutionId")
+    if not institution_id:
+        raise HTTPException(status_code=400, detail="User does not have an institution associated.")
+
+    db = get_db()
+    standards = await db.standard.find_many(include={"criteria": True})
+    mappings = await db.criteriamapping.find_many(where={"institutionId": institution_id})
+    gap_records = await db.gapanalysis.find_many(where={"institutionId": institution_id})
+
+    mapped_by_standard = {}
+    for mapping in mappings:
+        mapped_by_standard[mapping.standardId] = mapped_by_standard.get(mapping.standardId, 0) + 1
+    analyzed_standard_ids = {record.standardId for record in gap_records if record.standardId}
+
+    results = []
+    for standard in standards:
+        total = len(standard.criteria) if standard.criteria else 0
+        mapped_count = mapped_by_standard.get(standard.id, 0)
+        has_analysis = standard.id in analyzed_standard_ids
+
+        if mapped_count == 0:
+            status_val = "not_started"
+        elif has_analysis and mapped_count >= total:
+            status_val = "complete"
+        elif 0 < mapped_count < total:
+            status_val = "analyzing"
+        else:
+            status_val = "complete" if has_analysis else "analyzing"
+
+        results.append({
+            "standardId": standard.id,
+            "status": status_val,
+            "mapped": mapped_count,
+            "total": total,
+        })
+
+    return results

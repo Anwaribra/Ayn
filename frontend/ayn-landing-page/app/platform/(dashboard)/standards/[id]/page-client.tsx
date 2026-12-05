@@ -186,11 +186,11 @@ export function StandardDetailPageClient() {
               <div className="flex items-start gap-4">
                 <div
                   className={cn(
-                    "flex h-16 w-16 shrink-0 items-center justify-center rounded-[22px] bg-gradient-to-br text-white shadow-xl",
+                    "flex h-12 w-12 shrink-0 items-center justify-center rounded-[18px] bg-gradient-to-br text-white shadow-xl sm:h-16 sm:w-16 sm:rounded-[22px]",
                     resolveStandardColorClass(standard.color),
                   )}
                 >
-                  <GraduationCap className="h-8 w-8 text-white" />
+                  <GraduationCap className="h-6 w-6 text-white sm:h-8 sm:w-8" />
                 </div>
                 <div className="min-w-0 space-y-3">
                   <div className="flex flex-wrap items-center gap-2">
@@ -208,7 +208,7 @@ export function StandardDetailPageClient() {
                   </div>
 
                   <div>
-                    <h2 className="text-3xl font-black tracking-tight text-foreground sm:text-4xl">
+                    <h2 className="break-words text-xl font-black leading-snug tracking-tight text-foreground sm:text-2xl lg:text-3xl">
                       {displayTitle}
                     </h2>
                     <p dir="auto" className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">

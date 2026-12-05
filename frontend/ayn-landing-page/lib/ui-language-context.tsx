@@ -1,7 +1,6 @@
 "use client"
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react"
-import { usePathname } from "next/navigation"
 
 export type UiLanguage = "en" | "ar"
 
@@ -16,13 +15,11 @@ type UiLanguageContextValue = {
 
 const UiLanguageContext = createContext<UiLanguageContextValue | null>(null)
 
-function applyLanguage(language: UiLanguage, pathname: string) {
-  const isPlatform = pathname.startsWith("/platform")
-  const effectiveLanguage = isPlatform ? language : "en"
-  const isArabic = effectiveLanguage === "ar"
+function applyLanguage(language: UiLanguage) {
+  const isArabic = language === "ar"
 
-  document.documentElement.lang = effectiveLanguage
-  document.documentElement.setAttribute("data-ui-language", effectiveLanguage)
+  document.documentElement.lang = language
+  document.documentElement.setAttribute("data-ui-language", language)
   document.documentElement.dir = isArabic ? "rtl" : "ltr"
 }
 
@@ -32,14 +29,10 @@ function getInitialLanguage(): UiLanguage {
   const saved = window.localStorage.getItem(STORAGE_KEY)
   if (saved === "ar" || saved === "en") return saved
 
-  const htmlLang = document.documentElement.lang
-  if (htmlLang === "ar" || htmlLang === "en") return htmlLang
-
-  return (window.navigator.language || "").toLowerCase().startsWith("ar") ? "ar" : "en"
+  return "en"
 }
 
 export function UiLanguageProvider({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname()
   const [language, setLanguageState] = useState<UiLanguage>("en")
 
   useEffect(() => {
@@ -48,8 +41,8 @@ export function UiLanguageProvider({ children }: { children: React.ReactNode }) 
   }, [])
 
   useEffect(() => {
-    applyLanguage(language, pathname)
-  }, [language, pathname])
+    applyLanguage(language)
+  }, [language])
 
   const setLanguage = (nextLanguage: UiLanguage) => {
     setLanguageState(nextLanguage)
@@ -62,17 +55,14 @@ export function UiLanguageProvider({ children }: { children: React.ReactNode }) 
     setLanguage(language === "en" ? "ar" : "en")
   }
 
-  const isPlatform = pathname.startsWith("/platform")
-  const effectiveLanguage = isPlatform ? language : "en"
-
   const value = useMemo(
     () => ({
-      language: effectiveLanguage,
-      isArabic: effectiveLanguage === "ar",
+      language,
+      isArabic: language === "ar",
       setLanguage,
       toggleLanguage,
     }),
-    [effectiveLanguage, setLanguage, toggleLanguage],
+    [language, setLanguage, toggleLanguage],
   )
 
   return (

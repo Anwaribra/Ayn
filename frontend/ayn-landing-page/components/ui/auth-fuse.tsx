@@ -14,6 +14,8 @@ import { api } from "@/lib/api";
 import { AynLogo } from "@/components/ayn-logo";
 import "@/app/platform/platform.css";
 import { useUiLanguage } from "@/lib/ui-language-context";
+import { authCopy } from "@/lib/i18n-auth";
+import { LanguagePill } from "@/components/language-pill";
 
 // Magnetic button wrapper
 function Magnetic({ children }: { children: React.ReactNode }) {
@@ -56,6 +58,7 @@ const FloatingInput = React.forwardRef<HTMLInputElement, FloatingInputProps>(
     ({ className, label, ...props }, ref) => {
         const defaultId = useId();
         const id = props.id || defaultId;
+        const { isArabic } = useUiLanguage();
 
         return (
             <div className="relative group w-full">
@@ -70,7 +73,7 @@ const FloatingInput = React.forwardRef<HTMLInputElement, FloatingInputProps>(
                 />
                 <Label
                     htmlFor={id}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-muted-foreground transition-all duration-200 ease-out pointer-events-none z-20 peer-focus:top-2.5 peer-focus:-translate-y-0 peer-focus:text-[10px] peer-focus:tracking-[0.08em] peer-focus:uppercase peer-focus:text-primary peer-[:not(:placeholder-shown)]:top-2.5 peer-[:not(:placeholder-shown)]:-translate-y-0 peer-[:not(:placeholder-shown)]:text-[10px] peer-[:not(:placeholder-shown)]:tracking-[0.08em] peer-[:not(:placeholder-shown)]:uppercase font-dmsans"
+                    className={cn("absolute start-4 top-1/2 -translate-y-1/2 text-sm text-muted-foreground transition-all duration-200 ease-out pointer-events-none z-20 peer-focus:top-2.5 peer-focus:-translate-y-0 peer-focus:text-[10px] peer-focus:text-primary peer-[:not(:placeholder-shown)]:top-2.5 peer-[:not(:placeholder-shown)]:-translate-y-0 peer-[:not(:placeholder-shown)]:text-[10px] font-dmsans", !isArabic && "peer-focus:tracking-[0.08em] peer-focus:uppercase peer-[:not(:placeholder-shown)]:tracking-[0.08em] peer-[:not(:placeholder-shown)]:uppercase")}
                 >
                     {label}
                 </Label>
@@ -90,6 +93,7 @@ const FloatingPasswordInput = React.forwardRef<HTMLInputElement, FloatingPasswor
         const [showPassword, setShowPassword] = useState(false);
         const defaultId = useId();
         const id = props.id || defaultId;
+        const { isArabic } = useUiLanguage();
 
         const togglePasswordVisibility = () => setShowPassword((prev) => !prev);
 
@@ -107,7 +111,7 @@ const FloatingPasswordInput = React.forwardRef<HTMLInputElement, FloatingPasswor
                 />
                 <Label
                     htmlFor={id}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-muted-foreground transition-all duration-200 ease-out pointer-events-none z-20 peer-focus:top-2.5 peer-focus:-translate-y-0 peer-focus:text-[10px] peer-focus:tracking-[0.08em] peer-focus:uppercase peer-focus:text-primary peer-[:not(:placeholder-shown)]:top-2.5 peer-[:not(:placeholder-shown)]:-translate-y-0 peer-[:not(:placeholder-shown)]:text-[10px] peer-[:not(:placeholder-shown)]:tracking-[0.08em] peer-[:not(:placeholder-shown)]:uppercase font-dmsans"
+                    className={cn("absolute start-4 top-1/2 -translate-y-1/2 text-sm text-muted-foreground transition-all duration-200 ease-out pointer-events-none z-20 peer-focus:top-2.5 peer-focus:-translate-y-0 peer-focus:text-[10px] peer-focus:text-primary peer-[:not(:placeholder-shown)]:top-2.5 peer-[:not(:placeholder-shown)]:-translate-y-0 peer-[:not(:placeholder-shown)]:text-[10px] font-dmsans", !isArabic && "peer-focus:tracking-[0.08em] peer-focus:uppercase peer-[:not(:placeholder-shown)]:tracking-[0.08em] peer-[:not(:placeholder-shown)]:uppercase")}
                 >
                     {label}
                 </Label>
@@ -115,7 +119,7 @@ const FloatingPasswordInput = React.forwardRef<HTMLInputElement, FloatingPasswor
                     type="button"
                     onClick={togglePasswordVisibility}
                     className="absolute inset-y-0 end-0 z-20 flex h-full w-12 items-center justify-center rounded-2xl text-muted-foreground transition-all hover:bg-accent hover:text-foreground/90 focus-visible:outline-none"
-                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-label={showPassword ? authCopy(isArabic).hidePassword : authCopy(isArabic).showPassword}
                 >
                     {showPassword ? (
                         <EyeOff className="h-4.5 w-4.5" aria-hidden="true" />
@@ -136,6 +140,8 @@ function SignInForm(props: {
     err: string | null;
     toggle: () => void;
 }) {
+    const { isArabic } = useUiLanguage();
+    const t = authCopy(isArabic);
     const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         if (props.loading) return;
@@ -155,8 +161,8 @@ function SignInForm(props: {
             aria-describedby={props.err ? "auth-form-error" : undefined}
         >
             <div className="mt-1 flex flex-col gap-1 text-center">
-                <h1 className="text-2xl font-semibold text-foreground tracking-[-0.03em] font-dmsans">Welcome back</h1>
-                <p className="text-sm text-muted-foreground leading-relaxed font-dmsans">Sign in to continue to your dashboard</p>
+                <h1 className="text-2xl font-semibold text-foreground tracking-[-0.03em] font-dmsans">{t.signInTitle}</h1>
+                <p className="text-sm text-muted-foreground leading-relaxed font-dmsans">{t.signInSub}</p>
             </div>
 
             {props.err && (
@@ -171,14 +177,14 @@ function SignInForm(props: {
                         <FloatingInput
                             name="email"
                             type="email"
-                            label="Email Address"
+                            label={t.email}
                             required
                             placeholder=" "
                         />
                         
                         <FloatingPasswordInput
                             name="password"
-                            label="Password"
+                            label={t.password}
                             required
                             placeholder=" "
                         />
@@ -210,7 +216,7 @@ function SignInForm(props: {
                                         exit={{ opacity: 0 }}
                                         transition={{ duration: 0.15 }}
                                     >
-                                        Sign In
+                                        {t.signInCta}
                                     </motion.span>
                                 )}
                             </AnimatePresence>
@@ -220,9 +226,9 @@ function SignInForm(props: {
             )}
 
             <div className="text-center text-sm text-muted-foreground mt-2">
-                Don&apos;t have an account?{" "}
+                {t.noAccount}{" "}
                 <Link href="/signup/" className="font-semibold text-foreground hover:underline transition-colors">
-                    Create account
+                    {t.createAccountLink}
                 </Link>
             </div>
         </form>
@@ -236,6 +242,8 @@ function SignUpForm(props: {
     err: string | null;
     toggle: () => void;
 }) {
+    const { isArabic } = useUiLanguage();
+    const t = authCopy(isArabic);
     const [selectedRole, setSelectedRole] = useState<string>("");
 
     const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -258,8 +266,8 @@ function SignUpForm(props: {
             aria-describedby={props.err ? "auth-form-error" : undefined}
         >
             <div className="mt-1 flex flex-col gap-1 text-center">
-                <h1 className="text-2xl font-semibold text-foreground tracking-[-0.03em] font-dmsans">Create account</h1>
-                <p className="text-sm text-muted-foreground leading-relaxed font-dmsans">Get started with your quality journey</p>
+                <h1 className="text-2xl font-semibold text-foreground tracking-[-0.03em] font-dmsans">{t.signUpTitle}</h1>
+                <p className="text-sm text-muted-foreground leading-relaxed font-dmsans">{t.signUpSub}</p>
             </div>
 
             {props.err && (
@@ -272,27 +280,27 @@ function SignUpForm(props: {
                 <FloatingInput
                     name="name"
                     type="text"
-                    label="Full Name"
+                    label={t.fullName}
                     required
                     placeholder=" "
                 />
                 <FloatingInput
                     name="email"
                     type="email"
-                    label="Email Address"
+                    label={t.email}
                     required
                     placeholder=" "
                 />
                 <FloatingPasswordInput
                     name="password"
-                    label="Password"
+                    label={t.password}
                     required
                     placeholder=" "
                     minLength={8}
                 />
                 
                 <div className="grid gap-2 mt-1 relative w-full">
-                    <Label className="text-xs text-muted-foreground font-medium font-dmsans">Account Role <span className="text-muted-foreground font-normal">(Optional)</span></Label>
+                    <Label className="text-xs text-muted-foreground font-medium font-dmsans">{t.roleLabel} <span className="text-muted-foreground font-normal">{t.optional}</span></Label>
                     <div className="relative w-full">
                         <Select
                             value={selectedRole || "__skip__"}
@@ -302,7 +310,7 @@ function SignUpForm(props: {
                             <SelectTrigger
                                 className="auth-glass-input h-12 w-full rounded-xl border text-foreground/90 focus:ring-0 [&>span]:line-clamp-1 relative z-10 font-dmsans focus:border-primary/50 transition-all"
                             >
-                                <SelectValue placeholder="Select your role" />
+                                <SelectValue placeholder={t.selectRole} />
                             </SelectTrigger>
                             <SelectContent 
                                 data-section-theme="dark"
@@ -313,42 +321,42 @@ function SignUpForm(props: {
                                     className="text-foreground/70 shadow-none cursor-pointer !border-0 !bg-transparent hover:!bg-accent focus:!bg-accent data-[highlighted]:!bg-accent data-[highlighted]:!text-foreground"
                                     
                                 >
-                                    Select your role
+                                    {t.selectRole}
                                 </SelectItem>
                                 <SelectItem 
                                     value="STUDENT" 
                                     className="text-foreground/90 shadow-none cursor-pointer !border-0 !bg-transparent hover:!bg-accent focus:!bg-accent data-[highlighted]:!bg-accent data-[highlighted]:!text-foreground"
                                     
                                 >
-                                    Student
+                                    {t.roles.STUDENT}
                                 </SelectItem>
                                 <SelectItem 
                                     value="UNIVERSITY" 
                                     className="text-foreground/90 shadow-none cursor-pointer !border-0 !bg-transparent hover:!bg-accent focus:!bg-accent data-[highlighted]:!bg-accent data-[highlighted]:!text-foreground"
                                     
                                 >
-                                    University
+                                    {t.roles.UNIVERSITY}
                                 </SelectItem>
                                 <SelectItem 
                                     value="INSTITUTION" 
                                     className="text-foreground/90 shadow-none cursor-pointer !border-0 !bg-transparent hover:!bg-accent focus:!bg-accent data-[highlighted]:!bg-accent data-[highlighted]:!text-foreground"
                                     
                                 >
-                                    Institution
+                                    {t.roles.INSTITUTION}
                                 </SelectItem>
                                 <SelectItem 
                                     value="TEACHER" 
                                     className="text-foreground/90 shadow-none cursor-pointer !border-0 !bg-transparent hover:!bg-accent focus:!bg-accent data-[highlighted]:!bg-accent data-[highlighted]:!text-foreground"
                                     
                                 >
-                                    Teacher
+                                    {t.roles.TEACHER}
                                 </SelectItem>
                                 <SelectItem 
                                     value="OTHER" 
                                     className="text-foreground/90 shadow-none cursor-pointer !border-0 !bg-transparent hover:!bg-accent focus:!bg-accent data-[highlighted]:!bg-accent data-[highlighted]:!text-foreground"
                                     
                                 >
-                                    Other
+                                    {t.roles.OTHER}
                                 </SelectItem>
                             </SelectContent>
                         </Select>
@@ -382,7 +390,7 @@ function SignUpForm(props: {
                                 exit={{ opacity: 0 }}
                                 transition={{ duration: 0.15 }}
                             >
-                                Create Account
+                                {t.createAccountCta}
                             </motion.span>
                         )}
                     </AnimatePresence>
@@ -390,9 +398,9 @@ function SignUpForm(props: {
             </div>
 
             <div className="text-center text-sm text-muted-foreground mt-2">
-                Already have an account?{" "}
+                {t.haveAccount}{" "}
                 <Link href="/login/" className="font-semibold text-foreground hover:underline transition-colors">
-                    Sign in
+                    {t.signInLink}
                 </Link>
             </div>
         </form>
@@ -401,6 +409,7 @@ function SignUpForm(props: {
 
 export function AuthUI({ defaultMode = "signin" }: { defaultMode?: "signin" | "signup" }) {
     const { isArabic } = useUiLanguage();
+    const t = authCopy(isArabic);
     const logoVariant = "on-light";
     const [isSignIn, setIsSignIn] = useState(defaultMode === "signin");
     const [isLoading, setIsLoading] = useState(false);
@@ -418,7 +427,7 @@ export function AuthUI({ defaultMode = "signin" }: { defaultMode?: "signin" | "s
             sessionStorage.removeItem("redirectAfterLogin");
             window.location.href = redirectPath || "/platform/dashboard";
         } catch (err) {
-            setError(err instanceof Error ? err.message : "Login failed - Invalid credentials");
+            setError(err instanceof Error ? err.message : t.errLogin);
             setIsLoading(false);
         }
     };
@@ -432,15 +441,15 @@ export function AuthUI({ defaultMode = "signin" }: { defaultMode?: "signin" | "s
             localStorage.setItem("user", JSON.stringify(response.user));
             window.location.href = "/onboarding";
         } catch (err) {
-            setError(err instanceof Error ? err.message : "Signup failed - Please try again");
+            setError(err instanceof Error ? err.message : t.errSignup);
             setIsLoading(false);
         }
     };
 
         return (
-            <div className="relative min-h-screen w-full overflow-hidden" style={{ backgroundColor: "transparent" }}>
+            <div className="relative min-h-screen w-full overflow-hidden" dir={isArabic ? "rtl" : "ltr"} style={{ backgroundColor: "transparent" }}>
                 <div
-                    className="min-h-screen relative flex min-h-screen w-full flex-col bg-background text-foreground"
+                    className={cn("min-h-screen relative flex min-h-screen w-full flex-col bg-background text-foreground", isArabic && "font-arabic")}
                     data-section="platform"
                     data-platform-theme="light"
                 >
@@ -450,13 +459,16 @@ export function AuthUI({ defaultMode = "signin" }: { defaultMode?: "signin" | "s
                         <Link
                             href="/"
                             className="inline-flex min-h-11 min-w-11 items-center gap-2 rounded-lg px-2 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground"
-                            aria-label="Back to home"
+                            aria-label={t.backHome}
                         >
-                            <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden />
-                            <span className="hidden sm:inline">Back to home</span>
-                            <span className="sm:hidden">Back</span>
+                            <ArrowLeft className={cn("h-4 w-4 shrink-0", isArabic && "rotate-180")} aria-hidden />
+                            <span className="hidden sm:inline">{t.backHome}</span>
+                            <span className="sm:hidden">{t.back}</span>
                         </Link>
-                        <AynLogo size="nav" withGlow={false} variant={logoVariant} isArabic={isArabic} className="lg:hidden" />
+                        <div className="flex items-center gap-2">
+                            <LanguagePill />
+                            <AynLogo size="nav" withGlow={false} variant={logoVariant} isArabic={isArabic} className="lg:hidden" />
+                        </div>
                     </div>
 
                 <div className="relative z-10 mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col items-center justify-center px-4 pb-10 pt-2 sm:px-8 lg:px-12 lg:pb-12 xl:px-16">
@@ -472,15 +484,15 @@ export function AuthUI({ defaultMode = "signin" }: { defaultMode?: "signin" | "s
                     >
                         <div className="relative z-10 flex flex-col lg:flex-row lg:items-stretch">
                             {/* LEFT: Branding (desktop) */}
-                            <div className="hidden lg:flex lg:flex-1 lg:flex-col lg:justify-center lg:border-r lg:border-border p-8 xl:p-10 font-dmsans">
+                            <div className={cn("hidden lg:flex lg:flex-1 lg:flex-col lg:justify-center lg:border-border p-8 xl:p-10 font-dmsans", isArabic ? "lg:border-l" : "lg:border-r")}>
                                 <AynLogo size="nav" withGlow={false} variant={logoVariant} isArabic={isArabic} className="mb-6 justify-start" />
 
                                 <h2 className="mb-4 text-4xl font-semibold leading-tight tracking-[-0.03em] text-foreground">
-                                    AI-Powered Quality Assurance & Compliance Excellence
+                                    {t.brandTitle}
                                 </h2>
 
                                 <p className="mb-8 text-sm leading-relaxed text-muted-foreground">
-                                    Powered by the Horus Engine to seamlessly align institutional curriculums, assessments, and document evidence with ISO 21001 and NAQAAE standards.
+                                    {t.brandSub}
                                 </p>
 
                                 <div className="flex flex-col gap-6">
@@ -491,8 +503,8 @@ export function AuthUI({ defaultMode = "signin" }: { defaultMode?: "signin" | "s
                                             </svg>
                                         </div>
                                         <div>
-                                            <h4 className="text-sm font-semibold text-foreground">Automated Standards Compliance</h4>
-                                            <p className="mt-0.5 text-xs text-muted-foreground">Validate compliance and prepare academic files for audits in minutes rather than months.</p>
+                                            <h4 className="text-sm font-semibold text-foreground">{t.feat1Title}</h4>
+                                            <p className="mt-0.5 text-xs text-muted-foreground">{t.feat1Body}</p>
                                         </div>
                                     </div>
 
@@ -503,8 +515,8 @@ export function AuthUI({ defaultMode = "signin" }: { defaultMode?: "signin" | "s
                                             </svg>
                                         </div>
                                         <div>
-                                            <h4 className="text-sm font-semibold text-foreground">Horus AI Gap Analysis</h4>
-                                            <p className="mt-0.5 text-xs text-muted-foreground">Identify structural and informational gaps in courses, programs, and specifications instantly.</p>
+                                            <h4 className="text-sm font-semibold text-foreground">{t.feat2Title}</h4>
+                                            <p className="mt-0.5 text-xs text-muted-foreground">{t.feat2Body}</p>
                                         </div>
                                     </div>
 
@@ -515,8 +527,8 @@ export function AuthUI({ defaultMode = "signin" }: { defaultMode?: "signin" | "s
                                             </svg>
                                         </div>
                                         <div>
-                                            <h4 className="text-sm font-semibold text-foreground">Actionable Analytics</h4>
-                                            <p className="mt-0.5 text-xs text-muted-foreground">Track institutional performance, course completion indexes, and upload progress via interactive reports.</p>
+                                            <h4 className="text-sm font-semibold text-foreground">{t.feat3Title}</h4>
+                                            <p className="mt-0.5 text-xs text-muted-foreground">{t.feat3Body}</p>
                                         </div>
                                     </div>
                                 </div>

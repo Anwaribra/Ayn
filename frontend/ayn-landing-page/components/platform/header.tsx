@@ -57,7 +57,7 @@ export function Header({ title, description, breadcrumbs, actions }: HeaderProps
         )}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className={cn("min-w-0 flex-1", isArabic && "font-arabic")}>
-            <h1 className="truncate text-3xl font-semibold tracking-[-0.04em] text-foreground">{title}</h1>
+            <h1 className="break-words text-2xl font-semibold tracking-[-0.04em] text-foreground sm:text-3xl">{title}</h1>
             {description && <p className="mt-1 text-base text-foreground/70">{description}</p>}
           </div>
           {actions && <div className="flex flex-shrink-0 flex-wrap items-center gap-2">{actions}</div>}

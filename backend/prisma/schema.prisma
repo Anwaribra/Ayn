@@ -2,6 +2,8 @@
 generator client {
   provider        = "prisma-client-py"
   previewFeatures = ["postgresqlExtensions"]
+  binaryTargets   = ["native", "rhel-openssl-3.0.x"]
+  output          = "../vendor/prisma"
 }
 
 datasource db {

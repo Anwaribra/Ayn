@@ -34,6 +34,31 @@ function formatValue(value?: string | null, fallback = "Unspecified") {
   return value?.trim() || fallback
 }
 
+const AR_METADATA_VALUES: Record<string, string> = {
+  global: "عالمي",
+  regional: "إقليمي",
+  national: "وطني",
+  international: "دولي",
+  manual: "يدوي",
+  imported: "مستورد",
+  automatic: "تلقائي",
+  "quality management": "إدارة الجودة",
+  accreditation: "الاعتماد",
+  "programme standards": "معايير البرامج",
+}
+
+function localizeMetadata(
+  value: string | null | undefined,
+  isArabic: boolean,
+  fallbackEn: string,
+  fallbackAr: string,
+) {
+  const raw = value?.trim()
+  if (!raw) return isArabic ? fallbackAr : fallbackEn
+  if (!isArabic) return raw
+  return AR_METADATA_VALUES[raw.toLowerCase()] ?? raw
+}
+
 export function StandardDetailPageClient() {
   const { id } = useParams()
   const router = useRouter()
@@ -236,7 +261,7 @@ export function StandardDetailPageClient() {
                       {isArabic ? "الفئة" : "Category"}
                     </span>
                     <span className="text-sm font-semibold text-foreground">
-                      {formatValue(standard.category)}
+                      {localizeMetadata(standard.category, isArabic, "Unspecified", "غير محددة")}
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--glass-border-subtle)] bg-[var(--glass-bg)] px-3 py-2.5">
@@ -245,7 +270,7 @@ export function StandardDetailPageClient() {
                       {isArabic ? "المنطقة" : "Region"}
                     </span>
                     <span className="text-sm font-semibold text-foreground">
-                      {formatValue(standard.region, "Global")}
+                      {localizeMetadata(standard.region, isArabic, "Global", "عالمي")}
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--glass-border-subtle)] bg-[var(--glass-bg)] px-3 py-2.5">
@@ -254,7 +279,7 @@ export function StandardDetailPageClient() {
                       {isArabic ? "المصدر" : "Source"}
                     </span>
                     <span className="text-sm font-semibold capitalize text-foreground">
-                      {formatValue(standard.source, "Manual")}
+                      {localizeMetadata(standard.source, isArabic, "Manual", "يدوي")}
                     </span>
                   </div>
                 </div>

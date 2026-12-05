@@ -14,6 +14,7 @@ import {
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { cn } from "@/lib/utils"
 import { ICON_MAP } from "./constants"
+import { useUiLanguage } from "@/lib/ui-language-context"
 import type { WorkflowData } from "./types"
 import { statusBadgeClass, statusLabel } from "./status-styles"
 
@@ -54,6 +55,7 @@ export function WorkflowListSection({
   onEditWorkflow: (w: WorkflowData) => void
   onNewWorkflow: () => void
 }) {
+  const { isArabic } = useUiLanguage()
   const filtersDirty =
     statusFilter !== "all" || triggerFilter !== "all"
 
@@ -63,7 +65,7 @@ export function WorkflowListSection({
         <input
           value={query}
           onChange={(e) => onQueryChange(e.target.value)}
-          placeholder="Search automations…"
+          placeholder={isArabic ? "ابحث في الأتمتة…" : "Search automations…"}
           className="w-full h-10 glass-input rounded-xl px-4 text-sm text-foreground"
         />
 
@@ -71,7 +73,7 @@ export function WorkflowListSection({
           <CollapsibleTrigger className="group flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left glass-button text-muted-foreground hover:text-foreground transition-colors">
             <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest">
               <Filter className="w-3.5 h-3.5" />
-              Filters
+              {isArabic ? "عوامل التصفية" : "Filters"}
               {filtersDirty ? (
                 <span className="rounded-full bg-primary/15 px-2 py-0.5 text-[9px] font-bold text-primary">Active</span>
               ) : null}

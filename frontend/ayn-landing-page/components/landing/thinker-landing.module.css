@@ -1208,15 +1208,22 @@
 .prose ol {
   margin: 0 0 14px;
   padding-inline-start: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
 }
 
 .prose li {
   font-size: 14.5px;
   line-height: 1.65;
   color: rgb(10 10 10 / 0.78);
+  margin-bottom: 7px;
+}
+
+.prose li::marker {
+  color: rgb(10 10 10 / 0.4);
+  font-size: 0.95em;
+}
+
+.prose li:last-child {
+  margin-bottom: 0;
 }
 
 .prose a {

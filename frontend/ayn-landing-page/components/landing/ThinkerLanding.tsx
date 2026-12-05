@@ -29,9 +29,9 @@ import s from "./thinker-landing.module.css"
 
 const sections = [
   { id: "readiness", label: "Readiness" },
+  { id: "product", label: "Product" },
   { id: "standards", label: "Standards" },
   { id: "horus", label: "Horus" },
-  { id: "evidence", label: "Evidence" },
 ]
 
 const frameworks = [
@@ -162,7 +162,7 @@ export default function ThinkerLanding() {
           <a href="#standards">Standards</a>
           <a href="#how-it-works">How it works</a>
           <a href="#horus">Horus</a>
-          <a href="#security">Security</a>
+          <a href="#product">Product</a>
           <a href="#faq">FAQ</a>
         </nav>
       </header>
@@ -172,7 +172,7 @@ export default function ThinkerLanding() {
           <div>
             <p className={s.eyebrow}>
               <span className={s.dot} aria-hidden="true" />
-              AI-native quality assurance for education
+              For universities and colleges preparing for accreditation
             </p>
             <h1 className={`${s.display}`} style={{ marginTop: 18 }}>
               Audit-ready,
@@ -180,9 +180,9 @@ export default function ThinkerLanding() {
               <span className={s.displayMuted}>all year.</span>
             </h1>
             <p className={s.lede}>
-              Ayn keeps your evidence, standards and gaps in one place. Horus,
-              the built-in assistant, does the mapping and drafts the follow-up
-              so your team stops chasing files before a review.
+              Every document, every criterion, one place. Horus does the mapping
+              and drafts the follow-up. Your team reviews instead of chasing
+              files.
             </p>
             <div className={s.actions}>
               <span className={s.primaryCta}>
@@ -221,6 +221,61 @@ export default function ThinkerLanding() {
                 />
               </div>
             </div>
+          </div>
+        </section>
+
+        <section className={s.section} id="product">
+          <div className={s.sectionHead}>
+            <div>
+              <p className={s.eyebrow}>The product</p>
+              <h2 className={s.sectionTitle} style={{ marginTop: 10 }}>
+                This is the actual workspace, not a mockup.
+              </h2>
+            </div>
+          </div>
+          <figure className={s.shotBig}>
+            <img
+              src="/app/standard.png"
+              alt="Ayn standard detail: ISO 21001 with 52 criteria, 43 covered and 83% coverage"
+              width={1440}
+              height={900}
+              loading="lazy"
+            />
+            <figcaption>
+              <span className={s.shotTitle}>Standard detail</span>
+              <span className={s.shotNote}>
+                ISO 21001, 43 of 52 criteria covered, every document attached to
+                the clause it proves.
+              </span>
+            </figcaption>
+          </figure>
+          <div className={s.shotRow}>
+            <figure className={s.shot}>
+              <img
+                src="/app/dashboard.png"
+                alt="Ayn dashboard: readiness score, evidence items, compliance health"
+                width={1440}
+                height={900}
+                loading="lazy"
+              />
+              <figcaption>
+                <span className={s.shotTitle}>Dashboard</span>
+                <span className={s.shotNote}>Readiness across tracked standards.</span>
+              </figcaption>
+            </figure>
+            <figure className={s.shot}>
+              <img
+                src="/app/standards.png"
+                alt="Ayn standards hub: four frameworks, 178 criteria points, 66% average coverage"
+                width={1440}
+                height={900}
+                loading="lazy"
+              />
+              <figcaption>
+                <span className={s.shotTitle}>Standards hub</span>
+                <span className={s.shotNote}>Weakest framework surfaced first.</span>
+              </figcaption>
+            </figure>
           </div>
         </section>
 
@@ -343,41 +398,50 @@ export default function ThinkerLanding() {
         <section className={s.section} id="evidence">
           <div className={s.sectionHead}>
             <div>
-              <p className={s.eyebrow}>Evidence vault</p>
+              <p className={s.eyebrow}>Mapping</p>
               <h2 className={s.sectionTitle} style={{ marginTop: 10 }}>
-                Every file, its criterion, its history.
+                One document, split across the criteria it proves.
               </h2>
             </div>
           </div>
-          <div className={s.grid3}>
-            <div className={s.panelFlat}>
-              <h3 className={s.cardTitle}>One searchable vault</h3>
-              <p className={s.cardBody}>
-                Policies, course files and reports in one place, linked to the
-                criteria they support.
-              </p>
+          <div className={s.panel}>
+            <div className={s.mapWrap}>
+              <div className={s.docCard}>
+                <div className={s.docIcon} aria-hidden="true">
+                  <FileStack size={18} />
+                </div>
+                <div>
+                  <p className={s.docName}>Strategic plan 2026 (signed).pdf</p>
+                  <p className={s.docMeta}>42 pages · uploaded 14 Nov</p>
+                </div>
+              </div>
+              <svg className={s.mapLines} viewBox="0 0 120 180" aria-hidden="true">
+                <path d="M4 90 C 50 90, 60 26, 116 26" />
+                <path d="M4 90 C 50 90, 60 90, 116 90" />
+                <path d="M4 90 C 50 90, 60 154, 116 154" />
+              </svg>
+              <div className={s.critList}>
+                <div className={s.critChip}>
+                  <span className={s.critCode}>1.2</span>
+                  <span className={s.critText}>Mission and strategic direction</span>
+                  <span className={s.critState}>covered</span>
+                </div>
+                <div className={s.critChip}>
+                  <span className={s.critCode}>1.3</span>
+                  <span className={s.critText}>Governance and accountability</span>
+                  <span className={s.critState}>covered</span>
+                </div>
+                <div className={s.critChip}>
+                  <span className={s.critCode}>2.1</span>
+                  <span className={s.critText}>Planning implementation</span>
+                  <span className={`${s.critState} ${s.critStateThin}`}>partial</span>
+                </div>
+              </div>
             </div>
-            <div className={s.panelFlat}>
-              <h3 className={s.cardTitle}>Version history</h3>
-              <p className={s.cardBody}>
-                See which document changed, who uploaded it, and what it covered
-                before.
-              </p>
-            </div>
-            <div className={s.panelFlat}>
-              <h3 className={s.cardTitle}>Ranked gaps</h3>
-              <p className={s.cardBody}>
-                Weak coverage is listed first, with the remediation step beside
-                it.
-              </p>
-            </div>
-          </div>
-          <div className={s.panel} style={{ marginTop: 14 }}>
-            <EmptyState
-              title="No evidence in this folder yet"
-              description="Upload a policy or a report and Horus will map it to the criteria it proves."
-              action="Upload evidence"
-              onAction={() => { window.location.href = "/signup" }}
+            <InlineNotice
+              title="Horus proposes the mapping, you confirm it"
+              description="Each criterion keeps the page it came from, so a reviewer can open the source in one click."
+              tone="success"
             />
           </div>
         </section>
@@ -414,34 +478,12 @@ export default function ThinkerLanding() {
         </section>
 
         <section className={s.section} id="security">
-          <div className={s.sectionHead}>
-            <div>
-              <p className={s.eyebrow}>Security</p>
-              <h2 className={s.sectionTitle} style={{ marginTop: 10 }}>
-                Built for institutions that answer to auditors.
-              </h2>
-            </div>
-          </div>
-          <div className={s.grid3}>
-            <div className={s.panelFlat}>
-              <ShieldCheck size={18} aria-hidden="true" />
-              <h3 className={s.cardTitle} style={{ marginTop: 10 }}>Encrypted</h3>
-              <p className={s.cardBody}>TLS in transit and AES-256 at rest.</p>
-            </div>
-            <div className={s.panelFlat}>
-              <Layers3 size={18} aria-hidden="true" />
-              <h3 className={s.cardTitle} style={{ marginTop: 10 }}>Role-based access</h3>
-              <p className={s.cardBody}>
-                Deans, quality leads and reviewers each see their own scope.
-              </p>
-            </div>
-            <div className={s.panelFlat}>
-              <FileStack size={18} aria-hidden="true" />
-              <h3 className={s.cardTitle} style={{ marginTop: 10 }}>You approve changes</h3>
-              <p className={s.cardBody}>
-                Nothing is edited or sent without a person approving it.
-              </p>
-            </div>
+          <div className={s.panel}>
+            <InlineNotice
+              title="Built for institutions that answer to auditors"
+              description="Encrypted in transit and at rest, role-based access for deans, quality leads and reviewers, and nothing changes without a person approving it."
+              tone="neutral"
+            />
           </div>
         </section>
 
@@ -527,12 +569,12 @@ export default function ThinkerLanding() {
             icon:
               section.id === "readiness" ? (
                 <ShieldCheck size={18} aria-hidden="true" />
+              ) : section.id === "product" ? (
+                <FileStack size={18} aria-hidden="true" />
               ) : section.id === "standards" ? (
                 <Layers3 size={18} aria-hidden="true" />
-              ) : section.id === "horus" ? (
-                <Sparkles size={18} aria-hidden="true" />
               ) : (
-                <FileStack size={18} aria-hidden="true" />
+                <Sparkles size={18} aria-hidden="true" />
               ),
           }))}
           value={active}

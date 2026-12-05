@@ -7,6 +7,20 @@ import { log } from "./logger"
 // The rewrite in next.config.mjs proxies /api/* to the configured backend URL.
 const API_BASE_URL = "/api"
 
+/**
+ * An API failure with the HTTP status kept separate from the message.
+ * `message` is only ever a human-readable detail the backend chose to send.
+ */
+export class ApiError extends Error {
+  status: number
+
+  constructor(message: string, status: number) {
+    super(message)
+    this.name = "ApiError"
+    this.status = status
+  }
+}
+
 class ApiClient {
   private getToken(): string | null {
     return null
@@ -40,17 +54,20 @@ class ApiClient {
           window.location.assign("/login")
         }
       }
-      // Try to parse error body, show status code for debugging
+      // Only a structured detail from the backend is a message. Anything else - an HTML
+      // error page from a proxy, an empty body, a truncated stream - is not, and is never
+      // shown to anyone. The status alone decides what the UI says.
       const errorBody = await response.text().catch(() => "")
-      let detail = `Error ${response.status}`
+      let detail = ""
       try {
         const parsed = JSON.parse(errorBody)
-        detail = parsed.detail || parsed.message || parsed.error || detail
+        const candidate = parsed?.detail ?? parsed?.message ?? parsed?.error
+        detail = typeof candidate === "string" ? candidate : ""
       } catch {
-        if (errorBody) detail = errorBody.slice(0, 200)
+        detail = ""
       }
-      log(`[API Error Detail] ${detail}`)
-      throw new Error(detail)
+      log(`[API Error Detail] ${response.status} ${detail || "(no structured detail)"}`)
+      throw new ApiError(detail, response.status)
     }
 
     return response.json()

@@ -39,7 +39,7 @@ class StateService:
             "created_at": datetime.now(timezone.utc),
             "updated_at": datetime.now(timezone.utc)
         })
-        if result: self.redis.delete(f"state_summary:{user_id}")
+        if result: await self.redis.adelete(f"state_summary:{user_id}")
         return result
     
     async def record_file_analysis(self, file_id: str, standards: List[str], document_type: Optional[str] = None, clauses: List[str] = None, confidence: float = 0) -> PlatformFile:
@@ -54,7 +54,7 @@ class StateService:
             "clauses": clauses or [],
             "confidence": confidence
         })
-        if result: self.redis.delete(f"state_summary:{result.user_id}")
+        if result: await self.redis.adelete(f"state_summary:{result.user_id}")
         return result
     
     # ═══════════════════════════════════════════════════════════════════════════
@@ -72,7 +72,7 @@ class StateService:
             "created_at": datetime.now(timezone.utc),
             "updated_at": datetime.now(timezone.utc)
         })
-        if result: self.redis.delete(f"state_summary:{user_id}")
+        if result: await self.redis.adelete(f"state_summary:{user_id}")
         return result
     
     async def record_evidence_linked(self, evidence_id: str, file_ids: List[str]):
@@ -112,7 +112,7 @@ class StateService:
         except Exception as e:
             print(f"Failed to send notification: {e}")
             
-        if gap: self.redis.delete(f"state_summary:{user_id}")
+        if gap: await self.redis.adelete(f"state_summary:{user_id}")
         return gap
     
     async def record_gap_addressed(self, gap_id: str, evidence_id: str):
@@ -163,7 +163,7 @@ class StateService:
                  except Exception as e:
                     print(f"Failed to send notification: {e}")
         
-        if metric: self.redis.delete(f"state_summary:{user_id}")
+        if metric: await self.redis.adelete(f"state_summary:{user_id}")
         return metric
     
     # ═══════════════════════════════════════════════════════════════════════════
@@ -175,7 +175,7 @@ class StateService:
         cache_key = f"state_summary:{user_id}"
         
         # Try Cache
-        cached = self.redis.get(cache_key)
+        cached = await self.redis.aget(cache_key)
         if cached:
             try:
                 data = json.loads(cached)
@@ -192,7 +192,7 @@ class StateService:
         
         # Set Cache (Serialize with Pydantic .json() or .model_dump_json())
         try:
-            self.redis.set(cache_key, summary.model_dump_json(), ex=120) # 2 mins cache
+            await self.redis.aset(cache_key, summary.model_dump_json(), ex=120) # 2 mins cache
         except Exception as e:
             print(f"Cache set error: {e}")
             

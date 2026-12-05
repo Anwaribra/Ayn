@@ -34,10 +34,7 @@ class DashboardService:
             cache_key = f"dashboard_metrics_counts:{'admin' if is_admin else institution_id or user_id}"
             counts_cache = None
             if redis_client.enabled:
-                try:
-                    counts_cache = redis_client.get(cache_key)
-                except Exception:
-                    counts_cache = None
+                counts_cache = await redis_client.aget(cache_key)
 
             if counts_cache:
                 counts = json.loads(counts_cache)
@@ -81,19 +78,16 @@ class DashboardService:
                         aligned_criteria_count = 0
 
                 if redis_client.enabled:
-                    try:
-                        redis_client.set(
-                            cache_key,
-                            json.dumps({
-                                "evidence_count": evidence_count,
-                                "total_gap_analyses": total_gap_analyses,
-                                "aligned_criteria_count": aligned_criteria_count,
-                                "total_criteria": total_criteria,
-                            }),
-                            ex=120,
-                        )
-                    except Exception:
-                        pass
+                    await redis_client.aset(
+                        cache_key,
+                        json.dumps({
+                            "evidence_count": evidence_count,
+                            "total_gap_analyses": total_gap_analyses,
+                            "aligned_criteria_count": aligned_criteria_count,
+                            "total_criteria": total_criteria,
+                        }),
+                        ex=120,
+                    )
 
             criteria_based_pct = (
                 round((aligned_criteria_count / total_criteria) * 100, 2) if total_criteria > 0 else 0.0

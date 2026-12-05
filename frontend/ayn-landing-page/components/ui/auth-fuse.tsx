@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { api } from "@/lib/api";
+import { api, ApiError } from "@/lib/api";
 import { AynLogo } from "@/components/ayn-logo";
 import "@/app/platform/platform.css";
 import { useUiLanguage } from "@/lib/ui-language-context";
@@ -416,6 +416,16 @@ export function AuthUI({ defaultMode = "signin" }: { defaultMode?: "signin" | "s
     const prefersReducedMotion = useReducedMotion();
     const [error, setError] = useState<string | null>(null);
 
+    // Upstream failures get a short, localised line. Raw upstream text never reaches the UI.
+    const describeAuthError = (err: unknown, fallback: string) => {
+        if (err instanceof ApiError) {
+            if (err.status >= 500 || !err.message) return t.errService;
+            return err.message;
+        }
+        if (err instanceof TypeError) return t.errService;
+        return err instanceof Error && err.message ? err.message : fallback;
+    };
+
     const onEmailSignIn = async (email: string, password: string) => {
         setError(null);
         setIsLoading(true);
@@ -427,7 +437,7 @@ export function AuthUI({ defaultMode = "signin" }: { defaultMode?: "signin" | "s
             sessionStorage.removeItem("redirectAfterLogin");
             window.location.href = redirectPath || "/platform/dashboard";
         } catch (err) {
-            setError(err instanceof Error ? err.message : t.errLogin);
+            setError(describeAuthError(err, t.errLogin));
             setIsLoading(false);
         }
     };
@@ -441,7 +451,7 @@ export function AuthUI({ defaultMode = "signin" }: { defaultMode?: "signin" | "s
             localStorage.setItem("user", JSON.stringify(response.user));
             window.location.href = "/onboarding";
         } catch (err) {
-            setError(err instanceof Error ? err.message : t.errSignup);
+            setError(describeAuthError(err, t.errSignup));
             setIsLoading(false);
         }
     };

@@ -211,7 +211,7 @@ export function StandardDetailPageClient() {
                     <h2 className="text-3xl font-black tracking-tight text-foreground sm:text-4xl">
                       {displayTitle}
                     </h2>
-                    <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                    <p dir="auto" className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
                       {extractLocalizedText(standard.description, isArabic) ||
                         (isArabic ? "لا يوجد وصف لهذا الإطار بعد." : "No description available for this framework yet.")}
                     </p>

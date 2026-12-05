@@ -318,7 +318,7 @@ export default function PlatformShell({ children }: { children: ReactNode }) {
             ref={contentScrollAreaRef}
             className={cn(
               "flex-1 custom-scrollbar",
-              isHorusAi ? "h-full overflow-hidden" : "overflow-y-auto px-4 pb-28 lg:pb-8 pt-[60px] sm:px-5 content-scroll-area"
+              isHorusAi ? "h-full overflow-hidden" : "overflow-y-auto px-4 pt-[60px] sm:px-5 content-scroll-area pb-[calc(9.5rem+env(safe-area-inset-bottom))] lg:pb-8"
             )}
           >
           <div

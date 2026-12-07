@@ -32,7 +32,7 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
           transition={{ duration: 0.5, delay: 0.08 }}
         >
           From evidence chaos to{" "}
-          <span className="bg-gradient-to-r from-primary via-blue-600 to-cyan-600 bg-clip-text text-transparent pb-2">
+          <span className="text-sheen-blue pb-2">
             audit-ready.
           </span>
         </motion.h1>

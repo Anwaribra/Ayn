@@ -12,7 +12,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          'bg-primary text-primary-foreground shadow-[0_1px_2px_rgb(15_23_42_/_0.14)] hover:-translate-y-px hover:shadow-[0_10px_24px_-14px_color-mix(in_srgb,var(--primary)_75%,transparent)] active:translate-y-0',
+          'sheen-blue-soft text-primary-foreground shadow-[0_1px_2px_rgb(15_23_42_/_0.14)] hover:-translate-y-px hover:shadow-[0_10px_24px_-14px_color-mix(in_srgb,var(--primary)_75%,transparent)] active:translate-y-0',
         destructive:
           'bg-destructive text-destructive-foreground hover:bg-destructive/90 focus-visible:ring-destructive/20 font-medium',
         outline:

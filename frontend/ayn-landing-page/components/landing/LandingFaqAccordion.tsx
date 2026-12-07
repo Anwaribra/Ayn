@@ -121,15 +121,6 @@ export function LandingFaqAccordion() {
                   onClick={() => handleAccordionClick(index)}
                   aria-expanded={isOpen}
                 >
-                  <motion.div
-                    layout
-                    className={cn(
-                      "w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-300",
-                      isOpen ? "bg-primary/[0.1] text-primary" : "bg-muted-foreground/[0.06] text-muted-foreground group-hover:text-primary group-hover:bg-primary/[0.06]"
-                    )}
-                  >
-                    <Icon className="w-4 h-4" strokeWidth={1.5} />
-                  </motion.div>
                   <span className={cn(
                     "flex-1 text-base md:text-lg font-semibold tracking-tight transition-all duration-300",
                     isOpen ? "text-foreground" : "text-muted-foreground group-hover:text-foreground"
@@ -163,7 +154,7 @@ export function LandingFaqAccordion() {
                         initial={{ y: -6, opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
                         transition={{ duration: 0.25, delay: 0.08, ease: "easeOut" }}
-                        className="pb-6 pl-[52px] pr-4 text-[15px] leading-relaxed text-muted-foreground"
+                        className="pb-6 pl-4 pr-4 text-[15px] leading-relaxed text-muted-foreground"
                       >
                         {item.answer}
                       </motion.p>

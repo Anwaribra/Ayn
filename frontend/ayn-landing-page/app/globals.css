@@ -103,10 +103,17 @@
   --popover-foreground: oklch(0.12 0.02 240);
 
   /* Brand Colors */
+  /* Liquid blue: the Thinker UI blue, with the sheen built in so a single
+     token drives every blue surface instead of per-spot hexes. */
+  --brand-blue: #2f6bff;
+  --brand-blue-deep: #1b3fd8;
+  --brand-blue-light: #8fbcff;
+  --brand-sheen: linear-gradient(135deg, #9cc4ff 0%, #2f6bff 46%, #1b3fd8 100%);
+  --brand-sheen-soft: linear-gradient(180deg, #4f83ff 0%, #2f6bff 60%, #2352e0 100%);
   --brand: #3b6fd9;
   --brand-foreground: #ffffff;
   --brand-muted: #5b8fe8;
-  --primary: oklch(0.4 0.18 255);
+  --primary: #2f6bff;
   --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.906 0.008 240);
   --secondary-foreground: oklch(0.25 0.02 240);
@@ -118,7 +125,7 @@
   --destructive-foreground: oklch(0.98 0 0);
   --border: oklch(0.862 0.007 240);
   --input: oklch(0.862 0.007 240);
-  --ring: oklch(0.4 0.18 255);
+  --ring: #2f6bff;
 
   /* Chart Colors */
   --chart-1: oklch(0.4 0.18 255);
@@ -188,7 +195,7 @@ html {
   --brand: #3b6fd9;
   --brand-foreground: #ffffff;
   --brand-muted: #5b8fe8;
-  --primary: oklch(0.4 0.18 255);
+  --primary: #2f6bff;
   --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.18 0.012 260);
   --secondary-foreground: oklch(0.98 0.005 260);
@@ -200,7 +207,7 @@ html {
   --destructive-foreground: oklch(0.98 0 0);
   --border: oklch(0.18 0.012 260);
   --input: oklch(0.18 0.012 260);
-  --ring: oklch(0.4 0.18 255);
+  --ring: #2f6bff;
 
   --chart-1: oklch(0.45 0.18 255);
   --chart-2: oklch(0.6 0.15 150);
@@ -243,7 +250,7 @@ html {
   --accent-foreground: oklch(0.98 0.005 260);
   --border: rgba(255, 255, 255, 0.1);
   --input: oklch(0.18 0.012 260);
-  --ring: oklch(0.4 0.18 255);
+  --ring: #2f6bff;
   color-scheme: dark;
 }
 
@@ -1652,4 +1659,19 @@ html[data-ui-language="ar"] body {
   .ui-press:active,
   .ui-press-soft:active { transform: none; }
   .ui-page-enter { animation: none; }
+}
+
+@layer utilities {
+  .sheen-blue {
+    background-image: var(--brand-sheen);
+  }
+  .sheen-blue-soft {
+    background-image: var(--brand-sheen-soft);
+  }
+  .text-sheen-blue {
+    background-image: var(--brand-sheen);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 }

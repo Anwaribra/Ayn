@@ -4,6 +4,7 @@ import { useRef, useState, useEffect } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { AynLogo } from "@/components/ayn-logo"
+import { useUiLanguage } from "@/lib/ui-language-context"
 import { motion, AnimatePresence } from "framer-motion"
 
 import { Menu, X, LogOut, LogIn, LayoutDashboard, ChevronDown, ArrowRight, Home, Sparkles, Calendar, Brain, HelpCircle, Layers, CalendarDays, CreditCard, Workflow, FileCheck, Microscope, Scale, Shield } from "lucide-react"
@@ -29,6 +30,7 @@ export function LandingNavbar({
 }: {
   onOpenDemo?: (type: "demo" | "pricing") => void
 }) {
+  const { isArabic } = useUiLanguage()
   const pathname = usePathname()
   const { user, logout } = useAuth()
   const [isOverDark, setIsOverDark] = useState(false)
@@ -317,7 +319,7 @@ export function LandingNavbar({
           {/* ── Logo (Left) ── */}
           <div className="flex shrink-0 min-w-[3.25rem]">
             <Link href="/" aria-label="Ayn home" className="group block py-0.5">
-              <AynLogo size="nav" variant={isOverDark ? "on-dark" : "on-light"} />
+              <AynLogo size="nav" isArabic={isArabic} variant={isOverDark ? "on-dark" : "on-light"} />
             </Link>
           </div>
 

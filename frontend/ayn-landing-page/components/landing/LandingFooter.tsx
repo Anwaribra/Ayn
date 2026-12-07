@@ -7,6 +7,7 @@ import { Mail, Loader2 } from "lucide-react"
 import { toast } from "sonner"
 import { BuiltByThinker } from "@/components/built-by-thinker"
 import { AynLogo } from "@/components/ayn-logo"
+import { useUiLanguage } from "@/lib/ui-language-context"
 import { LanguagePill } from "@/components/language-pill"
 import { useT, LANDING_AR_READY } from "@/lib/landing-i18n"
 
@@ -42,6 +43,7 @@ export function LandingFooter({
   onOpenDemo?: (type: "demo" | "pricing") => void
 }) {
   const t = useT()
+  const { isArabic } = useUiLanguage()
   const [newsletterLoading, setNewsletterLoading] = useState(false)
 
   const handleNewsletter = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -88,7 +90,7 @@ export function LandingFooter({
         <div className="mb-12 grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-6">
           <div className="lg:col-span-3">
             <Link href="/" className="group mb-6 inline-block transition-opacity hover:opacity-90">
-              <AynLogo size="md" variant="on-dark" />
+              <AynLogo size="md" isArabic={isArabic} variant="on-dark" />
             </Link>
 
             <p className="mb-6 max-w-md text-[14px] font-light leading-relaxed text-white/50">
@@ -154,7 +156,7 @@ export function LandingFooter({
 
         <div className="flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-8 sm:flex-row">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-light text-white/40">
-            <p>© {new Date().getFullYear()} Ayn Platform. {t("All rights reserved.")}</p>
+            <p>© {new Date().getFullYear()} {t("Ayn Platform")}. {t("All rights reserved.")}</p>
             {LANDING_AR_READY && <LanguagePill className="border-white/20 bg-white/10 text-white hover:bg-white/20 hover:text-white" />}
             <BuiltByThinker className="text-white" />
           </div>

@@ -49,9 +49,10 @@ export function AynLogo({
           "relative z-10 inline-flex items-center font-semibold leading-none tracking-[-0.045em]",
           sizeClasses[size],
           colorClass,
+          isArabic && "font-arabic tracking-normal",
           animated && "animate-float",
         )}
-        style={{ fontFamily: "var(--font-display)" }}
+        style={{ fontFamily: isArabic ? undefined : "var(--font-display)" }}
       >
         <span>{isArabic ? "عين" : markOnly ? "A" : "Ayn"}</span>
       </span>

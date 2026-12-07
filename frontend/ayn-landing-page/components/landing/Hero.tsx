@@ -20,10 +20,8 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border/50 to-transparent z-20" />
         
-        {/* Static light wash. The old version animated two blurred orbs forever,
-            which kept the compositor busy and pulled the eye off the headline. */}
-        <div aria-hidden className="absolute -top-[20%] -left-[10%] h-[500px] w-[500px] rounded-full bg-[radial-gradient(closest-side,rgba(37,99,235,0.18),rgba(37,99,235,0))]" />
-        <div aria-hidden className="absolute top-[10%] -right-[10%] h-[600px] w-[600px] rounded-full bg-[radial-gradient(closest-side,rgba(37,99,235,0.10),rgba(37,99,235,0))]" />
+        {/* No local wash here: it would be clipped at the section bounds and
+            leave a visible seam. The page-level wash covers the whole hero. */}
       </div>
 
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center text-center">
@@ -75,12 +73,19 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
           </motion.div>
         </motion.div>
 
+        {/* The product itself, tilted back a few degrees and settling flat once.
+            It plays on load and holds; nothing here loops. */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.55, duration: 0.7 }}
-          className="relative mt-4 w-full md:mt-6"
+          initial={{ opacity: 0, y: 28, rotateX: 9, scale: 0.985 }}
+          animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+          transition={{ delay: 0.42, duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
+          style={{ transformPerspective: 1400, transformOrigin: "50% 0%" }}
+          className="relative mt-6 w-full md:mt-8"
         >
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-10 top-12 h-[65%] rounded-[40px] bg-[radial-gradient(closest-side,rgba(37,99,235,0.12),rgba(37,99,235,0))]"
+          />
           <HeroDashboardPreview />
         </motion.div>
 

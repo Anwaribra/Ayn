@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { useAuth } from "@/lib/auth-context"
 import { cn } from "@/lib/utils"
+import { useT } from "@/lib/landing-i18n"
 
 function getInitials(name: string): string {
   return name.trim().split(/\s+/).map((n) => n[0]).join("").slice(0, 2).toUpperCase()
@@ -153,21 +154,23 @@ export function LandingNavbar({
     key: string
   }
 
+  const t = useT()
+
   const mainNavItems: NavLinkItem[] = [
-    { label: "Home", href: "/#main-content", key: "home" },
-    { label: "Horus", href: "/#horus-intelligence", key: "horus" },
-    { label: "Pricing", href: "/pricing", key: "pricing" },
-    { label: "About", href: "/#about", key: "about" },
-    { label: "FAQ", href: faqNavHref, key: "faq" },
+    { label: t("Home"), href: "/#main-content", key: "home" },
+    { label: t("Horus"), href: "/#horus-intelligence", key: "horus" },
+    { label: t("Pricing"), href: "/pricing", key: "pricing" },
+    { label: t("About"), href: "/#about", key: "about" },
+    { label: t("FAQ"), href: faqNavHref, key: "faq" },
   ]
 
   const productNavItems: NavLinkItem[] = [
-    { label: "Features", href: "/#features", key: "features" },
-    { label: "How it works", href: "/#how-it-works", key: "how" },
-    { label: "Evidence Vault", href: "/#evidence-vault", key: "vault" },
-    { label: "Gap Analysis", href: "/#gap-analysis", key: "analysis" },
-    { label: "Standards Hub", href: "/#standards", key: "standards" },
-    { label: "Security", href: "/#security", key: "security" },
+    { label: t("Features"), href: "/#features", key: "features" },
+    { label: t("How it works"), href: "/#how-it-works", key: "how" },
+    { label: t("Evidence Vault"), href: "/#evidence-vault", key: "vault" },
+    { label: t("Gap Analysis"), href: "/#gap-analysis", key: "analysis" },
+    { label: t("Standards Hub"), href: "/#standards", key: "standards" },
+    { label: t("Security"), href: "/#security", key: "security" },
   ]
 
   const productNavIcons: Record<string, typeof Layers> = {
@@ -228,14 +231,14 @@ export function LandingNavbar({
           isOverDark ? "text-white/70 hover:text-white" : "text-black/70 hover:text-black"
         )}
       >
-        Log in
+        {t("Log in")}
       </Link>
       <button
         type="button"
         onClick={() => (onOpenDemo ? onOpenDemo("demo") : (window.location.href = "/"))}
         className={cn(demoBtnClass(isOverDark), "hidden md:inline-flex text-sm")}
       >
-        Book Demo
+        {t("Book Demo")}
       </button>
     </div>
   ) : (
@@ -355,7 +358,7 @@ export function LandingNavbar({
                     "group inline-flex items-center gap-0.5 outline-none cursor-pointer data-[state=open]:bg-black/5 dark:data-[state=open]:bg-white/10",
                   )}
                 >
-                  Product
+                  {t("Product")}
                   <ChevronDown className="h-3.5 w-3.5 shrink-0 opacity-70 transition-transform duration-200 group-data-[state=open]:rotate-180" />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent

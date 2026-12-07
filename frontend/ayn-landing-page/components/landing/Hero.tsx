@@ -6,6 +6,7 @@ import dynamic from "next/dynamic"
 import { ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { ShinyButton } from "./landing-utils"
+import { useT } from "@/lib/landing-i18n"
 
 const HeroDashboardPreview = dynamic(() => import("./HeroDashboardPreview").then(mod => mod.HeroDashboardPreview), { ssr: false })
 
@@ -15,6 +16,7 @@ const STANDARDS = [
 ]
 
 export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") => void }) {
+  const t = useT()
   return (
     <section className="relative overflow-hidden px-4 py-16 sm:px-6 md:px-10 md:py-20 lg:px-14">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -31,9 +33,9 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.08 }}
         >
-          From evidence chaos to{" "}
-          <span className="text-sheen-blue pb-2">
-            audit-ready.
+          {t("From evidence chaos to")}{" "}
+          <span className="text-sheen-blue inline-block whitespace-nowrap pb-2">
+            {t("audit-ready.")}
           </span>
         </motion.h1>
 
@@ -43,7 +45,7 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.18 }}
         >
-          Map evidence to ISO, NCAAA, and global frameworks — then run guided compliance actions from the same AI workflow.
+          {t("Map evidence to ISO, NCAAA, and global frameworks — then run guided compliance actions from the same AI workflow.")}
         </motion.p>
 
         <motion.div
@@ -57,7 +59,7 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
               onClick={() => onOpenDemo("demo")}
               className="w-full rounded-full bg-[#0A0A0A] px-8 py-5 text-base font-bold text-white shadow-[0_0_40px_rgba(0,0,0,0.2)] dark:shadow-[0_0_40px_rgba(255,255,255,0.1)] transition-all sm:w-auto"
             >
-              Book a Demo
+              {t("Book a Demo")}
               <ArrowRight className="ml-2 h-5 w-5" />
             </ShinyButton>
           </motion.div>
@@ -68,7 +70,7 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
               asChild
               className="w-full rounded-full border-border/60 bg-background/50 backdrop-blur-md px-8 py-5 text-base font-medium text-foreground transition-all sm:w-auto"
             >
-              <Link href="/signup">Create account</Link>
+              <Link href="/signup">{t("Create account")}</Link>
             </Button>
           </motion.div>
         </motion.div>

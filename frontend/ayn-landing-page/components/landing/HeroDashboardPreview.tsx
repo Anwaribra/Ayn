@@ -22,7 +22,10 @@ import {
 } from "lucide-react"
 import { CircularGauge } from "@/components/ui/circular-gauge"
 import { cn } from "@/lib/utils"
+import { motion } from "framer-motion"
 import { HERO_MOCK } from "./hero-mock-data"
+import { ScreenFrame } from "./screen-frame"
+import { useT } from "@/lib/landing-i18n"
 
 const NAV_ICONS = {
   Dashboard: LayoutDashboard,
@@ -118,16 +121,23 @@ function HeroDashboardPreviewMobile() {
 }
 
 export function HeroDashboardPreview() {
+  const t = useT()
   const { user, reports, stats, standards, nav } = HERO_MOCK
 
   return (
     <>
       <HeroDashboardPreviewMobile />
-      <div
+      <motion.div
         aria-hidden
         dir="ltr"
-        className="pointer-events-none mx-auto hidden w-full max-w-[1080px] select-none overflow-hidden rounded-xl border border-border/70 bg-background shadow-[0_24px_64px_rgba(15,23,42,0.08)] md:block"
+        initial={{ opacity: 0, y: 26, rotateX: 5 }}
+        whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+        viewport={{ once: true, margin: "-80px" }}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        style={{ transformPerspective: 1400 }}
+        className="pointer-events-none relative mx-auto hidden w-full max-w-[1080px] select-none md:block"
       >
+      <ScreenFrame url="aynplatform.app/platform/dashboard">
       <div className="flex min-h-[400px] sm:min-h-[440px]">
         {/* Sidebar */}
         <aside className="hidden w-[200px] shrink-0 flex-col border-r border-border/60 bg-muted/30 p-4 md:flex">
@@ -340,7 +350,16 @@ export function HeroDashboardPreview() {
           </Panel>
         </div>
       </div>
-    </div>
+      </ScreenFrame>
+      <div className="absolute -bottom-8 -right-5 hidden w-[262px] rounded-xl border border-primary/20 bg-white/97 p-3.5 text-left shadow-[0_26px_54px_-22px_rgba(15,23,42,0.45)] backdrop-blur md:block">
+        <p className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-primary">
+          <Sparkles className="h-3 w-3" /> {t("Horus draft")}
+        </p>
+        <p className="mt-1 text-[11px] leading-relaxed text-slate-600">
+          {t("3 gaps flagged against ISO 21001 criterion 6.3. Remediation steps ready.")}
+        </p>
+      </div>
+      </motion.div>
     </>
   )
 }

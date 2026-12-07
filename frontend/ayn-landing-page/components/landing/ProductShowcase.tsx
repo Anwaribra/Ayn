@@ -4,22 +4,9 @@ import { motion } from "framer-motion"
 import { Search, Bell, CircleAlert, FileCheck2, Scale, Microscope, ArrowUpRight } from "lucide-react"
 import { HERO_MOCK } from "./hero-mock-data"
 import { useT } from "@/lib/landing-i18n"
+import { ScreenFrame } from "./screen-frame"
 
 const ease = [0.16, 1, 0.3, 1] as const
-
-function Screen({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div dir="ltr" className="flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-white shadow-[0_24px_60px_-30px_rgba(15,23,42,0.35)]">
-      <div className="flex items-center gap-2 border-b border-border/60 bg-slate-50/80 px-3 py-2">
-        <span className="h-2 w-2 rounded-full bg-slate-300" />
-        <span className="h-2 w-2 rounded-full bg-slate-300" />
-        <span className="h-2 w-2 rounded-full bg-slate-300" />
-        <span className="ml-2 truncate text-[11px] font-medium text-slate-500">{title}</span>
-      </div>
-      <div className="flex-1 p-4">{children}</div>
-    </div>
-  )
-}
 
 export function ProductShowcase() {
   const t = useT()
@@ -52,7 +39,7 @@ export function ProductShowcase() {
             style={{ transformPerspective: 1200 }}
             className="order-1 hidden md:block md:mt-12 md:scale-[0.92]"
           >
-            <Screen title={t("Gap Analysis")}>
+            <ScreenFrame title={t("Gap Analysis")}>
               <div className="space-y-2.5">
                 {[
                   { label: "Curriculum mapping", tone: "text-amber-600 bg-amber-50 border-amber-200", sev: "High" },
@@ -75,7 +62,7 @@ export function ProductShowcase() {
                   </p>
                 </div>
               </div>
-            </Screen>
+            </ScreenFrame>
           </motion.div>
 
           <motion.div
@@ -85,7 +72,7 @@ export function ProductShowcase() {
             transition={{ duration: 0.75, ease }}
             className="order-2 md:scale-[1.03]"
           >
-            <Screen title={t("Standards coverage")}>
+            <ScreenFrame title={t("Standards coverage")}>
               <div className="mb-3 flex items-center justify-between">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
@@ -123,7 +110,7 @@ export function ProductShowcase() {
                 </p>
                 <ArrowUpRight className="ml-auto h-3.5 w-3.5 shrink-0 text-slate-400" />
               </div>
-            </Screen>
+            </ScreenFrame>
           </motion.div>
 
           <motion.div
@@ -134,7 +121,7 @@ export function ProductShowcase() {
             style={{ transformPerspective: 1200 }}
             className="order-3 hidden md:block md:mt-12 md:scale-[0.92]"
           >
-            <Screen title={t("Evidence Vault")}>
+            <ScreenFrame title={t("Evidence Vault")}>
               <div className="space-y-2">
                 {[
                   { name: "Programme specification 2026.pdf", tag: "ISO 21001 · 6.3" },
@@ -153,7 +140,7 @@ export function ProductShowcase() {
                   <p className="text-[10px] font-medium text-amber-700">{t("2 items need a reviewer")}</p>
                 </div>
               </div>
-            </Screen>
+            </ScreenFrame>
           </motion.div>
         </div>
       </div>

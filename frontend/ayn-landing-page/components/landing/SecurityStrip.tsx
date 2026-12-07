@@ -15,7 +15,7 @@ const TRUST_ITEMS = [
 export function SecurityStrip() {
   const t = useT()
   return (
-    <section id="security" className="relative scroll-mt-28 border-y border-border/50 px-6 py-10 md:py-12">
+    <section id="security" className="relative scroll-mt-28 px-6 py-10 md:py-12">
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border/60 to-transparent" />
       </div>

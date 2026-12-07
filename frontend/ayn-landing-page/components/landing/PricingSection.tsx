@@ -29,6 +29,7 @@ export function PricingSection({ onOpenDemo }: { onOpenDemo?: (type: "demo" | "p
             viewport={{ once: true }}
             className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary"
           >
+            <Sparkles className="h-3.5 w-3.5 text-primary" />
             {t("Early Access")}
           </motion.div>
 

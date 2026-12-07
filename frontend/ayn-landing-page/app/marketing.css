@@ -1839,3 +1839,46 @@
     transition-duration: 1ms !important;
   }
 }
+
+/* ── shared shell for the secondary public pages ──────────────────────── */
+
+.ay-shell {
+  background: #faf7f1;
+  color: #14161b;
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+.ay-shell h1,
+.ay-shell h2,
+.ay-shell h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+html[data-ui-language="ar"] .ay-shell h1,
+html[data-ui-language="ar"] .ay-shell h2,
+html[data-ui-language="ar"] .ay-shell h3 {
+  font-family: var(--font-arabic-display);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.ay-shell a:hover {
+  color: #9a6a2c;
+}
+
+body:has(.ay-shell) {
+  background: #faf7f1;
+}
+
+/* The secondary pages still carry the library's blue accent tokens on a few
+   nested blocks; bring them onto the brass accent with the paper palette. */
+.ay-shell *,
+.ay-shell {
+  --tg-accent: #9a6a2c !important;
+  --tg-accent-2: #c39a5c !important;
+  --tg-accent-glow: rgb(154 106 44 / 0.28) !important;
+  --ui-focus: #9a6a2c !important;
+}

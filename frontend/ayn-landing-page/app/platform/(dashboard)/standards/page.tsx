@@ -39,6 +39,18 @@ import type { Standard, Evidence } from "@/types"
 import { useUiLanguage } from "@/lib/ui-language-context"
 import { useAuth } from "@/lib/auth-context"
 import { getStandardDisplayTitle, extractLocalizedText } from "@/lib/standard-display"
+
+/**
+ * Card copy is cut at a word boundary. CSS line-clamp fills the last line and
+ * then clips it, which severs the word under the ellipsis.
+ */
+function truncateForCard(text: string, max = 140): string {
+  const value = text.trim()
+  if (value.length <= max) return value
+  const head = value.slice(0, max)
+  const lastSpace = head.lastIndexOf(" ")
+  return `${(lastSpace > 40 ? head.slice(0, lastSpace) : head).trimEnd()}\u2026`
+}
 import { resolveStandardColorClass } from "@/lib/standard-color"
 import { usePageTitle } from "@/hooks/use-page-title"
 import { GlassCard } from "@/components/ui/glass-card"
@@ -814,7 +826,7 @@ export default function StandardsPage() {
 
                         {standard.description && (
                           <p dir="auto" className="mt-3 line-clamp-3 text-sm leading-relaxed text-foreground/70">
-                            {extractLocalizedText(standard.description, isArabic)}
+                            {truncateForCard(extractLocalizedText(standard.description, isArabic))}
                           </p>
                         )}
 

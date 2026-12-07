@@ -1,5 +1,7 @@
 "use client"
 
+import { useT } from "@/lib/landing-i18n"
+
 import { Check, X, ShieldAlert, Sparkles, Files, Layers, TrendingUp } from "lucide-react"
 
 interface ComparisonRow {
@@ -11,6 +13,7 @@ interface ComparisonRow {
 }
 
 export function ComparisonTable() {
+  const t = useT()
   const rows: ComparisonRow[] = [
     {
       feature: "Standards Mapping",
@@ -54,12 +57,12 @@ export function ComparisonTable() {
       
       {/* Header */}
       <div className="flex flex-col gap-2 text-center mb-6 max-w-2xl mx-auto">
-        <span className="text-xs font-semibold text-primary uppercase tracking-[0.2em]">Comparison</span>
+        <span className="text-xs font-semibold text-primary uppercase tracking-[0.2em]">{t("Comparison")}</span>
         <h2 className="text-3xl md:text-4xl font-semibold text-foreground tracking-[-0.03em] leading-tight">
-          Traditional Compliance vs Ayn
+          {t("Traditional Compliance vs Ayn")}
         </h2>
         <p className="text-sm text-muted-foreground leading-relaxed mt-1">
-          See how automation and Horus AI redefine quality assurance in educational institutions.
+          {t("See how automation and Horus AI redefine quality assurance in educational institutions.")}
         </p>
       </div>
 
@@ -68,9 +71,9 @@ export function ComparisonTable() {
         <table className="w-full border-collapse text-left min-w-[750px]">
           <thead>
             <tr className="border-b border-border/60 bg-muted/40 text-xs font-semibold text-muted-foreground uppercase tracking-[0.1em]">
-              <th className="py-3.5 px-6 w-1/3">Compliance Feature</th>
-              <th className="py-3.5 px-6 w-1/3 border-l border-border/60">Traditional Methods</th>
-              <th className="py-3.5 px-6 w-1/3 border-l border-border/60 bg-primary/[0.03] text-primary">Ayn Platform</th>
+              <th className="py-3.5 px-6 w-1/3">{t("Compliance Feature")}</th>
+              <th className="py-3.5 px-6 w-1/3 border-l border-border/60">{t("Traditional Methods")}</th>
+              <th className="py-3.5 px-6 w-1/3 border-l border-border/60 bg-primary/[0.03] text-primary">{t("Ayn Platform")}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border/60 text-sm">
@@ -81,16 +84,16 @@ export function ComparisonTable() {
                 <td className="py-4 px-6 flex flex-col gap-1.5 justify-center">
                   <div className="flex items-center gap-2">
                     {row.icon}
-                    <span className="font-semibold text-foreground">{row.feature}</span>
+                    <span className="font-semibold text-foreground">{t(row.feature)}</span>
                   </div>
-                  <span className="text-xs text-muted-foreground pl-6.5 leading-relaxed">{row.description}</span>
+                  <span className="text-xs text-muted-foreground pl-6.5 leading-relaxed">{t(row.description)}</span>
                 </td>
                 
                 {/* Traditional Methods column */}
                 <td className="py-4 px-6 border-l border-border/60 vertical-align-top">
                   <div className="flex items-start gap-2.5 text-muted-foreground">
                     <X className="w-4.5 h-4.5 text-muted-foreground/40 shrink-0 mt-0.5" />
-                    <span className="leading-relaxed">{row.traditional}</span>
+                    <span className="leading-relaxed">{t(row.traditional)}</span>
                   </div>
                 </td>
                 
@@ -98,7 +101,7 @@ export function ComparisonTable() {
                 <td className="py-4 px-6 border-l border-border/60 bg-primary/[0.01] vertical-align-top">
                   <div className="flex items-start gap-2.5 text-foreground">
                     <Check className="w-4.5 h-4.5 text-primary shrink-0 mt-0.5" />
-                    <span className="leading-relaxed font-medium">{row.ayn}</span>
+                    <span className="leading-relaxed font-medium">{t(row.ayn)}</span>
                   </div>
                 </td>
 

@@ -4,6 +4,7 @@ import { useState } from "react"
 import { motion } from "framer-motion"
 import { Database, Brain } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { useT } from "@/lib/landing-i18n"
 
 const STEPS = [
   {
@@ -34,6 +35,7 @@ const STEPS = [
 
 export function HowItWorksSection() {
   const [activeStep, setActiveStep] = useState(0)
+  const t = useT()
 
   return (
     <section id="how-it-works" className="relative overflow-hidden px-6 py-12 md:py-14 scroll-mt-24">
@@ -49,14 +51,14 @@ export function HowItWorksSection() {
           className="mb-8 max-w-2xl md:mb-10"
         >
           <span className="mb-4 block text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-            How it works
+            {t("How it works")}
           </span>
           <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
-            From evidence to audit-ready{" "}
-            <span className="text-muted-foreground">in four steps.</span>
+            {t("From evidence to audit-ready")}{" "}
+            <span className="text-muted-foreground">{t("in four steps.")}</span>
           </h2>
           <p className="text-base leading-relaxed text-muted-foreground">
-            Whether it&apos;s a single policy or a full institutional review cycle — the same workflow applies.
+            {t("Whether it's a single policy or a full institutional review cycle — the same workflow applies.")}
           </p>
         </motion.div>
 
@@ -93,7 +95,7 @@ export function HowItWorksSection() {
                         isActive ? "text-foreground" : "text-foreground/75"
                       )}
                     >
-                      {step.title}
+                      {t(step.title)}
                     </h3>
                     <p
                       className={cn(
@@ -101,7 +103,7 @@ export function HowItWorksSection() {
                         isActive ? "text-muted-foreground" : "text-muted-foreground/70"
                       )}
                     >
-                      {step.description}
+                      {t(step.description)}
                     </p>
                   </span>
                 </button>

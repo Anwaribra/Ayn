@@ -260,7 +260,7 @@ html {
   --font-thinker-headline: "Fraunces";
   --font-cairo: "Cairo", var(--font-arabic);
   --font-display:
-    var(--font-fraunces), "Fraunces", var(--font-geist), "Geist", Georgia, serif;
+    "Outfit", var(--font-geist), "Geist", ui-sans-serif, system-ui, sans-serif;
 
   /* Layer System Exposure */
   --color-layer-0: var(--layer-0);

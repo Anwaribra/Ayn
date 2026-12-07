@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import dynamic from "next/dynamic"
 import { LandingNavbar }           from "@/components/landing/LandingNavbar"
 import { Hero }                    from "@/components/landing/Hero"
@@ -18,7 +18,6 @@ const LandingFaqAccordion = dynamic(() => import("@/components/landing/LandingFa
 const FinalCtaSection = dynamic(() => import("@/components/landing/FinalCtaSection").then(mod => mod.FinalCtaSection), { loading: () => <SectionSkeleton /> })
 const LandingFooter = dynamic(() => import("@/components/landing/LandingFooter").then(mod => mod.LandingFooter), { loading: () => <SectionSkeleton /> })
 
-const NeuralVortexBackground = dynamic(() => import("@/components/ui/interactive-neural-vortex-background").then(mod => mod.NeuralVortexBackground), { ssr: false })
 const DemoModal = dynamic(() => import("@/components/landing/DemoModal").then(mod => mod.DemoModal), { ssr: false })
 const HorusLandingAssistant = dynamic(() => import("@/components/landing/HorusLandingAssistant").then(mod => mod.HorusLandingAssistant), { ssr: false })
 
@@ -29,15 +28,6 @@ const PAGE_BG = "transparent"
 export default function Home() {
   const [demoOpen, setDemoOpen] = useState(false)
   const [demoType, setDemoType] = useState<"demo" | "pricing">("demo")
-  const [isMobile, setIsMobile] = useState(false)
-
-  useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 768)
-    check()
-    window.addEventListener("resize", check)
-    return () => window.removeEventListener("resize", check)
-  }, [])
-
   const triggerDemo = (type: "demo" | "pricing" = "demo") => {
     setDemoType(type)
     setDemoOpen(true)
@@ -58,13 +48,11 @@ export default function Home() {
 
       {/* ── Hero ── */}
       <div id="main-content" className="relative scroll-mt-28 pt-24 md:pt-28 text-foreground overflow-hidden">
-        <NeuralVortexBackground
-          opacity={0.55}
-          intensity={0.6}
-          textVignette={false}
-          colorScheme="default"
-          frozenPointer={isMobile ? [0.5, 0.25] : [0.85, 0.3]}
-        />
+        {/* Static wash behind the hero: no canvas, no animation, nothing to paint twice */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+          <div className="absolute left-1/2 top-[-18%] h-[620px] w-[1100px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(37,99,235,0.16),rgba(37,99,235,0))] blur-[2px]" />
+          <div className="absolute right-[-12%] top-[26%] h-[420px] w-[420px] rounded-full bg-[radial-gradient(closest-side,rgba(56,189,248,0.14),rgba(56,189,248,0))]" />
+        </div>
         <Hero onOpenDemo={triggerDemo} />
       </div>
 

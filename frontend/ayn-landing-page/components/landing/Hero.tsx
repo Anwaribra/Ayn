@@ -20,25 +20,10 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border/50 to-transparent z-20" />
         
-        {/* Animated Aurora Orbs */}
-        <motion.div
-          animate={{
-            scale: [1, 1.2, 1],
-            x: [0, 50, 0],
-            y: [0, 30, 0],
-          }}
-          transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -top-[20%] -left-[10%] h-[500px] w-[500px] rounded-full bg-primary/20 blur-[120px] mix-blend-screen"
-        />
-        <motion.div
-          animate={{
-            scale: [1, 1.3, 1],
-            x: [0, -40, 0],
-            y: [0, 50, 0],
-          }}
-          transition={{ duration: 20, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-          className="absolute top-[10%] -right-[10%] h-[600px] w-[600px] rounded-full bg-blue-600/10 blur-[130px] mix-blend-screen"
-        />
+        {/* Static light wash. The old version animated two blurred orbs forever,
+            which kept the compositor busy and pulled the eye off the headline. */}
+        <div aria-hidden className="absolute -top-[20%] -left-[10%] h-[500px] w-[500px] rounded-full bg-[radial-gradient(closest-side,rgba(37,99,235,0.18),rgba(37,99,235,0))]" />
+        <div aria-hidden className="absolute top-[10%] -right-[10%] h-[600px] w-[600px] rounded-full bg-[radial-gradient(closest-side,rgba(37,99,235,0.10),rgba(37,99,235,0))]" />
       </div>
 
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center text-center">

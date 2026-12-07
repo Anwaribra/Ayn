@@ -157,13 +157,9 @@ export function HorusLandingAssistant() {
     <>
       {/* Floating Trigger Button */}
       <div className={cn(
-        "fixed z-[100] select-none transition-all duration-300 ease-out",
-        // Desktop: bottom right
-        "lg:bottom-8 lg:right-8 lg:top-auto lg:translate-y-0",
-        // Mobile: vertically centered on the right edge
-        "max-lg:top-1/2 max-lg:-translate-y-1/2 max-lg:right-0",
-        // Mobile tucking behavior (half hidden)
-        isOpen ? "translate-x-0" : "max-lg:translate-x-[26px] max-lg:hover:translate-x-0 lg:translate-x-0"
+        "fixed z-[100] hidden select-none transition-all duration-300 ease-out lg:block",
+        // Desktop only: bottom right, fully on screen
+        "lg:bottom-8 lg:right-8 lg:top-auto lg:translate-y-0 lg:translate-x-0"
       )}>
         <motion.button
           onClick={() => setIsOpen(!isOpen)}
@@ -172,7 +168,7 @@ export function HorusLandingAssistant() {
           whileTap={{ scale: 0.95 }}
           className={cn(
             "relative flex h-14 w-14 items-center rounded-full border border-black/10 bg-white/80 text-zinc-800 shadow-lg outline-none backdrop-blur-lg transition-all duration-300 hover:bg-white/90 hover:text-primary active:scale-95 dark:border-white/10 dark:bg-zinc-900/80 dark:text-zinc-200 dark:hover:bg-zinc-800/90",
-            !isOpen ? "max-lg:justify-start max-lg:ps-2.5 justify-center shadow-[0_0_20px_rgba(59,130,246,0.3)] animate-pulse-glow" : "justify-center"
+            !isOpen ? "max-lg:justify-start max-lg:ps-2.5 justify-center shadow-[0_0_20px_rgba(59,130,246,0.3)]" : "justify-center"
           )}
         >
           <AnimatePresence mode="wait">

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion"
 import { Brain, FolderLock, ShieldCheck, GitCompare, Lightbulb } from "lucide-react"
+import { useT } from "@/lib/landing-i18n"
 
 const cards = [
   { icon: FolderLock, title: "Evidence", desc: "Auto-tagged and mapped to standards" },
@@ -11,6 +12,7 @@ const cards = [
 ]
 
 export function HorusIntelligenceSection() {
+  const t = useT()
   return (
     <section id="horus-intelligence" className="relative scroll-mt-28 pt-12 pb-6 md:pt-14 md:pb-8 px-6 overflow-hidden">
       <div className="max-w-5xl mx-auto">
@@ -60,7 +62,7 @@ export function HorusIntelligenceSection() {
                 <Brain className="w-9 h-9 text-primary" />
               </div>
             </div>
-            <p className="text-xs text-white/60 font-medium mt-3">Horus AI</p>
+            <p className="text-xs text-white/60 font-medium mt-3">{t("Horus AI")}</p>
           </motion.div>
           {/* Middle-right spacer */}
           <div className="flex items-center justify-center">
@@ -88,13 +90,13 @@ export function HorusIntelligenceSection() {
             <div className="w-14 h-14 rounded-full bg-primary/[0.08] border-2 border-primary/25 flex items-center justify-center mb-3">
               <Brain className="w-7 h-7 text-primary" />
             </div>
-            <h3 className="text-base font-bold text-foreground">Horus AI</h3>
-            <p className="text-xs text-white/60 mt-1">Central intelligence monitoring every layer</p>
+            <h3 className="text-base font-bold text-foreground">{t("Horus AI")}</h3>
+            <p className="text-xs text-white/60 mt-1">{t("Central intelligence monitoring every layer")}</p>
           </motion.div>
           <div className="grid grid-cols-2 gap-4">
             {cards.map((c, i) => (
               <motion.div
-                key={c.title}
+                key={t(c.title)}
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -102,8 +104,8 @@ export function HorusIntelligenceSection() {
                 className="rounded-2xl border border-white/[0.12] bg-white/[0.045] p-5 text-center"
               >
                 <c.icon className="w-5 h-5 text-primary mx-auto mb-2" />
-                <h4 className="text-sm font-bold text-foreground mb-0.5">{c.title}</h4>
-                <p className="text-[11px] text-white/60">{c.desc}</p>
+                <h4 className="text-sm font-bold text-foreground mb-0.5">{t(c.title)}</h4>
+                <p className="text-[11px] text-white/60">{t(c.desc)}</p>
               </motion.div>
             ))}
           </div>

@@ -3,6 +3,7 @@
 import { motion } from "framer-motion"
 import { Database, Brain, GitMerge, LineChart, ShieldCheck } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { useT } from "@/lib/landing-i18n"
 
 const FEATURES = [
   {
@@ -91,6 +92,7 @@ const FEATURES = [
 ]
 
 export function AnalysisEngineFeatures() {
+  const t = useT()
   return (
     <section id="features" className="relative pt-8 pb-12 md:pt-10 md:pb-14 px-6 max-w-6xl mx-auto z-10 scroll-mt-24">
       {/* Glow Behind the Grid */}
@@ -106,13 +108,13 @@ export function AnalysisEngineFeatures() {
         className="text-center mb-10 md:mb-12 relative z-20"
       >
         <span className="inline-block py-1 pb-4 text-sm tracking-widest text-blue-300 uppercase font-semibold">
-          Platform Capabilities
+          {t("Platform Capabilities")}
         </span>
         <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-6">
-          Intelligence packed in every workflow.
+          {t("Intelligence packed in every workflow.")}
         </h2>
         <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto font-light">
-          Whether it's auto-tagging evidence or detecting compliance gaps, Ayn brings everything into one unified, liquid interface.
+          {t("Whether it's auto-tagging evidence or detecting compliance gaps, Ayn brings everything into one unified, liquid interface.")}
         </p>
       </motion.div>
 
@@ -153,10 +155,10 @@ export function AnalysisEngineFeatures() {
                 
                 <div className="mt-8">
                   <h3 className="text-xl font-semibold text-foreground mb-2 tracking-tight">
-                    {feature.title}
+                    {t(feature.title)}
                   </h3>
                   <p className="text-white/60 text-sm leading-relaxed font-light">
-                    {feature.description}
+                    {t(feature.description)}
                   </p>
                 </div>
               </div>

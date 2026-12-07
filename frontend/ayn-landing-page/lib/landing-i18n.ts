@@ -96,9 +96,16 @@ export const AR: Record<string, string> = {
     "كل دليل معزول، والبيانات مشفّرة بقوة أثناء التخزين والنقل.",
 }
 
+/**
+ * Flip to true only when every string on the landing has an Arabic entry.
+ * Until then the landing stays English for everyone, including anyone whose
+ * stored preference is Arabic, so nobody meets a half-translated page.
+ */
+export const LANDING_AR_READY = false
+
 export function useT() {
   const { isArabic } = useUiLanguage()
-  return (en: string): string => (isArabic ? AR[en] ?? en : en)
+  return (en: string): string => (isArabic && LANDING_AR_READY ? AR[en] ?? en : en)
 }
 
 /** English strings used on the landing that have no Arabic yet. */

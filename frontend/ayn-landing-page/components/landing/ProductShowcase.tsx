@@ -3,6 +3,7 @@
 import { motion } from "framer-motion"
 import { Search, Bell, CircleAlert, FileCheck2, Scale, Microscope, ArrowUpRight } from "lucide-react"
 import { HERO_MOCK } from "./hero-mock-data"
+import { useT } from "@/lib/landing-i18n"
 
 const ease = [0.16, 1, 0.3, 1] as const
 
@@ -21,6 +22,7 @@ function Screen({ title, children }: { title: string; children: React.ReactNode 
 }
 
 export function ProductShowcase() {
+  const t = useT()
   return (
     <section id="product" className="relative scroll-mt-28 px-6 pt-4 pb-14 md:pt-6 md:pb-16">
       <div className="mx-auto max-w-6xl">
@@ -32,10 +34,10 @@ export function ProductShowcase() {
           className="mb-8 text-center md:mb-10"
         >
           <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-            Inside Ayn
+            {t("Inside Ayn")}
           </span>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-            The whole audit trail, on one screen.
+            {t("The whole audit trail, on one screen.")}
           </h2>
         </motion.div>
 
@@ -50,7 +52,7 @@ export function ProductShowcase() {
             style={{ transformPerspective: 1200 }}
             className="order-1 hidden md:block md:mt-12 md:scale-[0.92]"
           >
-            <Screen title="Gap Analysis">
+            <Screen title={t("Gap Analysis")}>
               <div className="space-y-2.5">
                 {[
                   { label: "Curriculum mapping", tone: "text-amber-600 bg-amber-50 border-amber-200", sev: "High" },
@@ -58,18 +60,18 @@ export function ProductShowcase() {
                   { label: "Faculty evidence log", tone: "text-slate-600 bg-slate-50 border-slate-200", sev: "Low" },
                 ].map((row) => (
                   <div key={row.label} className="flex items-center justify-between gap-2 rounded-lg border border-border/70 px-2.5 py-2">
-                    <span className="truncate text-[11px] font-medium text-slate-700">{row.label}</span>
+                    <span className="truncate text-[11px] font-medium text-slate-700">{t(row.label)}</span>
                     <span className={`shrink-0 rounded-full border px-1.5 py-0.5 text-[9px] font-semibold ${row.tone}`}>
-                      {row.sev}
+                      {t(row.sev)}
                     </span>
                   </div>
                 ))}
                 <div className="mt-3 rounded-lg border border-primary/20 bg-primary/[0.04] p-2.5">
                   <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-primary">
-                    <Microscope className="h-3 w-3" /> Horus draft
+                    <Microscope className="h-3 w-3" /> {t("Horus draft")}
                   </p>
                   <p className="mt-1 text-[11px] leading-relaxed text-slate-600">
-                    3 gaps flagged against ISO 21001 criterion 6.3. Remediation steps ready.
+                    {t("3 gaps flagged against ISO 21001 criterion 6.3. Remediation steps ready.")}
                   </p>
                 </div>
               </div>
@@ -83,16 +85,16 @@ export function ProductShowcase() {
             transition={{ duration: 0.75, ease }}
             className="order-2 md:scale-[1.03]"
           >
-            <Screen title="Ayn — Standards Hub">
+            <Screen title={t("Standards coverage")}>
               <div className="mb-3 flex items-center justify-between">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                     {HERO_MOCK.institution}
                   </p>
-                  <p className="text-sm font-semibold text-slate-800">Standards coverage</p>
+                  <p className="text-sm font-semibold text-slate-800">{t("Standards coverage")}</p>
                 </div>
                 <div className="flex items-center gap-1.5 rounded-full border border-border/70 px-2 py-1 text-[10px] text-slate-500">
-                  <Search className="h-3 w-3" /> Search
+                  <Search className="h-3 w-3" /> {t("Search")}
                   <Bell className="ml-1 h-3 w-3" />
                 </div>
               </div>
@@ -117,7 +119,7 @@ export function ProductShowcase() {
               <div className="mt-4 flex items-center gap-2 rounded-xl border border-border/70 bg-slate-50/70 p-2.5">
                 <FileCheck2 className="h-4 w-4 shrink-0 text-primary" />
                 <p className="text-[11px] leading-snug text-slate-600">
-                  124 evidence items mapped this cycle, 2 awaiting review.
+                  {t("124 evidence items mapped this cycle, 2 awaiting review.")}
                 </p>
                 <ArrowUpRight className="ml-auto h-3.5 w-3.5 shrink-0 text-slate-400" />
               </div>
@@ -132,7 +134,7 @@ export function ProductShowcase() {
             style={{ transformPerspective: 1200 }}
             className="order-3 hidden md:block md:mt-12 md:scale-[0.92]"
           >
-            <Screen title="Evidence Vault">
+            <Screen title={t("Evidence Vault")}>
               <div className="space-y-2">
                 {[
                   { name: "Programme specification 2026.pdf", tag: "ISO 21001 · 6.3" },
@@ -148,7 +150,7 @@ export function ProductShowcase() {
                 ))}
                 <div className="mt-3 flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-2">
                   <CircleAlert className="h-3.5 w-3.5 shrink-0 text-amber-600" />
-                  <p className="text-[10px] font-medium text-amber-700">2 items need a reviewer</p>
+                  <p className="text-[10px] font-medium text-amber-700">{t("2 items need a reviewer")}</p>
                 </div>
               </div>
             </Screen>

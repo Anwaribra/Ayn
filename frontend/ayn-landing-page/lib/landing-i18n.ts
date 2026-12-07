@@ -158,6 +158,21 @@ export const AR: Record<string, string> = {
   "Product updates and pilot announcements.": "تحديثات المنتج وإعلانات البرنامج التجريبي.",
   "Subscribe": "اشترك",
   "All rights reserved.": "جميع الحقوق محفوظة.",
+  "About Ayn": "عن Ayn",
+  "Compliance shouldn't feel like a solo accreditation project.": "لا يجب أن يكون الالتزام بمثابة مشروع اعتماد فردي.",
+  "Built by educators, for educators": "بُني بواسطة معلمين، من أجل المعلمين",
+  "We spent years inside quality departments before writing a line of code. Every feature starts with a real accreditation problem.": "أمضينا سنوات داخل أقسام الجودة قبل كتابة أي سطر برمجي. كل ميزة تبدأ بمشكلة اعتماد حقيقية.",
+  "Standards are our language": "المعايير هي لغتنا",
+  "ISO 21001, NCAAA, ABET, QS, MOE — we map to the frameworks that matter in your region. No abstractions, no generic compliance.": "ISO 21001 وNCAAA وABET وQS وMOE — نربط أدلتك بالأطر التي تهم في منطقتك. بلا تجريد، بلا التزام عام.",
+  "Privacy isn't a feature, it's a foundation": "الخصوصية ليست ميزة، بل أساس",
+  "Your evidence stays yours. Role-based access, per-workspace isolation, and AES-256 encryption at rest are built in from day one.": "تبقى أدلتك ملكك. صلاحيات حسب الدور، وعزل لكل مساحة عمل، وتشفير AES-256 أثناء التخزين، مدمجة من اليوم الأول.",
+  "Frameworks mapped": "أطر مغطاة",
+  "Core workflow steps": "خطوات سير العمل الأساسية",
+  "Traceable audit trail": "سجل تدقيق قابل للتتبع",
+  "AES-256 encryption": "تشفير AES-256",
+  "Role-based access": "صلاحيات حسب الدور",
+  "Full audit trail": "سجل تدقيق كامل",
+  "Workspace isolation": "عزل مساحات العمل",
 }
 
 /**

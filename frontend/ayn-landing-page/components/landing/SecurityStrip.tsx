@@ -1,5 +1,7 @@
 "use client"
 
+import { useT } from "@/lib/landing-i18n"
+
 import { motion } from "framer-motion"
 import { Lock, Shield, FileCheck, Building2 } from "lucide-react"
 
@@ -11,6 +13,7 @@ const TRUST_ITEMS = [
 ]
 
 export function SecurityStrip() {
+  const t = useT()
   return (
     <section id="security" className="relative scroll-mt-28 border-y border-border/50 px-6 py-10 md:py-12">
       <div className="pointer-events-none absolute inset-0">
@@ -33,7 +36,7 @@ export function SecurityStrip() {
               <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-border/60 bg-card/50">
                 <Icon className="h-4 w-4 text-foreground/70" strokeWidth={1.5} />
               </span>
-              <span className="font-medium">{label}</span>
+              <span className="font-medium">{t(label)}</span>
             </div>
           ))}
         </div>

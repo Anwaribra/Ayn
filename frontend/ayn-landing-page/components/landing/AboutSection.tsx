@@ -1,5 +1,7 @@
 "use client"
 
+import { useT } from "@/lib/landing-i18n"
+
 import { motion } from "framer-motion"
 import { FileCheck, ClipboardCheck, GraduationCap, Building2, ArrowUpRight } from "lucide-react"
 import Link from "next/link"
@@ -32,6 +34,7 @@ const stats = [
 ]
 
 export function AboutSection() {
+  const t = useT()
   return (
     <section id="about" className="relative scroll-mt-28 py-10 md:py-12 px-6 overflow-hidden">
       {/* Background — subtle edge gradient, no blobs */}
@@ -57,7 +60,7 @@ export function AboutSection() {
             transition={{ delay: 0.08, duration: 0.6 }}
             className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground leading-[1.12] mb-5"
           >
-            Compliance shouldn&apos;t feel like a solo accreditation project.
+            {t("Compliance shouldn't feel like a solo accreditation project.")}
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 12 }}
@@ -76,7 +79,7 @@ export function AboutSection() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8 md:mb-10">
           {values.map((v, i) => (
             <motion.div
-              key={v.title}
+              key={t(v.title)}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
@@ -87,10 +90,10 @@ export function AboutSection() {
                 <v.icon className="w-5 h-5 text-primary" />
               </div>
               <h3 className="text-base font-bold text-foreground mb-3 leading-snug">
-                {v.title}
+                {t(v.title)}
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                {v.description}
+                {t(v.description)}
               </p>
             </motion.div>
           ))}
@@ -107,7 +110,7 @@ export function AboutSection() {
             className="flex gap-8 md:gap-12"
           >
             {stats.map((s, i) => (
-              <div key={s.label}>
+              <div key={t(s.label)}>
                 <motion.span
                   initial={{ opacity: 0 }}
                   whileInView={{ opacity: 1 }}
@@ -117,7 +120,7 @@ export function AboutSection() {
                 >
                   {s.value}
                 </motion.span>
-                <span className="text-xs text-muted-foreground font-medium">{s.label}</span>
+                <span className="text-xs text-muted-foreground font-medium">{t(s.label)}</span>
               </div>
             ))}
           </motion.div>

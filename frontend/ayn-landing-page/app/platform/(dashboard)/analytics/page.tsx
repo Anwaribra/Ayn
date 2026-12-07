@@ -541,7 +541,7 @@ function AnalyticsContent() {
       {/* ─── Header ─── */}
       <header className="mb-7 pt-2">
         <div className="premium-surface relative overflow-hidden p-5 sm:p-6 lg:p-7">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(154,106,44,0.14),transparent_35%),radial-gradient(circle_at_78%_18%,rgba(47,125,95,0.10),transparent_26%)] pointer-events-none" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(154,106,44,0.14),transparent_35%),radial-gradient(circle_at_78%_18%,rgba(201,162,95,0.12),transparent_26%)] pointer-events-none" />
           <div className="absolute -right-14 top-0 h-40 w-40 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
           <div className="relative z-10 flex flex-col gap-4 lg:gap-5">
             <div className={cn("min-w-0 max-w-3xl space-y-2", isArabic && "text-right")}>

@@ -175,8 +175,11 @@ function DashboardContent() {
     return Math.round(safeMetrics?.alignmentPercentage ?? 0)
   }, [v2Standards, safeMetrics])
 
-  const greeting = (() => {
-    const h = new Date().getHours()
+  const [hourOfDay, setHourOfDay] = useState<number | null>(null)
+  useEffect(() => setHourOfDay(new Date().getHours()), [])
+
+  const greeting = hourOfDay === null ? "" : (() => {
+    const h = hourOfDay
     if (isArabic) {
       if (h < 12) return "صباح الخير"
       if (h < 18) return "طاب يومك"

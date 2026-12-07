@@ -228,7 +228,7 @@ export function MobileBottomNav() {
                 "pointer-events-none absolute inset-x-0 bottom-0 top-2 -z-10 overflow-hidden rounded-full border backdrop-blur-xl",
                 isDark
                   ? "border-white/5 bg-black/15 shadow-[0_8px_32px_rgba(0,0,0,0.5)]"
-                  : "border-black/5 bg-white/12 shadow-[0_8px_32px_rgba(0,0,0,0.08)]",
+                  : "border-[#e3dcd0] bg-[#fffdf9] shadow-[0_8px_24px_rgba(20,22,27,0.10)]",
               )}
               style={{
                 WebkitBackdropFilter: "blur(20px)",
@@ -269,7 +269,7 @@ export function MobileBottomNav() {
                   }}
                   whileTap={{ scale: 0.92 }}
                   transition={DOCK_SPRING}
-                  className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_6px_24px_rgba(59,111,217,0.4)] outline-none select-none"
+                  className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_6px_24px_rgba(154,106,44,0.35)] outline-none select-none"
                 >
                   <Brain className="h-5 w-5" />
                 </motion.button>

@@ -22,7 +22,6 @@ import {
 import { useTheme } from "next-themes";
 import PlatformSidebar from "@/components/platform/sidebar-enhanced";
 import { MobileBottomNav } from "@/components/platform/mobile-bottom-nav";
-import { MobileNavRadial } from "@/components/platform/mobile-nav-radial";
 import { CommandPalette } from "./command-palette";
 import { useAuth } from "@/lib/auth-context";
 import { api } from "@/lib/api";
@@ -151,10 +150,6 @@ export default function PlatformShell({ children }: { children: ReactNode }) {
 
       {!focusMode && !isHorusAi && (
         <MobileBottomNav />
-      )}
-
-      {!focusMode && (
-        <MobileNavRadial />
       )}
 
         <main className="flex-1 flex flex-col relative min-w-0 overflow-hidden">

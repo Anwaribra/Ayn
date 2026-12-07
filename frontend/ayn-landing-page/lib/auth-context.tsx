@@ -46,8 +46,12 @@ function getInitialAuthSnapshot() {
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(() => getInitialAuthSnapshot().user)
-  const [isLoading, setIsLoading] = useState(() => getInitialAuthSnapshot().isLoading)
+  // Start from the same state the server rendered. Reading localStorage during
+  // the first render makes the client's HTML disagree with the server's, which
+  // is what React reports as a hydration mismatch and re-renders the whole tree
+  // to fix — the flicker. The effect below loads the cached user immediately.
+  const [user, setUser] = useState<User | null>(null)
+  const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
     const storedUser = localStorage.getItem("user")

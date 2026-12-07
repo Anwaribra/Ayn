@@ -34,10 +34,10 @@
   /* Thinker blue. Anwar's direction: the landing's accent is the Thinker blue,
      not a warm sample of the library ring, and grey accent surfaces go blue too.
      Shapes, motion and behaviour stay the library's; only token values change. */
-  --tg-accent: #3b6fd9;
-  --tg-accent-2: #5b8fe8;
+  --tg-accent: #9a6a2c;
+  --tg-accent-2: #c39a5c;
   --tg-accent-ink: #fff;
-  --tg-accent-glow: rgb(59 111 217 / 0.3);
+  --tg-accent-glow: rgb(154 106 44 / 0.3);
   --tg-track: rgb(0 0 0 / 0.12);
   --tg-inset: rgb(0 0 0 / 0.07);
   --tg-hover: rgb(0 0 0 / 0.06);
@@ -290,10 +290,10 @@
   /* The library's primary action takes the accent through its own graphite
      variant. Re-pointing the accent tokens here keeps that one component call
      while the pill renders Thinker blue. */
-  --tg-accent: #3b6fd9;
-  --tg-accent-2: #5b8fe8;
+  --tg-accent: #9a6a2c;
+  --tg-accent-2: #c39a5c;
   --tg-accent-ink: #fff;
-  --tg-accent-glow: rgb(59 111 217 / 0.3);
+  --tg-accent-glow: rgb(154 106 44 / 0.3);
 }
 
 .actions {
@@ -1000,12 +1000,12 @@
 }
 
 .planFeatured {
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.96), rgb(240 245 255 / 0.9));
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.96), rgb(247 240 229 / 0.9));
   box-shadow:
-    inset 0 0 0 1px rgb(59 111 217 / 0.35),
+    inset 0 0 0 1px rgb(154 106 44 / 0.35),
     inset 0 1.5px 0 -0.5px var(--tg-lit),
     0 1px 2px var(--tg-drop),
-    0 18px 40px -14px rgb(59 111 217 / 0.35);
+    0 18px 40px -14px rgb(154 106 44 / 0.35);
 }
 
 .planHead {
@@ -1035,8 +1035,8 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--tg-accent);
-  background: rgb(59 111 217 / 0.1);
-  box-shadow: inset 0 0 0 0.5px rgb(59 111 217 / 0.28);
+  background: rgb(154 106 44 / 0.1);
+  box-shadow: inset 0 0 0 0.5px rgb(154 106 44 / 0.28);
 }
 
 .planDesc {
@@ -1237,7 +1237,7 @@
 .prose a {
   color: var(--tg-accent);
   text-decoration: none;
-  border-bottom: 1px solid rgb(59 111 217 / 0.35);
+  border-bottom: 1px solid rgb(154 106 44 / 0.35);
 }
 
 .prose strong {
@@ -1249,7 +1249,7 @@
   margin-top: 56px;
   border-radius: 26px;
   padding: 28px clamp(20px, 3vw, 34px);
-  background: linear-gradient(120deg, rgb(59 111 217 / 0.1), rgb(91 143 232 / 0.04) 60%, transparent);
+  background: linear-gradient(120deg, rgb(154 106 44 / 0.1), rgb(195 154 92 / 0.04) 60%, transparent);
   box-shadow: var(--tg-rim-shadow-sm);
   backdrop-filter: var(--tg-bf);
   display: flex;

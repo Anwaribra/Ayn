@@ -1943,3 +1943,13 @@ body:has(.ay-auth) {
 .ay-auth .auth-panel {
   background-color: #ffffff !important;
 }
+
+.ay-auth .auth-glass-card {
+  background: #ffffff !important;
+  border: 1px solid #e3dcd0 !important;
+  box-shadow: 0 40px 80px -60px rgb(20 22 27 / 0.55) !important;
+}
+
+.ay-auth .auth-glass-card * {
+  --tw-gradient-from: transparent;
+}

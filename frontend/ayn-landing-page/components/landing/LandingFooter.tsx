@@ -80,7 +80,7 @@ export function LandingFooter({
   }
 
   return (
-    <footer className="relative px-3 pb-4 sm:px-5 sm:pb-5">
+    <footer className="relative bg-[linear-gradient(180deg,#f5f8fd_0%,#eef2f8_100%)] px-3 pb-4 pt-6 sm:px-5 sm:pb-5">
       <div
         className="pointer-events-none absolute top-0 left-1/2 h-[400px] w-[800px] -translate-x-1/2 rounded-full bg-primary/10 blur-[120px]"
         aria-hidden

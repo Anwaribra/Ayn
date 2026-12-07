@@ -24,13 +24,13 @@ export function HorusIntelligenceSection() {
           className="mb-8 text-center"
         >
           <span className="inline-flex items-center px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-blue-200 text-xs font-semibold tracking-[0.12em] uppercase mb-4">
-            Horus Engine
+            {t("Horus Engine")}
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-4 text-foreground">
-            One intelligence across every layer.
+            {t("One intelligence across every layer.")}
           </h2>
           <p className="text-white/60 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
-            Evidence, standards, gaps, and insights — Horus connects them all in one live system.
+            {t("Evidence, standards, gaps, and insights — Horus connects them all in one live system.")}
           </p>
         </motion.div>
 
@@ -122,16 +122,16 @@ export function HorusIntelligenceSection() {
           <div className="mb-3 flex items-center justify-center gap-2">
             <Brain className="h-3.5 w-3.5 text-primary" />
             <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-white/60">
-              Ask Horus
+              {t("Ask Horus")}
             </span>
           </div>
           <div className="space-y-3 rounded-2xl border border-white/[0.12] bg-white/[0.045] p-4 text-left backdrop-blur-sm md:p-5">
             <div className="rounded-xl border border-white/[0.12] bg-background/60 px-3.5 py-2.5">
               <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/60">
-                Quality team
+                {t("Quality team")}
               </p>
               <p className="mt-1 text-sm text-foreground/90">
-                What&apos;s missing for ISO 21001 criterion 6.3 before our review?
+                {t("What's missing for ISO 21001 criterion 6.3 before our review?")}
               </p>
             </div>
             <div className="rounded-xl border border-primary/20 bg-primary/[0.06] px-3.5 py-2.5">
@@ -140,9 +140,11 @@ export function HorusIntelligenceSection() {
                 Horus
               </p>
               <p className="mt-1.5 text-sm leading-relaxed text-foreground/85">
-                3 gaps flagged. Priority: curriculum mapping document{" "}
-                <span className="font-semibold text-amber-400/90">Critical</span>, assessment rubric alignment{" "}
-                <span className="font-semibold text-foreground/70">High</span>. Draft remediation steps are ready.
+                {t("3 gaps flagged. Priority: curriculum mapping document")}{" "}
+                <span className="font-semibold text-amber-400/90">{t("Critical")}</span>
+                {t(", assessment rubric alignment")}{" "}
+                <span className="font-semibold text-foreground/70">{t("High")}</span>
+                {t(". Draft remediation steps are ready.")}
               </p>
             </div>
           </div>
@@ -170,6 +172,7 @@ export function HorusIntelligenceSection() {
 }
 
 function Card({ icon: Icon, title, desc, index }: { icon: React.ComponentType<{ className?: string }>; title: string; desc: string; index: number }) {
+  const t = useT()
   return (
     <motion.div
       initial={{ opacity: 0, y: 12 }}
@@ -181,8 +184,8 @@ function Card({ icon: Icon, title, desc, index }: { icon: React.ComponentType<{ 
       <div className="w-9 h-9 rounded-xl bg-primary/[0.06] border border-primary/10 flex items-center justify-center mx-auto mb-3">
         <Icon className="w-4 h-4 text-primary" />
       </div>
-      <h4 className="text-sm font-bold text-foreground mb-1">{title}</h4>
-      <p className="text-[11px] text-white/60 leading-relaxed">{desc}</p>
+      <h4 className="text-sm font-bold text-foreground mb-1">{t(title)}</h4>
+      <p className="text-[11px] text-white/60 leading-relaxed">{t(desc)}</p>
     </motion.div>
   )
 }

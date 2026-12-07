@@ -211,7 +211,7 @@ export const AR: Record<string, string> = {
  * Until then the landing stays English for everyone, including anyone whose
  * stored preference is Arabic, so nobody meets a half-translated page.
  */
-export const LANDING_AR_READY = true
+export const LANDING_AR_READY = false
 
 export function useT() {
   const { isArabic } = useUiLanguage()

@@ -1,3 +1,4 @@
+@import "./fonts.css";
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -248,14 +249,18 @@ html {
 
 @theme inline {
   --font-sans:
-    var(--font-geist), "Inter", "Segoe UI", sans-serif;
+    var(--font-geist), "Geist", "Inter", "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono), "JetBrains Mono", monospace;
   --font-serif: var(--font-instrument), "Instrument Serif", serif;
   --font-dmsans: var(--font-dmsans), "DM Sans", sans-serif;
-  --font-arabic: "Noto Sans Arabic", "Arial", sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Arial", sans-serif;
+  --font-arabic-display: "Amiri", "IBM Plex Sans Arabic", "Noto Naskh Arabic", serif;
+  --font-fraunces: "Fraunces";
+  --font-geist: "Geist";
+  --font-thinker-headline: "Fraunces";
   --font-cairo: "Cairo", var(--font-arabic);
   --font-display:
-    var(--font-outfit), var(--font-geist), "Inter", "Segoe UI", sans-serif;
+    var(--font-fraunces), "Fraunces", var(--font-geist), "Geist", Georgia, serif;
 
   /* Layer System Exposure */
   --color-layer-0: var(--layer-0);
@@ -992,6 +997,7 @@ html {
 
 html[data-ui-language="ar"] body {
   font-family:
+    var(--font-arabic),
     var(--font-noto-arabic),
     var(--font-arabic),
     var(--font-inter),

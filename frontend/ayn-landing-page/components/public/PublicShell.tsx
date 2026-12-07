@@ -9,6 +9,7 @@ import { BuiltByThinker } from "@/components/built-by-thinker"
 import { LanguagePill } from "@/components/language-pill"
 import { useUiLanguage } from "@/lib/ui-language-context"
 import { publicCopy } from "@/lib/i18n-public"
+import { PAPER_TOKENS } from "@/components/marketing/tokens"
 
 /**
  * Shared chrome for the public pages: the same Thinker shell, header and footer
@@ -34,7 +35,11 @@ export function PublicShell({
   ]
 
   return (
-    <div className={isArabic ? `${s.shell} ${s.shellAr}` : s.shell} dir={isArabic ? "rtl" : "ltr"}>
+    <div
+      className={`ay-shell ${isArabic ? `${s.shell} ${s.shellAr}` : s.shell}`}
+      style={PAPER_TOKENS}
+      dir={isArabic ? "rtl" : "ltr"}
+    >
       <header className={`${s.header} ${s.publicHeader}`}>
         <div className={s.headerTop}>
           <Link href="/" className={s.brand} aria-label={isArabic ? "عين، الصفحة الرئيسية" : "Ayn home"}>

@@ -4,6 +4,7 @@ import { useState } from "react"
 import dynamic from "next/dynamic"
 import { LandingNavbar }           from "@/components/landing/LandingNavbar"
 import { Hero }                    from "@/components/landing/Hero"
+import { ProductShowcase }         from "@/components/landing/ProductShowcase"
 import { DarkCardReveal }          from "@/components/landing/dark-card-reveal"
 import { SectionSkeleton } from "@/components/landing/landing-utils"
 
@@ -66,6 +67,11 @@ export default function Home() {
             <AnalysisEngineFeatures />
           </div>
         </DarkCardReveal>
+      </div>
+
+      {/* ── Product showcase ── */}
+      <div style={{ backgroundColor: PAGE_BG }} className="text-foreground">
+        <ProductShowcase />
       </div>
 
       {/* ── How It Works ── */}

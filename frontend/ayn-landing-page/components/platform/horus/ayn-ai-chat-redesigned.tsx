@@ -292,7 +292,7 @@ function AgentRunHeader({
         : []
 
     return (
-      <div className="mb-2 overflow-hidden rounded-2xl border border-emerald-500/15 bg-[linear-gradient(180deg,rgba(16,185,129,0.10),rgba(16,185,129,0.04))] shadow-[0_16px_44px_-32px_rgba(16,185,129,0.45)]">
+      <div className="mb-2 overflow-hidden rounded-2xl border border-emerald-500/15 bg-[linear-gradient(180deg,rgba(47,125,95,0.10),rgba(47,125,95,0.04))] shadow-[0_16px_44px_-32px_rgba(47,125,95,0.45)]">
         <div className="flex items-start justify-between gap-2 px-3.5 py-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-full border border-emerald-500/25 bg-emerald-500/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-emerald-300">
@@ -349,7 +349,7 @@ function AgentRunHeader({
   }
 
   return (
-    <div className="mb-2 rounded-2xl border border-emerald-500/12 bg-[linear-gradient(180deg,rgba(16,185,129,0.08),rgba(16,185,129,0.03))] p-3 shadow-[0_16px_40px_-32px_rgba(16,185,129,0.5)]">
+    <div className="mb-2 rounded-2xl border border-emerald-500/12 bg-[linear-gradient(180deg,rgba(47,125,95,0.08),rgba(47,125,95,0.03))] p-3 shadow-[0_16px_40px_-32px_rgba(47,125,95,0.5)]">
       <div className="flex flex-wrap items-center gap-2">
         <span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-200">
           {isArabic ? "وضع الوكيل" : "Agent mode"}
@@ -560,7 +560,7 @@ function SmartConfirmationCard({
         <div className="flex items-center gap-2">
           <button
             onClick={onConfirm}
-            className="inline-flex h-11 items-center justify-center rounded-xl bg-primary px-4 text-xs font-semibold text-primary-foreground shadow-[0_14px_26px_-18px_rgba(37,99,235,0.7)] transition-colors hover:bg-primary/90"
+            className="inline-flex h-11 items-center justify-center rounded-xl bg-primary px-4 text-xs font-semibold text-primary-foreground shadow-[0_14px_26px_-18px_rgba(154,106,44,0.7)] transition-colors hover:bg-primary/90"
           >
             {isArabic ? "تأكيد التنفيذ" : "Approve and run"}
           </button>
@@ -1740,7 +1740,7 @@ export default function HorusAIChat() {
                            {msg.attachments && msg.attachments.length > 0 && (
                            <div className="mt-2 flex max-w-[85%] flex-wrap justify-end gap-2">
                               {msg.attachments.map((file, idx) => (
-                                <div key={`${msg.id}-att-${idx}`} className="flex items-center gap-2 rounded-xl border border-white/8 bg-white/[0.04] px-2.5 py-2 shadow-[0_12px_28px_-24px_rgba(15,23,42,0.8)]">
+                                <div key={`${msg.id}-att-${idx}`} className="flex items-center gap-2 rounded-xl border border-white/8 bg-white/[0.04] px-2.5 py-2 shadow-[0_12px_28px_-24px_rgba(20,22,27,0.8)]">
                                   {file.type === "image" && file.preview ? (
                                     <img src={file.preview} alt={file.name} className="h-10 w-10 rounded-lg object-cover" />
                                   ) : (

@@ -106,7 +106,7 @@ export function ThinkingPanel({ reasoning, status, onClose }: ThinkingPanelProps
           <div className={cn(
             "relative mt-0.5 shrink-0 w-5 h-5 flex items-center justify-center rounded-full border-2 ui-motion duration-300",
             step.status === "done" ? "border-emerald-500 bg-emerald-500/10" :
-            step.status === "active" ? "border-primary bg-primary/10 shadow-[0_0_8px_rgba(59,130,246,0.4)]" :
+            step.status === "active" ? "border-primary bg-primary/10 shadow-[0_0_8px_rgba(154,106,44,0.4)]" :
             "border-border bg-muted"
           )}>
             {step.status === "done" ? (

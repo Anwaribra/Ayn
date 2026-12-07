@@ -229,7 +229,7 @@ export function AgentResultRenderer({ result }: AgentResultRendererProps) {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div className="overflow-hidden rounded-[22px] border border-white/8 bg-[linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.015))] shadow-[0_18px_40px_-34px_rgba(15,23,42,0.92)]">
+          <div className="overflow-hidden rounded-[22px] border border-white/8 bg-[linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.015))] shadow-[0_18px_40px_-34px_rgba(20,22,27,0.92)]">
             <div className="flex items-center justify-between gap-3 border-b border-white/8 px-4 py-3">
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground/65">Agent output</p>

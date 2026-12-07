@@ -520,7 +520,7 @@ export default function StandardsPage() {
 
           <div className={cn("mx-auto flex w-full platform-container-wide flex-col gap-6 px-4 pb-12 pt-3 md:px-6 xl:px-8", isArabic && "font-arabic")} dir={isArabic ? "rtl" : "ltr"}>
             <section className="relative overflow-hidden rounded-[32px] border border-border bg-card/50 p-5 shadow-sm backdrop-blur-md sm:p-7 lg:p-8 dark:border-white/10 dark:bg-white/[0.03]">
-              <div className="pointer-events-none absolute end-0 top-0 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.12),transparent_70%)] blur-3xl" />
+              <div className="pointer-events-none absolute end-0 top-0 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(154,106,44,0.12),transparent_70%)] blur-3xl" />
               <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
 
               <div className="relative z-10 grid gap-6 xl:grid-cols-[minmax(0,1.1fr)_440px]">
@@ -872,7 +872,7 @@ export default function StandardsPage() {
                             <>
                               <Button
                                 onClick={(e) => { e.stopPropagation(); openDetails(standard); }}
-                                className="h-9 flex-1 rounded-xl bg-primary text-xs text-primary-foreground shadow-[0_8px_20px_-10px_rgba(37,99,235,0.45)]"
+                                className="h-9 flex-1 rounded-xl bg-primary text-xs text-primary-foreground shadow-[0_8px_20px_-10px_rgba(154,106,44,0.45)]"
                               >
                                 {copy.analyzeNow}
                               </Button>
@@ -888,7 +888,7 @@ export default function StandardsPage() {
                             <>
                               <Button
                                 onClick={(e) => { e.stopPropagation(); router.push(`/platform/standards/${standard.id}`); }}
-                                className="h-9 flex-1 rounded-xl bg-primary text-xs text-primary-foreground shadow-[0_8px_20px_-10px_rgba(37,99,235,0.45)]"
+                                className="h-9 flex-1 rounded-xl bg-primary text-xs text-primary-foreground shadow-[0_8px_20px_-10px_rgba(154,106,44,0.45)]"
                               >
                                 {copy.openStandard}
                               </Button>

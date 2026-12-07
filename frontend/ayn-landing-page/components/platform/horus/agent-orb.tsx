@@ -383,7 +383,7 @@ function AgentOrbInner({ state, size = "hero", className }: AgentOrbProps) {
           style={{
             width: canvasSize * 0.8,
             height: canvasSize * 0.8,
-            background: "radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%)",
+            background: "radial-gradient(circle, rgba(154,106,44,0.08) 0%, transparent 70%)",
           }}
         />
       )}

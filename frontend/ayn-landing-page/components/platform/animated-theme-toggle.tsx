@@ -112,7 +112,7 @@ export function AnimatedThemeToggle({
           className="absolute"
         >
           <Moon
-            className="h-[18px] w-[18px] drop-shadow-[0_0_10px_rgba(37,99,235,0.28)]"
+            className="h-[18px] w-[18px] drop-shadow-[0_0_10px_rgba(154,106,44,0.28)]"
             strokeWidth={2.2}
           />
         </motion.span>

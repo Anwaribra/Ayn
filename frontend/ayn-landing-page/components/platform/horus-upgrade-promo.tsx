@@ -15,7 +15,7 @@ export function HorusUpgradePromo() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.2 }}
-      className="relative overflow-hidden rounded-[28px] border border-[var(--glass-border)] bg-[linear-gradient(135deg,rgba(59,111,217,0.08),transparent)] p-6 sm:p-10 shadow-[0_20px_40px_-20px_rgba(37,99,235,0.15)]"
+      className="relative overflow-hidden rounded-[28px] border border-[var(--glass-border)] bg-[linear-gradient(135deg,rgba(59,111,217,0.08),transparent)] p-6 sm:p-10 shadow-[0_20px_40px_-20px_rgba(154,106,44,0.15)]"
     >
       {/* Decorative background elements */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(59,111,217,0.45),transparent)]" />
@@ -71,8 +71,8 @@ export function HorusUpgradePromo() {
         </div>
         
         <div className="shrink-0 lg:w-[320px]">
-          <div className="glass-card flex flex-col items-center justify-center overflow-hidden rounded-[24px] border border-primary/20 bg-[var(--glass-bg)] p-6 text-center shadow-[0_8px_32px_rgba(37,99,235,0.1)]">
-            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[linear-gradient(180deg,rgba(59,111,217,0.12),rgba(59,111,217,0.04))] shadow-[0_8px_16px_-8px_rgba(37,99,235,0.4)]">
+          <div className="glass-card flex flex-col items-center justify-center overflow-hidden rounded-[24px] border border-primary/20 bg-[var(--glass-bg)] p-6 text-center shadow-[0_8px_32px_rgba(154,106,44,0.1)]">
+            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[linear-gradient(180deg,rgba(59,111,217,0.12),rgba(59,111,217,0.04))] shadow-[0_8px_16px_-8px_rgba(154,106,44,0.4)]">
               <Brain className="h-8 w-8 text-primary" />
             </div>
             <h3 className="mb-2 text-lg font-bold text-foreground">

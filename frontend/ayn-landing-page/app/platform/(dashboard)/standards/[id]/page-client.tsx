@@ -155,7 +155,7 @@ export function StandardDetailPageClient() {
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <Button
-              className="rounded-2xl bg-primary text-primary-foreground shadow-[0_18px_36px_-20px_rgba(37,99,235,0.45)]"
+              className="rounded-2xl bg-primary text-primary-foreground shadow-[0_18px_36px_-20px_rgba(154,106,44,0.45)]"
               onClick={() => router.push(`/platform/gap-analysis?standardId=${standardId}`)}
             >
               <ArrowUpRight className={cn("h-4 w-4", isArabic && "rotate-180")} />
@@ -178,8 +178,8 @@ export function StandardDetailPageClient() {
         </Link>
 
         <section className="glass-card relative overflow-hidden rounded-[32px] p-6 sm:p-8">
-          <div className="pointer-events-none absolute right-0 top-0 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.14),transparent_70%)] blur-3xl" />
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(37,99,235,0.45),transparent)]" />
+          <div className="pointer-events-none absolute right-0 top-0 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(154,106,44,0.14),transparent_70%)] blur-3xl" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(154,106,44,0.45),transparent)]" />
 
           <div className="relative z-10 grid gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
             <div className="space-y-5">

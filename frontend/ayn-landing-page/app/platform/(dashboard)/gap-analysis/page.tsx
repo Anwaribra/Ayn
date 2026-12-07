@@ -867,7 +867,7 @@ function GapAnalysisContent() {
               className={cn(
                 "relative px-4 py-2 text-xs font-bold tracking-wider transition-colors duration-300 rounded-lg cursor-pointer flex items-center gap-2",
                 activeTab === "workspace"
-                  ? "bg-primary text-primary-foreground shadow-[0_2px_8px_rgba(59,130,246,0.35)]"
+                  ? "bg-primary text-primary-foreground shadow-[0_2px_8px_rgba(154,106,44,0.35)]"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
@@ -884,7 +884,7 @@ function GapAnalysisContent() {
               className={cn(
                 "relative px-4 py-2 text-xs font-bold tracking-wider transition-colors duration-300 rounded-lg cursor-pointer flex items-center gap-2",
                 activeTab === "actions"
-                  ? "bg-primary text-primary-foreground shadow-[0_2px_8px_rgba(59,130,246,0.35)]"
+                  ? "bg-primary text-primary-foreground shadow-[0_2px_8px_rgba(154,106,44,0.35)]"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
@@ -912,7 +912,7 @@ function GapAnalysisContent() {
             {/* ── Tab 1: Workspace Run Form & Report ── */}
             <div className="px-4 mb-8">
               <div className="glass-panel glass-border rounded-[28px] p-5 sm:p-6 space-y-5 relative overflow-hidden">
-                <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(37,99,235,0.8),transparent)] opacity-60" />
+                <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(154,106,44,0.8),transparent)] opacity-60" />
 
                 {/* Standard picker */}
                 <div className="space-y-2">
@@ -1235,7 +1235,7 @@ function GapAnalysisContent() {
                           className="glass-panel glass-border rounded-[24px] p-5 sm:p-6 flex flex-col sm:flex-row items-start gap-5 group hover:bg-[var(--surface)] ui-motion animate-fade-in-up opacity-0 relative overflow-hidden"
                           style={{ animationDelay: `${(i + 4) * 60}ms`, animationFillMode: "forwards" }}
                         >
-                          <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(37,99,235,0.7),transparent)] opacity-0 transition-opacity group-hover:opacity-60" />
+                          <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(154,106,44,0.7),transparent)] opacity-0 transition-opacity group-hover:opacity-60" />
 
                           <div className={cn(
                             "flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-subtle)]",
@@ -1578,7 +1578,7 @@ function GapAnalysisContent() {
                 <button
                   type="button"
                   onClick={() => setDialogOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 ui-motion shadow-[0_4px_12px_rgba(59,130,246,0.3)] self-start sm:self-auto cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 ui-motion shadow-[0_4px_12px_rgba(154,106,44,0.3)] self-start sm:self-auto cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   <span>{copy.createTaskBtn}</span>

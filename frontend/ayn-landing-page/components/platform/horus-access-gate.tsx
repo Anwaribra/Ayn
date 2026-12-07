@@ -124,7 +124,7 @@ function HorusLockedUI({
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="glass-surface-strong relative max-w-md w-full overflow-hidden rounded-3xl border border-[var(--glass-border)] p-8 shadow-[0_22px_64px_-38px_rgba(15,23,42,0.42)] bg-card"
+        className="glass-surface-strong relative max-w-md w-full overflow-hidden rounded-3xl border border-[var(--glass-border)] p-8 shadow-[0_22px_64px_-38px_rgba(20,22,27,0.42)] bg-card"
       >
         {/* Decorative gradient */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(59,111,217,0.45),transparent)]" />
@@ -132,7 +132,7 @@ function HorusLockedUI({
 
         <div className="relative z-10 flex flex-col items-center text-center">
           {/* Icon with premium pulsing circle/sparkles */}
-          <div className="relative mb-6 flex h-20 w-20 items-center justify-center rounded-3xl border border-primary/20 bg-gradient-to-b from-primary/10 to-primary/5 shadow-[0_16px_34px_-22px_rgba(59,130,246,0.4)]">
+          <div className="relative mb-6 flex h-20 w-20 items-center justify-center rounded-3xl border border-primary/20 bg-gradient-to-b from-primary/10 to-primary/5 shadow-[0_16px_34px_-22px_rgba(154,106,44,0.4)]">
             {status === "none" && <Sparkles className="h-8 w-8 text-primary animate-pulse" />}
             {status === "PENDING" && <Clock className="h-8 w-8 text-amber-400 animate-[spin_4s_linear_infinite]" />}
             {status === "REJECTED" && <XCircle className="h-8 w-8 text-rose-400" />}

@@ -235,7 +235,7 @@ export function EditStandardPageClient({ standardId }: { standardId: string }) {
                   <Button
                     type="submit"
                     disabled={isSaving || !title}
-                    className="rounded-2xl bg-primary px-5 text-primary-foreground shadow-[0_18px_36px_-20px_rgba(37,99,235,0.45)]"
+                    className="rounded-2xl bg-primary px-5 text-primary-foreground shadow-[0_18px_36px_-20px_rgba(154,106,44,0.45)]"
                   >
                     {isSaving ? (
                       <>

@@ -282,7 +282,7 @@ export default function WorkflowsPage() {
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="button"
-                  className="flex items-center gap-2 px-5 py-2.5 min-h-[44px] bg-primary text-primary-foreground rounded-xl font-bold text-xs shadow-[0_10px_24px_-10px_rgba(37,99,235,0.45)] hover:bg-primary/90 transition-colors"
+                  className="flex items-center gap-2 px-5 py-2.5 min-h-[44px] bg-primary text-primary-foreground rounded-xl font-bold text-xs shadow-[0_10px_24px_-10px_rgba(154,106,44,0.45)] hover:bg-primary/90 transition-colors"
                   onClick={() => openBuilder()}
                 >
                   <Plus className="w-3.5 h-3.5" />

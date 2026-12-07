@@ -57,7 +57,7 @@ function SuggestionChip({
       className={cn(
         "group inline-flex min-w-max items-center gap-2 rounded-xl border border-border/80 dark:border-white/10 bg-muted/45 dark:bg-[#0d1420]/90",
         "px-3 py-2 text-left ui-motion duration-150",
-        "hover:border-primary/35 hover:bg-muted/80 dark:hover:bg-[#121b2b] hover:shadow-[0_10px_30px_-22px_rgba(37,99,235,0.65)]",
+        "hover:border-primary/35 hover:bg-muted/80 dark:hover:bg-[#121b2b] hover:shadow-[0_10px_30px_-22px_rgba(154,106,44,0.65)]",
         "active:scale-[0.98]",
       )}
     >

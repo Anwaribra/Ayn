@@ -82,9 +82,9 @@ export function HorusMobileNav() {
         >
           <div className="relative flex items-center justify-center">
             {isArabic ? (
-              <ChevronLeft className="h-5 w-5 text-primary drop-shadow-[0_0_8px_rgba(37,99,235,0.8)] transition-transform group-hover:scale-110" />
+              <ChevronLeft className="h-5 w-5 text-primary drop-shadow-[0_0_8px_rgba(154,106,44,0.8)] transition-transform group-hover:scale-110" />
             ) : (
-              <ChevronRight className="h-5 w-5 text-primary drop-shadow-[0_0_8px_rgba(37,99,235,0.8)] transition-transform group-hover:scale-110" />
+              <ChevronRight className="h-5 w-5 text-primary drop-shadow-[0_0_8px_rgba(154,106,44,0.8)] transition-transform group-hover:scale-110" />
             )}
           </div>
         </button>

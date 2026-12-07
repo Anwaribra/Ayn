@@ -138,7 +138,7 @@ export function HeroDashboardPreview() {
         className="pointer-events-none relative mx-auto hidden w-full max-w-[1080px] select-none md:block"
       >
       <ScreenFrame url="aynplatform.app/platform/dashboard">
-      <div className="flex min-h-[400px] sm:min-h-[440px]">
+      <div className="flex min-h-[340px] sm:min-h-[360px]">
         {/* Sidebar */}
         <aside className="hidden w-[200px] shrink-0 flex-col border-r border-border/60 bg-muted/30 p-4 md:flex">
           <div className="mb-4 px-2">
@@ -214,7 +214,8 @@ export function HeroDashboardPreview() {
           </nav>
         </aside>
 
-        {/* Main */}
+        {/* Main — one moment of the product working: evidence lands, gets mapped,
+            Horus says what it found, and the standard it touched moves. */}
         <div className="min-w-0 flex-1 p-3 sm:p-4">
           <div className="mb-3 flex items-center gap-2">
             <div className="flex flex-1 items-center gap-2 rounded-lg border border-border/60 bg-muted/20 px-2.5 py-1.5 text-muted-foreground">
@@ -227,138 +228,113 @@ export function HeroDashboardPreview() {
           </div>
 
           <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-12 lg:gap-3">
-            <Panel className="relative min-h-[160px] p-4 lg:col-span-7 sm:min-h-[172px]">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.06),transparent_55%)]" />
-              <div className="relative z-10 flex h-full flex-col justify-between gap-3">
-                <div className="flex items-start justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.14em] text-emerald-700">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                    {HERO_MOCK.brainStatus}
-                  </span>
-                  <span className="hidden text-[9px] font-semibold uppercase tracking-[0.12em] text-muted-foreground sm:inline">
-                    {HERO_MOCK.institution}
-                  </span>
-                </div>
-                <div className="text-left">
-                  <h3 className="text-lg font-bold tracking-tight text-foreground sm:text-xl">
-                    {HERO_MOCK.greeting},{" "}
-                    <span className="font-normal text-muted-foreground">{user.displayName}</span>
-                  </h3>
-                  <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground sm:text-xs">
-                    Readiness score{" "}
-                    <span className="font-bold text-emerald-600">{HERO_MOCK.readinessScore}%</span> across{" "}
-                    {HERO_MOCK.trackedStandards} tracked standards this cycle.
-                  </p>
-                </div>
+            <Panel className="p-3.5 lg:col-span-7">
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                  Evidence vault · live
+                </p>
+                <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-[0.1em] text-emerald-700">
+                  <span className="h-1 w-1 rounded-full bg-emerald-500" />
+                  {HERO_MOCK.brainStatus}
+                </span>
               </div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: 0.05 }}
+                className="flex items-center gap-2 rounded-lg border border-border/70 bg-white px-2.5 py-2"
+              >
+                <FileText className="h-3.5 w-3.5 shrink-0 text-slate-400" strokeWidth={1.75} />
+                <span className="min-w-0 flex-1 truncate text-[11px] font-medium text-slate-700">
+                  Programme specification 2026.pdf
+                </span>
+                <span className="shrink-0 rounded-full bg-emerald-50 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-[0.1em] text-emerald-700">
+                  Tagged
+                </span>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: 0.55 }}
+                className="mt-2 flex flex-wrap items-center gap-1.5"
+              >
+                <span className="text-[9px] font-semibold uppercase tracking-[0.1em] text-slate-400">Mapped to</span>
+                <span className="rounded-full border border-primary/25 bg-primary/[0.06] px-1.5 py-0.5 text-[9px] font-semibold text-primary">
+                  ISO 21001 · 6.3
+                </span>
+                <span className="rounded-full border border-primary/25 bg-primary/[0.06] px-1.5 py-0.5 text-[9px] font-semibold text-primary">
+                  NCAAA · 4.2
+                </span>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: 1.05 }}
+                className="mt-3 rounded-lg border border-primary/25 bg-primary/[0.05] p-2.5"
+              >
+                <p className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-primary">
+                  Horus · just now
+                </p>
+                <p className="mt-1 text-[12px] font-semibold leading-snug text-foreground">
+                  Two criteria now covered. One gap left: assessment rubric alignment.
+                </p>
+                <p className="mt-1 text-[10px] leading-relaxed text-muted-foreground">
+                  Draft remediation ready for review.
+                </p>
+              </motion.div>
             </Panel>
 
-            <div className="grid grid-cols-2 gap-2.5 lg:col-span-5">
-              <Panel className="flex flex-col justify-between p-3">
-                <Cpu className="h-3.5 w-3.5 text-emerald-600" strokeWidth={1.75} />
-                <div>
-                  <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
-                    {HERO_MOCK.systemHealth.label}
-                  </p>
-                  <p className="mt-0.5 text-sm font-bold text-foreground">{HERO_MOCK.systemHealth.status}</p>
+            <Panel className="flex flex-col justify-between p-3.5 lg:col-span-5">
+              <div>
+                <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                  Standard that just moved
+                </p>
+                <p className="mt-1 text-[12px] font-semibold text-foreground">ISO 21001:2018</p>
+              </div>
+              <div className="mt-3">
+                <div className="mb-1 flex items-end justify-between">
+                  <span className="text-2xl font-black tabular-nums text-foreground">68%</span>
+                  <span className="text-[10px] font-bold text-emerald-600">+4 this cycle</span>
                 </div>
-              </Panel>
-              <Panel className="flex items-center justify-between gap-2 p-3">
-                <div className="min-w-0 text-left">
-                  <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Reports</p>
-                  <p className="text-base font-black text-foreground">{reports.gapAnalyses}</p>
-                  <p className="text-[9px] text-muted-foreground">{reports.total} total</p>
+                <div className="relative h-2 overflow-hidden rounded-full bg-muted">
+                  <div className="absolute inset-y-0 left-0 rounded-full bg-primary/30" style={{ width: '64%' }} />
+                  <motion.div
+                    initial={{ width: '64%' }}
+                    whileInView={{ width: '68%' }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.7, delay: 1.2, ease: [0.16, 1, 0.3, 1] }}
+                    className="absolute inset-y-0 left-0 rounded-full bg-primary"
+                  />
                 </div>
-                <CircularGauge
-                  value={reports.gapAnalyses}
-                  max={reports.maxGauge}
-                  label=""
-                  color="#10b981"
-                  className="h-14 w-14 shrink-0"
-                />
-              </Panel>
-            </div>
-          </div>
-
-          <div className="mt-2.5 grid grid-cols-2 gap-2 xl:grid-cols-4">
-            {stats.map((tile, i) => {
-              const Icon = STAT_ICONS[i]
-              return (
-                <Panel key={tile.label} className="p-3">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0 text-left">
-                      <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-muted-foreground">
-                        {tile.status}
-                      </p>
-                      <p className="mt-0.5 truncate text-[11px] font-semibold text-foreground">{tile.label}</p>
-                      {"gauge" in tile && tile.gauge !== undefined ? null : (
-                        <p className="mt-1.5 text-lg font-black text-foreground">{tile.value}</p>
-                      )}
-                    </div>
-                    {"gauge" in tile && tile.gauge !== undefined ? (
-                      <CircularGauge
-                        value={tile.gauge}
-                        label=""
-                        color="#10b981"
-                        className="h-12 w-12 shrink-0"
-                      />
-                    ) : (
-                      <div
-                        className={cn(
-                          "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border",
-                          TONE_STYLES[tile.tone],
-                        )}
-                      >
-                        <Icon className="h-3.5 w-3.5" strokeWidth={1.75} />
-                      </div>
-                    )}
-                  </div>
-                  {"gauge" in tile && tile.gauge !== undefined ? (
-                    <p className="mt-1 text-lg font-black text-foreground">{tile.value}</p>
-                  ) : null}
-                </Panel>
-              )
-            })}
-          </div>
-
-          <Panel className="mt-2.5 p-3 sm:p-3.5">
-            <div className="mb-2.5 flex items-center justify-between gap-2">
-              <div className="text-left">
-                <h4 className="text-xs font-bold text-foreground sm:text-sm">Standards progress</h4>
-                <p className="text-[9px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
-                  Criteria coverage by evidence
+                <p className="mt-2 text-[10px] leading-relaxed text-muted-foreground">
+                  18 of 26 criteria covered · 8 open
                 </p>
               </div>
-              <Sparkles className="h-3.5 w-3.5 text-primary" />
-            </div>
-            <div className="space-y-2">
-              {standards.map(({ name, coverage }) => (
-                <div key={name}>
-                  <div className="mb-1 flex items-center justify-between gap-2 text-[10px] sm:text-[11px]">
-                    <span className="truncate font-medium text-foreground/90">{name}</span>
-                    <span className="shrink-0 font-bold tabular-nums text-muted-foreground">{coverage}%</span>
-                  </div>
-                  <div className="h-1.5 overflow-hidden rounded-full bg-muted">
-                    <div
-                      className="h-full rounded-full bg-gradient-to-r from-primary/80 to-primary/50"
-                      style={{ width: `${coverage}%` }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Panel>
+            </Panel>
+          </div>
+
+          <div className="mt-2.5 grid grid-cols-3 gap-2">
+            {[
+              { label: "Evidence items", value: "124", note: "On track" },
+              { label: "Awaiting review", value: "2", note: "Review" },
+              { label: "Gap analyses", value: "6", note: "This cycle" },
+            ].map((tile) => (
+              <Panel key={tile.label} className="p-2.5">
+                <p className="text-[8px] font-bold uppercase tracking-[0.1em] text-muted-foreground">{tile.note}</p>
+                <p className="mt-0.5 truncate text-[10px] font-semibold text-foreground">{tile.label}</p>
+                <p className="mt-1 text-lg font-black text-foreground">{tile.value}</p>
+              </Panel>
+            ))}
+          </div>
         </div>
       </div>
       </ScreenFrame>
-      <div className="absolute -bottom-8 -right-5 hidden w-[262px] rounded-xl border border-primary/20 bg-white/97 p-3.5 text-left shadow-[0_26px_54px_-22px_rgba(15,23,42,0.45)] backdrop-blur md:block">
-        <p className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-primary">
-          <Sparkles className="h-3 w-3" /> {t("Horus draft")}
-        </p>
-        <p className="mt-1 text-[11px] leading-relaxed text-slate-600">
-          {t("3 gaps flagged against ISO 21001 criterion 6.3. Remediation steps ready.")}
-        </p>
-      </div>
       </motion.div>
     </>
   )

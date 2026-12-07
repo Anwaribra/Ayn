@@ -9,7 +9,7 @@ import { useT } from "@/lib/landing-i18n"
 
 const FAQ_ITEMS = [
   {
-    icon: Zap,
+    icon: HelpCircle,
     question: "How does Ayn reduce accreditation effort?",
     answer:
       "Ayn centralizes the full cycle in one flow: Evidence Vault auto-tags documents, Horus AI maps them to ISO 21001 and NCAAA criteria, then Gap Analysis prioritizes what is missing. Your team moves from manual collection to audit-ready actions in minutes.",

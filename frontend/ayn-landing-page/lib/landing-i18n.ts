@@ -204,6 +204,7 @@ export const AR: Record<string, string> = {
   "Ayn was built inside real quality departments — not in a boardroom. We know the spreadsheet fatigue, the late-night gap analysis, the duplicated effort across colleges. So we built the tool we wished existed.": "بُني Ayn داخل أقسام جودة حقيقية، لا في قاعة اجتماعات. نعرف إجهاد جداول البيانات، وتحليل الفجوات في وقت متأخر، والجهد المكرر بين الكليات. فبنينا الأداة التي كنا نتمناها.",
   "AI-powered quality assurance and compliance platform for educational institutions. Map evidence, identify gaps, and execute actions with minimal effort.": "منصة ضمان جودة والتزام تعمل بالذكاء الاصطناعي للمؤسسات التعليمية. اربط الأدلة، وحدّد الفجوات، ونفّذ الإجراءات بأقل جهد.",
   "Prefer a walkthrough? Book a demo →": "تفضّل جولة إرشادية؟ اطلب عرضًا ←",
+  "Skip to main content": "تخطَّ إلى المحتوى الرئيسي",
 }
 
 /**

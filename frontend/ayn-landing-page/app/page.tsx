@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { useT } from "@/lib/landing-i18n"
 import { useUiLanguage } from "@/lib/ui-language-context"
 import dynamic from "next/dynamic"
 import { LandingNavbar }           from "@/components/landing/LandingNavbar"
@@ -28,6 +29,7 @@ const HorusLandingAssistant = dynamic(() => import("@/components/landing/HorusLa
 const PAGE_BG = "transparent"
 
 export default function Home() {
+  const t = useT()
   const { isArabic } = useUiLanguage()
   const [demoOpen, setDemoOpen] = useState(false)
   const [demoType, setDemoType] = useState<"demo" | "pricing">("demo")
@@ -44,7 +46,7 @@ export default function Home() {
         href="#main-content"
         className="fixed left-4 top-4 z-[100] -translate-y-[200%] rounded-md border border-border bg-background px-4 py-2 text-sm font-medium text-foreground shadow-lg outline-none focus:translate-y-0 focus:ring-2 focus:ring-primary transition-transform"
       >
-        Skip to main content
+        {t("Skip to main content")}
       </a>
 
       <LandingNavbar onOpenDemo={triggerDemo} />
@@ -62,7 +64,7 @@ export default function Home() {
       </div>
 
       {/* ── Dark: Horus + Features ── */}
-      <div className="pt-0 pb-0">
+      <div className="px-3 sm:px-5">
         <DarkCardReveal flat>
           <div className="dark-features-card group" data-section-theme="dark">
             <HorusIntelligenceSection />
@@ -127,6 +129,15 @@ export default function Home() {
       <style>{`
         .dark-features-card {
           position: relative;
+        }
+        .dark-card-base--flat {
+          border-radius: 24px;
+          overflow: hidden;
+        }
+        @media (min-width: 768px) {
+          .dark-card-base--flat {
+            border-radius: 32px;
+          }
         }
         .dark-features-card::before {
           content: "";

@@ -383,7 +383,10 @@ html {
 }
 
 .dark-card-base--neural {
-  background-color: #000000;
+  /* Lifted dark rather than pure black: still a deep surface, but with air in it
+     so it reads as its own plane instead of a hole cut in the page. */
+  background-color: #0b1018;
+  background-image: linear-gradient(180deg, #101827 0%, #0c121c 55%, #0a0f17 100%);
 }
 
 .dark-card-base--neural::before {

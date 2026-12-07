@@ -431,8 +431,9 @@ export function LandingNavbar({
 
       {/* Floating bottom navigation dock for mobile */}
       <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] md:hidden flex items-center pointer-events-auto select-none">
-        <div className="px-3 py-2 flex items-center gap-2 shadow-[0_16px_32px_rgba(0,0,0,0.5)] border border-white/[0.08] bg-[#050505]/75 backdrop-blur-2xl rounded-full relative">
-          <div className="absolute inset-0 bg-gradient-to-t from-white/5 to-transparent pointer-events-none rounded-full" />
+        <div className="relative flex items-center gap-2 rounded-full border border-white/60 bg-white/70 px-3 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-1px_0_rgba(15,23,42,0.06),0_18px_44px_-18px_rgba(15,23,42,0.35)] backdrop-blur-2xl">
+          <div className="pointer-events-none absolute inset-x-3 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent" aria-hidden />
+          <div className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-b from-white/60 to-white/0" aria-hidden />
           <BottomTab
             icon={Home}
             label={labels.home}
@@ -457,7 +458,7 @@ export function LandingNavbar({
             active={activeSection === "how"}
             onClick={() => scrollToSection("how-it-works", "how")}
           />
-          <div className="w-px h-8 bg-white/[0.08] mx-1 z-10" aria-hidden />
+          <div className="z-10 mx-1 h-8 w-px bg-slate-900/10" aria-hidden />
           <DemoButton
             label={labels.demo}
             onClick={() => openDemo()}
@@ -495,8 +496,8 @@ const BottomTab = ({
         className={cn(
           "transition-all duration-300 flex items-center justify-center relative cursor-pointer outline-none select-none shrink-0 z-10 rounded-full",
           active
-            ? "w-10 h-10 text-primary scale-110 drop-shadow-[0_0_8px_rgba(0,122,255,0.4)]"
-            : "w-10 h-10 text-white/50 hover:text-white active:scale-90"
+            ? "w-10 h-10 scale-110 bg-primary/12 text-primary ring-1 ring-primary/20 shadow-[0_2px_10px_-4px_rgba(0,122,255,0.55)]"
+            : "w-10 h-10 text-slate-500 hover:bg-slate-900/5 hover:text-slate-900 active:scale-90"
         )}
         style={{ WebkitTapHighlightColor: "transparent", borderRadius: "9999px" }}
       >

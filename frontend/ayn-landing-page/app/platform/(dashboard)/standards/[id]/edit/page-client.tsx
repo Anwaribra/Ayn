@@ -218,7 +218,7 @@ export function EditStandardPageClient({ standardId }: { standardId: string }) {
                         key={option.value}
                         type="button"
                         onClick={() => setColor(option.value)}
-                        className={`flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm font-semibold ui-motion ${
+                        className={`flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm font-semibold transition-all ${
                           color === option.value
                             ? "border-primary bg-primary/10 text-primary"
                             : "border-[var(--glass-border)] bg-[var(--glass-bg)] text-foreground"
@@ -235,7 +235,7 @@ export function EditStandardPageClient({ standardId }: { standardId: string }) {
                   <Button
                     type="submit"
                     disabled={isSaving || !title}
-                    className="rounded-2xl bg-primary px-5 text-primary-foreground shadow-[0_18px_36px_-20px_rgba(154,106,44,0.45)]"
+                    className="rounded-2xl bg-primary px-5 text-primary-foreground shadow-[0_18px_36px_-20px_rgba(37,99,235,0.45)]"
                   >
                     {isSaving ? (
                       <>

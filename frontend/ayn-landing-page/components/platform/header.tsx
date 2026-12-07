@@ -30,7 +30,7 @@ export function Header({ title, description, breadcrumbs, actions }: HeaderProps
   const { isArabic } = useUiLanguage()
   return (
     <header className="px-4 pb-2 pt-6 md:px-6">
-      <div className="flex flex-col gap-3" dir={isArabic ? "rtl" : "ltr"}>
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between" dir={isArabic ? "rtl" : "ltr"}>
         {breadcrumbs && breadcrumbs.length > 0 && (
           <Breadcrumb className="mb-1">
             <BreadcrumbList>
@@ -55,13 +55,11 @@ export function Header({ title, description, breadcrumbs, actions }: HeaderProps
             </BreadcrumbList>
           </Breadcrumb>
         )}
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className={cn("min-w-0 flex-1", isArabic && "font-arabic")}>
-            <h1 className="break-words text-2xl font-semibold tracking-[-0.04em] text-foreground sm:text-3xl">{title}</h1>
-            {description && <p dir="auto" className="mt-1 text-start text-base text-foreground/70">{description}</p>}
-          </div>
-          {actions && <div className="flex flex-shrink-0 flex-wrap items-center gap-2">{actions}</div>}
+        <div className={cn("min-w-0 flex-1", isArabic && "font-arabic")}>
+          <h1 className="truncate text-3xl font-black tracking-tight text-foreground">{title}</h1>
+          {description && <p className="mt-1 text-base text-foreground/80">{description}</p>}
         </div>
+        {actions && <div className="flex flex-shrink-0 flex-wrap items-center gap-2">{actions}</div>}
       </div>
     </header>
   )

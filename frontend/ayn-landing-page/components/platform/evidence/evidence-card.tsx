@@ -96,10 +96,10 @@ export function EvidenceCard({ evidence, onClick, onDelete }: EvidenceCardProps)
             }}
             role="button"
             tabIndex={0}
-            className="group relative flex h-full flex-col rounded-[22px] border border-[var(--glass-border)] bg-white dark:bg-[var(--glass-soft-bg)] p-5 ui-motion duration-200 cursor-pointer hover:border-primary/30 hover:bg-[var(--surface)] hover:shadow-lg hover:shadow-primary/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900"
+            className="group relative flex h-full flex-col rounded-[22px] border border-[var(--glass-border)] bg-white dark:bg-[var(--glass-soft-bg)] p-5 transition-all duration-200 cursor-pointer hover:border-primary/30 hover:bg-[var(--surface)] hover:shadow-lg hover:shadow-primary/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900"
         >
             {/* Top accent line on hover */}
-            <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(154,106,44,0.5),transparent)] opacity-0 transition-opacity group-hover:opacity-100 rounded-t-[22px]" />
+            <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(37,99,235,0.5),transparent)] opacity-0 transition-opacity group-hover:opacity-100 rounded-t-[22px]" />
 
             {/* Status badge row */}
             <div className="flex items-center justify-between gap-2 mb-3">
@@ -163,7 +163,7 @@ export function EvidenceCard({ evidence, onClick, onDelete }: EvidenceCardProps)
                             event.stopPropagation()
                             onDelete()
                         }}
-                        className="shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-full border border-transparent text-muted-foreground/40 opacity-0 ui-motion hover:border-destructive/25 hover:bg-destructive/10 hover:text-destructive group-hover:opacity-100"
+                        className="shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-full border border-transparent text-muted-foreground/40 opacity-0 transition-all hover:border-destructive/25 hover:bg-destructive/10 hover:text-destructive group-hover:opacity-100"
                         aria-label={isArabic ? "حذف الدليل" : "Delete evidence"}
                     >
                         <Trash2 className="h-3.5 w-3.5" />

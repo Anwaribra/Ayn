@@ -26,7 +26,7 @@ const links = {
   ],
   Company: [
     { label: "About", href: "/#about" },
-    { label: "Security", href: "/security" },
+    { label: "Security", href: "/#security" },
     { label: "FAQ", href: "/faq" },
     { label: "Contact", href: `mailto:${CONTACT_EMAIL}` },
     { label: "Log in", href: "/login" },
@@ -98,7 +98,7 @@ export function LandingFooter({
               <p className="mb-3 text-xs font-light text-white/40">Product updates and pilot announcements.</p>
               <form
                 onSubmit={handleNewsletter}
-                className="flex items-center rounded-[1.25rem] border border-white/10 bg-white/[0.03] p-1 ui-motion duration-300 focus-within:border-primary/50 focus-within:bg-white/[0.05]"
+                className="flex items-center rounded-[1.25rem] border border-white/10 bg-white/[0.03] p-1 transition-all duration-300 focus-within:border-primary/50 focus-within:bg-white/[0.05]"
               >
                 <input
                   type="email"
@@ -139,7 +139,7 @@ export function LandingFooter({
                       >
                         <span className="relative">
                           {label}
-                          <span className="absolute -bottom-1 left-0 h-px w-0 bg-white/30 ui-motion duration-300 group-hover:w-full" />
+                          <span className="absolute -bottom-1 left-0 h-px w-0 bg-white/30 transition-all duration-300 group-hover:w-full" />
                         </span>
                       </Link>
                     </li>

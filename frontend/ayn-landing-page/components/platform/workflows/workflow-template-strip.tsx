@@ -3,8 +3,6 @@
 import { Layers } from "lucide-react"
 import { cn } from "@/lib/utils"
 import type { WorkflowTemplate } from "./types"
-import { useUiLanguage } from "@/lib/ui-language-context"
-import { arTemplate, arCategory } from "./ar-steps"
 
 export function WorkflowTemplateStrip({
   filteredTemplates,
@@ -19,15 +17,12 @@ export function WorkflowTemplateStrip({
   onUseTemplate: (tpl: WorkflowTemplate) => void
   onPreview: (tpl: WorkflowTemplate) => void
 }) {
-  const { isArabic } = useUiLanguage()
-  const categoryLabel = (c: "all" | "Evidence" | "Reporting" | "Gaps") =>
-    !isArabic ? c : c === "all" ? "الكل" : c === "Evidence" ? "الأدلة" : c === "Reporting" ? "التقارير" : "الفجوات"
   return (
     <div className="space-y-4">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2">
           <Layers className="w-4 h-4 text-primary shrink-0" />
-          <h2 className="text-sm font-bold text-foreground tracking-tight">{isArabic ? "ابدأ من قالب" : "Start from a template"}</h2>
+          <h2 className="text-sm font-bold text-foreground tracking-tight">Start from a template</h2>
         </div>
         <div className="flex flex-wrap gap-2">
           {(["all", "Evidence", "Reporting", "Gaps"] as const).map((category) => (
@@ -36,11 +31,11 @@ export function WorkflowTemplateStrip({
               type="button"
               onClick={() => onFilterChange(category)}
               className={cn(
-                "px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase tracking-widest ui-motion",
+                "px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all",
                 templateFilter === category ? "bg-primary text-primary-foreground" : "glass-button text-muted-foreground",
               )}
             >
-              {categoryLabel(category)}
+              {category}
             </button>
           ))}
         </div>
@@ -50,7 +45,7 @@ export function WorkflowTemplateStrip({
         {filteredTemplates.length === 0 ? (
           <div className="glass-panel rounded-2xl p-8 glass-border text-center sm:col-span-2 xl:col-span-3">
             <Layers className="w-7 h-7 text-muted-foreground mx-auto mb-2" />
-            <p className="text-sm font-semibold text-foreground">{isArabic ? "لا توجد قوالب في هذا التصنيف" : "No templates in this category"}</p>
+            <p className="text-sm font-semibold text-foreground">No templates in this category</p>
           </div>
         ) : (
           filteredTemplates.map((tpl) => (
@@ -61,9 +56,9 @@ export function WorkflowTemplateStrip({
                   <tpl.icon className="w-4 h-4 text-primary" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">{arCategory(tpl.category, isArabic)}</div>
-                  <h3 className="text-sm font-bold text-foreground leading-tight">{arTemplate(tpl, isArabic).title}</h3>
-                  <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{arTemplate(tpl, isArabic).description}</p>
+                  <div className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">{tpl.category}</div>
+                  <h3 className="text-sm font-bold text-foreground leading-tight">{tpl.title}</h3>
+                  <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{tpl.description}</p>
                 </div>
               </div>
               <div className="relative z-10 flex flex-wrap gap-2">
@@ -72,14 +67,14 @@ export function WorkflowTemplateStrip({
                   className="px-3 py-2 rounded-xl bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-widest hover:bg-primary/90 transition-colors"
                   onClick={() => onUseTemplate(tpl)}
                 >
-                  {isArabic ? "استخدم القالب" : "Use template"}
+                  Use template
                 </button>
                 <button
                   type="button"
                   className="px-3 py-2 rounded-xl glass-button text-muted-foreground text-[10px] font-bold uppercase tracking-widest hover:text-foreground"
                   onClick={() => onPreview(tpl)}
                 >
-                  {isArabic ? "معاينة" : "Preview"}
+                  Preview
                 </button>
               </div>
             </div>

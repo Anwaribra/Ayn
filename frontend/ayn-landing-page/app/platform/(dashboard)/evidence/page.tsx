@@ -34,38 +34,25 @@ function EvidencePageWithTabs() {
 
   return (
     <div>
-      {/* Page header: the vault view renders its own toolbar but no title, so
-          the page itself carries the h1 for screen readers and the tab order. */}
-      <div className="mb-5 flex flex-col gap-1">
-        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
-          {isArabic ? "محور الأدلة" : "Evidence Vault"}
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          {isArabic
-            ? "ارفع الأدلة واربطها بالمعايير وتابع حالة التحقق منها."
-            : "Upload evidence, link it to standards, and track its validation."}
-        </p>
-      </div>
-
       {/* View mode toggle */}
       <div className="flex items-center justify-end mb-4 px-1">
         <div className="flex items-center gap-1 rounded-xl border border-border bg-card p-1">
           <button
             onClick={() => setViewMode("table")}
             className={cn(
-              "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ui-motion",
+              "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all",
               viewMode === "table"
                 ? "bg-primary text-primary-foreground shadow-sm"
                 : "text-muted-foreground hover:text-foreground",
             )}
           >
             <Table2 className="h-3.5 w-3.5" />
-            {isArabic ? "جدول" : "Table"}
+            {isArabic ? "جدول V2" : "Table (V2)"}
           </button>
           <button
             onClick={() => setViewMode("gallery")}
             className={cn(
-              "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ui-motion",
+              "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all",
               viewMode === "gallery"
                 ? "bg-primary text-primary-foreground shadow-sm"
                 : "text-muted-foreground hover:text-foreground",
@@ -570,7 +557,7 @@ function EvidenceContent() {
         <div className="relative overflow-hidden rounded-[28px] sm:rounded-[32px] border border-border bg-card p-5 sm:p-7 shadow-sm">
           <div className="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
+              <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-foreground">
                 {copy.title}
               </h1>
               <p className="mt-1 text-sm text-muted-foreground">
@@ -579,7 +566,7 @@ function EvidenceContent() {
             </div>
 
             <label className={cn(
-              "group relative shrink-0 overflow-hidden rounded-2xl bg-primary text-primary-foreground px-6 py-3 font-semibold text-sm cursor-pointer hover:bg-primary/90 ui-motion flex items-center gap-2 active:scale-95 self-start",
+              "group relative shrink-0 overflow-hidden rounded-2xl bg-primary text-primary-foreground px-6 py-3 font-semibold text-sm cursor-pointer hover:bg-primary/90 transition-all flex items-center gap-2 active:scale-95 self-start",
               isUploading && "opacity-70 cursor-not-allowed"
             )}>
               <input
@@ -728,9 +715,9 @@ function EvidenceContent() {
                 key={evidence.id}
                 onClick={() => setSelectedEvidence(evidence)}
                 className={cn(
-                  "group cursor-pointer relative rounded-[28px] overflow-hidden border border-border bg-card shadow-sm ui-motion duration-200 hover:-translate-y-1 hover:shadow-md",
+                  "group cursor-pointer relative rounded-[28px] overflow-hidden border border-border bg-card shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md",
                   selectedEvidenceIds.includes(evidence.id) && "ring-2 ring-primary ring-offset-2 ring-offset-background",
-                  (highlightId === evidence.id || highlightId === evidence.originalFilename || highlightId === evidence.title) && "ring-2 ring-primary ring-offset-4 ring-offset-background animate-pulse ui-motion"
+                  (highlightId === evidence.id || highlightId === evidence.originalFilename || highlightId === evidence.title) && "ring-2 ring-primary ring-offset-4 ring-offset-background animate-pulse transition-all"
                 )}
               >
                 <button
@@ -740,7 +727,7 @@ function EvidenceContent() {
                     toggleEvidenceSelection(evidence.id)
                   }}
                   className={cn(
-                    "absolute start-3 top-3 z-10 flex h-7 w-7 items-center justify-center rounded-full border ui-motion",
+                    "absolute start-3 top-3 z-10 flex h-7 w-7 items-center justify-center rounded-full border transition-all",
                     selectedEvidenceIds.includes(evidence.id)
                       ? "border-primary bg-primary text-primary-foreground"
                       : "border-border bg-card text-transparent hover:border-primary/40",
@@ -784,7 +771,7 @@ function EvidenceContent() {
               </div>
               <div className="min-w-0">
                 <h3 className="font-semibold text-sm text-foreground truncate leading-tight">
-                  <bdi>{selectedEvidence.title || selectedEvidence.originalFilename}</bdi>
+                  {selectedEvidence.title || selectedEvidence.originalFilename}
                 </h3>
                 <span className={cn(
                   "mt-0.5 inline-block rounded px-1.5 py-px text-xs font-semibold capitalize border",
@@ -945,7 +932,7 @@ function EvidenceContent() {
                     <div
                       key={criterion.id || idx}
                       className={cn(
-                        "p-4 rounded-2xl border ui-motion cursor-pointer hover:bg-muted",
+                        "p-4 rounded-2xl border transition-all cursor-pointer hover:bg-muted",
                         activeHighlightId === criterion.id
                           ? "border-primary bg-primary/5"
                           : "border-border bg-card"

@@ -1,8 +1,5 @@
 "use client"
 
-import { createPortal } from "react-dom"
-import { useUiLanguage } from "@/lib/ui-language-context"
-import { arStep, arTrigger } from "./ar-steps"
 import { Zap, Play, Pause, Pencil, Clock, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import type { WorkflowData, WorkflowRunItem } from "./types"
@@ -32,10 +29,9 @@ export function WorkflowDetailsDrawer({
   onEnable: (id: string) => void
   onOpenRun: (run: WorkflowRunItem) => void
 }) {
-  const { isArabic } = useUiLanguage()
-  return createPortal(
-    <div className="fixed inset-0 z-[120] flex items-center justify-end">
-      <button type="button" className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} aria-label={isArabic ? "إغلاق تفاصيل الأتمتة" : "Close workflow details"} />
+  return (
+    <div className="fixed inset-0 z-[70] flex items-center justify-end">
+      <button type="button" className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} aria-label="Close workflow details" />
       <div className="relative w-full max-w-[520px] h-full glass-panel glass-border p-6 overflow-y-auto flex flex-col gap-5">
         <div className="flex items-start justify-between gap-4">
           <div>
@@ -51,36 +47,36 @@ export function WorkflowDetailsDrawer({
         </div>
 
         <div className="glass-panel p-4 rounded-2xl glass-border">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-2">{isArabic ? "المُشغِّل" : "Trigger"}</div>
+          <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-2">Trigger</div>
           <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
             <Zap className="w-4 h-4 text-primary" />
-            {arTrigger(workflow.trigger, isArabic)}
+            {workflow.trigger}
           </div>
           {workflow.lastRun ? (
             <div className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
               <Clock className="w-3.5 h-3.5" />
-              {isArabic ? "آخر تشغيل:" : "Last run:"} {workflow.lastRun}
+              Last run: {workflow.lastRun}
             </div>
           ) : null}
         </div>
 
         <div className="glass-panel p-4 rounded-2xl glass-border">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-3">{isArabic ? "أحدث التشغيلات" : "Recent Runs"}</div>
+          <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-3">Recent Runs</div>
           {selectedWorkflowRuns.length === 0 ? (
-            <p className="text-xs text-muted-foreground">{isArabic ? "لا توجد تشغيلات مسجلة لهذه الأتمتة بعد." : "No runs recorded for this automation yet."}</p>
+            <p className="text-xs text-muted-foreground">No runs recorded for this automation yet.</p>
           ) : (
             <div className="space-y-2">
               {selectedWorkflowRuns.map((run) => (
                 <button
                   key={run.id}
                   type="button"
-                  className="w-full flex items-center justify-between gap-3 p-2.5 rounded-xl glass-button hover:bg-[var(--surface)] ui-motion text-left"
+                  className="w-full flex items-center justify-between gap-3 p-2.5 rounded-xl glass-button hover:bg-[var(--surface)] transition-all text-left"
                   onClick={() => onOpenRun(run)}
                 >
                   <div>
                     <div className="text-xs font-semibold text-foreground">{formatTime(run.startedAt)}</div>
                     <div className="text-[10px] text-muted-foreground">
-                      {arTrigger(run.trigger, isArabic)} · {formatDuration(run)}
+                      {run.trigger} · {formatDuration(run)}
                     </div>
                   </div>
                   <span className={cn("px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-widest shrink-0", runStatusClass(run.status))}>
@@ -90,7 +86,7 @@ export function WorkflowDetailsDrawer({
               ))}
               {runsTotalForWorkflow > 5 ? (
                 <button type="button" className="text-[10px] font-bold text-primary hover:underline w-full text-left pt-1" onClick={onViewAllRuns}>
-                  {isArabic ? "عرض كل التشغيلات ←" : "View all runs →"}
+                  View all runs →
                 </button>
               ) : null}
             </div>
@@ -98,7 +94,7 @@ export function WorkflowDetailsDrawer({
         </div>
 
         <div className="glass-panel p-4 rounded-2xl glass-border">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-3">{isArabic ? "إجراءات" : "Actions"}</div>
+          <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-3">Actions</div>
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
@@ -108,7 +104,7 @@ export function WorkflowDetailsDrawer({
                 onClose()
               }}
             >
-              <Play className="w-3 h-3" /> {isArabic ? "شغّل الآن" : "Run Now"}
+              <Play className="w-3 h-3" /> Run Now
             </button>
             {workflow.status === "active" ? (
               <button
@@ -116,7 +112,7 @@ export function WorkflowDetailsDrawer({
                 className="px-4 py-2 rounded-xl glass-button text-muted-foreground text-[10px] font-bold uppercase tracking-widest hover:text-foreground flex items-center gap-1.5"
                 onClick={() => onPause(workflow.id)}
               >
-                <Pause className="w-3 h-3" /> {isArabic ? "إيقاف مؤقت" : "Pause"}
+                <Pause className="w-3 h-3" /> Pause
               </button>
             ) : (
               <button
@@ -124,7 +120,7 @@ export function WorkflowDetailsDrawer({
                 className="px-4 py-2 rounded-xl glass-button text-muted-foreground text-[10px] font-bold uppercase tracking-widest hover:text-foreground flex items-center gap-1.5"
                 onClick={() => onEnable(workflow.id)}
               >
-                <Play className="w-3 h-3" /> {isArabic ? "تفعيل" : "Enable"}
+                <Play className="w-3 h-3" /> Enable
               </button>
             )}
             <button
@@ -135,13 +131,11 @@ export function WorkflowDetailsDrawer({
                 onClose()
               }}
             >
-              <Pencil className="w-3 h-3" /> {isArabic ? "تعديل" : "Edit"}
+              <Pencil className="w-3 h-3" /> Edit
             </button>
           </div>
         </div>
       </div>
     </div>
-  ,
-    document.body,
   )
 }

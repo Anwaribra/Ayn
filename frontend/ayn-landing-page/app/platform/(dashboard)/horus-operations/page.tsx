@@ -33,7 +33,7 @@ function HorusOperationsContent() {
   const [auditResult, setAuditResult] = useState<any>(null)
   const [isAuditing, setIsAuditing] = useState(false)
 
-  const { data: latestBriefing, isLoading: briefingLoading } = useSWR(`/api/v2/horus/briefings/latest?campus_id=${campusId}`, fetcher)
+  const { data: latestBriefing } = useSWR(`/api/v2/horus/briefings/latest?campus_id=${campusId}`, fetcher)
   const { data: actionLogs } = useSWR(`/api/v2/horus/action-logs?campus_id=${campusId}&limit=10`, fetcher)
   const { data: standards, error: standardsError, isLoading: standardsLoading } = useSWR(campusId ? `/api/v2/standards?campus_id=${campusId}` : null, fetcher)
 
@@ -79,8 +79,8 @@ function HorusOperationsContent() {
     <div className={cn("mx-auto platform-container-default p-6 md:p-10 space-y-8", isArabic && "font-arabic")}>
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">
-            {isArabic ? "عمليات حورس" : "Horus Operations"}
+          <h1 className="text-3xl font-bold bg-gradient-to-r from-primary to-blue-500 bg-clip-text text-transparent">
+            {isArabic ? "عمليات حورس (V2)" : "Horus Operations (V2)"}
           </h1>
           <p className="text-muted-foreground mt-1">
             {isArabic ? "محرك التنسيق والامتثال الذاتي" : "Autonomous Compliance Orchestration Engine"}
@@ -126,21 +126,10 @@ function HorusOperationsContent() {
                   <Cpu className="text-primary w-5 h-5" />
                   {isArabic ? "الملخص اليومي التنفيذي" : "Daily Executive Briefing"}
                 </h3>
-                {briefingLoading ? (
-                  <p className="text-sm text-muted-foreground">{isArabic ? "جاري تحميل الملخص..." : "Loading briefing..."}</p>
-                ) : latestBriefing?.summary_content ? (
+                {latestBriefing ? (
                   <p className="text-sm leading-relaxed text-foreground/80 whitespace-pre-wrap">{latestBriefing.summary_content}</p>
                 ) : (
-                  <div className="space-y-1">
-                    <p className="text-sm text-muted-foreground">
-                      {isArabic ? "لا يوجد ملخص تنفيذي بعد." : "No executive briefing yet."}
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      {isArabic
-                        ? "يظهر هنا تلقائيًا بعد أول دورة تحليل على معاييرك."
-                        : "It appears here automatically after your first analysis cycle over your standards."}
-                    </p>
-                  </div>
+                  <p className="text-sm text-muted-foreground">{isArabic ? "جاري تحميل الملخص..." : "Loading briefing..."}</p>
                 )}
               </GlassCard>
             </div>
@@ -258,7 +247,7 @@ function HorusOperationsContent() {
                   
                   <div className="w-full bg-[var(--glass-border)] h-2.5 rounded-full overflow-hidden">
                     <div 
-                      className="bg-primary h-full ui-motion duration-500" 
+                      className="bg-primary h-full transition-all duration-500" 
                       style={{ width: `${auditResult.report_payload.overall_score * 100}%` }}
                     />
                   </div>

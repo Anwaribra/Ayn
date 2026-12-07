@@ -68,7 +68,7 @@ function NeuralAlertsContent() {
       </Link>
 
       <header className="mb-10">
-        <h1 className="text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
+        <h1 className="text-3xl font-black tracking-tight text-[var(--text-primary)]">
           {isArabic ? "التنبيهات" : "Neural"} <span className="text-[var(--text-tertiary)] font-light">{isArabic ? "الذكية" : "Alerts"}</span>
         </h1>
         <p className="text-[var(--text-secondary)] text-sm mt-1">

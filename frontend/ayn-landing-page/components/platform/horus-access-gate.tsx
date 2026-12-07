@@ -124,7 +124,7 @@ function HorusLockedUI({
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="glass-surface-strong relative max-w-md w-full overflow-hidden rounded-3xl border border-[var(--glass-border)] p-8 shadow-[0_22px_64px_-38px_rgba(20,22,27,0.42)] bg-card"
+        className="glass-surface-strong relative max-w-md w-full overflow-hidden rounded-3xl border border-[var(--glass-border)] p-8 shadow-[0_22px_64px_-38px_rgba(15,23,42,0.42)] bg-card"
       >
         {/* Decorative gradient */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(59,111,217,0.45),transparent)]" />
@@ -132,14 +132,14 @@ function HorusLockedUI({
 
         <div className="relative z-10 flex flex-col items-center text-center">
           {/* Icon with premium pulsing circle/sparkles */}
-          <div className="relative mb-6 flex h-20 w-20 items-center justify-center rounded-3xl border border-primary/20 bg-gradient-to-b from-primary/10 to-primary/5 shadow-[0_16px_34px_-22px_rgba(154,106,44,0.4)]">
+          <div className="relative mb-6 flex h-20 w-20 items-center justify-center rounded-3xl border border-primary/20 bg-gradient-to-b from-primary/10 to-primary/5 shadow-[0_16px_34px_-22px_rgba(59,130,246,0.4)]">
             {status === "none" && <Sparkles className="h-8 w-8 text-primary animate-pulse" />}
             {status === "PENDING" && <Clock className="h-8 w-8 text-amber-400 animate-[spin_4s_linear_infinite]" />}
             {status === "REJECTED" && <XCircle className="h-8 w-8 text-rose-400" />}
             
             {/* Premium Badge */}
             {status === "none" && (
-              <span className="absolute -top-2.5 -right-2 rounded-full bg-primary px-2 py-0.5 text-[9px] font-bold text-primary-foreground shadow-sm ring-1 ring-inset ring-white/25">
+              <span className="absolute -top-2.5 -right-2 rounded-full bg-gradient-to-r from-primary to-purple-600 px-2 py-0.5 text-[9px] font-bold text-white shadow-sm">
                 PRO
               </span>
             )}
@@ -186,7 +186,7 @@ function HorusLockedUI({
             <Button
               onClick={handleRequestAccess}
               disabled={isSubmitting}
-              className="w-full rounded-2xl bg-primary py-6 text-base font-semibold text-primary-foreground shadow-lg shadow-primary/25 ring-1 ring-inset ring-white/15 ui-motion hover:bg-primary/95 active:scale-[0.98]"
+              className="w-full rounded-2xl bg-gradient-to-r from-primary to-purple-600 py-6 text-base font-semibold text-white shadow-lg shadow-primary/20 transition-all hover:brightness-105 active:scale-[0.98]"
             >
               {isSubmitting ? (
                 <div className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />

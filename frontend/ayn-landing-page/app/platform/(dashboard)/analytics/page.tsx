@@ -278,7 +278,7 @@ function AnalyticsContent() {
 
   const handleExplainPage = async () => {
     if (!analytics) {
-      toast.info(isArabic ? "بيانات التحليلات لا تزال قيد التحميل." : "Analytics data is still loading.")
+      toast.info("Analytics data is still loading.")
       return
     }
     setExplainOpen(true)
@@ -326,7 +326,7 @@ function AnalyticsContent() {
         label: copy.totalReports,
         value: analytics.totalReports ?? 0,
         icon: Microscope,
-        color: "#9a6a2c",
+        color: "#2563eb",
         trend: (analytics.totalReports ?? 0) > 0 ? "up" as const : "neutral" as const,
         trendValue: (analytics.totalReports ?? 0) > 0 ? copy.hasData : copy.noDataYet,
         description: isArabic ? "تقارير تحليل الفجوات في هذه الفترة" : "Gap analysis reports in this period",
@@ -338,7 +338,7 @@ function AnalyticsContent() {
         value: avg,
         suffix: "%",
         icon: Target,
-        color: avg >= 70 ? "#0d9668" : avg >= 40 ? "#9a6a2c" : "#b4372f",
+        color: avg >= 70 ? "#0d9668" : avg >= 40 ? "#b45309" : "#c9424a",
         trend: avg >= 70 ? "up" as const : avg >= 40 ? "neutral" as const : "down" as const,
         trendValue: avg >= 70 ? copy.healthy : avg >= 40 ? copy.needsWork : copy.atRisk,
         description: isArabic ? `تفاوت النتائج: ±${analytics.stdDeviation ?? 0}٪ عبر التقارير` : `Score spread: ±${analytics.stdDeviation ?? 0}% across reports`,
@@ -350,7 +350,7 @@ function AnalyticsContent() {
         value: `${growth >= 0 ? "+" : ""}${growth}`,
         suffix: "%",
         icon: TrendingUp,
-        color: growth >= 0 ? "#0d9668" : "#b4372f",
+        color: growth >= 0 ? "#0d9668" : "#c9424a",
         trend: growth >= 0 ? "up" as const : "down" as const,
         trendValue: analytics.growth?.direction === "up" ? copy.improving : analytics.growth?.direction === "down" ? copy.declining : copy.stable,
         description: `${analytics.growth?.previousPeriodAvg ?? 0}% → ${analytics.growth?.currentPeriodAvg ?? 0}%`,
@@ -361,7 +361,7 @@ function AnalyticsContent() {
         label: copy.evidenceCollected,
         value: analytics.totalEvidence ?? 0,
         icon: FileText,
-        color: "#9a6a2c",
+        color: "#7c5ce0",
         trend: (analytics.totalEvidence ?? 0) > 0 ? "up" as const : "neutral" as const,
         trendValue: `${analytics.alignmentPercentage ?? 0}% ${copy.aligned}`,
         description: isArabic ? `${analytics.alignedCriteria ?? 0}/${analytics.totalCriteria ?? 0} معايير مغطاة` : `${analytics.alignedCriteria ?? 0}/${analytics.totalCriteria ?? 0} criteria covered`,
@@ -541,7 +541,7 @@ function AnalyticsContent() {
       {/* ─── Header ─── */}
       <header className="mb-7 pt-2">
         <div className="premium-surface relative overflow-hidden p-5 sm:p-6 lg:p-7">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(154,106,44,0.14),transparent_35%),radial-gradient(circle_at_78%_18%,rgba(201,162,95,0.12),transparent_26%)] pointer-events-none" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(37,99,235,0.14),transparent_35%),radial-gradient(circle_at_78%_18%,rgba(16,185,129,0.10),transparent_26%)] pointer-events-none" />
           <div className="absolute -right-14 top-0 h-40 w-40 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
           <div className="relative z-10 flex flex-col gap-4 lg:gap-5">
             <div className={cn("min-w-0 max-w-3xl space-y-2", isArabic && "text-right")}>
@@ -560,7 +560,7 @@ function AnalyticsContent() {
               )}
             >
               <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2 sm:flex-1 sm:gap-2">
-                <div className="flex max-w-full flex-wrap items-stretch gap-1 rounded-2xl border border-[var(--glass-border-subtle)] bg-[var(--glass-soft-bg)] p-1">
+                <div className="flex max-w-full flex-nowrap items-stretch gap-1 overflow-x-auto rounded-2xl border border-[var(--glass-border-subtle)] bg-[var(--glass-soft-bg)] p-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
                   {PERIOD_OPTIONS.map((option) => (
                     <button
                       key={option.key}
@@ -660,7 +660,7 @@ function AnalyticsContent() {
                   idx === 0 && "bg-gradient-to-br from-blue-500 to-transparent",
                   idx === 1 && "bg-gradient-to-br from-amber-500 to-transparent",
                   idx === 2 && "bg-gradient-to-br from-emerald-500 to-transparent",
-                  idx === 3 && "bg-gradient-to-br from-indigo-500 to-transparent"
+                  idx === 3 && "bg-gradient-to-br from-purple-500 to-transparent"
                 )} />
                 
                 <div className="relative z-10 flex min-h-[7.5rem] flex-col justify-between">
@@ -685,7 +685,7 @@ function AnalyticsContent() {
                     </p>
                     <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
                       <div className="h-1 w-1 rounded-full bg-primary" />
-                      <span className="text-xs font-semibold uppercase tracking-wider text-primary/70">{isArabic ? "مباشر" : "Live"}</span>
+                      <span className="text-xs font-semibold uppercase tracking-wider text-primary/70">Live</span>
                     </div>
                   </div>
                 </div>
@@ -732,7 +732,7 @@ function AnalyticsContent() {
             <section className="grid grid-cols-1 xl:grid-cols-2 gap-4">
               {strongestStandard && (
                 <div className="glass-panel glass-border rounded-[26px] p-5 sm:p-6 relative overflow-hidden">
-                  <div className="absolute inset-y-0 right-0 w-32 bg-[radial-gradient(circle_at_center,rgba(47,125,95,0.12),transparent_70%)] pointer-events-none" />
+                  <div className="absolute inset-y-0 right-0 w-32 bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.12),transparent_70%)] pointer-events-none" />
                   <div className="relative z-10 flex items-start justify-between gap-4">
                     <div>
                       <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--status-success)]">{copy.strongestStandard}</p>
@@ -851,44 +851,44 @@ function AnalyticsContent() {
           width: "1024px",
           backgroundColor: "#ffffff",
           fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
-          color: "#14161b",
+          color: "#0f172a",
         }}
       >
         {/* ── Report Header ── */}
-        <div style={{ padding: "48px 56px 36px", borderBottom: "2px solid #e3dcd0" }}>
+        <div style={{ padding: "48px 56px 36px", borderBottom: "2px solid #e2e8f0" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
             <div>
-              <p style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#9a6a2c", margin: "0 0 10px" }}>
+              <p style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#2563eb", margin: "0 0 10px" }}>
                 Ayn Compliance Platform
               </p>
-              <h1 style={{ fontSize: "32px", fontWeight: 800, color: "#14161b", margin: 0, lineHeight: 1.1 }}>
+              <h1 style={{ fontSize: "32px", fontWeight: 800, color: "#0f172a", margin: 0, lineHeight: 1.1 }}>
                 Analytics Report
               </h1>
-              <p style={{ fontSize: "14px", color: "#6b6357", margin: "10px 0 0" }}>
+              <p style={{ fontSize: "14px", color: "#64748b", margin: "10px 0 0" }}>
                 {periodLabels[period]} {isArabic ? "فترة" : "period"}
                 {" · "}
                 Generated {new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
               </p>
             </div>
-            <div style={{ width: "52px", height: "52px", backgroundColor: "#9a6a2c", borderRadius: "14px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div style={{ width: "52px", height: "52px", backgroundColor: "#2563eb", borderRadius: "14px", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <span style={{ color: "white", fontSize: "22px", fontWeight: 900 }}>A</span>
             </div>
           </div>
         </div>
 
         {/* ── Executive Summary ── */}
-        <div style={{ padding: "28px 56px", backgroundColor: "#f6eee0", borderBottom: "1px solid #e3dcd0" }}>
-          <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#9a6a2c", margin: "0 0 10px" }}>
+        <div style={{ padding: "28px 56px", backgroundColor: "#eff6ff", borderBottom: "1px solid #e2e8f0" }}>
+          <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#2563eb", margin: "0 0 10px" }}>
             Summary
           </p>
-          <p style={{ fontSize: "15px", color: "#2a2620", lineHeight: 1.7, margin: 0 }}>
+          <p style={{ fontSize: "15px", color: "#1e293b", lineHeight: 1.7, margin: 0 }}>
             {executiveSummary}
           </p>
         </div>
 
         {/* ── Key Metrics ── */}
-        <div style={{ padding: "36px 56px", borderBottom: "1px solid #e3dcd0" }}>
-          <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#a9a294", margin: "0 0 24px" }}>
+        <div style={{ padding: "36px 56px", borderBottom: "1px solid #e2e8f0" }}>
+          <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#94a3b8", margin: "0 0 24px" }}>
             Key Metrics
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "16px" }}>
@@ -896,19 +896,19 @@ function AnalyticsContent() {
               {
                 label: "Avg Score",
                 value: `${Math.round(analytics?.avgScore ?? 0)}%`,
-                color: (analytics?.avgScore ?? 0) >= 70 ? "#0d9668" : (analytics?.avgScore ?? 0) >= 40 ? "#9a6a2c" : "#b4372f",
+                color: (analytics?.avgScore ?? 0) >= 70 ? "#0d9668" : (analytics?.avgScore ?? 0) >= 40 ? "#b45309" : "#c9424a",
               },
-              { label: "Reports", value: String(analytics?.totalReports ?? 0), color: "#9a6a2c" },
+              { label: "Reports", value: String(analytics?.totalReports ?? 0), color: "#2563eb" },
               {
                 label: "Growth",
                 value: `${(analytics?.growth?.growthPercent ?? 0) >= 0 ? "+" : ""}${analytics?.growth?.growthPercent ?? 0}%`,
-                color: (analytics?.growth?.growthPercent ?? 0) >= 0 ? "#0d9668" : "#b4372f",
+                color: (analytics?.growth?.growthPercent ?? 0) >= 0 ? "#0d9668" : "#c9424a",
               },
-              { label: "Evidence Files", value: String(analytics?.totalEvidence ?? 0), color: "#9a6a2c" },
+              { label: "Evidence Files", value: String(analytics?.totalEvidence ?? 0), color: "#7c5ce0" },
             ].map((m) => (
-              <div key={m.label} style={{ backgroundColor: "#fffdf9", borderRadius: "12px", padding: "20px 16px", textAlign: "center", border: "1px solid #e3dcd0" }}>
+              <div key={m.label} style={{ backgroundColor: "#f8fafc", borderRadius: "12px", padding: "20px 16px", textAlign: "center", border: "1px solid #e2e8f0" }}>
                 <p style={{ fontSize: "30px", fontWeight: 800, color: m.color, margin: 0, lineHeight: 1 }}>{m.value}</p>
-                <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#a9a294", margin: "8px 0 0" }}>{m.label}</p>
+                <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#94a3b8", margin: "8px 0 0" }}>{m.label}</p>
               </div>
             ))}
           </div>
@@ -916,24 +916,24 @@ function AnalyticsContent() {
 
         {/* ── Performance Highlights ── */}
         {(strongestStandard || weakestStandard) && (
-          <div style={{ padding: "36px 56px", borderBottom: "1px solid #e3dcd0" }}>
-            <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#a9a294", margin: "0 0 20px" }}>
+          <div style={{ padding: "36px 56px", borderBottom: "1px solid #e2e8f0" }}>
+            <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#94a3b8", margin: "0 0 20px" }}>
               Performance Highlights
             </p>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
               {strongestStandard && (
                 <div style={{ backgroundColor: "#f0fdf4", borderRadius: "12px", padding: "22px 24px", border: "1px solid #bbf7d0" }}>
                   <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#0d9668", margin: "0 0 10px" }}>Leading</p>
-                  <p style={{ fontSize: "16px", fontWeight: 700, color: "#14161b", margin: "0 0 6px", lineHeight: 1.3 }}>{strongestStandard.standardTitle}</p>
+                  <p style={{ fontSize: "16px", fontWeight: 700, color: "#0f172a", margin: "0 0 6px", lineHeight: 1.3 }}>{strongestStandard.standardTitle}</p>
                   <p style={{ fontSize: "28px", fontWeight: 800, color: "#0d9668", margin: 0 }}>{Math.round(strongestStandard.avgScore)}%</p>
                   <p style={{ fontSize: "12px", color: "#4b5563", margin: "6px 0 0" }}>{strongestStandard.reportCount} report{strongestStandard.reportCount !== 1 ? "s" : ""} this period</p>
                 </div>
               )}
               {weakestStandard && (
                 <div style={{ backgroundColor: "#fff7ed", borderRadius: "12px", padding: "22px 24px", border: "1px solid #fed7aa" }}>
-                  <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#9a6a2c", margin: "0 0 10px" }}>Needs Attention</p>
-                  <p style={{ fontSize: "16px", fontWeight: 700, color: "#14161b", margin: "0 0 6px", lineHeight: 1.3 }}>{weakestStandard.standardTitle}</p>
-                  <p style={{ fontSize: "28px", fontWeight: 800, color: "#9a6a2c", margin: 0 }}>{Math.round(weakestStandard.avgScore)}%</p>
+                  <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#b45309", margin: "0 0 10px" }}>Needs Attention</p>
+                  <p style={{ fontSize: "16px", fontWeight: 700, color: "#0f172a", margin: "0 0 6px", lineHeight: 1.3 }}>{weakestStandard.standardTitle}</p>
+                  <p style={{ fontSize: "28px", fontWeight: 800, color: "#b45309", margin: 0 }}>{Math.round(weakestStandard.avgScore)}%</p>
                   <p style={{ fontSize: "12px", color: "#4b5563", margin: "6px 0 0" }}>{weakestStandard.reportCount} report{weakestStandard.reportCount !== 1 ? "s" : ""} this period</p>
                 </div>
               )}
@@ -943,29 +943,29 @@ function AnalyticsContent() {
 
         {/* ── Standards Overview Table ── */}
         {(analytics?.standardPerformance?.length ?? 0) > 0 && (
-          <div style={{ padding: "36px 56px", borderBottom: "1px solid #e3dcd0" }}>
-            <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#a9a294", margin: "0 0 20px" }}>
+          <div style={{ padding: "36px 56px", borderBottom: "1px solid #e2e8f0" }}>
+            <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#94a3b8", margin: "0 0 20px" }}>
               Standards Overview
             </p>
             <table style={{ width: "100%", borderCollapse: "collapse" }}>
               <thead>
-                <tr style={{ backgroundColor: "#fffdf9" }}>
+                <tr style={{ backgroundColor: "#f8fafc" }}>
                   {["Standard", "Avg Score", "Min", "Max", "Reports", "Trend"].map((h) => (
-                    <th key={h} style={{ padding: "10px 14px", textAlign: "left", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#a9a294", borderBottom: "2px solid #e3dcd0", borderRight: "1px solid #e3dcd0" }}>{h}</th>
+                    <th key={h} style={{ padding: "10px 14px", textAlign: "left", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#94a3b8", borderBottom: "2px solid #e2e8f0", borderRight: "1px solid #e2e8f0" }}>{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {(analytics?.standardPerformance ?? []).map((s: any, i: number) => {
-                  const scoreColor = Math.round(s.avgScore) >= 70 ? "#0d9668" : Math.round(s.avgScore) >= 40 ? "#9a6a2c" : "#b4372f"
+                  const scoreColor = Math.round(s.avgScore) >= 70 ? "#0d9668" : Math.round(s.avgScore) >= 40 ? "#b45309" : "#c9424a"
                   return (
-                    <tr key={s.standardTitle} style={{ backgroundColor: i % 2 === 0 ? "#ffffff" : "#fffdf9" }}>
-                      <td style={{ padding: "11px 14px", fontSize: "13px", fontWeight: 600, color: "#2a2620", borderBottom: "1px solid #e3dcd0", borderRight: "1px solid #e3dcd0" }}>{s.standardTitle}</td>
-                      <td style={{ padding: "11px 14px", fontSize: "13px", fontWeight: 700, color: scoreColor, borderBottom: "1px solid #e3dcd0", borderRight: "1px solid #e3dcd0" }}>{Math.round(s.avgScore)}%</td>
-                      <td style={{ padding: "11px 14px", fontSize: "13px", color: "#6b6357", borderBottom: "1px solid #e3dcd0", borderRight: "1px solid #e3dcd0" }}>{Math.round(s.minScore)}%</td>
-                      <td style={{ padding: "11px 14px", fontSize: "13px", color: "#6b6357", borderBottom: "1px solid #e3dcd0", borderRight: "1px solid #e3dcd0" }}>{Math.round(s.maxScore)}%</td>
-                      <td style={{ padding: "11px 14px", fontSize: "13px", color: "#6b6357", borderBottom: "1px solid #e3dcd0", borderRight: "1px solid #e3dcd0" }}>{s.reportCount}</td>
-                      <td style={{ padding: "11px 14px", fontSize: "13px", color: "#6b6357", borderBottom: "1px solid #e3dcd0" }}>{s.trend ?? "—"}</td>
+                    <tr key={s.standardTitle} style={{ backgroundColor: i % 2 === 0 ? "#ffffff" : "#f8fafc" }}>
+                      <td style={{ padding: "11px 14px", fontSize: "13px", fontWeight: 600, color: "#1e293b", borderBottom: "1px solid #e2e8f0", borderRight: "1px solid #e2e8f0" }}>{s.standardTitle}</td>
+                      <td style={{ padding: "11px 14px", fontSize: "13px", fontWeight: 700, color: scoreColor, borderBottom: "1px solid #e2e8f0", borderRight: "1px solid #e2e8f0" }}>{Math.round(s.avgScore)}%</td>
+                      <td style={{ padding: "11px 14px", fontSize: "13px", color: "#64748b", borderBottom: "1px solid #e2e8f0", borderRight: "1px solid #e2e8f0" }}>{Math.round(s.minScore)}%</td>
+                      <td style={{ padding: "11px 14px", fontSize: "13px", color: "#64748b", borderBottom: "1px solid #e2e8f0", borderRight: "1px solid #e2e8f0" }}>{Math.round(s.maxScore)}%</td>
+                      <td style={{ padding: "11px 14px", fontSize: "13px", color: "#64748b", borderBottom: "1px solid #e2e8f0", borderRight: "1px solid #e2e8f0" }}>{s.reportCount}</td>
+                      <td style={{ padding: "11px 14px", fontSize: "13px", color: "#64748b", borderBottom: "1px solid #e2e8f0" }}>{s.trend ?? "—"}</td>
                     </tr>
                   )
                 })}
@@ -976,22 +976,22 @@ function AnalyticsContent() {
 
         {/* ── Insights & Recommendations ── */}
         {insights.length > 0 && (
-          <div style={{ padding: "36px 56px", borderBottom: "1px solid #e3dcd0" }}>
-            <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#a9a294", margin: "0 0 20px" }}>
+          <div style={{ padding: "36px 56px", borderBottom: "1px solid #e2e8f0" }}>
+            <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#94a3b8", margin: "0 0 20px" }}>
               Insights & Recommendations
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
               {insights.map((insight) => {
                 const severityColor =
                   insight.severity === "positive" ? "#0d9668"
-                  : insight.severity === "critical" ? "#b4372f"
-                  : insight.severity === "warning" ? "#9a6a2c"
-                  : "#9a6a2c"
+                  : insight.severity === "critical" ? "#c9424a"
+                  : insight.severity === "warning" ? "#b45309"
+                  : "#2563eb"
                 const severityBg =
                   insight.severity === "positive" ? "#f0fdf4"
                   : insight.severity === "critical" ? "#fff1f2"
                   : insight.severity === "warning" ? "#fff7ed"
-                  : "#f6eee0"
+                  : "#eff6ff"
                 return (
                   <div key={insight.id} style={{ backgroundColor: severityBg, borderRadius: "10px", padding: "18px 20px", border: `1px solid ${severityColor}33` }}>
                     <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px" }}>
@@ -999,11 +999,11 @@ function AnalyticsContent() {
                         {insight.severity === "positive" ? "Positive" : insight.severity === "critical" ? "Critical" : insight.severity === "warning" ? "Attention" : "Insight"}
                       </span>
                       {insight.metric && (
-                        <span style={{ fontSize: "10px", color: "#a9a294", backgroundColor: "#f4efe4", borderRadius: "6px", padding: "2px 6px" }}>{insight.metric}</span>
+                        <span style={{ fontSize: "10px", color: "#94a3b8", backgroundColor: "#f1f5f9", borderRadius: "6px", padding: "2px 6px" }}>{insight.metric}</span>
                       )}
                     </div>
-                    <p style={{ fontSize: "13px", fontWeight: 700, color: "#2a2620", margin: "0 0 5px" }}>{insight.title}</p>
-                    <p style={{ fontSize: "12px", color: "#6b6357", margin: 0, lineHeight: 1.6 }}>{insight.description}</p>
+                    <p style={{ fontSize: "13px", fontWeight: 700, color: "#1e293b", margin: "0 0 5px" }}>{insight.title}</p>
+                    <p style={{ fontSize: "12px", color: "#64748b", margin: 0, lineHeight: 1.6 }}>{insight.description}</p>
                     {insight.action && (
                       <p style={{ fontSize: "11px", fontWeight: 700, color: severityColor, margin: "10px 0 0", textTransform: "uppercase", letterSpacing: "0.1em" }}>
                         → {insight.action}
@@ -1017,9 +1017,9 @@ function AnalyticsContent() {
         )}
 
         {/* ── Footer ── */}
-        <div style={{ padding: "24px 56px", backgroundColor: "#fffdf9", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <p style={{ fontSize: "11px", color: "#a9a294", margin: 0 }}>Generated by Ayn Compliance Platform</p>
-          <p style={{ fontSize: "11px", color: "#d8d0c2", margin: 0 }}>{new Date().toISOString().slice(0, 10)}</p>
+        <div style={{ padding: "24px 56px", backgroundColor: "#f8fafc", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <p style={{ fontSize: "11px", color: "#94a3b8", margin: 0 }}>Generated by Ayn Compliance Platform</p>
+          <p style={{ fontSize: "11px", color: "#cbd5e1", margin: 0 }}>{new Date().toISOString().slice(0, 10)}</p>
         </div>
       </div>
     </div>

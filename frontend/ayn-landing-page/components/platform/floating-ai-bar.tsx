@@ -307,7 +307,7 @@ const FloatingAIBarComponent = () => {
       ref={panelRef}
       dir={isArabic ? "rtl" : "ltr"}
       className={cn(
-        "fixed z-40 flex flex-col items-end gap-3 ui-motion duration-300",
+        "fixed z-40 flex flex-col items-end gap-3 transition-all duration-300",
         // Desktop positioning
         "lg:end-6 lg:bottom-6 lg:top-auto lg:translate-y-0",
         // Mobile positioning: vertically centered on the screen edge
@@ -325,7 +325,7 @@ const FloatingAIBarComponent = () => {
             role="dialog"
             aria-label={isArabic ? "مساعد حورس الذكي" : "Horus AI Assistant"}
             className={cn(
-              "glass-surface-strong glass-text-primary overflow-hidden rounded-[24px] shadow-[0_22px_64px_-38px_rgba(20,22,27,0.42)] z-50",
+              "glass-surface-strong glass-text-primary overflow-hidden rounded-[24px] shadow-[0_22px_64px_-38px_rgba(15,23,42,0.42)] z-50",
               // Desktop layout (relative inside flex container)
               "lg:relative lg:w-[448px] lg:max-h-[calc(100vh-96px)]",
               // Mobile layout (fixed at the bottom-right/left, above nav bar)
@@ -337,7 +337,7 @@ const FloatingAIBarComponent = () => {
 
             <div className="flex items-start justify-between p-6 pb-3">
               <div className="flex items-center gap-3">
-                <div className="relative flex h-12 w-12 items-center justify-center rounded-[18px] border border-[var(--glass-border)] bg-[linear-gradient(180deg,rgba(59,111,217,0.12),rgba(59,111,217,0.04))] shadow-[0_16px_34px_-22px_rgba(154,106,44,0.55)]">
+                <div className="relative flex h-12 w-12 items-center justify-center rounded-[18px] border border-[var(--glass-border)] bg-[linear-gradient(180deg,rgba(59,111,217,0.12),rgba(59,111,217,0.04))] shadow-[0_16px_34px_-22px_rgba(37,99,235,0.55)]">
                   <div className="absolute inset-[3px] rounded-[14px] bg-[linear-gradient(180deg,rgba(255,255,255,0.35),transparent_65%)] opacity-60" />
                   <Brain className="relative z-10 h-5 w-5 text-primary" strokeWidth={2.2} />
                 </div>
@@ -400,8 +400,8 @@ const FloatingAIBarComponent = () => {
                         className={cn(
                           "rounded-2xl px-4 py-3 text-[13px] leading-relaxed",
                           msg.role === "user"
-                            ? "horus-user-bubble shadow-[0_16px_34px_-26px_rgba(154,106,44,0.55)]"
-                            : "glass-bubble glass-text-primary border border-[var(--glass-border-subtle)] shadow-[0_12px_30px_-24px_rgba(20,22,27,0.28)]",
+                            ? "horus-user-bubble shadow-[0_16px_34px_-26px_rgba(37,99,235,0.55)]"
+                            : "glass-bubble glass-text-primary border border-[var(--glass-border-subtle)] shadow-[0_12px_30px_-24px_rgba(15,23,42,0.28)]",
                         )}
                       >
                         <InlineText content={msg.content || (isLoading ? (isArabic ? "جارٍ التفكير..." : "Thinking...") : "")} />
@@ -411,7 +411,7 @@ const FloatingAIBarComponent = () => {
                 ))}
 
                 {isLoading && (
-                  <div className="glass-pill glass-text-secondary flex w-fit items-center gap-2 px-3 py-2 shadow-[0_10px_24px_-18px_rgba(154,106,44,0.35)]">
+                  <div className="glass-pill glass-text-secondary flex w-fit items-center gap-2 px-3 py-2 shadow-[0_10px_24px_-18px_rgba(37,99,235,0.35)]">
                     <Loader2 className="w-3.5 h-3.5 animate-spin text-primary" />
                     <span className="text-[11px]">{isArabic ? "جارٍ التزامن..." : "Synchronizing..."}</span>
                   </div>
@@ -422,7 +422,7 @@ const FloatingAIBarComponent = () => {
             </ScrollArea>
 
             <div className="px-6 pb-4">
-              <div className="glass-panel rounded-[22px] p-4 shadow-[0_20px_40px_-30px_rgba(20,22,27,0.35)]">
+              <div className="glass-panel rounded-[22px] p-4 shadow-[0_20px_40px_-30px_rgba(15,23,42,0.35)]">
                 <div className="flex items-center gap-2 mb-3">
                   <Activity className="w-3.5 h-3.5 text-primary/80" />
                   <span className="glass-text-secondary text-[10px] font-bold uppercase tracking-[0.2em]">Quick Actions</span>
@@ -447,7 +447,7 @@ const FloatingAIBarComponent = () => {
             </div>
 
             <div className="px-6 pb-6">
-              <div className="relative rounded-[24px] border border-[var(--glass-border)] bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02))] p-1.5 shadow-[0_20px_40px_-30px_rgba(20,22,27,0.35)]">
+              <div className="relative rounded-[24px] border border-[var(--glass-border)] bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02))] p-1.5 shadow-[0_20px_40px_-30px_rgba(15,23,42,0.35)]">
                 <input
                   ref={inputRef}
                   type="text"
@@ -468,7 +468,7 @@ const FloatingAIBarComponent = () => {
                   onClick={handleSend}
                   disabled={!query.trim() || isLoading}
                   aria-label={isArabic ? "إرسال" : "Send message"}
-                  className="glass-button absolute end-2.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[14px] bg-primary/90 text-primary-foreground shadow-[0_16px_30px_-18px_rgba(154,106,44,0.65)] transition-colors hover:bg-primary disabled:cursor-not-allowed disabled:bg-[var(--glass-input-bg)] disabled:text-muted-foreground"
+                  className="glass-button absolute end-2.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[14px] bg-primary/90 text-primary-foreground shadow-[0_16px_30px_-18px_rgba(37,99,235,0.65)] transition-colors hover:bg-primary disabled:cursor-not-allowed disabled:bg-[var(--glass-input-bg)] disabled:text-muted-foreground"
                 >
                   {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowUpIcon className="w-4 h-4" />}
                 </button>
@@ -482,7 +482,7 @@ const FloatingAIBarComponent = () => {
         type="button"
         onClick={handleToggle}
         className={cn(
-          "group relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border shadow-lg ui-motion duration-300 active:scale-95 cursor-pointer",
+          "group relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border shadow-lg transition-all duration-300 active:scale-95 cursor-pointer",
           // Style: High-contrast premium glassmorphism
           "bg-white/80 dark:bg-zinc-900/80 border-black/10 dark:border-white/10 text-zinc-800 dark:text-zinc-200 hover:text-primary hover:bg-white/90 dark:hover:bg-zinc-800/90 backdrop-blur-lg",
           // Mobile tucked-in positioning (50% translated off-screen, with start padding to keep the icon visible)

@@ -105,7 +105,7 @@ export function WorkflowRunsSection({
             <button
               key={run.id}
               type="button"
-              className="glass-panel rounded-2xl p-4 glass-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left hover:bg-[var(--surface)] ui-motion w-full group"
+              className="glass-panel rounded-2xl p-4 glass-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left hover:bg-[var(--surface)] transition-all w-full group"
               onClick={() => onSelectRun(run)}
             >
               <div className="flex items-center gap-3">

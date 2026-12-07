@@ -5,7 +5,6 @@ import { api } from "@/lib/api"
 import { cn } from "@/lib/utils"
 import { ShieldCheck } from "lucide-react"
 import { motion } from "framer-motion"
-import { useUiLanguage } from "@/lib/ui-language-context"
 
 interface CoverageResult {
     standardId: string
@@ -23,7 +22,6 @@ interface CoverageBarProps {
 }
 
 export function CoverageBar({ standardId, compact = false, result, className }: CoverageBarProps) {
-    const { isArabic } = useUiLanguage()
     const { data, isLoading } = useSWR<CoverageResult>(
         !result && standardId ? `coverage-${standardId}` : null,
         () => api.getStandardCoverage(standardId),
@@ -48,7 +46,7 @@ export function CoverageBar({ standardId, compact = false, result, className }: 
     if (!resolvedData || resolvedData.totalCriteria === 0) {
         return (
             <div className={cn("text-[10px] text-foreground/60 font-bold italic", className)}>
-                {isArabic ? "لم تُربط معايير بعد" : "No criteria mapped yet"}
+                No criteria mapped yet
             </div>
         )
     }
@@ -92,13 +90,13 @@ export function CoverageBar({ standardId, compact = false, result, className }: 
             <div className="flex items-center justify-between gap-2">
                 <span className="text-[10px] font-bold uppercase tracking-widest text-foreground/70 flex items-center gap-1">
                     <ShieldCheck className="w-3 h-3" />
-                    {isArabic ? "تغطية المعايير" : "Criteria Coverage"}
+                    Criteria Coverage
                 </span>
                 <span className="text-[10px] font-black tabular-nums text-foreground/80">
                     <span className={pct >= 80 ? "text-emerald-500" : pct >= 50 ? "text-amber-500" : "text-red-500"}>
                         {coveredCriteria}
                     </span>
-                    /{totalCriteria}{isArabic ? " مغطى" : " covered"}
+                    /{totalCriteria} covered
                 </span>
             </div>
             <div className="h-2.5 rounded-full bg-muted overflow-hidden relative">

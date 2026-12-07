@@ -34,31 +34,6 @@ function formatValue(value?: string | null, fallback = "Unspecified") {
   return value?.trim() || fallback
 }
 
-const AR_METADATA_VALUES: Record<string, string> = {
-  global: "عالمي",
-  regional: "إقليمي",
-  national: "وطني",
-  international: "دولي",
-  manual: "يدوي",
-  imported: "مستورد",
-  automatic: "تلقائي",
-  "quality management": "إدارة الجودة",
-  accreditation: "الاعتماد",
-  "programme standards": "معايير البرامج",
-}
-
-function localizeMetadata(
-  value: string | null | undefined,
-  isArabic: boolean,
-  fallbackEn: string,
-  fallbackAr: string,
-) {
-  const raw = value?.trim()
-  if (!raw) return isArabic ? fallbackAr : fallbackEn
-  if (!isArabic) return raw
-  return AR_METADATA_VALUES[raw.toLowerCase()] ?? raw
-}
-
 export function StandardDetailPageClient() {
   const { id } = useParams()
   const router = useRouter()
@@ -155,7 +130,7 @@ export function StandardDetailPageClient() {
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <Button
-              className="rounded-2xl bg-primary text-primary-foreground shadow-[0_18px_36px_-20px_rgba(154,106,44,0.45)]"
+              className="rounded-2xl bg-primary text-primary-foreground shadow-[0_18px_36px_-20px_rgba(37,99,235,0.45)]"
               onClick={() => router.push(`/platform/gap-analysis?standardId=${standardId}`)}
             >
               <ArrowUpRight className={cn("h-4 w-4", isArabic && "rotate-180")} />
@@ -178,19 +153,19 @@ export function StandardDetailPageClient() {
         </Link>
 
         <section className="glass-card relative overflow-hidden rounded-[32px] p-6 sm:p-8">
-          <div className="pointer-events-none absolute right-0 top-0 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(154,106,44,0.14),transparent_70%)] blur-3xl" />
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(154,106,44,0.45),transparent)]" />
+          <div className="pointer-events-none absolute right-0 top-0 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.14),transparent_70%)] blur-3xl" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(37,99,235,0.45),transparent)]" />
 
           <div className="relative z-10 grid gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
             <div className="space-y-5">
               <div className="flex items-start gap-4">
                 <div
                   className={cn(
-                    "flex h-12 w-12 shrink-0 items-center justify-center rounded-[18px] bg-gradient-to-br text-white shadow-xl sm:h-16 sm:w-16 sm:rounded-[22px]",
+                    "flex h-16 w-16 shrink-0 items-center justify-center rounded-[22px] bg-gradient-to-br text-white shadow-xl",
                     resolveStandardColorClass(standard.color),
                   )}
                 >
-                  <GraduationCap className="h-6 w-6 text-white sm:h-8 sm:w-8" />
+                  <GraduationCap className="h-8 w-8 text-white" />
                 </div>
                 <div className="min-w-0 space-y-3">
                   <div className="flex flex-wrap items-center gap-2">
@@ -208,10 +183,10 @@ export function StandardDetailPageClient() {
                   </div>
 
                   <div>
-                    <h2 className="break-words text-xl font-black leading-snug tracking-tight text-foreground sm:text-2xl lg:text-3xl">
+                    <h2 className="text-3xl font-black tracking-tight text-foreground sm:text-4xl">
                       {displayTitle}
                     </h2>
-                    <p dir="auto" className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                    <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
                       {extractLocalizedText(standard.description, isArabic) ||
                         (isArabic ? "لا يوجد وصف لهذا الإطار بعد." : "No description available for this framework yet.")}
                     </p>
@@ -261,7 +236,7 @@ export function StandardDetailPageClient() {
                       {isArabic ? "الفئة" : "Category"}
                     </span>
                     <span className="text-sm font-semibold text-foreground">
-                      {localizeMetadata(standard.category, isArabic, "Unspecified", "غير محددة")}
+                      {formatValue(standard.category)}
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--glass-border-subtle)] bg-[var(--glass-bg)] px-3 py-2.5">
@@ -270,7 +245,7 @@ export function StandardDetailPageClient() {
                       {isArabic ? "المنطقة" : "Region"}
                     </span>
                     <span className="text-sm font-semibold text-foreground">
-                      {localizeMetadata(standard.region, isArabic, "Global", "عالمي")}
+                      {formatValue(standard.region, "Global")}
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--glass-border-subtle)] bg-[var(--glass-bg)] px-3 py-2.5">
@@ -279,7 +254,7 @@ export function StandardDetailPageClient() {
                       {isArabic ? "المصدر" : "Source"}
                     </span>
                     <span className="text-sm font-semibold capitalize text-foreground">
-                      {localizeMetadata(standard.source, isArabic, "Manual", "يدوي")}
+                      {formatValue(standard.source, "Manual")}
                     </span>
                   </div>
                 </div>
@@ -317,19 +292,19 @@ export function StandardDetailPageClient() {
               <button
                 onClick={() => setCriteriaView("tree")}
                 className={cn(
-                  "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ui-motion",
+                  "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all",
                   criteriaView === "tree"
                     ? "bg-primary text-primary-foreground shadow-sm"
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 <GitBranch className="h-3.5 w-3.5" />
-                {isArabic ? "شجرة" : "Tree"}
+                {isArabic ? "شجرة V2" : "Tree (V2)"}
               </button>
               <button
                 onClick={() => setCriteriaView("list")}
                 className={cn(
-                  "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ui-motion",
+                  "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all",
                   criteriaView === "list"
                     ? "bg-primary text-primary-foreground shadow-sm"
                     : "text-muted-foreground hover:text-foreground",

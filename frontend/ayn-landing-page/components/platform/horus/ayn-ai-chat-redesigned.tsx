@@ -1,6 +1,5 @@
 "use client"
 
-import { useUiLanguage } from "@/lib/ui-language-context"
 import { useState, useRef, useEffect, useCallback, useMemo } from "react"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
@@ -292,7 +291,7 @@ function AgentRunHeader({
         : []
 
     return (
-      <div className="mb-2 overflow-hidden rounded-2xl border border-emerald-500/15 bg-[linear-gradient(180deg,rgba(47,125,95,0.10),rgba(47,125,95,0.04))] shadow-[0_16px_44px_-32px_rgba(47,125,95,0.45)]">
+      <div className="mb-2 overflow-hidden rounded-2xl border border-emerald-500/15 bg-[linear-gradient(180deg,rgba(16,185,129,0.10),rgba(16,185,129,0.04))] shadow-[0_16px_44px_-32px_rgba(16,185,129,0.45)]">
         <div className="flex items-start justify-between gap-2 px-3.5 py-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-full border border-emerald-500/25 bg-emerald-500/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-emerald-300">
@@ -349,7 +348,7 @@ function AgentRunHeader({
   }
 
   return (
-    <div className="mb-2 rounded-2xl border border-emerald-500/12 bg-[linear-gradient(180deg,rgba(47,125,95,0.08),rgba(47,125,95,0.03))] p-3 shadow-[0_16px_40px_-32px_rgba(47,125,95,0.5)]">
+    <div className="mb-2 rounded-2xl border border-emerald-500/12 bg-[linear-gradient(180deg,rgba(16,185,129,0.08),rgba(16,185,129,0.03))] p-3 shadow-[0_16px_40px_-32px_rgba(16,185,129,0.5)]">
       <div className="flex flex-wrap items-center gap-2">
         <span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-200">
           {isArabic ? "وضع الوكيل" : "Agent mode"}
@@ -560,7 +559,7 @@ function SmartConfirmationCard({
         <div className="flex items-center gap-2">
           <button
             onClick={onConfirm}
-            className="inline-flex h-11 items-center justify-center rounded-xl bg-primary px-4 text-xs font-semibold text-primary-foreground shadow-[0_14px_26px_-18px_rgba(154,106,44,0.7)] transition-colors hover:bg-primary/90"
+            className="inline-flex h-11 items-center justify-center rounded-xl bg-primary px-4 text-xs font-semibold text-primary-foreground shadow-[0_14px_26px_-18px_rgba(37,99,235,0.7)] transition-colors hover:bg-primary/90"
           >
             {isArabic ? "تأكيد التنفيذ" : "Approve and run"}
           </button>
@@ -605,12 +604,12 @@ function FilePreview({ file, onRemove }: { file: AttachedFile; onRemove: () => v
 
   if (isImage) {
     return (
-      <div className="group relative flex h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-background shadow-sm ui-motion hover:border-primary/40 sm:h-24 sm:w-24">
+      <div className="group relative flex h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-background shadow-sm transition-all hover:border-primary/40 sm:h-24 sm:w-24">
         <img src={file.preview} alt={file.file.name} className="h-full w-full object-cover" />
         <div className="absolute inset-0 bg-black/40 opacity-0 transition-opacity group-hover:opacity-100" />
         <button
           onClick={onRemove}
-          className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-black/50 text-white opacity-0 backdrop-blur-md ui-motion hover:bg-destructive hover:text-white group-hover:opacity-100"
+          className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-black/50 text-white opacity-0 backdrop-blur-md transition-all hover:bg-destructive hover:text-white group-hover:opacity-100"
           aria-label={`Remove ${file.file.name}`}
         >
           <X className="h-3.5 w-3.5" />
@@ -620,7 +619,7 @@ function FilePreview({ file, onRemove }: { file: AttachedFile; onRemove: () => v
   }
 
   return (
-    <div className="group relative flex items-center gap-3 rounded-xl border border-border/60 bg-background/92 p-2.5 pr-10 shadow-sm ui-motion hover:border-primary/30 hover:bg-muted/40 w-fit max-w-[280px]">
+    <div className="group relative flex items-center gap-3 rounded-xl border border-border/60 bg-background/92 p-2.5 pr-10 shadow-sm transition-all hover:border-primary/30 hover:bg-muted/40 w-fit max-w-[280px]">
       <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/8 bg-primary/10 text-primary">
         <FileText className="h-4 w-4" />
       </div>
@@ -688,7 +687,7 @@ function ThoughtBlock({ thought, isThinking, isArabic }: { thought: string; isTh
   }, [isThinking])
 
   return (
-    <div className="mb-3 overflow-hidden rounded-xl border border-white/5 bg-white/[0.015] dark:bg-black/[0.05] ui-motion duration-300">
+    <div className="mb-3 overflow-hidden rounded-xl border border-white/5 bg-white/[0.015] dark:bg-black/[0.05] transition-all duration-300">
       <button
         onClick={() => !isThinking && setIsOpen(!isOpen)}
         disabled={isThinking}
@@ -852,8 +851,7 @@ export default function HorusAIChat() {
   const fileStatuses = activeAssistantMsg?.fileStatuses ?? EMPTY_FILE_STATUSES
   const lastUserMessage = [...messages].reverse().find((m) => m.role === "user")
   const lastUserHasAttachments = !!lastUserMessage?.attachments?.length
-  const { isArabic: uiLanguageIsArabic } = useUiLanguage()
-  const preferArabicUi = uiLanguageIsArabic || containsArabic(lastUserMessage?.content) || messages.some((message) => containsArabic(message.content))
+  const preferArabicUi = containsArabic(lastUserMessage?.content) || messages.some((message) => containsArabic(message.content))
 
   const currentHour = new Date().getHours()
   const greeting = preferArabicUi 
@@ -1201,7 +1199,7 @@ export default function HorusAIChat() {
       setCopiedMsgId(msgId)
       setTimeout(() => setCopiedMsgId(null), 2000)
     } catch {
-      toast.error(preferArabicUi ? "الحافظة غير متاحة" : "Clipboard unavailable")
+      toast.error("Clipboard unavailable")
     }
   }, [])
 
@@ -1260,7 +1258,7 @@ export default function HorusAIChat() {
     a.download = `horus-chat-${new Date().toISOString().slice(0,10)}.txt`
     a.click()
     URL.revokeObjectURL(url)
-    toast.success(preferArabicUi ? "تم تصدير المحادثة" : "Chat exported")
+    toast.success("Chat exported")
   }, [messages])
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -1271,7 +1269,7 @@ export default function HorusAIChat() {
     const files = Array.from(e.target.files || [])
 
     if (files.length + attachedFiles.length > 5) {
-      toast.error(preferArabicUi ? "يمكن إرفاق 5 ملفات كحد أقصى في المرة الواحدة." : "Maximum 5 files can be attached at once.")
+      toast.error("Maximum 5 files can be attached at once.")
       return
     }
 
@@ -1353,11 +1351,11 @@ export default function HorusAIChat() {
   const handleDeepResearch = useCallback(async () => {
     const prompt = draftMessage.trim()
     if (!prompt) {
-      toast.error(preferArabicUi ? "اكتب طلب البحث أولاً." : "Write a research prompt first.")
+      toast.error("Write a research prompt first.")
       return
     }
     if (!deepagentsStatus?.enabled || !deepagentsStatus?.provider_ready) {
-      toast.error(preferArabicUi ? "البحث العميق غير جاهز بعد." : "Deep Research is not ready yet.")
+      toast.error("Deep Research is not ready yet.")
       return
     }
     if (isProcessing || deepResearchRunning) return
@@ -1386,7 +1384,7 @@ export default function HorusAIChat() {
       appendMessages(researchMessages)
       setDraftMessage("")
       setInputResetKey((prev) => prev + 1)
-      toast.success(preferArabicUi ? "انتهى البحث العميق" : "Deep Research finished")
+      toast.success("Deep Research finished")
     } catch (error: any) {
       toast.error(error?.message || "Deep Research failed")
     } finally {
@@ -1421,9 +1419,9 @@ export default function HorusAIChat() {
       await api.deleteChat(id)
       mutateHistory()
       if (currentChatId === id) newChat()
-      toast.success(preferArabicUi ? "تم حذف المحادثة" : "Thread deleted")
+      toast.success("Thread deleted")
     } catch (err) {
-      toast.error(preferArabicUi ? "فشل الحذف." : "Failed to delete.")
+      toast.error("Failed to delete.")
     }
   }
 
@@ -1480,9 +1478,9 @@ export default function HorusAIChat() {
       await navigator.clipboard.writeText(url)
       setCopiedSessionId(sessionId)
       setTimeout(() => setCopiedSessionId((current) => current === sessionId ? null : current), 1800)
-      toast.success(preferArabicUi ? "تم نسخ رابط المحادثة" : "Chat link copied")
+      toast.success("Chat link copied")
     } catch {
-      toast.error(preferArabicUi ? "فشل نسخ رابط المحادثة" : "Failed to copy chat link")
+      toast.error("Failed to copy chat link")
     }
   }, [pathname])
 
@@ -1498,7 +1496,7 @@ export default function HorusAIChat() {
             variant="ghost"
             size="sm"
             onClick={(e) => copySessionLink(currentChatId, e as unknown as React.MouseEvent)}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/80 bg-background/30 shadow-sm backdrop-blur-md hover:bg-background/60 text-foreground ui-motion duration-200 p-0"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/80 bg-background/30 shadow-sm backdrop-blur-md hover:bg-background/60 text-foreground transition-all duration-200 p-0"
             title="Copy active chat link"
           >
             {copiedSessionId === currentChatId ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
@@ -1508,7 +1506,7 @@ export default function HorusAIChat() {
           variant="ghost"
           size="sm"
           onClick={newChat}
-          className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/80 bg-background/30 shadow-sm backdrop-blur-md hover:bg-background/60 text-foreground ui-motion duration-200 p-0"
+          className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/80 bg-background/30 shadow-sm backdrop-blur-md hover:bg-background/60 text-foreground transition-all duration-200 p-0"
           title="New chat (⌘N)"
         >
           <PlusCircle className="h-4 w-4" />
@@ -1518,7 +1516,7 @@ export default function HorusAIChat() {
             <Button
               variant="ghost"
               size="sm"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/80 bg-background/30 shadow-sm backdrop-blur-md hover:bg-background/60 text-foreground ui-motion duration-200 p-0"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/80 bg-background/30 shadow-sm backdrop-blur-md hover:bg-background/60 text-foreground transition-all duration-200 p-0"
               title="History"
               onClick={() => setHistorySheetOpen(true)}
             >
@@ -1559,7 +1557,7 @@ export default function HorusAIChat() {
                       key={session.id}
                       onClick={() => handleHistorySessionSelect(session.id)}
                       className={cn(
-                        "group relative cursor-pointer rounded-xl border px-3.5 py-3 ui-motion",
+                        "group relative cursor-pointer rounded-xl border px-3.5 py-3 transition-all",
                         currentChatId === session.id
                           ? "border-primary/35 bg-primary/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]"
                           : "border-white/8 bg-white/[0.02] hover:border-white/14 hover:bg-white/[0.035]"
@@ -1580,7 +1578,7 @@ export default function HorusAIChat() {
                               togglePinChat(session.id)
                             }}
                             className={cn(
-                              "rounded-md p-1.5 ui-motion hover:bg-white/[0.04]",
+                              "rounded-md p-1.5 transition-all hover:bg-white/[0.04]",
                               pinnedChats.has(session.id) ? "text-primary hover:text-primary/80" : "text-muted-foreground/45 hover:text-foreground"
                             )}
                             title={pinnedChats.has(session.id) ? "Unpin chat" : "Pin chat"}
@@ -1589,14 +1587,14 @@ export default function HorusAIChat() {
                           </button>
                           <button
                             onClick={(e) => copySessionLink(session.id, e)}
-                            className="rounded-md p-1.5 text-muted-foreground/45 ui-motion hover:bg-white/[0.04] hover:text-foreground"
+                            className="rounded-md p-1.5 text-muted-foreground/45 transition-all hover:bg-white/[0.04] hover:text-foreground"
                             title="Copy chat link"
                           >
                             {copiedSessionId === session.id ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                           </button>
                           <button
                             onClick={(e) => deleteSession(session.id, e)}
-                            className="rounded-md p-1.5 text-muted-foreground/45 ui-motion hover:bg-white/[0.04] hover:text-destructive"
+                            className="rounded-md p-1.5 text-muted-foreground/45 transition-all hover:bg-white/[0.04] hover:text-destructive"
                             title="Delete chat"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -1664,7 +1662,7 @@ export default function HorusAIChat() {
                       <button
                         key={idx}
                         onClick={() => handleSendMessage(item.prompt)}
-                        className="flex flex-col items-start gap-0.5 rounded-lg border border-white/10 bg-white/[0.02] px-3 py-2 text-left ui-motion hover:bg-white/[0.04] hover:border-primary/30 active:scale-[0.98]"
+                        className="flex flex-col items-start gap-0.5 rounded-lg border border-white/10 bg-white/[0.02] px-3 py-2 text-left transition-all hover:bg-white/[0.04] hover:border-primary/30 active:scale-[0.98]"
                       >
                         <span className="text-xs font-medium text-foreground/90">{item.title}</span>
                         <span className="text-[10px] text-muted-foreground/60 line-clamp-1">{item.prompt}</span>
@@ -1740,7 +1738,7 @@ export default function HorusAIChat() {
                            {msg.attachments && msg.attachments.length > 0 && (
                            <div className="mt-2 flex max-w-[85%] flex-wrap justify-end gap-2">
                               {msg.attachments.map((file, idx) => (
-                                <div key={`${msg.id}-att-${idx}`} className="flex items-center gap-2 rounded-xl border border-white/8 bg-white/[0.04] px-2.5 py-2 shadow-[0_12px_28px_-24px_rgba(20,22,27,0.8)]">
+                                <div key={`${msg.id}-att-${idx}`} className="flex items-center gap-2 rounded-xl border border-white/8 bg-white/[0.04] px-2.5 py-2 shadow-[0_12px_28px_-24px_rgba(15,23,42,0.8)]">
                                   {file.type === "image" && file.preview ? (
                                     <img src={file.preview} alt={file.name} className="h-10 w-10 rounded-lg object-cover" />
                                   ) : (
@@ -2260,17 +2258,17 @@ export default function HorusAIChat() {
                     <DropdownMenuTrigger asChild>
                       <button
                         className="flex h-7 items-center justify-center gap-1.5 rounded-md border border-border/50 px-2 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-muted/50 mr-1.5"
-                        title={preferArabicUi ? "اختر مزود الذكاء الاصطناعي" : "Select AI Provider"}
+                        title="Select AI Provider"
                       >
                         <Cpu className="h-3.5 w-3.5" />
                         <span className="max-w-[60px] truncate">
-                          {aiProviderPref === "auto" ? (preferArabicUi ? "تلقائي" : "Auto") : aiProviderPref === "gemini" ? "Gemini" : aiProviderPref === "openrouter" ? "OpenRouter" : "Alt LLM"}
+                          {aiProviderPref === "auto" ? "Auto" : aiProviderPref === "gemini" ? "Gemini" : aiProviderPref === "openrouter" ? "OpenRouter" : "Alt LLM"}
                         </span>
                       </button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="w-48 border-[var(--glass-border)] bg-background/95 backdrop-blur-xl">
                       <DropdownMenuItem onClick={() => { setStoredAiProviderPref("auto"); setAiProviderPref("auto") }} className="text-xs">
-                        <span className={cn(aiProviderPref === "auto" ? "font-semibold" : "")}>{preferArabicUi ? "تلقائي" : "Auto"}</span>
+                        <span className={cn(aiProviderPref === "auto" ? "font-semibold" : "")}>Auto</span>
                       </DropdownMenuItem>
                       <DropdownMenuItem disabled className="text-xs flex justify-between items-center opacity-50">
                         <span>Gemini</span>

@@ -184,7 +184,7 @@ const PRIORITY_STYLES: Record<TaskPriority, string> = {
 
 const STATUS_STYLES: Record<TaskStatus, string> = {
   open: "bg-blue-500/15 text-blue-400 border border-blue-500/30",
-  in_progress: "bg-sky-500/15 text-sky-400 border border-sky-500/30",
+  in_progress: "bg-purple-500/15 text-purple-400 border border-purple-500/30",
   blocked: "bg-red-500/15 text-red-400 border border-red-500/30",
   done: "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30",
   archived: "bg-slate-500/15 text-slate-400 border border-slate-500/30",
@@ -867,7 +867,7 @@ function GapAnalysisContent() {
               className={cn(
                 "relative px-4 py-2 text-xs font-bold tracking-wider transition-colors duration-300 rounded-lg cursor-pointer flex items-center gap-2",
                 activeTab === "workspace"
-                  ? "bg-primary text-primary-foreground shadow-[0_2px_8px_rgba(154,106,44,0.35)]"
+                  ? "bg-primary text-primary-foreground shadow-[0_2px_8px_rgba(59,130,246,0.35)]"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
@@ -884,7 +884,7 @@ function GapAnalysisContent() {
               className={cn(
                 "relative px-4 py-2 text-xs font-bold tracking-wider transition-colors duration-300 rounded-lg cursor-pointer flex items-center gap-2",
                 activeTab === "actions"
-                  ? "bg-primary text-primary-foreground shadow-[0_2px_8px_rgba(154,106,44,0.35)]"
+                  ? "bg-primary text-primary-foreground shadow-[0_2px_8px_rgba(59,130,246,0.35)]"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
@@ -899,7 +899,7 @@ function GapAnalysisContent() {
                   {generating && (
                     <div className="mt-3 h-1 w-full max-w-[300px] overflow-hidden rounded-full bg-white/[0.06]">
                       <div
-                        className="h-full rounded-full bg-foreground ui-motion duration-300 ease-out"
+                        className="h-full rounded-full bg-foreground transition-all duration-300 ease-out"
                         style={{ width: `${progress}%` }}
                       />
                     </div>
@@ -912,7 +912,7 @@ function GapAnalysisContent() {
             {/* ── Tab 1: Workspace Run Form & Report ── */}
             <div className="px-4 mb-8">
               <div className="glass-panel glass-border rounded-[28px] p-5 sm:p-6 space-y-5 relative overflow-hidden">
-                <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(154,106,44,0.8),transparent)] opacity-60" />
+                <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(37,99,235,0.8),transparent)] opacity-60" />
 
                 {/* Standard picker */}
                 <div className="space-y-2">
@@ -959,7 +959,7 @@ function GapAnalysisContent() {
                         type="button"
                         onClick={() => setAnalysisScope(scope.id)}
                         className={cn(
-                          "rounded-2xl border px-4 py-3.5 text-start ui-motion",
+                          "rounded-2xl border px-4 py-3.5 text-start transition-all",
                           analysisScope === scope.id
                             ? "border-primary bg-primary/10 shadow-sm shadow-primary/10"
                             : "border-[var(--glass-border)] bg-[var(--glass-soft-bg)] hover:border-primary/40 hover:bg-primary/5",
@@ -1007,7 +1007,7 @@ function GapAnalysisContent() {
                                 type="button"
                                 onClick={() => toggleEvidenceSelection(item.id)}
                                 className={cn(
-                                  "w-full rounded-2xl border px-4 py-3 text-start ui-motion",
+                                  "w-full rounded-2xl border px-4 py-3 text-start transition-all",
                                   checked
                                     ? "border-primary bg-primary/10"
                                     : "border-[var(--glass-border)] bg-background/30 hover:border-primary/40 hover:bg-primary/5",
@@ -1048,7 +1048,7 @@ function GapAnalysisContent() {
                   <button
                     onClick={handleGenerate}
                     disabled={generating || !selectedStandard || !standards || standards.length === 0}
-                    className="flex w-full sm:w-auto items-center justify-center gap-2 px-8 py-3 bg-foreground text-background rounded-xl font-bold text-sm hover:opacity-90 active:scale-95 ui-motion shadow-lg disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100"
+                    className="flex w-full sm:w-auto items-center justify-center gap-2 px-8 py-3 bg-foreground text-background rounded-xl font-bold text-sm hover:opacity-90 active:scale-95 transition-all shadow-lg disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100"
                   >
                     {generating ? (
                       <>
@@ -1232,10 +1232,10 @@ function GapAnalysisContent() {
                       {displayedGaps.map((gap, i) => (
                         <div
                           key={i}
-                          className="glass-panel glass-border rounded-[24px] p-5 sm:p-6 flex flex-col sm:flex-row items-start gap-5 group hover:bg-[var(--surface)] ui-motion animate-fade-in-up opacity-0 relative overflow-hidden"
+                          className="glass-panel glass-border rounded-[24px] p-5 sm:p-6 flex flex-col sm:flex-row items-start gap-5 group hover:bg-[var(--surface)] transition-all animate-fade-in-up opacity-0 relative overflow-hidden"
                           style={{ animationDelay: `${(i + 4) * 60}ms`, animationFillMode: "forwards" }}
                         >
-                          <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(154,106,44,0.7),transparent)] opacity-0 transition-opacity group-hover:opacity-60" />
+                          <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(37,99,235,0.7),transparent)] opacity-0 transition-opacity group-hover:opacity-60" />
 
                           <div className={cn(
                             "flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-subtle)]",
@@ -1276,7 +1276,7 @@ function GapAnalysisContent() {
                               <button
                                 onClick={() => handleDraftRemediationClick(gap.original)}
                                 disabled={isDrafting}
-                                className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 rounded-xl border border-primary/20 bg-primary/5 px-4 py-2 text-xs font-bold text-primary ui-motion hover:bg-primary/10 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                                className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 rounded-xl border border-primary/20 bg-primary/5 px-4 py-2 text-xs font-bold text-primary transition-all hover:bg-primary/10 disabled:opacity-50 cursor-pointer whitespace-nowrap"
                               >
                                 {isDrafting && targetGap?.gap.criterionTitle === gap.original.criterionTitle ? (
                                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1287,7 +1287,7 @@ function GapAnalysisContent() {
                               </button>
                               <button
                                 onClick={() => handleRemediateClick(gap.original)}
-                                className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-primary-foreground ui-motion hover:opacity-90 cursor-pointer shadow-md whitespace-nowrap"
+                                className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-primary-foreground transition-all hover:opacity-90 cursor-pointer shadow-md whitespace-nowrap"
                               >
                                 <Play className="w-3 h-3 fill-current" />
                                 <span>{isArabic ? "ربط الدليل" : "Link Evidence"}</span>
@@ -1470,14 +1470,14 @@ function GapAnalysisContent() {
                           <button
                             onClick={() => handleDraftRemediationClick(gap.original)}
                             disabled={isDrafting}
-                            className="flex-1 flex items-center justify-center gap-1 py-1 rounded-lg border border-primary/20 bg-primary/5 text-xs font-bold text-primary ui-motion hover:bg-primary/10 disabled:opacity-50 cursor-pointer"
+                            className="flex-1 flex items-center justify-center gap-1 py-1 rounded-lg border border-primary/20 bg-primary/5 text-xs font-bold text-primary transition-all hover:bg-primary/10 disabled:opacity-50 cursor-pointer"
                           >
                             <Sparkles className="w-2.5 h-2.5" />
                             <span>{isArabic ? "مسودة" : "Auto-Draft"}</span>
                           </button>
                           <button
                             onClick={() => handleRemediateClick(gap.original)}
-                            className="flex-1 flex items-center justify-center gap-1 py-1 rounded-lg bg-primary text-xs font-bold text-primary-foreground ui-motion hover:opacity-90 cursor-pointer"
+                            className="flex-1 flex items-center justify-center gap-1 py-1 rounded-lg bg-primary text-xs font-bold text-primary-foreground transition-all hover:opacity-90 cursor-pointer"
                           >
                             <span>{isArabic ? "ربط" : "Link"}</span>
                           </button>
@@ -1511,14 +1511,14 @@ function GapAnalysisContent() {
                           <button
                             onClick={() => handleDraftRemediationClick(gap.original)}
                             disabled={isDrafting}
-                            className="flex-1 flex items-center justify-center gap-1 py-1 rounded-lg border border-primary/20 bg-primary/5 text-xs font-bold text-primary ui-motion hover:bg-primary/10 disabled:opacity-50 cursor-pointer"
+                            className="flex-1 flex items-center justify-center gap-1 py-1 rounded-lg border border-primary/20 bg-primary/5 text-xs font-bold text-primary transition-all hover:bg-primary/10 disabled:opacity-50 cursor-pointer"
                           >
                             <Sparkles className="w-2.5 h-2.5" />
                             <span>{isArabic ? "مسودة" : "Auto-Draft"}</span>
                           </button>
                           <button
                             onClick={() => handleRemediateClick(gap.original)}
-                            className="flex-1 flex items-center justify-center gap-1 py-1 rounded-lg bg-primary text-xs font-bold text-primary-foreground ui-motion hover:opacity-90 cursor-pointer"
+                            className="flex-1 flex items-center justify-center gap-1 py-1 rounded-lg bg-primary text-xs font-bold text-primary-foreground transition-all hover:opacity-90 cursor-pointer"
                           >
                             <span>{isArabic ? "ربط" : "Link"}</span>
                           </button>
@@ -1547,14 +1547,14 @@ function GapAnalysisContent() {
                           <button
                             onClick={() => handleDraftRemediationClick(action.original)}
                             disabled={isDrafting}
-                            className="flex-1 flex items-center justify-center gap-1 py-1 rounded-lg border border-primary/20 bg-primary/5 text-xs font-bold text-primary ui-motion hover:bg-primary/10 disabled:opacity-50 cursor-pointer"
+                            className="flex-1 flex items-center justify-center gap-1 py-1 rounded-lg border border-primary/20 bg-primary/5 text-xs font-bold text-primary transition-all hover:bg-primary/10 disabled:opacity-50 cursor-pointer"
                           >
                             <Sparkles className="w-2.5 h-2.5" />
                             <span>{isArabic ? "مسودة" : "Auto-Draft"}</span>
                           </button>
                           <button
                             onClick={() => handleRemediateClick(action.original)}
-                            className="flex-1 flex items-center justify-center gap-1 py-1 rounded-lg bg-primary text-xs font-bold text-primary-foreground ui-motion hover:opacity-90 cursor-pointer"
+                            className="flex-1 flex items-center justify-center gap-1 py-1 rounded-lg bg-primary text-xs font-bold text-primary-foreground transition-all hover:opacity-90 cursor-pointer"
                           >
                             <span>{isArabic ? "ربط" : "Link"}</span>
                           </button>
@@ -1578,7 +1578,7 @@ function GapAnalysisContent() {
                 <button
                   type="button"
                   onClick={() => setDialogOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 ui-motion shadow-[0_4px_12px_rgba(154,106,44,0.3)] self-start sm:self-auto cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition-all shadow-[0_4px_12px_rgba(59,130,246,0.3)] self-start sm:self-auto cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   <span>{copy.createTaskBtn}</span>
@@ -1607,7 +1607,7 @@ function GapAnalysisContent() {
                     key={tab.id}
                     onClick={() => setTaskFilter(tab.id)}
                     className={cn(
-                      "px-3 py-1.5 rounded-2xl text-xs font-bold ui-motion border cursor-pointer",
+                      "px-3 py-1.5 rounded-2xl text-xs font-bold transition-all border cursor-pointer",
                       taskFilter === tab.id
                         ? "border-primary/30 bg-primary/10 text-primary"
                         : "border-[var(--glass-border-subtle)] bg-[var(--glass-soft-bg)] text-muted-foreground hover:text-foreground"
@@ -1776,7 +1776,7 @@ function StatusDropdown({
         onClick={() => setOpen((p) => !p)}
         disabled={updating}
         className={cn(
-          "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider border ui-motion hover:opacity-80 cursor-pointer",
+          "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider border transition-all hover:opacity-80 cursor-pointer",
           STATUS_STYLES[task.status]
         )}
       >
@@ -1809,7 +1809,7 @@ function StatusDropdown({
               >
                 <span className={cn("w-1.5 h-1.5 rounded-full", {
                   "bg-blue-400": s === "open",
-                  "bg-sky-400": s === "in_progress",
+                  "bg-purple-400": s === "in_progress",
                   "bg-red-400": s === "blocked",
                   "bg-emerald-400": s === "done",
                 })} />
@@ -1937,7 +1937,7 @@ function CreateTaskDialog({
                     value={form.title}
                     onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
                     placeholder={isArabic ? "عنوان المهمة..." : "Task title..."}
-                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-white/[0.04] px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-primary/50 ui-motion"
+                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-white/[0.04] px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-primary/50 transition-all"
                   />
                 </div>
 
@@ -1950,7 +1950,7 @@ function CreateTaskDialog({
                     onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
                     placeholder={isArabic ? "وصف اختياري..." : "Optional description..."}
                     rows={3}
-                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-white/[0.04] px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-primary/50 ui-motion resize-none"
+                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-white/[0.04] px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-primary/50 transition-all resize-none"
                   />
                 </div>
 
@@ -1962,7 +1962,7 @@ function CreateTaskDialog({
                     <select
                       value={form.priority}
                       onChange={(e) => setForm((f) => ({ ...f, priority: e.target.value as TaskPriority }))}
-                      className="w-full rounded-xl border border-[var(--border-subtle)] bg-white/[0.04] px-3 py-2.5 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary/50 ui-motion appearance-none cursor-pointer"
+                      className="w-full rounded-xl border border-[var(--border-subtle)] bg-white/[0.04] px-3 py-2.5 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary/50 transition-all appearance-none cursor-pointer"
                     >
                       <option value="critical">{isArabic ? "حرج" : "Critical"}</option>
                       <option value="high">{isArabic ? "عالية" : "High"}</option>
@@ -1978,7 +1978,7 @@ function CreateTaskDialog({
                       type="date"
                       value={form.due_date}
                       onChange={(e) => setForm((f) => ({ ...f, due_date: e.target.value }))}
-                      className="w-full rounded-xl border border-[var(--border-subtle)] bg-white/[0.04] px-3 py-2.5 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary/50 ui-motion"
+                      className="w-full rounded-xl border border-[var(--border-subtle)] bg-white/[0.04] px-3 py-2.5 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary/50 transition-all"
                     />
                   </div>
                 </div>
@@ -1990,7 +1990,7 @@ function CreateTaskDialog({
                   <select
                     value={form.reference_type}
                     onChange={(e) => setForm((f) => ({ ...f, reference_type: e.target.value }))}
-                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-white/[0.04] px-3 py-2.5 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary/50 ui-motion appearance-none cursor-pointer"
+                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-white/[0.04] px-3 py-2.5 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary/50 transition-all appearance-none cursor-pointer"
                   >
                     <option value="">{isArabic ? "بدون مرجع" : "No reference"}</option>
                     <option value="risk">{isArabic ? "مخاطرة" : "Risk"}</option>
@@ -2012,7 +2012,7 @@ function CreateTaskDialog({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="flex items-center gap-2 px-5 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-bold ui-motion hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="flex items-center gap-2 px-5 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-bold transition-all hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     {submitting ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />

@@ -76,7 +76,7 @@ export function EvidenceFilters({
                     value={query}
                     onChange={(e) => handleSearch(e.target.value)}
                     placeholder={isArabic ? "ابحث بالعنوان أو اسم الملف…" : "Search by title or filename…"}
-                    className="w-full ps-10 pe-4 py-2.5 border border-[var(--glass-border)] bg-white dark:bg-[var(--glass-soft-bg)] border-[var(--glass-border)] rounded-xl text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-1 focus:ring-primary/30 focus:border-primary/30 ui-motion"
+                    className="w-full ps-10 pe-4 py-2.5 border border-[var(--glass-border)] bg-white dark:bg-[var(--glass-soft-bg)] border-[var(--glass-border)] rounded-xl text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-1 focus:ring-primary/30 focus:border-primary/30 transition-all"
                 />
                 {query && (
                     <button
@@ -95,7 +95,7 @@ export function EvidenceFilters({
                     <button
                         onClick={() => { setShowStatusMenu(!showStatusMenu); setShowStandardMenu(false) }}
                         className={cn(
-                            "flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-black ui-motion border",
+                            "flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-black transition-all border",
                             activeStatus
                                 ? "text-primary border-primary/40 bg-primary/10"
                                 : "text-muted-foreground border-[var(--glass-border)] bg-white dark:bg-[var(--glass-soft-bg)] hover:border-primary/25 hover:text-foreground"
@@ -135,7 +135,7 @@ export function EvidenceFilters({
                     <button
                         onClick={() => { setShowStandardMenu(!showStandardMenu); setShowStatusMenu(false) }}
                         className={cn(
-                            "flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-black ui-motion border",
+                            "flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-black transition-all border",
                             activeStandard
                                 ? "text-primary border-primary/40 bg-primary/10"
                                 : "text-muted-foreground border-[var(--glass-border)] bg-[var(--glass-soft-bg)] hover:border-primary/25 hover:text-foreground"

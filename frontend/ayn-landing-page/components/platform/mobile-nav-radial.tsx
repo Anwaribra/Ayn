@@ -227,7 +227,7 @@ export function MobileNavRadial() {
           "flex items-center justify-center",
           "h-14 w-[22px] rounded-l-2xl",
           "right-0 border-y border-l",
-          "ui-motion duration-300 ease-out cursor-pointer overflow-hidden",
+          "transition-all duration-300 ease-out cursor-pointer overflow-hidden",
           isOpen
             ? "bg-primary/20 border-primary/30 text-primary"
             : isDark
@@ -237,7 +237,7 @@ export function MobileNavRadial() {
         style={{
           backdropFilter: "blur(12px)",
           boxShadow: isOpen
-            ? "-4px 0 24px rgba(154,106,44,0.25)"
+            ? "-4px 0 24px rgba(59,130,246,0.25)"
             : isDark
               ? "-4px 0 16px rgba(0,0,0,0.3)"
               : "-4px 0 16px rgba(0,0,0,0.12)",
@@ -374,7 +374,7 @@ export function MobileNavRadial() {
                           o.center ? "w-6 h-6" : "w-[18px] h-[18px]",
                         )}
                         strokeWidth={o.center ? 2.2 : 1.7}
-                        style={o.center ? { filter: "drop-shadow(0 0 8px rgba(154,106,44,0.5))" } : {}}
+                        style={o.center ? { filter: "drop-shadow(0 0 8px rgba(59,130,246,0.5))" } : {}}
                       />
                     </motion.button>
                   )

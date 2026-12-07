@@ -1,8 +1,8 @@
 "use client"
 
 import { motion } from "framer-motion"
-import s from "@/components/landing/thinker-landing.module.css"
-import { PublicShell } from "@/components/public/PublicShell"
+import { LandingFooter } from "@/components/landing/LandingFooter"
+import { LandingNavbar } from "@/components/landing/LandingNavbar"
 import { useUiLanguage } from "@/lib/ui-language-context"
 import { cn } from "@/lib/utils"
 import { Shield, Lock, Eye, Server, Key, RefreshCw, Mail, CheckCircle } from "lucide-react"
@@ -20,8 +20,8 @@ const securityFeatures = [
     icon: Key,
     title: { en: "Authentication", ar: "المصادقة" },
     desc: {
-      en: "Email and password sign-in with signed session tokens, and role-based access across the platform.",
-      ar: "تسجيل الدخول بالبريد وكلمة المرور مع رموز جلسة موقّعة، وصلاحيات مبنية على الأدوار عبر المنصة.",
+      en: "JWT-based auth with secure token rotation. Google OAuth and RBAC across the platform.",
+      ar: "مصادقة JWT مع تدوير آمن للرمز. دعم Google OAuth والصلاحيات المبنية على الأدوار.",
     },
   },
   {
@@ -62,24 +62,32 @@ export default function SecurityPage() {
   const { isArabic } = useUiLanguage()
 
   return (
-    <PublicShell active="/security/">
-      <section className={s.pageHero}>
-        <div>
-          <p className={s.eyebrow}>{isArabic ? "الأمان" : "Security"}</p>
-          <h1 className={s.pageTitle}>{isArabic ? "الأمان في عين" : "Security at Ayn"}</h1>
-          <p className={s.pageLede}>
+    <div className={cn("min-h-screen flex flex-col bg-background", isArabic && "font-arabic")} dir={isArabic ? "rtl" : "ltr"}>
+      <LandingNavbar />
+
+      <main className="flex-1 max-w-4xl mx-auto w-full px-6 py-24">
+        {/* Hero */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-center mb-16"
+        >
+          <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary mb-4">
+            <Shield className="h-3.5 w-3.5" />
+            {isArabic ? "الأمان أولاً" : "Security First"}
+          </div>
+          <h1 className="text-4xl font-bold tracking-tight text-foreground mb-4">
+            {isArabic ? "الأمان في عين" : "Security at Ayn"}
+          </h1>
+          <p className="text-muted-foreground text-lg max-w-xl mx-auto">
             {isArabic
               ? "بيانات مؤسستك تستحق أعلى مستوى من الحماية. الأمان مبني في كل طبقة."
               : "Your data deserves the highest protection. Security is built into every layer."}
           </p>
-        </div>
-        <div className={s.pageMeta}>
-          <p className={s.pageMetaLabel}>{isArabic ? "التشفير" : "Encryption"}</p>
-          <p className={s.pageMetaValue}>TLS 1.3 · AES-256</p>
-        </div>
-      </section>
+        </motion.div>
 
-      <div className={s.plans} style={{ marginTop: 30 }}>
+        {/* Features */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-16">
           {securityFeatures.map((feature, idx) => {
             const Icon = feature.icon
             return (
@@ -88,7 +96,7 @@ export default function SecurityPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.08 }}
-                className={s.plan}
+                className="rounded-2xl border border-border bg-card p-6 hover:border-primary/20 hover:shadow-sm transition-all"
               >
                 <div className="flex items-start gap-4">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 border border-primary/20">
@@ -130,12 +138,20 @@ export default function SecurityPage() {
           </p>
           <a
             href="mailto:anwarmousa100@gmail.com"
-            className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-6 py-3 text-sm font-semibold text-foreground ui-motion hover:border-primary/30 hover:bg-accent"
+            className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-6 py-3 text-sm font-semibold text-foreground transition-all hover:border-primary/30 hover:bg-accent"
           >
             <Mail className="h-4 w-4" />
             {isArabic ? "اتصل بفريق الأمان" : "Contact Security Team"}
           </a>
         </motion.div>
-    </PublicShell>
+      </main>
+
+      <div className="mt-auto px-3 py-4 md:px-5">
+        <div data-section-theme="dark" style={{ borderRadius: "1.75rem", overflow: "hidden", backgroundColor: "#050810" }}>
+          <LandingFooter />
+        </div>
+      </div>
+
+    </div>
   )
 }

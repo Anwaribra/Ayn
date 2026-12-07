@@ -378,12 +378,12 @@ function AgentOrbInner({ state, size = "hero", className }: AgentOrbProps) {
       {isActive && (
         <div
           className={cn(
-            "absolute rounded-full ui-motion duration-700 pointer-events-none",
+            "absolute rounded-full transition-all duration-700 pointer-events-none",
           )}
           style={{
             width: canvasSize * 0.8,
             height: canvasSize * 0.8,
-            background: "radial-gradient(circle, rgba(154,106,44,0.08) 0%, transparent 70%)",
+            background: "radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%)",
           }}
         />
       )}

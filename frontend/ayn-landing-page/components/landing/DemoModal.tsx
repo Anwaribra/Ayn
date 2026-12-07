@@ -30,7 +30,7 @@ const REQUEST_TYPES = [
 ]
 
 const fieldClass =
-  "h-11 w-full rounded-xl border border-zinc-800 bg-transparent px-4 text-sm text-zinc-100 shadow-sm outline-none [color-scheme:dark] ui-motion duration-200 placeholder:text-zinc-600 hover:border-zinc-700 hover:bg-zinc-900/50 focus:border-zinc-500 focus:bg-transparent focus:ring-1 focus:ring-zinc-500"
+  "h-11 w-full rounded-xl border border-zinc-800 bg-transparent px-4 text-sm text-zinc-100 shadow-sm outline-none [color-scheme:dark] transition-all duration-200 placeholder:text-zinc-600 hover:border-zinc-700 hover:bg-zinc-900/50 focus:border-zinc-500 focus:bg-transparent focus:ring-1 focus:ring-zinc-500"
 
 function FieldSelect<T extends string>({
   id,
@@ -434,7 +434,7 @@ export function DemoModal({
                         <Button
                           type="submit"
                           disabled={isSubmitting}
-                          className="group flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-white text-sm font-semibold text-black shadow-sm ui-motion hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-50"
+                          className="group flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-white text-sm font-semibold text-black shadow-sm transition-all hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           {isSubmitting ? (
                             <>

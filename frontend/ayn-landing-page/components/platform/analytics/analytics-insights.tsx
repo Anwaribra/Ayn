@@ -32,11 +32,11 @@ export function AnalyticsInsights({ insights }: AnalyticsInsightsProps) {
 
   return (
     <div className="glass-panel relative overflow-hidden rounded-[28px] border-[var(--border-subtle)] p-5 sm:p-6 lg:p-7">
-      <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(154,106,44,0.8),transparent)] opacity-70" />
+      <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(37,99,235,0.8),transparent)] opacity-70" />
       <div className="absolute top-0 end-0 w-40 h-40 bg-primary/5 blur-3xl pointer-events-none" />
       <div className="relative z-10">
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 rounded-2xl status-info border flex items-center justify-center shadow-[0_18px_40px_-28px_rgba(154,106,44,0.45)]">
+          <div className="w-10 h-10 rounded-2xl status-info border flex items-center justify-center shadow-[0_18px_40px_-28px_rgba(37,99,235,0.45)]">
             <Sparkles className="w-4 h-4" />
           </div>
           <div>

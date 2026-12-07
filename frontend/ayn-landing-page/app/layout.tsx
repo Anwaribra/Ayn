@@ -7,7 +7,6 @@ import { Toaster } from "@/components/ui/sonner"
 import { ThemeProvider } from "@/components/theme-provider"
 import { UiLanguageProvider } from "@/lib/ui-language-context"
 import "./globals.css"
-import "./marketing.css"
 
 
 

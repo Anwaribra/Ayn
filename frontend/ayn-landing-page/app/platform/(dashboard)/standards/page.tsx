@@ -39,18 +39,6 @@ import type { Standard, Evidence } from "@/types"
 import { useUiLanguage } from "@/lib/ui-language-context"
 import { useAuth } from "@/lib/auth-context"
 import { getStandardDisplayTitle, extractLocalizedText } from "@/lib/standard-display"
-
-/**
- * Card copy is cut at a word boundary. CSS line-clamp fills the last line and
- * then clips it, which severs the word under the ellipsis.
- */
-function truncateForCard(text: string, max = 190): string {
-  const value = text.trim()
-  if (value.length <= max) return value
-  const head = value.slice(0, max)
-  const lastSpace = head.lastIndexOf(" ")
-  return `${(lastSpace > 40 ? head.slice(0, lastSpace) : head).trimEnd()}\u2026`
-}
 import { resolveStandardColorClass } from "@/lib/standard-color"
 import { usePageTitle } from "@/hooks/use-page-title"
 import { GlassCard } from "@/components/ui/glass-card"
@@ -177,22 +165,21 @@ export default function StandardsPage() {
   const { data: standardInsights, isLoading: insightsLoading } = useSWR<StandardInsight[]>(
     publicStandards.length ? ["standards-insights", ...publicStandards.map((standard) => standard.id)] : null,
     async () => {
-      // Two batched calls for the whole library, never one call per standard.
-      const [batchCoverage, batchMappings] = await Promise.all([
+      // Batch coverage in a single call instead of N individual calls
+      const [batchCoverage, ...mappingResults] = await Promise.all([
         api.getBatchCoverage().catch(() => [] as { standardId: string; totalCriteria: number; coveredCriteria: number; coveragePct: number }[]),
-        api.getBatchMappingsStatus().catch(() => [] as { standardId: string; status: string; mapped: number; total: number }[]),
+        ...publicStandards.map((standard) =>
+          api.getStandardMappingsStatus(standard.id).catch(() => null)
+        ),
       ])
 
       const coverageMap = new Map(
         (batchCoverage ?? []).map((c) => [c.standardId, c])
       )
-      const mappingMap = new Map(
-        (batchMappings ?? []).map((m) => [m.standardId, m])
-      )
 
-      return publicStandards.map((standard) => {
+      return publicStandards.map((standard, idx) => {
         const coverage = coverageMap.get(standard.id) ?? null
-        const mapping = mappingMap.get(standard.id) ?? null
+        const mapping = mappingResults[idx] as { status: string; mapped: number; total: number } | null
 
         const totalCriteria = coverage?.totalCriteria ?? standard.criteriaCount ?? 0
         const coveredCriteria = coverage?.coveredCriteria ?? 0
@@ -244,13 +231,7 @@ export default function StandardsPage() {
 
   const weakestStandard = useMemo(() => {
     if (!publicStandards.length || !standardInsights?.length) return null
-    // A framework only counts as mapped once this institution has actually linked
-    // something to it; the seeded library on a fresh institution is inventory, not coverage.
-    const mappedFrameworks = standardInsights.filter(
-      (entry) => (entry.mapped ?? 0) > 0 || (entry.coveredCriteria ?? 0) > 0,
-    )
-    if (!mappedFrameworks.length) return null
-    const weakest = [...mappedFrameworks].sort((a, b) => a.coveragePct - b.coveragePct)[0]
+    const weakest = [...standardInsights].sort((a, b) => a.coveragePct - b.coveragePct)[0]
     return publicStandards.find((standard) => standard.id === weakest.standardId) ?? null
   }, [publicStandards, standardInsights])
 
@@ -267,7 +248,7 @@ export default function StandardsPage() {
     if (file && file.type === "application/pdf") {
       setSelectedFile(file)
     } else if (file) {
-      toast.error(isArabic ? "يرجى رفع ملف PDF." : "Please upload a PDF file.")
+      toast.error("Please upload a PDF file.")
     }
   }
 
@@ -520,7 +501,7 @@ export default function StandardsPage() {
 
           <div className={cn("mx-auto flex w-full platform-container-wide flex-col gap-6 px-4 pb-12 pt-3 md:px-6 xl:px-8", isArabic && "font-arabic")} dir={isArabic ? "rtl" : "ltr"}>
             <section className="relative overflow-hidden rounded-[32px] border border-border bg-card/50 p-5 shadow-sm backdrop-blur-md sm:p-7 lg:p-8 dark:border-white/10 dark:bg-white/[0.03]">
-              <div className="pointer-events-none absolute end-0 top-0 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(154,106,44,0.12),transparent_70%)] blur-3xl" />
+              <div className="pointer-events-none absolute end-0 top-0 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.12),transparent_70%)] blur-3xl" />
               <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
 
               <div className="relative z-10 grid gap-6 xl:grid-cols-[minmax(0,1.1fr)_440px]">
@@ -531,7 +512,7 @@ export default function StandardsPage() {
                   </div>
 
                   <div className="space-y-3">
-                    <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl md:text-4xl lg:text-5xl">
+                    <h1 className="text-3xl font-black tracking-tight text-foreground sm:text-4xl lg:text-5xl">
                       {isArabic
                         ? "أطر عالمية مع مؤشرات جاهزية مباشرة."
                         : "Global frameworks with live readiness signals."}
@@ -546,7 +527,7 @@ export default function StandardsPage() {
                   <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                     <div className="rounded-2xl border border-border bg-card/60 p-4 shadow-sm dark:bg-white/[0.02] dark:border-white/8">
                       <p className="text-xs font-black uppercase tracking-[0.18em] text-foreground/70">
-                        {isArabic ? "أطر المكتبة" : "Library frameworks"}
+                        {isArabic ? "معايير نشطة" : "Active Standards"}
                       </p>
                       <p className="mt-2 text-2xl font-black text-foreground">{publicStandards.length}</p>
                     </div>
@@ -677,7 +658,7 @@ export default function StandardsPage() {
                     type="button"
                     onClick={() => setActiveTab(tab.id)}
                     className={cn(
-                      "rounded-2xl border px-3 py-1.5 text-xs font-semibold ui-motion",
+                      "rounded-2xl border px-3 py-1.5 text-xs font-semibold transition-all",
                       activeTab === tab.id
                         ? "border-primary/40 bg-primary/10 text-primary"
                         : "border-[var(--glass-border-subtle)] bg-[var(--glass-soft-bg)] text-muted-foreground hover:border-primary/25 hover:text-foreground",
@@ -770,7 +751,7 @@ export default function StandardsPage() {
                       hoverEffect
                       shine
                       className={cn(
-                        "group cursor-pointer rounded-[32px] p-6 ui-motion border border-border bg-card shadow-sm hover:border-primary/30 hover:shadow-md dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-primary/40",
+                        "group cursor-pointer rounded-[32px] p-6 transition-all border border-border bg-card shadow-sm hover:border-primary/30 hover:shadow-md dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-primary/40",
                         isUnmapped && "opacity-70",
                       )}
                     >
@@ -811,12 +792,7 @@ export default function StandardsPage() {
                                   </span>
                                 )}
                               </div>
-                              {/* dir="auto" so an LTR code like "ISO 21001:2018" clamps in its
-                                  own direction instead of putting the ellipsis on the right. */}
-                              <h3
-                                dir="auto"
-                                className="line-clamp-3 text-xl font-black leading-tight text-foreground transition-colors group-hover:text-primary sm:text-2xl"
-                              >
+                              <h3 className="line-clamp-2 text-2xl font-black leading-tight text-foreground transition-colors group-hover:text-primary">
                                 {getStandardDisplayTitle(standard, isArabic)}
                               </h3>
                             </div>
@@ -825,23 +801,19 @@ export default function StandardsPage() {
                         </div>
 
                         {standard.description && (
-                          <p dir="auto" className="mt-3 line-clamp-4 text-sm leading-relaxed text-foreground/70">
-                            {truncateForCard(extractLocalizedText(standard.description, isArabic))}
+                          <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-foreground/70">
+                            {extractLocalizedText(standard.description, isArabic)}
                           </p>
                         )}
 
                         <div className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-muted-foreground">
                           <span className="font-bold text-foreground/80">{standard.criteriaCount} {copy.criteriaLabel}</span>
-                          {/* One label per value: "International" as both category and
-                              region used to print twice on the same line. */}
-                          {standard.category &&
-                            formatFilterLabel(standard.category) !==
-                              formatFilterLabel(standard.region, "Global") && (
-                              <>
-                                <span className="opacity-60">·</span>
-                                <span>{formatFilterLabel(standard.category)}</span>
-                              </>
-                            )}
+                          {standard.category && (
+                            <>
+                              <span className="opacity-60">·</span>
+                              <span>{formatFilterLabel(standard.category)}</span>
+                            </>
+                          )}
                           {standard.region && (
                             <>
                               <span className="opacity-60">·</span>
@@ -872,7 +844,7 @@ export default function StandardsPage() {
                             <>
                               <Button
                                 onClick={(e) => { e.stopPropagation(); openDetails(standard); }}
-                                className="h-9 flex-1 rounded-xl bg-primary text-xs text-primary-foreground shadow-[0_8px_20px_-10px_rgba(154,106,44,0.45)]"
+                                className="h-9 flex-1 rounded-xl bg-primary text-xs text-primary-foreground shadow-[0_8px_20px_-10px_rgba(37,99,235,0.45)]"
                               >
                                 {copy.analyzeNow}
                               </Button>
@@ -888,7 +860,7 @@ export default function StandardsPage() {
                             <>
                               <Button
                                 onClick={(e) => { e.stopPropagation(); router.push(`/platform/standards/${standard.id}`); }}
-                                className="h-9 flex-1 rounded-xl bg-primary text-xs text-primary-foreground shadow-[0_8px_20px_-10px_rgba(154,106,44,0.45)]"
+                                className="h-9 flex-1 rounded-xl bg-primary text-xs text-primary-foreground shadow-[0_8px_20px_-10px_rgba(37,99,235,0.45)]"
                               >
                                 {copy.openStandard}
                               </Button>
@@ -953,7 +925,7 @@ export default function StandardsPage() {
               <GlassCard
                 variant={3}
                 className={cn(
-                  "relative w-full max-w-lg overflow-hidden rounded-[40px] p-10 shadow-2xl ui-motion duration-300 glass-border",
+                  "relative w-full max-w-lg overflow-hidden rounded-[40px] p-10 shadow-2xl transition-all duration-300 glass-border",
                   isDragOver && "scale-[1.02] border-primary/50 ring-4 ring-primary/20 shadow-primary/20",
                 )}
               >
@@ -981,7 +953,7 @@ export default function StandardsPage() {
                     }}
                     onDrop={handleDrop}
                     className={cn(
-                      "group relative flex w-full cursor-pointer flex-col items-center rounded-[32px] border-2 border-dashed p-8 ui-motion duration-300",
+                      "group relative flex w-full cursor-pointer flex-col items-center rounded-[32px] border-2 border-dashed p-8 transition-all duration-300",
                       isDragOver ? "border-primary/50 bg-primary/5" : "glass-border glass-button",
                     )}
                   >
@@ -1062,7 +1034,7 @@ export default function StandardsPage() {
                   {/* Close button absolutely positioned on mobile to save space from the top */}
                   <button
                     onClick={() => setIsDetailsOpen(false)}
-                    className="absolute end-4 top-4 sm:hidden glass-button h-9 w-9 rounded-xl flex items-center justify-center p-0 ui-motion z-10"
+                    className="absolute end-4 top-4 sm:hidden glass-button h-9 w-9 rounded-xl flex items-center justify-center p-0 transition-all z-10"
                   >
                     <X className="h-4 w-4 text-muted-foreground" />
                   </button>
@@ -1078,22 +1050,17 @@ export default function StandardsPage() {
                         <GraduationCap className="h-6 w-6 sm:h-10 sm:w-10" />
                       </div>
                       <div className="min-w-0">
-                        <h3 dir="auto" className="line-clamp-2 break-words text-xl font-black text-foreground sm:text-3xl">
+                        <h3 className="truncate text-xl font-black text-foreground sm:text-3xl">
                           {selectedStandard.title}
                         </h3>
                         <div className="mt-1.5 flex flex-wrap items-center gap-2 sm:gap-3 opacity-90">
                           <span className="text-xs font-black uppercase tracking-[0.2em] text-primary">
                             {selectedStandard.code || "STD-LIB"}
                           </span>
-                          {formatFilterLabel(selectedStandard.category) !==
-                            formatFilterLabel(selectedStandard.region, "Global") && (
-                            <>
-                              <div className="hidden sm:block h-1 w-1 rounded-full bg-border" />
-                              <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground break-keep">
-                                {formatFilterLabel(selectedStandard.category)}
-                              </span>
-                            </>
-                          )}
+                          <div className="hidden sm:block h-1 w-1 rounded-full bg-border" />
+                          <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground break-keep">
+                            {formatFilterLabel(selectedStandard.category)}
+                          </span>
                           <div className="hidden sm:block h-1 w-1 rounded-full bg-border" />
                           <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground break-keep">
                             {formatFilterLabel(selectedStandard.region, "Global")}
@@ -1149,7 +1116,7 @@ export default function StandardsPage() {
                     </Button>
                     <button
                       onClick={() => setIsDetailsOpen(false)}
-                      className="hidden sm:flex glass-button h-[44px] w-[44px] rounded-2xl items-center justify-center p-0 ui-motion"
+                      className="hidden sm:flex glass-button h-[44px] w-[44px] rounded-2xl items-center justify-center p-0 transition-all"
                     >
                       <X className="h-5 w-5 text-muted-foreground" />
                     </button>

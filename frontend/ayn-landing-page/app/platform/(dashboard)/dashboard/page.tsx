@@ -250,7 +250,7 @@ function DashboardContent() {
           </div>
           <div className="mt-3">
             <h2 className="text-base font-bold text-foreground">
-              {greeting}, <span className="font-normal text-muted-foreground">{user?.name || (isArabic ? "أيها المسؤول" : "Officer")}</span>
+              {greeting}, <span className="font-normal text-muted-foreground">{user?.name?.split(" ")[0] || "Officer"}</span>
             </h2>
             <p className="text-sm text-muted-foreground/85 mt-1 leading-relaxed">
               {isArabic ? (
@@ -300,7 +300,7 @@ function DashboardContent() {
         {/* Card 1: Evidence Items */}
         <Link
           href="/platform/evidence"
-          className="rounded-2xl border border-border bg-[var(--layer-3)] p-5 flex flex-col justify-between shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.2)] ui-motion duration-200 hover:border-primary/30 hover:bg-primary/[0.01] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus:outline-none"
+          className="rounded-2xl border border-border bg-[var(--layer-3)] p-5 flex flex-col justify-between shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.2)] transition-all duration-200 hover:border-primary/30 hover:bg-primary/[0.01] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus:outline-none"
         >
           <div className={cn("flex items-start justify-between", isArabic && "flex-row-reverse")}>
             <div className={isArabic ? "text-right" : ""}>
@@ -317,7 +317,7 @@ function DashboardContent() {
         {/* Card 2: Open Alerts */}
         <Link
           href="/platform/gap-analysis"
-          className="rounded-2xl border border-border bg-[var(--layer-3)] p-5 flex flex-col justify-between shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.2)] ui-motion duration-200 hover:border-primary/30 hover:bg-primary/[0.01] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus:outline-none"
+          className="rounded-2xl border border-border bg-[var(--layer-3)] p-5 flex flex-col justify-between shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.2)] transition-all duration-200 hover:border-primary/30 hover:bg-primary/[0.01] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus:outline-none"
         >
           <div className={cn("flex items-start justify-between", isArabic && "flex-row-reverse")}>
             <div className={isArabic ? "text-right" : ""}>
@@ -334,7 +334,7 @@ function DashboardContent() {
         {/* Card 3: Compliance Score */}
         <Link
           href="/platform/standards"
-          className="rounded-2xl border border-border bg-[var(--layer-3)] p-5 flex flex-col justify-between shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.2)] ui-motion duration-200 hover:border-primary/30 hover:bg-primary/[0.01] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus:outline-none"
+          className="rounded-2xl border border-border bg-[var(--layer-3)] p-5 flex flex-col justify-between shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.2)] transition-all duration-200 hover:border-primary/30 hover:bg-primary/[0.01] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus:outline-none"
         >
           <div className={cn("flex items-start justify-between", isArabic && "flex-row-reverse")}>
             <div className={isArabic ? "text-right" : ""}>
@@ -351,7 +351,7 @@ function DashboardContent() {
         {/* Card 4: Gap Analyses */}
         <Link
           href="/platform/gap-analysis"
-          className="rounded-2xl border border-border bg-[var(--layer-3)] p-5 flex flex-col justify-between shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.2)] ui-motion duration-200 hover:border-primary/30 hover:bg-primary/[0.01] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus:outline-none"
+          className="rounded-2xl border border-border bg-[var(--layer-3)] p-5 flex flex-col justify-between shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.2)] transition-all duration-200 hover:border-primary/30 hover:bg-primary/[0.01] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus:outline-none"
         >
           <div className={cn("flex items-start justify-between", isArabic && "flex-row-reverse")}>
             <div className={isArabic ? "text-right" : ""}>
@@ -375,17 +375,11 @@ function DashboardContent() {
               {isArabic ? "صحة الامتثال" : "Compliance Health"}
             </h3>
           </div>
-          {v2Summary && (() => {
-            const covered = v2Summary.covered_requirements_count ?? 0
-            const total = covered + (v2Summary.partial_requirements_count ?? 0) + (v2Summary.missing_requirements_count ?? 0)
-            return (
-              <span className="text-xs text-muted-foreground">
-                {total > 0
-                  ? `${covered}/${total} ${isArabic ? "متطلب" : "requirements"}`
-                  : (isArabic ? "لا توجد متطلبات متتبَّعة بعد" : "No requirements tracked yet")}
-              </span>
-            )
-          })()}
+          {v2Summary && (
+            <span className="text-xs text-muted-foreground">
+              {v2Summary.covered_requirements_count ?? 0}/{(v2Summary.covered_requirements_count ?? 0) + (v2Summary.partial_requirements_count ?? 0) + (v2Summary.missing_requirements_count ?? 0)} {isArabic ? "متطلب" : "requirements"}
+            </span>
+          )}
         </div>
         <ComplianceHealthBar
           covered={v2Summary?.covered_requirements_count ?? 0}

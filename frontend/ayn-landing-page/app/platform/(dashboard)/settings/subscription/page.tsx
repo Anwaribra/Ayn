@@ -44,7 +44,7 @@ function SubscriptionContent() {
     { refreshInterval: 60000 }
   )
 
-  const isLoading = metricsLoading || stateLoading
+  const isLoading = metricsLoading || stateLoading || analyticsLoading
   const error = metricsError || stateError || analyticsError
 
   const evidenceCount = metrics?.evidenceCount ?? 0
@@ -99,14 +99,8 @@ function SubscriptionContent() {
       </Link>
 
       <header className="mb-10">
-        <h1 className="text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
-          {isArabic ? (
-            "الاشتراك والخطة"
-          ) : (
-            <>
-              Subscription <span className="text-[var(--text-tertiary)] font-light">Layer</span>
-            </>
-          )}
+        <h1 className="text-3xl font-black tracking-tight text-[var(--text-primary)]">
+          {isArabic ? "الاشتراك" : "Subscription"} <span className="text-[var(--text-tertiary)] font-light">{isArabic ? "الطبقة" : "Layer"}</span>
         </h1>
         <p className="text-[var(--text-secondary)] text-sm mt-1">
           {isArabic ? "مقاييس مساحة العمل المباشرة لبيئة هوروس الحالية" : "Live workspace metrics for your current Horus environment"}
@@ -135,20 +129,30 @@ function SubscriptionContent() {
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {stats.map((stat) => (
-            <div key={stat.label} className="rounded-2xl glass-panel glass-border p-5">
-              <div className="flex items-center justify-between mb-3">
-                <p className="text-xs font-bold text-[var(--text-tertiary)] uppercase tracking-wider">{stat.label}</p>
-                <stat.icon className="w-4 h-4 text-muted-foreground" />
+        {isLoading ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {Array.from({ length: 4 }).map((_, index) => (
+              <div key={index} className="rounded-[24px] glass-panel glass-border p-5 animate-pulse">
+                <div className="h-4 w-28 rounded bg-[var(--surface-subtle)] mb-4" />
+                <div className="h-8 w-20 rounded bg-[var(--surface-subtle)] mb-2" />
+                <div className="h-3 w-40 rounded bg-[var(--surface-subtle)]" />
               </div>
-              <p className="text-2xl font-black text-[var(--text-primary)]">{isLoading ? "—" : stat.value}</p>
-              <p className="mt-1 text-xs text-[var(--text-tertiary)]">
-                {isLoading ? (isArabic ? "جارٍ تحميل المقاييس المباشرة…" : "Loading live metrics…") : stat.helper}
-              </p>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {stats.map((stat) => (
+              <div key={stat.label} className="rounded-2xl glass-panel glass-border p-5">
+                <div className="flex items-center justify-between mb-3">
+                  <p className="text-xs font-bold text-[var(--text-tertiary)] uppercase tracking-wider">{stat.label}</p>
+                  <stat.icon className="w-4 h-4 text-muted-foreground" />
+                </div>
+                <p className="text-2xl font-black text-[var(--text-primary)]">{stat.value}</p>
+                <p className="mt-1 text-xs text-[var(--text-tertiary)]">{stat.helper}</p>
+              </div>
+            ))}
+          </div>
+        )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="rounded-2xl glass-panel glass-border p-5">

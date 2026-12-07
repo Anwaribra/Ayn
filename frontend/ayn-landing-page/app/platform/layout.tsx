@@ -1,6 +1,5 @@
 import type { ReactNode } from "react"
 import PlatformShell from "@/components/platform/platform-shell"
-import { SkipLink } from "@/components/platform/skip-link"
 import { CommandPaletteProvider } from "@/components/platform/command-palette-provider"
 import { PlatformErrorBoundary } from "@/components/platform/error-boundary"
 import { AuthGuard } from "@/components/platform/auth-guard"
@@ -26,7 +25,9 @@ export default function PlatformLayout({ children }: { children: ReactNode }) {
             <div data-section="platform" className="relative min-h-screen">
 
 
-              <SkipLink />
+              <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:bg-background focus:text-foreground">
+                Skip to Content
+              </a>
               <div className="relative z-10">
                 <PlatformShell>{children}</PlatformShell>
               </div>
@@ -39,4 +40,3 @@ export default function PlatformLayout({ children }: { children: ReactNode }) {
     </PlatformErrorBoundary>
   )
 }
-

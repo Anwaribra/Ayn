@@ -7,6 +7,8 @@ import { Mail, Loader2 } from "lucide-react"
 import { toast } from "sonner"
 import { BuiltByThinker } from "@/components/built-by-thinker"
 import { AynLogo } from "@/components/ayn-logo"
+import { LanguagePill } from "@/components/language-pill"
+import { useT, LANDING_AR_READY } from "@/lib/landing-i18n"
 
 const CONTACT_EMAIL = "anwarmousa100@gmail.com"
 
@@ -39,6 +41,7 @@ export function LandingFooter({
 }: {
   onOpenDemo?: (type: "demo" | "pricing") => void
 }) {
+  const t = useT()
   const [newsletterLoading, setNewsletterLoading] = useState(false)
 
   const handleNewsletter = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -94,8 +97,8 @@ export function LandingFooter({
             </p>
 
             <div className="mb-8 max-w-sm">
-              <h4 className="mb-1 text-[13px] font-medium text-white/90">Stay in the loop</h4>
-              <p className="mb-3 text-xs font-light text-white/40">Product updates and pilot announcements.</p>
+              <h4 className="mb-1 text-[13px] font-medium text-white/90">{t("Stay in the loop")}</h4>
+              <p className="mb-3 text-xs font-light text-white/40">{t("Product updates and pilot announcements.")}</p>
               <form
                 onSubmit={handleNewsletter}
                 className="flex items-center rounded-[1.25rem] border border-white/10 bg-white/[0.03] p-1 transition-all duration-300 focus-within:border-primary/50 focus-within:bg-white/[0.05]"
@@ -113,7 +116,7 @@ export function LandingFooter({
                   disabled={newsletterLoading}
                   className="flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-white px-4 py-2 text-sm font-semibold text-black shadow-[0_0_15px_rgba(255,255,255,0.1)] transition-colors hover:bg-white/90 disabled:opacity-70"
                 >
-                  {newsletterLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Subscribe"}
+                  {newsletterLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : t("Subscribe")}
                 </button>
               </form>
               <button
@@ -128,8 +131,8 @@ export function LandingFooter({
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-3">
             {Object.entries(links).map(([category, items]) => (
-              <div key={category} className="flex flex-col">
-                <h4 className="mb-5 text-[13px] font-semibold tracking-wide text-white/90">{category}</h4>
+              <div key={t(category)} className="flex flex-col">
+                <h4 className="mb-5 text-[13px] font-semibold tracking-wide text-white/90">{t(category)}</h4>
                 <ul className="flex-1 space-y-4">
                   {items.map(({ label, href }) => (
                     <li key={label}>
@@ -138,7 +141,7 @@ export function LandingFooter({
                         className="group flex items-center text-sm font-light text-white/50 transition-colors duration-300 hover:text-white"
                       >
                         <span className="relative">
-                          {label}
+                          {t(label)}
                           <span className="absolute -bottom-1 left-0 h-px w-0 bg-white/30 transition-all duration-300 group-hover:w-full" />
                         </span>
                       </Link>
@@ -152,7 +155,8 @@ export function LandingFooter({
 
         <div className="flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-8 sm:flex-row">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-light text-white/40">
-            <p>© {new Date().getFullYear()} Ayn Platform. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} Ayn Platform. {t("All rights reserved.")}</p>
+            {LANDING_AR_READY && <LanguagePill className="border-white/20 bg-white/10 text-white hover:bg-white/20 hover:text-white" />}
             <BuiltByThinker className="text-white" />
           </div>
           <div className="flex items-center gap-6 text-[13px] font-light text-white/40">

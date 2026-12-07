@@ -5,6 +5,7 @@ import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
 import { Plus, Minus, Search, X, HelpCircle, Zap, ShieldCheck, Users, Lock, SlidersHorizontal, Clock } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { useT } from "@/lib/landing-i18n"
 
 const FAQ_ITEMS = [
   {
@@ -46,6 +47,7 @@ const FAQ_ITEMS = [
 ]
 
 export function LandingFaqAccordion() {
+  const t = useT()
   const [openIndex, setOpenIndex] = useState<number | null>(0)
   const [searchQuery, setSearchQuery] = useState("")
 
@@ -67,13 +69,13 @@ export function LandingFaqAccordion() {
         
         <div className="mb-8 text-center">
           <span className="inline-flex items-center px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold tracking-[0.12em] uppercase mb-4">
-            Questions
+            {t("Questions")}
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-foreground mb-4">
-            Everything you need <br className="hidden sm:block"/> to know.
+            {t("Everything you need")} <br className="hidden sm:block"/> {t("to know.")}
           </h2>
           <p className="text-muted-foreground text-sm md:text-base max-w-md mx-auto leading-relaxed">
-            Search our guides or browse common questions about Ayn compliance system.
+            {t("Search our guides or browse common questions about Ayn compliance system.")}
           </p>
         </div>
 
@@ -82,7 +84,7 @@ export function LandingFaqAccordion() {
             <Search className="w-5 h-5 text-muted-foreground absolute left-4 pointer-events-none" />
             <input
               type="text"
-              placeholder="Search FAQs (e.g., 'security', 'ISO', 'NCAAA')..."
+              placeholder={t("Search FAQs (e.g., 'security', 'ISO', 'NCAAA')...")}
               value={searchQuery}
               onChange={(e) => {
                 setSearchQuery(e.target.value)
@@ -107,7 +109,7 @@ export function LandingFaqAccordion() {
             const isOpen = openIndex === index
             return (
               <motion.div
-                key={item.question}
+                key={t(item.question)}
                 layout
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -125,7 +127,7 @@ export function LandingFaqAccordion() {
                     "flex-1 text-base md:text-lg font-semibold tracking-tight transition-all duration-300",
                     isOpen ? "text-foreground" : "text-muted-foreground group-hover:text-foreground"
                   )}>
-                    {item.question}
+                    {t(item.question)}
                   </span>
 
                   <motion.div
@@ -156,7 +158,7 @@ export function LandingFaqAccordion() {
                         transition={{ duration: 0.25, delay: 0.08, ease: "easeOut" }}
                         className="pb-6 pl-4 pr-4 text-[15px] leading-relaxed text-muted-foreground"
                       >
-                        {item.answer}
+                        {t(item.answer)}
                       </motion.p>
                     </motion.div>
                   )}

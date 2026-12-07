@@ -142,8 +142,8 @@ export function LandingNavbar({
     cn(
       "inline-flex items-center justify-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold transition-all duration-300 hover:scale-[1.02]",
       overDark
-        ? "border-white bg-white text-black hover:bg-white/90 shadow-[0_0_20px_rgba(255,255,255,0.15)]"
-        : "border-black bg-black text-white hover:bg-[#0A0A0A] shadow-[0_4px_20px_rgba(0,0,0,0.14)]",
+        ? "sheen-blue-soft border-white/25 text-primary-foreground hover:brightness-110 shadow-[0_0_24px_rgba(0,122,255,0.35)]"
+        : "sheen-blue-soft border-primary/40 text-primary-foreground hover:brightness-110 shadow-[0_4px_20px_-6px_rgba(0,122,255,0.55)]",
     )
 
   const faqNavHref = pathname === "/" ? "/#landing-faq" : "/faq/"

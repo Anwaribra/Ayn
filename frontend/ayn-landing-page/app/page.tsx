@@ -59,9 +59,9 @@ export default function Home() {
       </div>
 
       {/* ── Dark: Horus + Features ── */}
-      <div className="px-3 sm:px-6 md:px-8 pt-4 pb-2 md:pt-6 md:pb-6">
-        <DarkCardReveal>
-          <div className="dark-features-card group transition-transform duration-500 hover:shadow-[0_20px_80px_rgba(0,0,0,0.4)]" data-section-theme="dark">
+      <div className="pt-0 pb-0">
+        <DarkCardReveal flat>
+          <div className="dark-features-card group" data-section-theme="dark">
             <HorusIntelligenceSection />
             <AnalysisEngineFeatures />
           </div>

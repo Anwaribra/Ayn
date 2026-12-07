@@ -92,7 +92,7 @@ const FEATURES = [
 
 export function AnalysisEngineFeatures() {
   return (
-    <section id="features" className="relative py-16 md:py-20 px-6 max-w-6xl mx-auto z-10 scroll-mt-24">
+    <section id="features" className="relative pt-8 pb-12 md:pt-10 md:pb-14 px-6 max-w-6xl mx-auto z-10 scroll-mt-24">
       {/* Glow Behind the Grid */}
       <div 
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/10 blur-[150px] rounded-full pointer-events-none"
@@ -103,7 +103,7 @@ export function AnalysisEngineFeatures() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 0.6 }}
-        className="text-center mb-20 relative z-20"
+        className="text-center mb-10 md:mb-12 relative z-20"
       >
         <span className="inline-block py-1 pb-4 text-sm tracking-widest text-primary/80 uppercase font-semibold">
           Platform Capabilities
@@ -128,7 +128,7 @@ export function AnalysisEngineFeatures() {
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.4, delay: i * 0.06 }}
               className={cn(
-                "group relative rounded-3xl border border-border/40 bg-card/40 backdrop-blur-md p-8 overflow-hidden hover:bg-card/60 hover:-translate-y-1 transition-all duration-500 will-change-accel shadow-[0_8px_30px_rgba(0,0,0,0.04)] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1),_0_8px_30px_rgba(0,0,0,0.1)]",
+                "group relative rounded-3xl border border-white/[0.12] bg-white/[0.045] backdrop-blur-md p-7 overflow-hidden hover:border-white/20 hover:bg-white/[0.08] hover:-translate-y-1 transition-all duration-500 will-change-accel shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07),0_18px_40px_-24px_rgba(0,0,0,0.9)]",
                 feature.className
               )}
             >
@@ -143,14 +143,11 @@ export function AnalysisEngineFeatures() {
               {/* Subtle hover overlay gradient border */}
               <div className="absolute inset-0 bg-gradient-to-br from-muted-foreground/[0.04] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-0" />
               
-              <div className="absolute right-6 bottom-4 font-mono text-7xl md:text-8xl font-black text-muted-foreground/[0.04] group-hover:text-muted-foreground/[0.06] transition-colors duration-500 select-none pointer-events-none z-0">
-                {String(i + 1).padStart(2, '0')}
-              </div>
               
               {feature.graphic}
 
               <div className="relative z-10 flex flex-col h-full">
-                <div className="w-10 h-10 rounded-xl bg-primary/[0.06] border border-primary/10 flex items-center justify-center mb-auto text-primary transition-colors">
+                <div className="w-10 h-10 rounded-xl bg-primary/[0.14] border border-primary/25 flex items-center justify-center mb-auto text-blue-300 transition-colors">
                   <Icon className="w-5 h-5" strokeWidth={1.5} />
                 </div>
                 
@@ -158,7 +155,7 @@ export function AnalysisEngineFeatures() {
                   <h3 className="text-xl font-semibold text-foreground mb-2 tracking-tight">
                     {feature.title}
                   </h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed font-light">
+                  <p className="text-white/60 text-sm leading-relaxed font-light">
                     {feature.description}
                   </p>
                 </div>

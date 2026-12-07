@@ -434,7 +434,7 @@ const BottomTab = ({
         type="button"
         animate={{
           scale: active ? 1.08 : 1,
-          backgroundColor: active ? "rgba(59, 130, 246, 0.15)" : "rgba(0, 0, 0, 0)"
+          backgroundColor: active ? "rgba(154, 106, 44, 0.15)" : "rgba(0, 0, 0, 0)"
         }}
         whileTap={{ scale: 0.92 }}
         transition={{ type: "spring", stiffness: 400, damping: 22 }}

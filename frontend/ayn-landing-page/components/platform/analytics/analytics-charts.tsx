@@ -21,7 +21,7 @@ const tooltipStyle = {
 const itemStyle = { color: "var(--text-primary)", fontWeight: "bold" as const }
 const labelStyle = { color: "var(--text-secondary)", fontSize: "11px", marginBottom: "4px" }
 
-const PALETTE = ["#2563eb", "#0d9668", "#7c5ce0", "#b45309", "#c9424a", "#06b6d4", "#f59e0b", "#ec4899"]
+const PALETTE = ["#9a6a2c", "#0d9668", "#9a6a2c", "#9a6a2c", "#b4372f", "#06b6d4", "#f59e0b", "#ec4899"]
 
 function ChartCardShell({
   children,
@@ -85,7 +85,7 @@ export function TrendAreaChart({ data, title, subtitle }: TrendChartProps) {
   const displayed = processedData.slice(-maxVisible)
 
   return (
-    <ChartCardShell title={title} subtitle={subtitle} accentColor="#2563eb">
+    <ChartCardShell title={title} subtitle={subtitle} accentColor="#9a6a2c">
       {!displayed.length ? (
         <div className="flex h-72 items-center justify-center text-sm text-muted-foreground">
           {isArabic ? "لا توجد بيانات كافية بعد" : "No data yet"}
@@ -96,8 +96,8 @@ export function TrendAreaChart({ data, title, subtitle }: TrendChartProps) {
             <AreaChart data={displayed} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
               <defs>
                 <linearGradient id="gradientTrend" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#2563eb" stopOpacity={0.35} />
-                  <stop offset="95%" stopColor="#2563eb" stopOpacity={0} />
+                  <stop offset="5%" stopColor="#9a6a2c" stopOpacity={0.35} />
+                  <stop offset="95%" stopColor="#9a6a2c" stopOpacity={0} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-subtle)" />
@@ -126,12 +126,12 @@ export function TrendAreaChart({ data, title, subtitle }: TrendChartProps) {
               <Area
                 type="monotone"
                 dataKey="score"
-                stroke="#2563eb"
+                stroke="#9a6a2c"
                 strokeWidth={2.5}
                 fillOpacity={1}
                 fill="url(#gradientTrend)"
-                dot={{ r: 3.5, fill: "#2563eb", strokeWidth: 0 }}
-                activeDot={{ r: 5.5, fill: "#2563eb", stroke: "var(--surface-modal)", strokeWidth: 2 }}
+                dot={{ r: 3.5, fill: "#9a6a2c", strokeWidth: 0 }}
+                activeDot={{ r: 5.5, fill: "#9a6a2c", stroke: "var(--surface-modal)", strokeWidth: 2 }}
               />
             </AreaChart>
           </ResponsiveContainer>
@@ -152,7 +152,7 @@ export function DistributionBarChart({ data, title, subtitle }: DistBarProps) {
   const { isArabic } = useUiLanguage()
   const colored = data.map((d, i) => ({ ...d, fill: d.fill ?? PALETTE[i % PALETTE.length] }))
   return (
-    <ChartCardShell title={title} subtitle={subtitle} accentColor="#7c5ce0">
+    <ChartCardShell title={title} subtitle={subtitle} accentColor="#9a6a2c">
       <div className="h-64 w-full -ms-4 overflow-x-auto custom-scrollbar">
         <div className="h-64 min-w-[500px] md:min-w-0">
           <ResponsiveContainer width="100%" height="100%">
@@ -246,7 +246,7 @@ export function ComplianceRadar({ data, title, subtitle }: RadarProps) {
             <PolarGrid stroke="var(--border-subtle)" />
             <PolarAngleAxis dataKey="subject" tick={{ fontSize: 10, fill: "var(--text-secondary)", fontWeight: 700 }} />
             <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
-            <Radar name={isArabic ? "النتيجة" : "Score"} dataKey="score" stroke="#2563eb" fill="#2563eb" fillOpacity={0.2} strokeWidth={2} />
+            <Radar name={isArabic ? "النتيجة" : "Score"} dataKey="score" stroke="#9a6a2c" fill="#9a6a2c" fillOpacity={0.2} strokeWidth={2} />
           </RadarChart>
         </ResponsiveContainer>
       </div>
@@ -261,10 +261,10 @@ export interface ScoreDistributionBucket {
 }
 
 const SCORE_BUCKET_COLORS: Record<string, string> = {
-  "0-20": "#c9424a",
-  "21-40": "#b45309",
-  "41-60": "#2563eb",
-  "61-80": "#7c5ce0",
+  "0-20": "#b4372f",
+  "21-40": "#9a6a2c",
+  "41-60": "#9a6a2c",
+  "61-80": "#9a6a2c",
   "81-100": "#0d9668",
 }
 
@@ -300,7 +300,7 @@ export function ScoreDistributionPanel({ buckets, title, subtitle }: ScoreDistri
   const nonEmpty = rows.filter((r) => r.count > 0)
 
   return (
-    <ChartCardShell title={title} subtitle={subtitle} accentColor="#7c5ce0">
+    <ChartCardShell title={title} subtitle={subtitle} accentColor="#9a6a2c">
       {total === 0 ? (
         <div className="flex min-h-[200px] items-center justify-center text-sm text-foreground/65">
           {isArabic ? "لا توجد تقارير في هذه الفترة" : "No reports in this period"}
@@ -407,9 +407,9 @@ export function ScoreHeatmap({ data, title, subtitle }: ScoreHeatmapProps) {
   const { isArabic } = useUiLanguage()
   const getColor = (score: number) => {
     if (score >= 80) return "#0d9668"
-    if (score >= 60) return "#2563eb"
-    if (score >= 40) return "#b45309"
-    return "#c9424a"
+    if (score >= 60) return "#9a6a2c"
+    if (score >= 40) return "#9a6a2c"
+    return "#b4372f"
   }
 
   return (

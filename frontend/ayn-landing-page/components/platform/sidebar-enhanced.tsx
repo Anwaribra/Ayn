@@ -148,17 +148,13 @@ function PlatformSidebarComponent({ open, onToggle }: SidebarProps) {
         open ? "w-[var(--sidebar-width)]" : "w-[var(--sidebar-collapsed)]"
       )}
     >
-      {/* Ambient Glow behind the sidebar */}
-      <div className="absolute inset-y-4 start-2.5 end-2.5 bg-gradient-to-tr from-primary/20 via-blue-500/5 to-transparent blur-3xl rounded-2xl pointer-events-none -z-10 opacity-70" />
-
 
       {/* Floating Curved Glass Sidebar Dock */}
       <div className={cn(
-        "relative flex-1 flex flex-col my-4 mx-2.5 backdrop-blur-2xl border shadow-[0_8px_32px_rgba(0,0,0,0.15)] ui-motion duration-300 z-10 overflow-hidden",
-        isCollapsed ? "rounded-2xl" : isArabic ? "rounded-r-2xl rounded-l-[100px]" : "rounded-l-2xl rounded-r-[100px]",
-        isDark 
-          ? "bg-black/15 border-white/5 shadow-black/60" 
-          : "bg-white/12 border-black/5 shadow-black/5"
+        "relative flex-1 flex flex-col my-4 mx-2.5 rounded-2xl border ui-motion duration-300 z-10 overflow-hidden",
+        isDark
+          ? "bg-[#1b1e24] border-[#2c3138] shadow-[0_1px_3px_rgba(0,0,0,0.4)]"
+          : "bg-[#f4efe4] border-[#e3dcd0] shadow-[0_1px_2px_rgba(20,22,27,0.04)]"
       )}>
         {/* Header / Logo */}
         <div

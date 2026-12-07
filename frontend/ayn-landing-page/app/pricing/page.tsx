@@ -25,10 +25,7 @@ export default function PricingPage() {
           <p className={s.eyebrow}>{p.eyebrow}</p>
           <h1 className={s.pageTitle}>{p.title}</h1>
           <p className={s.pageLede}>{p.lede}</p>
-        </div>
-        <div className={s.pageMeta}>
-          <p className={s.pageMetaLabel}>{p.features}</p>
-          <p className={s.pageMetaValue}>
+          <p className={s.pageNote}>
             {isArabic ? "ثلاث خطط · بلا رسوم خفية" : "Three plans · no hidden fees"}
           </p>
         </div>

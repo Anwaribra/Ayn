@@ -214,7 +214,7 @@ const GlowEffects = memo(({ glowIntensity, mousePosition, animationDuration, ena
         className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-events-none"
         style={{
           transition: `opacity ${animationDuration}ms`,
-          boxShadow: `0 0 0 1px rgba(147, 51, 234, ${0.2 * glowIntensity}), 0 0 8px rgba(147, 51, 234, ${0.3 * glowIntensity}), 0 0 16px rgba(236, 72, 153, ${0.2 * glowIntensity}), 0 0 24px rgba(59, 130, 246, ${0.15 * glowIntensity})`,
+          boxShadow: `0 0 0 1px rgba(147, 51, 234, ${0.2 * glowIntensity}), 0 0 8px rgba(147, 51, 234, ${0.3 * glowIntensity}), 0 0 16px rgba(236, 72, 153, ${0.2 * glowIntensity}), 0 0 24px rgba(154, 106, 44, ${0.15 * glowIntensity})`,
         }}
       />
       <div

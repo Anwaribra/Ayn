@@ -262,7 +262,7 @@ export function AgentExecutionTimeline({
                 : {
                     scale: isExecuting ? [1, 1.02, 1] : 1,
                     boxShadow: isExecuting
-                      ? "0 0 12px rgba(59, 130, 246, 0.35)"
+                      ? "0 0 12px rgba(154, 106, 44, 0.35)"
                       : "0 0 0 transparent",
                   }
             }

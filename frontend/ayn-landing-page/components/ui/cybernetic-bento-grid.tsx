@@ -296,7 +296,7 @@ export function CyberneticBentoGrid() {
           overflow: hidden;
           border-radius: 1rem;
           padding: 1.25rem;
-          border: 1px solid rgba(15, 23, 42, 0.12);
+          border: 1px solid rgba(20, 22, 27, 0.12);
           background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.58));
           backdrop-filter: blur(8px);
           -webkit-backdrop-filter: blur(8px);
@@ -322,7 +322,7 @@ export function CyberneticBentoGrid() {
         .bento-item:hover {
           transform: translateY(-2px);
           border-color: rgba(96, 165, 250, 0.28);
-          box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+          box-shadow: 0 12px 30px rgba(20, 22, 27, 0.12);
         }
 
         .bento-item:hover::before {

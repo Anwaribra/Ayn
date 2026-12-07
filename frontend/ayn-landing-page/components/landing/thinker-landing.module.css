@@ -980,6 +980,26 @@
   color: var(--ui-text);
 }
 
+.pageNote {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ui-muted);
+}
+
+.pageNote::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: #9a6a2c;
+  display: block;
+}
+
 .plans {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

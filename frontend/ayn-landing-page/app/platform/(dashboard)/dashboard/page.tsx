@@ -236,12 +236,12 @@ function DashboardContent() {
       <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
         {/* Card 1: Welcome Card */}
         <div className="md:col-span-6 rounded-2xl border border-border bg-[var(--layer-3)] p-5 flex flex-col justify-between min-h-[120px] shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.2)]">
-          <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+            <span className="inline-flex shrink-0 items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               {isArabic ? "نشط" : "HORUS ACTIVE"}
             </span>
-            <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
+            <span className="min-w-0 truncate text-xs font-bold text-muted-foreground uppercase tracking-wider">
               {institution?.name || (isArabic ? "المؤسسة التعليمية" : "YOUR INSTITUTION")}
             </span>
           </div>

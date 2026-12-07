@@ -1953,3 +1953,33 @@ body:has(.ay-auth) {
 .ay-auth .auth-glass-card * {
   --tw-gradient-from: transparent;
 }
+
+/* Auth feature chips: paper and brass, matching the public pages. */
+.ay-auth .auth-chip {
+  background: #fbf6ec;
+  border: 1px solid #e8dcc6;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.ay-auth .auth-chip svg {
+  color: #9a6a2c;
+}
+
+.ay-auth .text-primary {
+  color: #9a6a2c !important;
+}
+
+.ay-auth .border-border {
+  border-color: #e8dcc6 !important;
+}
+
+.ay-auth .text-muted-foreground {
+  color: #6b6357 !important;
+}
+
+.ay-auth .auth-glass-input {
+  background: #ffffff !important;
+  border-color: #e3dcd0 !important;
+}

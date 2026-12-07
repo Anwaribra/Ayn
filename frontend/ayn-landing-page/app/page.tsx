@@ -131,12 +131,14 @@ export default function Home() {
           position: relative;
         }
         .dark-card-base--flat {
-          border-radius: 24px;
+          /* 4px over the product frame above it (12 on phones, 16 on desktop),
+             so the band reads as its own surface rather than the same card twice. */
+          border-radius: 16px;
           overflow: hidden;
         }
         @media (min-width: 768px) {
           .dark-card-base--flat {
-            border-radius: 32px;
+            border-radius: 20px;
           }
         }
         .dark-features-card::before {

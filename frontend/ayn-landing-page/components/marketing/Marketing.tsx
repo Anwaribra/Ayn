@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { createPortal } from "react-dom"
 import Link from "next/link"
 import {
   ArrowUpRight,
@@ -229,6 +230,9 @@ function GapPanel({ t }: { t: Copy }) {
 
 function Nav({ t, lang, onToggleLang }: { t: Copy; lang: Lang; onToggleLang: () => void }) {
   const [open, setOpen] = useState(false)
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => setMounted(true), [])
 
   useEffect(() => {
     if (!open) return
@@ -289,7 +293,8 @@ function Nav({ t, lang, onToggleLang }: { t: Copy; lang: Lang; onToggleLang: () 
         </div>
       </div>
 
-      {open && (
+      {open && mounted &&
+        createPortal(
         <div className="ay-sheet" role="dialog" aria-modal="true" aria-label={t.nav.menu}>
           <div className="ay-sheet-top">
             <span className="ay-brand">
@@ -323,7 +328,8 @@ function Nav({ t, lang, onToggleLang }: { t: Copy; lang: Lang; onToggleLang: () 
               {t.nav.demo}
             </Link>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </header>
   )

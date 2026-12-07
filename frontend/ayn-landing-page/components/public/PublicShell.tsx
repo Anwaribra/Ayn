@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { useState, type CSSProperties } from "react"
+import { useState } from "react"
 
 import s from "@/components/landing/thinker-landing.module.css"
 import { MaterialButton } from "@/components/thinker-ui/MaterialControls"
@@ -9,32 +9,13 @@ import { BuiltByThinker } from "@/components/built-by-thinker"
 import { LanguagePill } from "@/components/language-pill"
 import { useUiLanguage } from "@/lib/ui-language-context"
 import { publicCopy } from "@/lib/i18n-public"
+import { PAPER_TOKENS } from "@/components/marketing/tokens"
 
 /**
  * Shared chrome for the public pages: the same Thinker shell, header and footer
  * the landing uses, so pricing, FAQ and the legal pages stop looking like a
  * different site.
  */
-const PAPER_TOKENS = {
-  "--ui-bg": "#faf7f1",
-  "--ui-text": "#14161b",
-  "--ui-muted": "#5d626b",
-  "--ui-control": "rgb(20 22 27 / 0.1)",
-  "--ui-well": "rgb(20 22 27 / 0.04)",
-  "--ui-material-top": "rgb(255 255 255 / 0.94)",
-  "--ui-material-bottom": "rgb(255 255 255 / 0.62)",
-  "--ui-material-ink": "#14161b",
-  "--ui-material-muted": "#5d626b",
-  "--ui-material-active": "rgb(255 255 255 / 0.96)",
-  "--ui-focus": "#9a6a2c",
-  "--tg-accent": "#9a6a2c",
-  "--tg-accent-2": "#c39a5c",
-  "--tg-accent-ink": "#ffffff",
-  "--tg-accent-glow": "rgb(154 106 44 / 0.28)",
-  "--tg-sep": "rgb(20 22 27 / 0.12)",
-  "--tg-edge": "rgb(20 22 27 / 0.1)",
-} as CSSProperties
-
 export function PublicShell({
   active,
   children,

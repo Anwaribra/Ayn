@@ -1882,3 +1882,55 @@ body:has(.ay-shell) {
   --tg-accent-glow: rgb(154 106 44 / 0.28) !important;
   --ui-focus: #9a6a2c !important;
 }
+
+.ay-shell {
+  background: #faf7f1 !important;
+}
+
+html:has(.ay-shell),
+body:has(.ay-shell) {
+  background: #faf7f1 !important;
+}
+
+/* Tokens the portalled mobile sheet needs outside .ay-page. */
+:root {
+  --ay-paper: #faf7f1;
+  --ay-ink: #14161b;
+  --ay-brass: #9a6a2c;
+  --ay-line: #e3dcd0;
+}
+
+.ay-auth {
+  min-height: 100vh;
+  background: #faf7f1;
+}
+
+body:has(.ay-auth) {
+  background: #faf7f1;
+}
+
+.ay-auth h1,
+.ay-auth h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.ay-auth .auth-cta-button {
+  border-radius: 10px;
+}
+
+/* The auth screens build their palette with Tailwind utilities resolved at
+   build time, so the tokens above cannot reach them. Target the utilities. */
+.ay-auth .bg-background {
+  background-color: #faf7f1 !important;
+}
+
+.ay-auth .auth-cta-button {
+  background-color: #8a5e24 !important;
+  color: #ffffff !important;
+}
+
+.ay-auth .auth-cta-button:hover {
+  background-color: #75501f !important;
+}

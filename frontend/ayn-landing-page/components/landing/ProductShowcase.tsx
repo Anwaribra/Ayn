@@ -22,7 +22,7 @@ function Screen({ title, children }: { title: string; children: React.ReactNode 
 
 export function ProductShowcase() {
   return (
-    <section id="product" className="relative px-6 pt-4 pb-14 md:pt-6 md:pb-16">
+    <section id="product" className="relative scroll-mt-28 px-6 pt-4 pb-14 md:pt-6 md:pb-16">
       <div className="mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 14 }}

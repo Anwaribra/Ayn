@@ -6,7 +6,7 @@ import Link from "next/link"
 
 export function FinalCtaSection({ onOpenDemo }: { onOpenDemo?: (type: "demo" | "pricing") => void }) {
   return (
-    <section className="relative border-y border-border/50 px-6 py-16 md:py-20">
+    <section className="relative border-y border-border/50 px-6 py-12 md:py-14">
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border/60 to-transparent" />
       </div>

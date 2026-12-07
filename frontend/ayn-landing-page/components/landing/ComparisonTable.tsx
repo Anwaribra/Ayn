@@ -50,10 +50,10 @@ export function ComparisonTable() {
   ]
 
   return (
-    <section id="comparison" className="relative w-full scroll-mt-28 py-8 font-dmsans max-w-7xl mx-auto px-4 sm:px-6 md:py-12">
+    <section id="comparison" className="relative w-full scroll-mt-28 py-6 font-dmsans max-w-7xl mx-auto px-4 sm:px-6 md:py-8">
       
       {/* Header */}
-      <div className="flex flex-col gap-2 text-center mb-8 max-w-2xl mx-auto">
+      <div className="flex flex-col gap-2 text-center mb-6 max-w-2xl mx-auto">
         <span className="text-xs font-semibold text-primary uppercase tracking-[0.2em]">Comparison</span>
         <h2 className="text-3xl md:text-4xl font-semibold text-foreground tracking-[-0.03em] leading-tight">
           Traditional Compliance vs Ayn
@@ -68,9 +68,9 @@ export function ComparisonTable() {
         <table className="w-full border-collapse text-left min-w-[750px]">
           <thead>
             <tr className="border-b border-border/60 bg-muted/40 text-xs font-semibold text-muted-foreground uppercase tracking-[0.1em]">
-              <th className="py-5 px-6 w-1/3">Compliance Feature</th>
-              <th className="py-5 px-6 w-1/3 border-l border-border/60">Traditional Methods</th>
-              <th className="py-5 px-6 w-1/3 border-l border-border/60 bg-primary/[0.03] text-primary">Ayn Platform</th>
+              <th className="py-3.5 px-6 w-1/3">Compliance Feature</th>
+              <th className="py-3.5 px-6 w-1/3 border-l border-border/60">Traditional Methods</th>
+              <th className="py-3.5 px-6 w-1/3 border-l border-border/60 bg-primary/[0.03] text-primary">Ayn Platform</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border/60 text-sm">
@@ -78,7 +78,7 @@ export function ComparisonTable() {
               <tr key={idx} className="hover:bg-muted/20 transition-colors">
                 
                 {/* Feature description */}
-                <td className="py-6 px-6 flex flex-col gap-1.5 justify-center">
+                <td className="py-4 px-6 flex flex-col gap-1.5 justify-center">
                   <div className="flex items-center gap-2">
                     {row.icon}
                     <span className="font-semibold text-foreground">{row.feature}</span>
@@ -87,7 +87,7 @@ export function ComparisonTable() {
                 </td>
                 
                 {/* Traditional Methods column */}
-                <td className="py-6 px-6 border-l border-border/60 vertical-align-top">
+                <td className="py-4 px-6 border-l border-border/60 vertical-align-top">
                   <div className="flex items-start gap-2.5 text-muted-foreground">
                     <X className="w-4.5 h-4.5 text-muted-foreground/40 shrink-0 mt-0.5" />
                     <span className="leading-relaxed">{row.traditional}</span>
@@ -95,7 +95,7 @@ export function ComparisonTable() {
                 </td>
                 
                 {/* Ayn Platform column */}
-                <td className="py-6 px-6 border-l border-border/60 bg-primary/[0.01] vertical-align-top">
+                <td className="py-4 px-6 border-l border-border/60 bg-primary/[0.01] vertical-align-top">
                   <div className="flex items-start gap-2.5 text-foreground">
                     <Check className="w-4.5 h-4.5 text-primary shrink-0 mt-0.5" />
                     <span className="leading-relaxed font-medium">{row.ayn}</span>

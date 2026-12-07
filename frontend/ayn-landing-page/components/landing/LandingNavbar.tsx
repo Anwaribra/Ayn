@@ -37,19 +37,22 @@ export function LandingNavbar({
 
   useEffect(() => {
     const onScroll = () => {
-      let overDark = false
       setIsCompact(window.scrollY > 72)
-      const headerCenterY = 32
-      const darkSections = document.querySelectorAll('[data-section-theme="dark"]')
+      const darkSections = Array.from(document.querySelectorAll('[data-section-theme="dark"]'))
 
-      darkSections.forEach((section) => {
-        const rect = section.getBoundingClientRect()
-        if (rect.top <= headerCenterY && rect.bottom >= headerCenterY) {
-          overDark = true
+      // Sample the navbar's whole height, not one line through the middle. The
+      // navbar is 20px down and about 56px tall, so a single sample at 32px said
+      // "light" while the lower half was already over a dark section, and the
+      // labels went dark-on-dark across the transition.
+      const sampleYs = [26, 44, 62, 78]
+      let darkHits = 0
+      sampleYs.forEach((y) => {
+        if (darkSections.some((s) => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom >= y })) {
+          darkHits += 1
         }
       })
 
-      setIsOverDark(overDark)
+      setIsOverDark(darkHits * 2 > sampleYs.length)
     }
 
     onScroll()

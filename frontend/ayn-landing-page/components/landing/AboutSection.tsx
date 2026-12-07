@@ -33,7 +33,7 @@ const stats = [
 
 export function AboutSection() {
   return (
-    <section id="about" className="relative scroll-mt-28 py-16 md:py-20 px-6 overflow-hidden">
+    <section id="about" className="relative scroll-mt-28 py-10 md:py-12 px-6 overflow-hidden">
       {/* Background — subtle edge gradient, no blobs */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border/50 to-transparent" />
@@ -41,7 +41,7 @@ export function AboutSection() {
 
       <div className="relative z-10 max-w-6xl mx-auto">
         {/* ═══ Section Header ═══ */}
-        <div className="max-w-2xl mb-12 md:mb-16">
+        <div className="max-w-2xl mb-8 md:mb-10">
           <motion.span
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -73,7 +73,7 @@ export function AboutSection() {
         </div>
 
         {/* ═══ Values Grid ═══ */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12 md:mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8 md:mb-10">
           {values.map((v, i) => (
             <motion.div
               key={v.title}

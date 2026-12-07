@@ -36,7 +36,7 @@ export function HowItWorksSection() {
   const [activeStep, setActiveStep] = useState(0)
 
   return (
-    <section id="how-it-works" className="relative overflow-hidden px-6 py-16 md:py-24 scroll-mt-24">
+    <section id="how-it-works" className="relative overflow-hidden px-6 py-12 md:py-14 scroll-mt-24">
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border/50 to-transparent" />
       </div>
@@ -46,7 +46,7 @@ export function HowItWorksSection() {
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-12 max-w-2xl md:mb-16"
+          className="mb-8 max-w-2xl md:mb-10"
         >
           <span className="mb-4 block text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
             How it works

@@ -61,11 +61,11 @@ export function LandingFaqAccordion() {
   return (
     <section
       id="landing-faq"
-      className="relative overflow-hidden px-6 py-16 md:py-20 bg-transparent"
+      className="relative overflow-hidden px-6 py-10 md:py-12 bg-transparent"
     >
       <div className="relative z-10 mx-auto max-w-4xl flex flex-col items-center">
         
-        <div className="mb-10 text-center">
+        <div className="mb-8 text-center">
           <span className="inline-flex items-center px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold tracking-[0.12em] uppercase mb-4">
             Questions
           </span>
@@ -195,7 +195,7 @@ export function LandingFaqAccordion() {
           )}
         </div>
 
-        <div className="mt-12 text-center">
+        <div className="mt-8 text-center">
           <Link
             href="/faq/"
             className="inline-flex items-center gap-2 group text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors"

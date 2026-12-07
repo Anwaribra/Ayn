@@ -48,8 +48,8 @@ export const LANDING_COPY = {
       shots: [
         {
           title: "Standard detail",
-          note: "ISO 21001, 43 of 52 criteria covered, every document attached to the clause it proves.",
-          alt: "Ayn standard detail: ISO 21001 with 52 criteria, 43 covered and 83% coverage",
+          note: "Every criterion of a standard, the evidence attached to it, and the clause it proves.",
+          alt: "Ayn standard detail: the ISO 21001 criteria with their attached evidence",
         },
         {
           title: "Dashboard",
@@ -59,7 +59,7 @@ export const LANDING_COPY = {
         {
           title: "Standards hub",
           note: "Weakest framework surfaced first.",
-          alt: "Ayn standards hub: four frameworks, 178 criteria points, 66% average coverage",
+          alt: "Ayn standards hub: every framework in one library, sorted by weakest coverage first",
         },
       ],
     },
@@ -284,7 +284,7 @@ export const LANDING_COPY = {
       shots: [
         {
           title: "تفاصيل المعيار",
-          note: "ISO 21001، 43 من 52 معيارًا مغطى، وكل مستند مرتبط بالبند الذي يثبته.",
+          note: "كل بند في المعيار، والدليل المرتبط به، والنص الذي يثبته.",
           alt: "تفاصيل معيار في عين: ISO 21001 باثنين وخمسين معيارًا و43 مغطى وتغطية 83%",
         },
         {
@@ -295,7 +295,7 @@ export const LANDING_COPY = {
         {
           title: "مركز المعايير",
           note: "الإطار الأضعف يظهر أولًا.",
-          alt: "مركز معايير عين: أربعة أطر و178 نقطة معيار وتغطية متوسطة 66%",
+          alt: "مركز معايير عين: كل الأطر في مكتبة واحدة مرتبة بحسب أضعف تغطية",
         },
       ],
     },

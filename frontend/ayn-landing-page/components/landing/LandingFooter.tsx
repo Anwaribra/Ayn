@@ -80,29 +80,29 @@ export function LandingFooter({
   }
 
   return (
-    <footer className="relative overflow-hidden bg-transparent">
+    <footer className="relative px-3 pb-4 sm:px-5 sm:pb-5">
       <div
         className="pointer-events-none absolute top-0 left-1/2 h-[400px] w-[800px] -translate-x-1/2 rounded-full bg-primary/10 blur-[120px]"
         aria-hidden
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-6 pb-20 md:pb-10 pt-16 md:px-8">
-        <div className="mb-12 grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-6">
+      <div className="relative z-10 mx-auto max-w-6xl overflow-hidden rounded-[22px] border border-white/70 bg-white/75 px-5 pb-6 pt-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-1px_0_rgba(15,23,42,0.05),0_18px_44px_-26px_rgba(15,23,42,0.3)] backdrop-blur-2xl md:rounded-[26px] md:px-8 md:pb-7 md:pt-9">
+        <div className="mb-7 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-6">
           <div className="lg:col-span-3">
             <Link href="/" className="group mb-6 inline-block transition-opacity hover:opacity-90">
-              <AynLogo size="md" isArabic={isArabic} variant="on-dark" />
+              <AynLogo size="md" isArabic={isArabic} variant="on-light" />
             </Link>
 
-            <p className="mb-6 max-w-md text-[14px] font-light leading-relaxed text-white/50">
+            <p className="mb-6 max-w-md text-[14px] font-light leading-relaxed text-slate-600">
               {t("AI-powered quality assurance and compliance platform for educational institutions. Map evidence, identify gaps, and execute actions with minimal effort.")}
             </p>
 
             <div className="mb-8 max-w-sm">
-              <h4 className="mb-1 text-[13px] font-medium text-white/90">{t("Stay in the loop")}</h4>
-              <p className="mb-3 text-xs font-light text-white/40">{t("Product updates and pilot announcements.")}</p>
+              <h4 className="mb-1 text-[13px] font-medium text-slate-900">{t("Stay in the loop")}</h4>
+              <p className="mb-3 text-xs font-light text-slate-500">{t("Product updates and pilot announcements.")}</p>
               <form
                 onSubmit={handleNewsletter}
-                className="flex items-center rounded-[1.25rem] border border-white/10 bg-white/[0.03] p-1 transition-all duration-300 focus-within:border-primary/50 focus-within:bg-white/[0.05]"
+                className="flex items-center rounded-[1.25rem] border border-slate-900/10 bg-white p-1 transition-all duration-300 focus-within:border-primary/50 focus-within:bg-white"
               >
                 <input
                   type="email"
@@ -110,12 +110,12 @@ export function LandingFooter({
                   required
                   disabled={newsletterLoading}
                   placeholder="you@institution.edu"
-                  className="w-full border-none bg-transparent px-4 py-2 text-sm text-white outline-none placeholder:text-white/30 disabled:opacity-60"
+                  className="w-full border-none bg-transparent px-4 py-2 text-sm text-slate-900 outline-none placeholder:text-slate-400 disabled:opacity-60"
                 />
                 <button
                   type="submit"
                   disabled={newsletterLoading}
-                  className="flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-white px-4 py-2 text-sm font-semibold text-black shadow-[0_0_15px_rgba(255,255,255,0.1)] transition-colors hover:bg-white/90 disabled:opacity-70"
+                  className="flex shrink-0 items-center justify-center gap-1.5 sheen-blue-soft rounded-xl px-4 py-2 text-sm font-semibold text-primary-foreground transition-all hover:brightness-110 disabled:opacity-70"
                 >
                   {newsletterLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : t("Subscribe")}
                 </button>
@@ -123,7 +123,7 @@ export function LandingFooter({
               <button
                 type="button"
                 onClick={() => onOpenDemo?.("demo")}
-                className="mt-3 text-xs font-medium text-white/50 transition-colors hover:text-white"
+                className="mt-3 text-xs font-medium text-slate-600 transition-colors hover:text-white"
               >
                 {t("Prefer a walkthrough? Book a demo →")}
               </button>
@@ -133,13 +133,13 @@ export function LandingFooter({
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-3">
             {Object.entries(links).map(([category, items]) => (
               <div key={t(category)} className="flex flex-col">
-                <h4 className="mb-5 text-[13px] font-semibold tracking-wide text-white/90">{t(category)}</h4>
+                <h4 className="mb-5 text-[13px] font-semibold tracking-wide text-slate-900">{t(category)}</h4>
                 <ul className="flex-1 space-y-4">
                   {items.map(({ label, href }) => (
                     <li key={label}>
                       <Link
                         href={href}
-                        className="group flex items-center text-sm font-light text-white/50 transition-colors duration-300 hover:text-white"
+                        className="group flex items-center text-sm font-light text-slate-600 transition-colors duration-300 hover:text-white"
                       >
                         <span className="relative">
                           {t(label)}
@@ -154,13 +154,13 @@ export function LandingFooter({
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-8 sm:flex-row">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-light text-white/40">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-slate-900/10 pt-8 sm:flex-row">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-light text-slate-500">
             <p>© {new Date().getFullYear()} {t("Ayn Platform")}. {t("All rights reserved.")}</p>
-            {LANDING_AR_READY && <LanguagePill className="border-white/20 bg-white/10 text-white hover:bg-white/20 hover:text-white" />}
-            <BuiltByThinker className="text-white" />
+            {LANDING_AR_READY && <LanguagePill className="border-slate-900/10 bg-white/70 text-slate-700 hover:bg-white hover:text-slate-900" />}
+            <BuiltByThinker className="text-slate-500" />
           </div>
-          <div className="flex items-center gap-6 text-[13px] font-light text-white/40">
+          <div className="flex items-center gap-6 text-[13px] font-light text-slate-500">
             <Link href="/privacy" className="transition-colors hover:text-white">
               {t("Privacy Policy")}
             </Link>

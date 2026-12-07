@@ -9,7 +9,7 @@ const ease = [0.16, 1, 0.3, 1] as const
 
 function Screen({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-white shadow-[0_24px_60px_-30px_rgba(15,23,42,0.35)]">
+    <div dir="ltr" className="flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-white shadow-[0_24px_60px_-30px_rgba(15,23,42,0.35)]">
       <div className="flex items-center gap-2 border-b border-border/60 bg-slate-50/80 px-3 py-2">
         <span className="h-2 w-2 rounded-full bg-slate-300" />
         <span className="h-2 w-2 rounded-full bg-slate-300" />

@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { useUiLanguage } from "@/lib/ui-language-context"
 import dynamic from "next/dynamic"
 import { LandingNavbar }           from "@/components/landing/LandingNavbar"
 import { Hero }                    from "@/components/landing/Hero"
@@ -27,6 +28,7 @@ const HorusLandingAssistant = dynamic(() => import("@/components/landing/HorusLa
 const PAGE_BG = "transparent"
 
 export default function Home() {
+  const { isArabic } = useUiLanguage()
   const [demoOpen, setDemoOpen] = useState(false)
   const [demoType, setDemoType] = useState<"demo" | "pricing">("demo")
   const triggerDemo = (type: "demo" | "pricing" = "demo") => {
@@ -35,7 +37,7 @@ export default function Home() {
   }
 
   return (
-    <div dir="ltr" style={{ backgroundColor: PAGE_BG, minHeight: "100vh" }}>
+    <div dir={isArabic ? "rtl" : "ltr"} style={{ backgroundColor: PAGE_BG, minHeight: "100vh" }}>
 
       {/* Skip-nav */}
       <a

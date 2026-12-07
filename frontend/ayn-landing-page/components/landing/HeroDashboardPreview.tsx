@@ -125,6 +125,7 @@ export function HeroDashboardPreview() {
       <HeroDashboardPreviewMobile />
       <div
         aria-hidden
+        dir="ltr"
         className="pointer-events-none mx-auto hidden w-full max-w-[1080px] select-none overflow-hidden rounded-xl border border-border/70 bg-background shadow-[0_24px_64px_rgba(15,23,42,0.08)] md:block"
       >
       <div className="flex min-h-[400px] sm:min-h-[440px]">

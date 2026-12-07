@@ -1778,6 +1778,14 @@
     padding-inline: 18px;
   }
 
+  .ay-nav-right .ay-btn-ink {
+    display: none;
+  }
+
+  .ay-brand {
+    font-size: 21px;
+  }
+
   .ay-board {
     padding: 16px;
   }

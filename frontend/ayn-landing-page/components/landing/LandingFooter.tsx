@@ -92,8 +92,7 @@ export function LandingFooter({
             </Link>
 
             <p className="mb-6 max-w-md text-[14px] font-light leading-relaxed text-white/50">
-              AI-powered quality assurance and compliance platform for educational institutions.
-              Map evidence, identify gaps, and execute actions with minimal effort.
+              {t("AI-powered quality assurance and compliance platform for educational institutions. Map evidence, identify gaps, and execute actions with minimal effort.")}
             </p>
 
             <div className="mb-8 max-w-sm">
@@ -124,7 +123,7 @@ export function LandingFooter({
                 onClick={() => onOpenDemo?.("demo")}
                 className="mt-3 text-xs font-medium text-white/50 transition-colors hover:text-white"
               >
-                Prefer a walkthrough? Book a demo →
+                {t("Prefer a walkthrough? Book a demo →")}
               </button>
             </div>
           </div>
@@ -161,13 +160,13 @@ export function LandingFooter({
           </div>
           <div className="flex items-center gap-6 text-[13px] font-light text-white/40">
             <Link href="/privacy" className="transition-colors hover:text-white">
-              Privacy Policy
+              {t("Privacy Policy")}
             </Link>
             <Link href="/terms" className="transition-colors hover:text-white">
-              Terms of Service
+              {t("Terms of Service")}
             </Link>
             <Link href="/security" className="transition-colors hover:text-white">
-              Security
+              {t("Security")}
             </Link>
           </div>
         </div>

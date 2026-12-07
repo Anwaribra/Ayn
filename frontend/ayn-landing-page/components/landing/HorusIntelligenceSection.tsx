@@ -161,7 +161,7 @@ export function HorusIntelligenceSection() {
           </div>
           <p className="text-xs text-white/70 font-medium flex items-center justify-center gap-2">
             <Brain className="w-3.5 h-3.5 text-blue-300/80" />
-            Everything flows through Horus
+            {t("Everything flows through Horus")}
           </p>
         </motion.div>
       </div>

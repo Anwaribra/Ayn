@@ -1,10 +1,13 @@
 "use client"
 
+import { useT } from "@/lib/landing-i18n"
+
 import { motion } from "framer-motion"
 import { ArrowRight } from "lucide-react"
 import Link from "next/link"
 
 export function FinalCtaSection({ onOpenDemo }: { onOpenDemo?: (type: "demo" | "pricing") => void }) {
+  const t = useT()
   return (
     <section className="relative border-y border-border/50 px-6 py-12 md:py-14">
       <div className="pointer-events-none absolute inset-0">
@@ -20,16 +23,16 @@ export function FinalCtaSection({ onOpenDemo }: { onOpenDemo?: (type: "demo" | "
       >
         <div className="max-w-xl">
           <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-            Ready to operate
+            {t("Ready to operate")}
           </span>
 
           <h2 className="text-3xl font-bold leading-[1.12] tracking-tight text-foreground sm:text-4xl md:text-[2.5rem]">
-            Deploy your compliance{" "}
-            <span className="text-muted-foreground">infrastructure today.</span>
+            {t("Deploy your compliance")}{" "}
+            <span className="text-muted-foreground">{t("infrastructure today.")}</span>
           </h2>
 
           <p className="mt-4 max-w-lg text-base font-light leading-relaxed text-muted-foreground">
-            No manual tagging. No messy spreadsheets. Just configure your frameworks and let Horus AI handle the heavy lifting.
+            {t("No manual tagging. No messy spreadsheets. Just configure your frameworks and let Horus AI handle the heavy lifting.")}
           </p>
         </div>
 
@@ -39,14 +42,14 @@ export function FinalCtaSection({ onOpenDemo }: { onOpenDemo?: (type: "demo" | "
             onClick={() => onOpenDemo?.("demo")}
             className="sheen-blue-soft inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-primary-foreground shadow-[0_6px_24px_-10px_rgba(0,122,255,0.7)] transition-all hover:scale-[1.02] hover:brightness-110"
           >
-            Book a Demo
+            {t("Book a Demo")}
             <ArrowRight className="h-4 w-4" />
           </button>
 
           <p className="text-sm text-muted-foreground/70 md:text-right">
-            Prefer self-serve?{" "}
+            {t("Prefer self-serve?")}{" "}
             <Link href="/signup" className="font-medium text-foreground/80 underline-offset-4 hover:underline">
-              Create account
+              {t("Create account")}
             </Link>
           </p>
         </div>

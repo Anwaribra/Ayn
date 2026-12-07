@@ -51,7 +51,7 @@ export function AboutSection() {
             viewport={{ once: true }}
             className="text-xs font-semibold text-primary uppercase tracking-[0.18em] mb-4 block"
           >
-            About Ayn
+            {t("About Ayn")}
           </motion.span>
           <motion.h2
             initial={{ opacity: 0, y: 12 }}
@@ -69,9 +69,7 @@ export function AboutSection() {
             transition={{ delay: 0.16, duration: 0.6 }}
             className="text-muted-foreground text-base md:text-lg max-w-xl leading-relaxed"
           >
-            Ayn was built inside real quality departments — not in a boardroom. We know the
-            spreadsheet fatigue, the late-night gap analysis, the duplicated effort across
-            colleges. So we built the tool we wished existed.
+            {t("Ayn was built inside real quality departments — not in a boardroom. We know the spreadsheet fatigue, the late-night gap analysis, the duplicated effort across colleges. So we built the tool we wished existed.")}
           </motion.p>
         </div>
 
@@ -136,7 +134,7 @@ export function AboutSection() {
               href="/#pricing"
               className="group inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-primary transition-colors"
             >
-              Book a demo for your team
+              {t("Book a demo for your team")}
               <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </motion.div>

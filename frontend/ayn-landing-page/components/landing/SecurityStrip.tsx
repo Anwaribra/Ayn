@@ -28,7 +28,7 @@ export function SecurityStrip() {
         className="relative mx-auto max-w-6xl"
       >
         <p className="mb-6 text-center text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-          Security & trust
+          {t("Security & trust")}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-5 md:gap-x-14">
           {TRUST_ITEMS.map(({ icon: Icon, label }) => (

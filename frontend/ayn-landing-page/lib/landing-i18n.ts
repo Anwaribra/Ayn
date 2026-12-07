@@ -173,6 +173,37 @@ export const AR: Record<string, string> = {
   "Role-based access": "صلاحيات حسب الدور",
   "Full audit trail": "سجل تدقيق كامل",
   "Workspace isolation": "عزل مساحات العمل",
+  "Book a demo for your institution": "اطلب عرضًا لمؤسستك",
+  "Built for quality teams preparing accreditation and compliance workflows": "مصمّم لفرق الجودة التي تحضّر الاعتماد وسير عمل الالتزام",
+  "Clear costs without hidden fees or surprise limits": "تكاليف واضحة بلا رسوم خفية أو حدود مفاجئة",
+  "Early Access": "وصول مبكر",
+  "Guided onboarding for campuses and multi-campus groups": "تهيئة موجّهة للحرم الجامعي والمجموعات متعددة الحرم",
+  "Plans shaped around education institutions and growing teams": "خطط مصممة حول المؤسسات التعليمية والفرق النامية",
+  "Scoped to evidence volume, audit cycles, and team size": "محدّدة حسب حجم الأدلة ودورات التدقيق وحجم الفريق",
+  "See Horus in your workflow": "شاهد Horus داخل سير عملك",
+  "Tell us how your quality team works today — we'll walk you through Ayn and align early access to your accreditation timeline.": "أخبرنا كيف يعمل فريق الجودة لديك اليوم — سنستعرض Ayn معك ونوفّق الوصول المبكر مع جدول الاعتماد لديك.",
+  "View Pricing Plans": "عرض خطط الأسعار",
+  "We respond within 24 hours": "نرد خلال 24 ساعة",
+  "We work with quality offices to match onboarding to real evidence volumes, review cycles, and accreditation timelines.": "نعمل مع مكاتب الجودة لتوفيق التهيئة مع أحجام الأدلة الحقيقية ودورات المراجعة وجداول الاعتماد.",
+  "What we cover in the demo": "ما نغطيه في العرض",
+  "No manual tagging. No messy spreadsheets. Just configure your frameworks and let Horus AI handle the heavy lifting.": "بلا تصنيف يدوي. بلا جداول بيانات فوضوية. اضبط أطرك ودع Horus AI يتولى الجزء الأثقل.",
+  "Ready to operate": "جاهز للعمل",
+  "Book a demo for your team": "اطلب عرضًا لفريقك",
+  "Security & trust": "الأمان والثقة",
+  "Read the full framework guides": "اقرأ أدلة الأطر الكاملة",
+  "Deploy your compliance": "انشر بنية الالتزام",
+  "infrastructure today.": "لديك اليوم.",
+  "Prefer self-serve?": "تفضّل الخدمة الذاتية؟",
+  "MOE Frameworks": "أطر وزارة التعليم",
+  "Custom Frameworks": "أطر مخصصة",
+  "Prefer a walkthrough? Book a demo": "تفضّل جولة إرشادية؟ اطلب عرضًا",
+  "Privacy Policy": "سياسة الخصوصية",
+  "Terms of Service": "شروط الخدمة",
+  "Ayn was built inside real quality departments — not in a boardroom. We know the spreadsheets, the late nights, and the accreditation pressure first-hand.": "بُني Ayn داخل أقسام جودة حقيقية، لا في قاعة اجتماعات. نعرف جداول البيانات والسهرات وضغط الاعتماد عن قرب.",
+  "AI-powered quality assurance and compliance platform for educational institutions. Map evidence to standards, close gaps, and stay audit-ready.": "منصة ضمان جودة والتزام تعمل بالذكاء الاصطناعي للمؤسسات التعليمية. اربط الأدلة بالمعايير، وأغلق الفجوات، وابقَ جاهزًا للتدقيق.",
+  "Ayn was built inside real quality departments — not in a boardroom. We know the spreadsheet fatigue, the late-night gap analysis, the duplicated effort across colleges. So we built the tool we wished existed.": "بُني Ayn داخل أقسام جودة حقيقية، لا في قاعة اجتماعات. نعرف إجهاد جداول البيانات، وتحليل الفجوات في وقت متأخر، والجهد المكرر بين الكليات. فبنينا الأداة التي كنا نتمناها.",
+  "AI-powered quality assurance and compliance platform for educational institutions. Map evidence, identify gaps, and execute actions with minimal effort.": "منصة ضمان جودة والتزام تعمل بالذكاء الاصطناعي للمؤسسات التعليمية. اربط الأدلة، وحدّد الفجوات، ونفّذ الإجراءات بأقل جهد.",
+  "Prefer a walkthrough? Book a demo →": "تفضّل جولة إرشادية؟ اطلب عرضًا ←",
 }
 
 /**
@@ -180,7 +211,7 @@ export const AR: Record<string, string> = {
  * Until then the landing stays English for everyone, including anyone whose
  * stored preference is Arabic, so nobody meets a half-translated page.
  */
-export const LANDING_AR_READY = false
+export const LANDING_AR_READY = true
 
 export function useT() {
   const { isArabic } = useUiLanguage()

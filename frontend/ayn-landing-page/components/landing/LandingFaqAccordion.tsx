@@ -193,7 +193,7 @@ export function LandingFaqAccordion() {
             href="/faq/"
             className="inline-flex items-center gap-2 group text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors"
           >
-            Read the full framework guides
+            {t("Read the full framework guides")}
             <span className="group-hover:translate-x-1 transition-transform inline-block">→</span>
           </Link>
         </div>

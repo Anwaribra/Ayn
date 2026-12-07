@@ -308,9 +308,10 @@ export function LandingNavbar({
             isCompact
               ? "max-w-[900px] p-1.5 pl-5 pr-1.5 rounded-full"
               : "max-w-5xl p-2 pl-6 pr-2 rounded-[2rem]",
+            "before:pointer-events-none before:absolute before:inset-x-8 before:top-0 before:h-px before:rounded-full before:bg-gradient-to-r before:from-transparent before:via-white/90 before:to-transparent",
             isOverDark
-              ? "bg-white/[0.04] border border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.25)] backdrop-blur-xl"
-              : "bg-black/[0.03] border border-black/[0.06] shadow-[0_4px_24px_rgba(0,0,0,0.06)] backdrop-blur-xl"
+              ? "border border-white/15 bg-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-1px_0_rgba(0,0,0,0.35),0_20px_48px_-20px_rgba(0,0,0,0.7)] backdrop-blur-2xl"
+              : "border border-white/60 bg-white/65 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-1px_0_rgba(15,23,42,0.06),0_20px_48px_-20px_rgba(15,23,42,0.35)] backdrop-blur-2xl"
           )}
         >
           {/* ── Logo (Left) ── */}
@@ -326,8 +327,8 @@ export function LandingNavbar({
               className={cn(
                 "flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full px-1.5 py-1 transition-all duration-500 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
                 isOverDark
-                  ? "bg-white/[0.06] border border-white/[0.08]"
-                  : "bg-black/[0.04] border border-black/[0.06]"
+                  ? "bg-white/[0.07] border border-white/10"
+                  : "bg-slate-900/[0.04] border border-white/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]"
               )}
             >
               {mainNavItems.slice(0, 2).map(({ label, href, key }) => {

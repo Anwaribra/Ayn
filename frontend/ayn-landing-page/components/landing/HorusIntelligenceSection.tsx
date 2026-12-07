@@ -21,7 +21,7 @@ export function HorusIntelligenceSection() {
           viewport={{ once: true, margin: "-60px" }}
           className="mb-8 text-center"
         >
-          <span className="inline-flex items-center px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold tracking-[0.12em] uppercase mb-4">
+          <span className="inline-flex items-center px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-blue-200 text-xs font-semibold tracking-[0.12em] uppercase mb-4">
             Horus Engine
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-4 text-foreground">
@@ -133,7 +133,7 @@ export function HorusIntelligenceSection() {
               </p>
             </div>
             <div className="rounded-xl border border-primary/20 bg-primary/[0.06] px-3.5 py-2.5">
-              <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-primary">
+              <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-blue-300">
                 <Brain className="h-3 w-3" />
                 Horus
               </p>
@@ -157,8 +157,8 @@ export function HorusIntelligenceSection() {
           <div className="flex justify-center mb-4">
             <div className="w-px h-6 bg-border/40" />
           </div>
-          <p className="text-xs text-white/60/60 font-medium flex items-center justify-center gap-2">
-            <Brain className="w-3.5 h-3.5 text-primary/60" />
+          <p className="text-xs text-white/70 font-medium flex items-center justify-center gap-2">
+            <Brain className="w-3.5 h-3.5 text-blue-300/80" />
             Everything flows through Horus
           </p>
         </motion.div>

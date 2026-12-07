@@ -105,7 +105,7 @@ export function AnalysisEngineFeatures() {
         transition={{ duration: 0.6 }}
         className="text-center mb-10 md:mb-12 relative z-20"
       >
-        <span className="inline-block py-1 pb-4 text-sm tracking-widest text-primary/80 uppercase font-semibold">
+        <span className="inline-block py-1 pb-4 text-sm tracking-widest text-blue-300 uppercase font-semibold">
           Platform Capabilities
         </span>
         <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-6">

@@ -1934,3 +1934,12 @@ body:has(.ay-auth) {
 .ay-auth .auth-cta-button:hover {
   background-color: #75501f !important;
 }
+
+.ay-auth .bg-card,
+.ay-auth .bg-popover {
+  background-color: #ffffff !important;
+}
+
+.ay-auth .auth-panel {
+  background-color: #ffffff !important;
+}

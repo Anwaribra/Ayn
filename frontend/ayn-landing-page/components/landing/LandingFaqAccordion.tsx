@@ -63,7 +63,7 @@ export function LandingFaqAccordion() {
   return (
     <section
       id="landing-faq"
-      className="relative overflow-hidden bg-transparent px-5 py-14 md:px-8 md:py-20"
+      className="relative overflow-hidden scroll-mt-28 bg-transparent px-5 py-14 md:px-8 md:py-20"
     >
       <div className="relative z-10 mx-auto max-w-4xl flex flex-col items-center">
         

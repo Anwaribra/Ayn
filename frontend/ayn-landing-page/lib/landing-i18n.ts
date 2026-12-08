@@ -297,7 +297,7 @@ export const AR: Record<string, string> = {
   "criteria": "معيارًا",
   "Comparison table": "جدول المقارنة",
   "Swipe the table to compare": "اسحب الجدول للمقارنة",
-  "Live": "مباشر",
+  "Sample": "نموذج توضيحي",
   "124 files connected": "124 ملفًا موصولًا",
   "Curriculum mapping · rubric alignment": "ربط المناهج · معايير التقييم",
   "Report ready to export": "تقرير جاهز للتصدير",

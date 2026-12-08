@@ -50,9 +50,8 @@ export function HorusIntelligenceSection() {
                   HORUS
                 </span>
               </div>
-              <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-emerald-300/80">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400/80" />
-                {t("Live")}
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/40">
+                {t("Sample")}
               </span>
             </div>
 
@@ -124,6 +123,9 @@ export function HorusIntelligenceSection() {
               </p>
             </div>
           </div>
+          <p className="mt-2.5 text-center font-mono text-[10px] uppercase tracking-[0.12em] text-white/35">
+            {t("Illustrative example with sample data")}
+          </p>
         </motion.div>
 
       </div>

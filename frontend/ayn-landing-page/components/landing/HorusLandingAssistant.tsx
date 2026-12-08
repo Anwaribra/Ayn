@@ -225,8 +225,9 @@ export function HorusLandingAssistant() {
                 <div>
                   <h4 className="text-xs font-bold text-white leading-none">Horus AI</h4>
                   <div className="flex items-center gap-1 mt-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-[9px] text-white/40 leading-none">Online assistant</span>
+                    <span className="text-[9px] text-white/40 leading-none">
+                      {isArabic ? "مساعد تجريبي" : "Demo assistant"}
+                    </span>
                   </div>
                 </div>
               </div>

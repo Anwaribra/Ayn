@@ -35,7 +35,7 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
 
   return (
     <section className="aynh relative px-5 pb-8 pt-6 md:px-8 md:pb-10 md:pt-8">
-      <div className="relative z-10 mx-auto w-full max-w-[1180px]">
+      <div className="relative z-10 mx-auto w-full max-w-[920px]">
         {/* Title-page head: eyebrow on the reading edge, document metadata opposite. */}
         <div className="flex items-start justify-between gap-8">
           <p className="aynh-eyebrow inline-flex items-center gap-2">
@@ -53,12 +53,12 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
           </dl>
         </div>
 
-        <h1 className={"aynh-title mt-7 max-w-[44rem] md:mt-9" + (isArabic ? " aynh-title-ar" : "")}>
+        <h1 className={"aynh-title mt-7 max-w-[34rem] md:mt-9" + (isArabic ? " aynh-title-ar" : "")}>
           {t("From evidence chaos to")}{" "}
           <span className="whitespace-nowrap">{t("audit-ready.")}</span>
         </h1>
 
-        <p className="aynh-lede mt-5 max-w-[32rem]">{t("Map evidence to ISO, NCAAA, and global frameworks — then run guided compliance actions from the same AI workflow.")}</p>
+        <p className="aynh-lede mt-5 max-w-[30rem]">{t("Map evidence to ISO, NCAAA, and global frameworks — then run guided compliance actions from the same AI workflow.")}</p>
 
         <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
             <button
@@ -153,8 +153,8 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
         .aynh-title {
           font-family: var(--font-thinker-headline), ui-serif, Georgia, serif;
           font-weight: 500;
-          font-size: 2rem;
-          line-height: 1.04;
+          font-size: 1.875rem;
+          line-height: 1.05;
           letter-spacing: -0.015em;
           color: var(--foreground);
           text-wrap: balance;
@@ -162,22 +162,22 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
         .aynh-title-ar {
           font-family: var(--font-arabic-display), serif;
           font-weight: 700;
-          font-size: 2.15rem;
+          font-size: 2rem;
           line-height: 1.4;
           letter-spacing: 0;
         }
         @media (min-width: 768px) {
-          .aynh-title { font-size: 2.75rem; }
-          .aynh-title-ar { font-size: 2.9rem; }
+          .aynh-title { font-size: 2.375rem; }
+          .aynh-title-ar { font-size: 2.55rem; }
         }
         @media (min-width: 1280px) {
-          .aynh-title { font-size: 3rem; }
-          .aynh-title-ar { font-size: 3.15rem; }
+          .aynh-title { font-size: 2.625rem; }
+          .aynh-title-ar { font-size: 2.8rem; }
         }
 
         .aynh-lede {
-          font-size: 14.5px;
-          line-height: 1.65;
+          font-size: 14px;
+          line-height: 1.6;
           font-weight: 300;
           color: var(--muted-foreground);
         }
@@ -225,7 +225,7 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
           --ring: #2f6bff;
           overflow: hidden;
           border: 1px solid var(--border);
-          border-radius: 10px;
+          border-radius: 8px;
           background: var(--card);
           box-shadow: 0 18px 44px -34px rgba(15, 23, 42, 0.35);
         }

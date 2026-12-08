@@ -131,7 +131,7 @@ export function HeroDashboardPreview() {
           {/* The rail is exactly as wide as the navbar's own left margin, so the
               bar above and the product below share one vertical line. The brand
               mark lives in the bar only; the rail opens with the workspace. */}
-          <aside className="hidden w-[208px] shrink-0 flex-col overflow-hidden border-e border-border/60 bg-muted/25 p-4 lg:flex">
+          <aside className="hidden w-[184px] shrink-0 flex-col overflow-hidden border-e border-border/60 bg-muted/25 p-4 lg:flex">
             <div className="mb-4 flex items-center gap-2 rounded-lg border border-border/60 bg-background px-2 py-1.5">
               <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-foreground/[0.06] text-[9px] font-bold text-foreground">
                 {HERO_MOCK.institution
@@ -286,7 +286,7 @@ export function HeroDashboardPreview() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-[minmax(0,1fr)_104px_44px_52px_60px] items-center gap-2 border-b border-border/50 bg-muted/20 px-3.5 py-1.5 text-[8px] font-bold uppercase tracking-[0.08em] text-muted-foreground">
+                <div className="grid grid-cols-[minmax(0,1fr)_88px_40px_48px_54px] items-center gap-2 border-b border-border/50 bg-muted/20 px-3.5 py-1.5 text-[8px] font-bold uppercase tracking-[0.08em] text-muted-foreground">
                   <span>{t("Document")}</span>
                   <span>{t("Criterion")}</span>
                   <span>{t("Owner")}</span>
@@ -301,7 +301,7 @@ export function HeroDashboardPreview() {
                     animate={{ opacity: 1 }}
                     transition={{ duration: 0.3, delay: 0.35 + i * 0.05 }}
                     className={cn(
-                      "grid grid-cols-[minmax(0,1fr)_104px_44px_52px_60px] items-center gap-2 border-b border-border/40 px-3.5 py-[7px] last:border-0",
+                      "grid grid-cols-[minmax(0,1fr)_88px_40px_48px_54px] items-center gap-2 border-b border-border/40 px-3.5 py-[7px] last:border-0",
                       row.status === "Gap" && "bg-amber-50/60",
                     )}
                   >

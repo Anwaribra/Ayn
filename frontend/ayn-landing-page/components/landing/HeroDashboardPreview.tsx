@@ -241,8 +241,7 @@ export function HeroDashboardPreview() {
                 <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-border/60 bg-background text-muted-foreground">
                   <Bell className="h-3.5 w-3.5" />
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-primary/25 bg-primary/[0.06] px-2 py-1 text-[9px] font-bold uppercase tracking-[0.1em] text-primary">
-                  <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+                <span className="inline-flex items-center rounded-[2px] border border-primary/25 bg-primary/[0.06] px-2 py-1 text-[9px] font-bold uppercase tracking-[0.1em] text-primary">
                   {t(HERO_MOCK.brainStatus)}
                 </span>
               </div>

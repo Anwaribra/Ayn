@@ -12,8 +12,8 @@ const HeroDashboardPreview = dynamic(() => import("./HeroDashboardPreview").then
 const STANDARDS = ["ISO 21001", "NCAAA", "MOE", "ABET", "EFQM", "ISO 9001"]
 
 const META = [
-  { label: "Frameworks", value: "ISO 21001 · NCAAA · MOE" },
-  { label: "Evidence", value: "Policies · course files · minutes" },
+  { label: "Frameworks", value: "ISO 21001 / NCAAA / MOE" },
+  { label: "Evidence", value: "Policies / course files / minutes" },
 ]
 
 /**
@@ -37,15 +37,11 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
     <section className="aynh relative px-5 pb-8 pt-6 md:px-8 md:pb-10 md:pt-8">
       <div className="relative z-10 mx-auto w-full max-w-[920px]">
         {/* Title-page head: eyebrow on the reading edge, document metadata opposite. */}
-        <div className="flex items-start justify-between gap-8">
-          <p className="aynh-eyebrow inline-flex items-center gap-2">
-            <span aria-hidden className="aynh-seal-square" />
-            {t("Ayn · quality & compliance for institutions")}
-          </p>
-
-          <dl className="hidden shrink-0 gap-10 lg:flex">
+        <div className="hidden border-t border-[color:var(--border)] pt-2.5 lg:flex">
+          <p className="aynh-meta-value me-6 shrink-0">{isArabic ? "عين" : "Ayn"}</p>
+          <dl className="flex flex-1">
             {META.map((item) => (
-              <div key={item.label}>
+              <div key={item.label} className="flex-1 border-s border-[color:var(--border)] px-6 first:border-s-0 first:ps-0">
                 <dt className="aynh-meta-label">{t(item.label)}</dt>
                 <dd className="aynh-meta-value">{t(item.value)}</dd>
               </div>
@@ -86,7 +82,7 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
           className="mt-9 md:mt-11"
         >
           <div className="flex flex-col gap-1 border-t border-[color:var(--border)] pt-2.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-            <figcaption className="aynh-fig-label">{t("Fig. 1 — Evidence mapped to criterion 4.2")}</figcaption>
+            <figcaption className="aynh-fig-label">{t("Evidence mapped to criterion 4.2")}</figcaption>
             <span className="aynh-fig-note">{t("Illustrative example with sample data")}</span>
           </div>
 
@@ -107,47 +103,29 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
       </div>
 
       <style>{`
-        /* Palette is the product's own: white surface, Thinker blue on the small
-           editorial marks and the primary action, Thinker neutrals everywhere
-           else. The distinctiveness here is the structure and the serif, not a
-           third colour. */
+        /* Square, ruled, hairline. Nothing soft, nothing decorative: the page
+           is held together by rules and alignment, the way a printed form is.
+           The only colour is Thinker blue on the primary action. */
         .aynh {
           --aynh-accent: #2f6bff;
         }
 
-        /* The hero block shares the page's own white ground, so the navbar sits
-           on the same surface and there is no seam above the headline. */
         .aynh-page {
           background-color: transparent;
           border-bottom: 1px solid var(--border);
         }
 
-        .aynh-eyebrow {
-          font-size: 10.5px;
-          font-weight: 500;
-          letter-spacing: 0.14em;
-          text-transform: uppercase;
-          color: var(--muted-foreground);
-        }
-        .aynh-seal-square {
-          width: 6px;
-          height: 6px;
-          background: var(--aynh-accent);
-          display: inline-block;
-        }
-
         .aynh-meta-label {
           font-size: 10px;
-          font-weight: 500;
-          letter-spacing: 0.14em;
-          text-transform: uppercase;
-          color: var(--aynh-accent);
+          font-weight: 400;
+          letter-spacing: 0.04em;
+          color: var(--muted-foreground);
         }
         .aynh-meta-value {
-          margin-top: 3px;
+          margin-top: 2px;
           font-size: 11.5px;
           letter-spacing: 0.01em;
-          color: var(--muted-foreground);
+          color: var(--foreground);
         }
 
         .aynh-title {
@@ -204,43 +182,40 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
         .aynh-cta-ghost:hover { background: color-mix(in srgb, var(--foreground) 4%, transparent); }
 
         .aynh-fig-label {
-          font-size: 10px;
-          font-weight: 500;
-          letter-spacing: 0.13em;
-          text-transform: uppercase;
-          color: var(--aynh-accent);
+          font-size: 11px;
+          letter-spacing: 0.01em;
+          color: var(--foreground);
         }
         .aynh-fig-note {
-          font-size: 10.5px;
-          letter-spacing: 0.04em;
+          font-size: 11px;
+          letter-spacing: 0.01em;
           color: var(--muted-foreground);
         }
 
-        /* No re-tinting: the plate holds the product as it really looks. The
-           only thing restored is the accent, because the landing scale sets the
-           page accent to ink and the product's own accent is Thinker blue. */
+        /* The plate is a frame and a hairline, nothing else. The product inside
+           keeps its own layout and colour, squared off with the rest. */
         .aynh-plate {
           --primary: #2f6bff;
           --primary-foreground: #ffffff;
           --ring: #2f6bff;
           overflow: hidden;
           border: 1px solid var(--border);
-          border-radius: 8px;
+          border-radius: 12px;
           background: var(--card);
-          box-shadow: 0 18px 44px -34px rgba(15, 23, 42, 0.35);
+        }
+        .aynh-plate * {
+          border-radius: 6px;
         }
 
         .aynh-colophon {
-          font-size: 10px;
-          font-weight: 500;
-          letter-spacing: 0.16em;
-          text-transform: uppercase;
+          font-size: 11px;
+          letter-spacing: 0.01em;
           color: var(--muted-foreground);
         }
-        .aynh-colophon + .aynh-colophon::before {
-          content: "·";
-          margin-inline-end: 12px;
-          color: var(--border);
+        .aynh-colophon + .aynh-colophon {
+          border-inline-start: 1px solid var(--border);
+          padding-inline-start: 12px;
+          margin-inline-start: 12px;
         }
       `}</style>
     </section>

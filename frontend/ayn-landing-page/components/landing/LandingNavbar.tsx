@@ -156,7 +156,7 @@ export function LandingNavbar({
 
   const demoBtnClass = (overDark: boolean) =>
     cn(
-      "inline-flex h-10 items-center justify-center gap-1.5 rounded-[26px] border px-4 text-[13px] font-medium transition-colors duration-200",
+      "inline-flex h-9 items-center justify-center gap-1.5 rounded-[8px] border px-4 text-[13px] font-medium transition-colors duration-200",
       overDark
         ? "border-white bg-white text-[#2f6bff] hover:bg-white/90"
         : "border-[#2f6bff] bg-[#2f6bff] text-white hover:bg-[#2458d8]",
@@ -228,14 +228,10 @@ export function LandingNavbar({
 
   const navLinkClass = (active: boolean) =>
     cn(
-      "inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-[24px] px-4 text-[13px] font-normal transition-colors duration-200",
+      "inline-flex h-9 shrink-0 items-center whitespace-nowrap border-s border-[color:var(--border)] px-4 text-[13px] font-normal transition-colors duration-200 first:border-s-0 first:ps-0",
       active
-        ? isOverDark
-          ? "bg-white/15 text-white"
-          : "bg-white text-foreground shadow-[0_1px_2px_rgba(15,23,42,0.08)]"
-        : isOverDark
-          ? "text-white/70 hover:bg-white/10 hover:text-white"
-          : "text-muted-foreground hover:bg-white/80 hover:text-foreground",
+        ? "text-foreground"
+        : "text-muted-foreground hover:text-foreground",
     )
 
   const rightSide = !user ? (
@@ -243,7 +239,7 @@ export function LandingNavbar({
       <Link
         href="/login"
         className={cn(
-          "inline-flex h-10 items-center px-3 text-[13px] font-normal transition-colors duration-200 rounded-[24px] hover:bg-black/[0.04]",
+          "inline-flex h-9 items-center px-3 text-[13px] font-normal transition-colors duration-200 hover:text-foreground",
           isOverDark ? "text-white/70 hover:text-white" : "text-black/70 hover:text-black"
         )}
       >
@@ -319,10 +315,10 @@ export function LandingNavbar({
         <motion.div
           layout
           className={cn(
-            "pointer-events-auto relative mx-auto flex h-[66px] w-full max-w-[920px] items-center justify-between gap-4 rounded-[34px] border px-3.5 ps-[22px]",
+            "pointer-events-auto relative mx-auto flex h-[66px] w-full max-w-[920px] items-center justify-between gap-4 rounded-[12px] border px-3.5 ps-[22px]",
             isOverDark
-              ? "border-white/[0.07] bg-white/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_15px_30px_rgba(0,0,0,0.1)] backdrop-blur-xl"
-              : "border-black/[0.08] bg-white/70 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_15px_30px_rgba(15,23,42,0.08)] backdrop-blur-xl"
+              ? "border-white/15 bg-white/[0.06]"
+              : "border-[color:var(--border)] bg-white"
           )}
         >
           {/* ── Logo (Left) ── */}
@@ -336,8 +332,7 @@ export function LandingNavbar({
           <div className="hidden lg:flex min-w-0 justify-center px-1">
             <nav
               className={cn(
-                "flex h-11 max-w-full items-center gap-1 overflow-x-auto rounded-[30px] p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-                isOverDark ? "bg-white/[0.07]" : "bg-slate-900/[0.04]"
+                "flex h-full max-w-full items-center overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               )}
             >
               {mainNavItems.slice(0, 2).map(({ label, href, key }) => {

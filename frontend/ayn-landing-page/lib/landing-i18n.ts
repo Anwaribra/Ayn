@@ -37,6 +37,7 @@ export const AR: Record<string, string> = {
   "Frameworks": "الأطر",
   "Policies · course files · minutes": "السياسات · ملفات المقررات · المحاضر",
   "Fig. 1 — Evidence mapped to criterion 4.2": "شكل 1 — الأدلة مربوطة بالبند 4.2",
+  "Evidence mapped to criterion 4.2": "الأدلة مربوطة بالبند 4.2",
 
   // ── Evidence flow ──
   "Evidence flow": "مسار الأدلة",

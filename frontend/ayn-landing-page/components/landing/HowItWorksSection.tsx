@@ -143,7 +143,7 @@ export function HowItWorksSection() {
                 </span>
                 <Database
                   className={cn(
-                    "absolute -right-2 -top-2 h-6 w-6 transition-all",
+                    "absolute end-3 top-3 h-6 w-6 transition-all",
                     activeStep === 0 ? "text-foreground" : "text-muted-foreground/30"
                   )}
                 />
@@ -165,7 +165,7 @@ export function HowItWorksSection() {
                 </span>
                 <Brain
                   className={cn(
-                    "absolute -left-2 top-1/2 h-6 w-6 -translate-y-1/2 transition-all",
+                    "absolute start-3 top-1/2 h-6 w-6 -translate-y-1/2 transition-all",
                     activeStep === 1 ? "text-foreground" : "text-muted-foreground/30"
                   )}
                 />

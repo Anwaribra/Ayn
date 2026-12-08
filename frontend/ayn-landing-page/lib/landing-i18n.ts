@@ -295,6 +295,8 @@ export const AR: Record<string, string> = {
   "Built by Thinker": "صُنع بواسطة Thinker",
   "of": "من",
   "criteria": "معيارًا",
+  "Comparison table": "جدول المقارنة",
+  "Swipe the table to compare": "اسحب الجدول للمقارنة",
 }
 
 /**

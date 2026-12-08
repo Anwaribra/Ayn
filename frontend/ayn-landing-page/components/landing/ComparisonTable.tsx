@@ -2,7 +2,7 @@
 
 import { useT } from "@/lib/landing-i18n"
 
-import { Check, X, ShieldAlert, Sparkles, Files, Layers, TrendingUp } from "lucide-react"
+import { Check, X, ShieldAlert, Sparkles, Files, Layers, TrendingUp, ArrowLeftRight } from "lucide-react"
 
 interface ComparisonRow {
   feature: string
@@ -67,8 +67,13 @@ export function ComparisonTable() {
       </div>
 
       {/* Table Container */}
-      <div className="light-card w-full overflow-x-auto border border-border/60 bg-card/70 shadow-[0_12px_40px_rgba(0,0,0,0.03)] backdrop-blur-md">
-        <table className="w-full border-collapse text-left min-w-[750px]">
+      <div
+        className="light-card w-full overflow-x-auto border border-border/60 bg-card/70 shadow-[0_12px_40px_rgba(0,0,0,0.03)] backdrop-blur-md"
+        role="region"
+        aria-label={t("Comparison table")}
+        tabIndex={0}
+      >
+        <table className="w-full border-collapse text-start min-w-[750px]">
           <thead>
             <tr className="border-b border-border/60 bg-muted/40 text-xs font-semibold text-muted-foreground uppercase tracking-[0.1em]">
               <th className="py-3.5 px-6 w-1/3">{t("Compliance Feature")}</th>
@@ -110,6 +115,11 @@ export function ComparisonTable() {
           </tbody>
         </table>
       </div>
+
+      <p className="mt-3 flex items-center justify-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-muted-foreground md:hidden">
+        <ArrowLeftRight className="h-3.5 w-3.5" aria-hidden="true" />
+        {t("Swipe the table to compare")}
+      </p>
     </section>
   )
 }

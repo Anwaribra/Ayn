@@ -279,7 +279,7 @@ function UpgradeContent() {
       horusNote: isArabic
         ? "حورس AI متاح للمؤسسات المعتمدة بعد طلب العرض."
         : "Horus AI is enabled for approved institutions after a demo request.",
-      free: isArabic ? "مجاني" : "Free",
+      free: isArabic ? "بالطلب" : "By request",
       custom: isArabic ? "تجريبي" : "Custom",
       essentials: isArabic ? "الأساسيات للبدء" : "Essentials to get started",
       fullAccess: isArabic ? "كل الميزات المتقدمة" : "Full advanced feature set",
@@ -437,10 +437,10 @@ function UpgradeContent() {
                 {copy.starter}
               </p>
               <p className="mt-1 text-2xl font-bold text-foreground">
-                {isArabic ? "مجاني" : "Free"}
+                {isArabic ? "بالطلب" : "By request"}
               </p>
               <p className="mt-0.5 text-xs text-muted-foreground">
-                {isArabic ? "الأساسيات للبدء" : "Essentials to get started"}
+                {isArabic ? "نحدد النطاق قبل البدء" : "Scope agreed before we start"}
               </p>
             </div>
           </div>
@@ -461,6 +461,15 @@ function UpgradeContent() {
               </li>
             ))}
           </ul>
+
+          <button
+            type="button"
+            onClick={() => setDemoOpen(true)}
+            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-semibold text-foreground ui-motion hover:border-primary/40 hover:text-primary active:scale-[0.98]"
+          >
+            {copy.requestDemo}
+            <ArrowRight className={cn("h-4 w-4", isArabic && "rotate-180")} />
+          </button>
         </div>
 
         {/* Professional */}

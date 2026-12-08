@@ -32,7 +32,7 @@ const links = {
     { label: "FAQ", href: "/faq" },
     { label: "Contact", href: `mailto:${CONTACT_EMAIL}` },
     { label: "Log in", href: "/login" },
-    { label: "Sign up", href: "/signup" },
+    { label: "Create account", href: "/signup" },
   ],
 }
 

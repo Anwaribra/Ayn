@@ -12,7 +12,7 @@ import "./globals.css"
 
 
 const siteDescription =
-  "Powered by Horus Engine for ISO 21001 & NAQAAE Standards. The comprehensive platform for educational quality assurance and compliance excellence."
+  "Powered by Horus for ISO 21001 & NCAAA Standards. The comprehensive platform for educational quality assurance and compliance excellence."
 const siteTitle = "Ayn | AI-Powered Quality & Compliance"
 const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://aynplatform.app"
 

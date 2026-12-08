@@ -256,7 +256,7 @@ export function LandingNavbar({
         onClick={() => (onOpenDemo ? onOpenDemo("demo") : (window.location.href = "/"))}
         className={cn(demoBtnClass(isOverDark), "hidden md:inline-flex text-sm")}
       >
-        {t("Book Demo")}
+        {t("Book a Demo")}
       </button>
     </div>
   ) : (

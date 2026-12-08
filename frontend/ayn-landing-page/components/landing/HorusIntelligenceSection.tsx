@@ -25,7 +25,7 @@ export function HorusIntelligenceSection() {
           className="mb-8 text-center"
         >
           <span className="inline-flex items-center px-3 py-1 rounded-[4px] bg-white/[0.08] border border-white/20 text-white/60 text-xs font-semibold tracking-[0.12em] uppercase mb-4">
-            {t("Horus Engine")}
+            {t("Horus")}
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-4 text-foreground">
             {t("One intelligence across every layer.")}

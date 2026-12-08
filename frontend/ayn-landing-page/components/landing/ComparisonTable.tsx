@@ -17,7 +17,7 @@ export function ComparisonTable() {
   const rows: ComparisonRow[] = [
     {
       feature: "Standards Mapping",
-      description: "Aligning course specifications against NAQAAE & ISO criteria.",
+      description: "Aligning course specifications against NCAAA & ISO criteria.",
       traditional: "Manual copy-paste into spreadsheets. Takes weeks of back-and-forth communication.",
       ayn: "Mapped, not retyped. Horus maps courses and specs to the standards, and the alignment arrives ready to review.",
       icon: <Layers className="w-4.5 h-4.5 text-primary shrink-0" />,

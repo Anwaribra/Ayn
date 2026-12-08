@@ -110,8 +110,11 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
           --aynh-accent: #2f6bff;
         }
 
+        /* Flat white, no wash, no glow, no radial: the page ground is the same
+           white as the bar. The only tinted surface is the product inside the
+           plate, because that is the product's own UI. */
         .aynh-page {
-          background-color: transparent;
+          background-color: #ffffff;
           border-bottom: 1px solid var(--border);
         }
 

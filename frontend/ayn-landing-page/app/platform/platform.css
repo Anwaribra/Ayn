@@ -3,19 +3,19 @@
 
 [data-section="platform"] {
   --radius-xs: 6px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
-  --radius-2xl: 24px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 14px;
+  --radius-xl: 14px;
+  --radius-2xl: 14px;
   --radius-nav: 10px;
 
-  --text-xs: 13px;
+  --text-xs: 13.5px;
   --text-sm: 15px;
-  --text-base: 16px;
-  --text-lg: 18px;
+  --text-base: 15px;
+  --text-lg: 17px;
   --text-xl: 24px;
-  --text-2xl: 32px;
+  --text-2xl: 34px;
   --text-3xl: 48px;
 
   --space-page-x: 1rem;
@@ -29,6 +29,27 @@
 
   --transition-smooth: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   --transition-fast: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Tailwind blue utilities inside the workspace resolve to the public brand blue
+   (#3b6fd9), its muted shade (#5b8fe8) and a darker shade, so the app and the
+   public pages read as one product. Nothing else about the utilities changes. */
+[data-section="platform"] {
+  --color-blue-400: #5b8fe8;
+  --color-blue-500: #3b6fd9;
+  --color-blue-600: #2f5ab8;
+}
+
+/* Page titles inside the workspace use the public display face and its tracking,
+   so the app reads as the same product as the pages it sits behind. */
+[data-section="platform"] :is(h1, h2) {
+  font-family: var(--font-outfit), var(--font-noto-arabic), "Noto Sans Arabic", sans-serif;
+  letter-spacing: -0.032em;
+}
+
+html[dir="rtl"] [data-section="platform"] :is(h1, h2),
+[data-section="platform"] [dir="rtl"] :is(h1, h2) {
+  letter-spacing: 0;
 }
 
 /* ─── Dark theme: pure black + subtle shimmer (no glass wash) ─── */
@@ -50,8 +71,8 @@
   --glass-input-bg: rgba(6, 9, 16, 0.85);
   --glass-input-border: rgba(255, 255, 255, 0.1);
   --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  --glass-outer: 0 0 0 2px rgba(59, 130, 246, 0.12);
-  --glass-ring: rgba(59, 130, 246, 0.45);
+  --glass-outer: 0 0 0 2px rgba(59, 111, 217, 0.12);
+  --glass-ring: rgba(59, 111, 217, 0.45);
   --glass-inner-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 
   --background: var(--layer-0);
@@ -60,19 +81,19 @@
   --card-foreground: #f1f5f9;
   --popover: var(--layer-3);
   --popover-foreground: #f1f5f9;
-  --primary: #3b82f6;
+  --primary: #3b6fd9;
   --primary-foreground: #ffffff;
   --secondary: rgba(255, 255, 255, 0.04);
   --secondary-foreground: #cbd5e1;
   --muted: rgba(255, 255, 255, 0.04);
   --muted-foreground: #94a3b8;
-  --accent: rgba(59, 130, 246, 0.08);
-  --accent-foreground: #93c5fd;
+  --accent: rgba(59, 111, 217, 0.08);
+  --accent-foreground: #a7c4f2;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
   --border: rgba(255, 255, 255, 0.08);
   --input: rgba(255, 255, 255, 0.06);
-  --ring: rgba(59, 130, 246, 0.35);
+  --ring: rgba(59, 111, 217, 0.35);
 
   --text-primary: #f8fafc;
   --text-secondary: #cbd5e1;
@@ -93,9 +114,9 @@
   --chat-input-bg: #101016;
   --chat-input-bg-focus: #161622;
   --chat-input-border: rgba(255, 255, 255, 0.08);
-  --chat-input-border-focus: rgba(59, 130, 246, 0.35);
+  --chat-input-border-focus: rgba(59, 111, 217, 0.35);
   --chat-input-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  --chat-input-shadow-focus: 0 6px 20px rgba(59, 130, 246, 0.08), 0 8px 32px rgba(0, 0, 0, 0.4);
+  --chat-input-shadow-focus: 0 6px 20px rgba(59, 111, 217, 0.08), 0 8px 32px rgba(0, 0, 0, 0.4);
 
   color-scheme: dark;
 }
@@ -119,8 +140,8 @@
   --glass-input-bg: #ffffff;
   --glass-input-border: rgba(15, 23, 42, 0.12);
   --glass-inset: inset 0 1px 2px rgba(15, 23, 42, 0.03);
-  --glass-outer: 0 0 0 2px rgba(37, 99, 235, 0.08);
-  --glass-ring: rgba(37, 99, 235, 0.35);
+  --glass-outer: 0 0 0 2px rgba(47, 90, 184, 0.08);
+  --glass-ring: rgba(47, 90, 184, 0.35);
   --glass-inner-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
 
   --background: var(--layer-0);
@@ -129,19 +150,19 @@
   --card-foreground: #0f172a;
   --popover: var(--layer-3);
   --popover-foreground: #0f172a;
-  --primary: #2563eb;
+  --primary: #2f5ab8;
   --primary-foreground: #ffffff;
   --secondary: #eef1f6;
   --secondary-foreground: #334155;
   --muted: #e2e6ed;
   --muted-foreground: #475569;
-  --accent: #eff6ff;
-  --accent-foreground: #1d4ed8;
+  --accent: #eef3fd;
+  --accent-foreground: #2f5ab8;
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
   --border: #d8dde6;
   --input: #d8dde6;
-  --ring: #3b82f6;
+  --ring: #3b6fd9;
 
   --text-primary: #0f172a;
   --text-secondary: #334155;
@@ -162,9 +183,9 @@
   --chat-input-bg: #e4e7ed;
   --chat-input-bg-focus: #d8dde6;
   --chat-input-border: rgba(15, 23, 42, 0.08);
-  --chat-input-border-focus: rgba(37, 99, 235, 0.35);
+  --chat-input-border-focus: rgba(47, 90, 184, 0.35);
   --chat-input-shadow: 0 2px 6px rgba(15, 23, 42, 0.02);
-  --chat-input-shadow-focus: 0 4px 16px rgba(37, 99, 235, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04);
+  --chat-input-shadow-focus: 0 4px 16px rgba(47, 90, 184, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04);
 
   --overlay-backdrop: rgba(15, 23, 42, 0.25);
 
@@ -181,7 +202,7 @@
 [data-section="platform"][data-platform-theme="dark"] .platform-sidebar-shell {
   background: #000000;
   border-inline-end: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 2px 0 20px rgba(59, 130, 246, 0.06);
+  box-shadow: 2px 0 20px rgba(59, 111, 217, 0.06);
   overflow: hidden;
 }
 
@@ -232,7 +253,7 @@
 [data-section="platform"] .nav-item-active {
   background: var(--primary);
   color: var(--primary-foreground);
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
+  box-shadow: 0 2px 8px rgba(47, 90, 184, 0.2);
 }
 
 [data-section="platform"] .nav-item-hover {
@@ -277,7 +298,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 50% 35% at 0% 100%, rgba(59, 130, 246, 0.06), transparent 55%);
+  background: radial-gradient(ellipse 50% 35% at 0% 100%, rgba(59, 111, 217, 0.06), transparent 55%);
   pointer-events: none;
 }
 
@@ -431,9 +452,9 @@
 
 [data-section="platform"][data-platform-theme="dark"] .sidebar-item-active-collapsed {
   border-radius: 9999px;
-  background: rgba(59, 130, 246, 0.14);
+  background: rgba(59, 111, 217, 0.14);
   color: var(--primary);
-  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.25), 0 0 16px rgba(59, 130, 246, 0.15);
+  box-shadow: 0 0 0 1px rgba(59, 111, 217, 0.25), 0 0 16px rgba(59, 111, 217, 0.15);
 }
 
 /* Cards (shadcn) inside platform */
@@ -612,7 +633,7 @@
 }
 
 [data-section="platform"][data-platform-theme="light"] .text-primary\/70 {
-  color: #1d4ed8 !important;
+  color: #2f5ab8 !important;
   opacity: 1 !important;
 }
 
@@ -667,7 +688,7 @@
 /* Sidebar shimmer — slightly stronger */
 [data-section="platform"][data-platform-theme="dark"] .platform-sidebar-shell::before {
   background:
-    radial-gradient(ellipse 115% 70% at 0% 100%, rgba(59, 130, 246, 0.38), transparent 50%),
+    radial-gradient(ellipse 115% 70% at 0% 100%, rgba(59, 111, 217, 0.38), transparent 50%),
     radial-gradient(ellipse 80% 55% at 40% 50%, rgba(139, 92, 246, 0.16), transparent 55%),
     radial-gradient(ellipse 70% 45% at 0% 5%, rgba(99, 102, 241, 0.18), transparent 46%);
 }

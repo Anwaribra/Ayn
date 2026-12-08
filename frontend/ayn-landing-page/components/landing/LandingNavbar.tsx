@@ -31,6 +31,17 @@ export function LandingNavbar({
   onOpenDemo?: (type: "demo" | "pricing") => void
 }) {
   const { isArabic } = useUiLanguage()
+  // The bar steps aside while the footer is on screen, then comes back.
+  const [footerInView, setFooterInView] = useState(false)
+  useEffect(() => {
+    const footer = document.querySelector("footer")
+    if (!footer) return
+    const io = new IntersectionObserver(([entry]) => setFooterInView(entry.isIntersecting), {
+      rootMargin: "0px 0px -12% 0px",
+    })
+    io.observe(footer)
+    return () => io.disconnect()
+  }, [])
   const pathname = usePathname()
   const { user, logout } = useAuth()
   const [isOverDark, setIsOverDark] = useState(false)
@@ -298,9 +309,9 @@ export function LandingNavbar({
     <>
       <motion.header
         initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3, ease: "easeInOut" }}
-        className="fixed top-5 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none"
+        animate={footerInView ? { opacity: 0, y: -28, scale: 0.985 } : { opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        className={`fixed top-5 left-0 right-0 z-50 flex justify-center px-4 ${footerInView ? "pointer-events-none" : "pointer-events-none"}`}
       >
         <motion.div
           layout

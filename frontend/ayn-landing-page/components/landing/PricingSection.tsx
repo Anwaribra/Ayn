@@ -57,16 +57,9 @@ export function PricingSection({ onOpenDemo }: { onOpenDemo?: (type: "demo" | "p
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="light-panel relative border border-border/60 bg-card/40 px-8 py-10 shadow-[0_0_80px_rgba(37,99,235,0.12)] backdrop-blur-3xl transition-shadow duration-700 hover:shadow-[0_0_100px_rgba(37,99,235,0.18)] md:px-12 md:py-12"
+          className="light-panel relative border border-border/60 bg-card/40 px-8 pb-10 pt-8 shadow-[0_0_80px_rgba(37,99,235,0.12)] backdrop-blur-3xl transition-shadow duration-700 hover:shadow-[0_0_100px_rgba(37,99,235,0.18)] md:px-12 md:py-12"
         >
           <div className="flex flex-col items-center text-center">
-            <h3 className="mb-3 text-2xl font-bold tracking-tight text-foreground md:text-3xl">
-              {t("See Horus in your workflow")}
-            </h3>
-            <p className="mb-8 max-w-2xl text-[15px] font-light leading-relaxed text-muted-foreground md:text-base">
-              {t("We work with quality offices to match onboarding to real evidence volumes, review cycles, and accreditation timelines.")}
-            </p>
-
             <div className="light-card w-full max-w-2xl border border-border/40 bg-card/30 px-6 py-6 text-left text-sm text-muted-foreground">
               <p className="mb-4 flex items-center gap-2 font-semibold text-foreground/80">
                 <CheckCircle className="h-4 w-4 text-primary" />

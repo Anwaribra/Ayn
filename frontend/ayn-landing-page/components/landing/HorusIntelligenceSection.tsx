@@ -112,7 +112,7 @@ export function HorusIntelligenceSection() {
             <div className="rounded-xl border border-primary/20 bg-primary/[0.06] px-3.5 py-2.5">
               <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-blue-300">
                 <Brain className="h-3 w-3" />
-                Horus
+                {t("Horus")}
               </p>
               <p className="mt-1.5 text-sm leading-relaxed text-foreground/85">
                 {t("3 gaps flagged. Priority: curriculum mapping document")}{" "}

@@ -80,13 +80,13 @@ export function LandingFooter({
   }
 
   return (
-    <footer className="relative bg-[linear-gradient(180deg,#f5f8fd_0%,#eef2f8_100%)] px-3 pb-4 pt-6 sm:px-5 sm:pb-5">
+    <footer className="relative bg-[linear-gradient(180deg,#f5f8fd_0%,#eef2f8_100%)] px-3 pb-[13rem] pt-6 sm:px-5 sm:pb-6">
       <div
         className="pointer-events-none absolute top-0 left-1/2 h-[400px] w-[800px] -translate-x-1/2 rounded-full bg-primary/10 blur-[120px]"
         aria-hidden
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl overflow-hidden rounded-[22px] border border-white/70 bg-white/75 px-5 pb-[15rem] pt-8 md:pb-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-1px_0_rgba(15,23,42,0.05),0_18px_44px_-26px_rgba(15,23,42,0.3)] backdrop-blur-2xl md:rounded-[26px] md:px-8 md:pb-7 md:pt-9">
+      <div className="relative z-10 mx-auto max-w-6xl overflow-hidden rounded-[22px] border border-white/70 bg-white/75 px-5 pb-6 pt-8 md:pb-7 md:pt-9 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-1px_0_rgba(15,23,42,0.05),0_18px_44px_-26px_rgba(15,23,42,0.3)] backdrop-blur-2xl md:rounded-[26px] md:px-8 md:pb-7 md:pt-9">
         <div className="mb-7 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <Link href="/" className="group mb-6 inline-block transition-opacity hover:opacity-90">

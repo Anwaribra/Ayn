@@ -135,7 +135,7 @@ export function AboutSection() {
               className="group inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-primary transition-colors"
             >
               {t("Book a demo for your team")}
-              <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="arrow-flip w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </motion.div>
         </div>

@@ -1678,3 +1678,9 @@ html[data-ui-language="ar"] body {
     color: transparent;
   }
 }
+
+/* Directional icons follow the reading direction: in Arabic the call-to-action
+   arrow points left, not right. */
+[dir="rtl"] .arrow-flip {
+  transform: scaleX(-1);
+}

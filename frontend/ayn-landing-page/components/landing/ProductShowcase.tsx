@@ -59,10 +59,6 @@ export function ProductShowcase() {
               <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold tabular-nums text-slate-500">
                 18 / 26
               </span>
-              <span className="ms-auto flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/[0.05] px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] text-primary">
-                <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                {t("Horus draft")}
-              </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-[280px_minmax(0,1fr)]">
@@ -137,7 +133,7 @@ export function ProductShowcase() {
               </div>
 
               {/* evidence + draft */}
-              <div className="p-4">
+              <div className="p-4 pb-7">
                 <div className="flex items-baseline justify-between">
                   <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-slate-400">
                     {t("Evidence vault")}
@@ -182,6 +178,9 @@ export function ProductShowcase() {
                 <div className="mt-3 rounded-lg border border-primary/20 bg-primary/[0.03] p-3">
                   <p className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-primary">
                     <Sparkles className="h-3 w-3" /> {t("Remediation draft")}
+                    <span className="ms-auto rounded-full border border-primary/25 bg-primary/[0.05] px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.1em] text-primary">
+                      {t("Horus draft")}
+                    </span>
                   </p>
                   <p className="mt-1.5 text-[11px] leading-relaxed text-slate-600">
                     {t(
@@ -210,7 +209,7 @@ export function ProductShowcase() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.6, delay: 0.15, ease }}
-            className="pointer-events-none absolute -bottom-10 start-6 hidden w-[420px] rounded-xl border border-amber-300/80 bg-white p-3.5 shadow-[0_24px_60px_-30px_rgba(15,23,42,0.5)] md:block"
+            className="pointer-events-none absolute -bottom-16 start-0 hidden w-[400px] rounded-xl border border-amber-300/80 bg-white p-3.5 shadow-[0_24px_60px_-30px_rgba(15,23,42,0.5)] md:block"
           >
             <div className="flex items-center gap-2">
               <CircleAlert className="h-4 w-4 shrink-0 text-amber-600" strokeWidth={2.25} />
@@ -232,7 +231,7 @@ export function ProductShowcase() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.6, delay: 0.25, ease }}
-            className="pointer-events-none absolute -top-8 end-8 hidden w-[260px] rounded-xl border border-slate-200 bg-white p-3 shadow-[0_20px_50px_-28px_rgba(15,23,42,0.45)] md:block"
+            className="pointer-events-none absolute -top-12 end-2 hidden w-[260px] rounded-xl border border-slate-200 bg-white p-3 shadow-[0_20px_50px_-28px_rgba(15,23,42,0.45)] md:block"
           >
             <div className="flex items-baseline justify-between">
               <span className="text-[10px] font-semibold text-foreground">ISO 21001:2018</span>
@@ -248,7 +247,7 @@ export function ProductShowcase() {
           </motion.div>
         </div>
 
-        <p className="mt-14 text-center text-[11px] font-light tracking-wide text-muted-foreground/80">
+        <p className="mt-20 text-center text-[11px] font-light tracking-wide text-muted-foreground/80">
           {t("Illustrative example with sample data")}
         </p>
       </div>

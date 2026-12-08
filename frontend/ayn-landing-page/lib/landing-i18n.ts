@@ -205,6 +205,7 @@ export const AR: Record<string, string> = {
   "AI-powered quality assurance and compliance platform for educational institutions. Map evidence, identify gaps, and execute actions with minimal effort.": "منصة ضمان الجودة والامتثال العاملة بالذكاء الاصطناعي للمؤسسات التعليمية. اربط الأدلة، وحدّد الفجوات، ونفّذ الإجراءات بأقل جهد.",
   "Prefer a walkthrough? Book a demo →": "تفضّل جولة إرشادية؟ احجز عرضًا ←",
   "Skip to main content": "تخطَّ إلى المحتوى الرئيسي",
+  "Illustrative example with sample data": "مثال توضيحي ببيانات تجريبية",
 }
 
 /**

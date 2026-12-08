@@ -89,6 +89,9 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
             className="pointer-events-none absolute inset-x-10 top-12 h-[65%] rounded-[40px] bg-[radial-gradient(closest-side,rgba(37,99,235,0.12),rgba(37,99,235,0))]"
           />
           <HeroDashboardPreview />
+          <p className="mt-3 text-center text-[11px] font-light tracking-wide text-muted-foreground/80">
+            {t("Illustrative example with sample data")}
+          </p>
         </motion.div>
 
         <motion.div

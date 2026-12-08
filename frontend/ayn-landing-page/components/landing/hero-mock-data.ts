@@ -9,7 +9,7 @@ export const HERO_MOCK = {
     email: "quality@northbridge.edu",
   },
   greeting: "Good morning",
-  brainStatus: "Horus active",
+  brainStatus: "Horus AI",
   readinessScore: 72,
   trackedStandards: 4,
   systemHealth: { label: "System health", status: "Optimal", tone: "success" as const },

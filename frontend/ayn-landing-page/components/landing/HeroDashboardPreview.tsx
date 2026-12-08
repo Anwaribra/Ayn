@@ -231,7 +231,7 @@ export function HeroDashboardPreview() {
             <Panel className="p-3.5 lg:col-span-7">
               <div className="mb-2 flex items-center justify-between gap-2">
                 <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
-                  Evidence vault · live
+                  Evidence vault
                 </p>
                 <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-[0.1em] text-emerald-700">
                   <span className="h-1 w-1 rounded-full bg-emerald-500" />
@@ -279,7 +279,7 @@ export function HeroDashboardPreview() {
                 className="mt-3 rounded-lg border border-primary/25 bg-primary/[0.05] p-2.5"
               >
                 <p className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-primary">
-                  Horus · just now
+                  Horus
                 </p>
                 <p className="mt-1 text-[12px] font-semibold leading-snug text-foreground">
                   Two criteria now covered. One gap left: assessment rubric alignment.

@@ -14,7 +14,7 @@ const CONTACT_EMAIL = "anwarmousa100@gmail.com"
 
 const links = {
   Product: [
-    { label: "Horus AI", href: "/#horus-intelligence" },
+    { label: "Horus", href: "/#horus-intelligence" },
     { label: "Features", href: "/#features" },
     { label: "How it works", href: "/#how-it-works" },
     { label: "Compare", href: "/#comparison" },

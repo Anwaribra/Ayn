@@ -21,7 +21,7 @@ const FAQ_DATA = {
     },
     {
       id: "how-horus-works",
-      q: "How does Horus AI work?",
+      q: "How does Horus work?",
       a: "Horus is the engine that reads your evidence. It takes course specifications, reports, and syllabi, maps them against the standards you work to (ISO 21001 or NCAAA), and flags where the evidence does not yet cover a criterion."
     },
     {
@@ -223,7 +223,7 @@ export function HorusLandingAssistant() {
                   <Brain className="w-4.5 h-4.5" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-white leading-none">Horus AI</h4>
+                  <h4 className="text-xs font-bold text-white leading-none">Horus</h4>
                   <div className="flex items-center gap-1 mt-1">
                     <span className="text-[9px] text-white/40 leading-none">
                       {isArabic ? "مساعد تجريبي" : "Demo assistant"}

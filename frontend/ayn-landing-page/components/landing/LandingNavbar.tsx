@@ -306,7 +306,7 @@ export function LandingNavbar({
     home: "Home",
     features: "Features",
     demo: "Book Demo",
-    horus: "Horus AI",
+    horus: "Horus",
     how: "How",
   }
 

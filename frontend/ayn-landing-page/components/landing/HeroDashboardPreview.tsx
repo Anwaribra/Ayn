@@ -25,7 +25,7 @@ import { useUiLanguage } from "@/lib/ui-language-context"
 
 const NAV_ICONS = {
   Dashboard: LayoutDashboard,
-  "Horus AI": Brain,
+  "Horus": Brain,
   "Evidence Vault": FileCheck,
   "Standards Hub": Scale,
   "Gap Analysis": Microscope,
@@ -71,7 +71,7 @@ function HeroDashboardPreviewMobile() {
 
       <div className="rounded-lg border border-border/60">
         <div className="flex items-center justify-between border-b border-border/60 px-2 py-1.5">
-          <p className="text-[8px] font-bold uppercase tracking-[0.1em] text-muted-foreground">{t("Evidence vault")}</p>
+          <p className="text-[8px] font-bold uppercase tracking-[0.1em] text-muted-foreground">{t("Evidence Vault")}</p>
           <p className="text-[8px] font-semibold text-muted-foreground">{t("124 items")}</p>
         </div>
         {evidence.slice(0, 4).map((row) => (
@@ -266,7 +266,7 @@ export function HeroDashboardPreview() {
               <Panel className="overflow-hidden lg:col-span-8">
                 <div className="flex items-center gap-2 border-b border-border/60 px-3.5 py-2.5">
                   <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
-                    {t("Evidence vault")}
+                    {t("Evidence Vault")}
                   </p>
                   <span className="rounded bg-muted px-1.5 py-0.5 text-[8px] font-bold text-muted-foreground">
                     124

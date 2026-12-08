@@ -136,7 +136,7 @@ export function ProductShowcase() {
               <div className="p-4 pb-7">
                 <div className="flex items-baseline justify-between">
                   <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-slate-400">
-                    {t("Evidence vault")}
+                    {t("Evidence Vault")}
                   </p>
                   <span className="text-[9px] text-slate-400">124</span>
                 </div>

@@ -69,7 +69,7 @@ export function AboutSection() {
             transition={{ delay: 0.16, duration: 0.6 }}
             className="text-muted-foreground text-base md:text-lg max-w-xl leading-relaxed"
           >
-            {t("Ayn was built inside real quality departments — not in a boardroom. We know the spreadsheet fatigue, the late-night gap analysis, the duplicated effort across colleges. So we built the tool we wished existed.")}
+            {t("Ayn was built inside real quality departments — not in a boardroom. We know the spreadsheet fatigue, the late-night Gap Analysis, the duplicated effort across colleges. So we built the tool we wished existed.")}
           </motion.p>
         </div>
 

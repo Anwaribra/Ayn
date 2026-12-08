@@ -304,6 +304,17 @@ export const AR: Record<string, string> = {
   "3 frameworks": "3 أطر",
   "3 open": "3 مفتوحة",
   "Gaps": "الفجوات",
+  "124 files": "124 ملفًا",
+  "mapped · 6.3": "مربوط · 6.3",
+  "unmapped": "غير مربوط",
+  "18/26 covered": "18/26 مُغطّى",
+  "3 gaps": "3 فجوات",
+  "1 gap": "فجوة واحدة",
+  "2 open": "2 مفتوحة",
+  "Faculty": "هيئة التدريس",
+  "72% readiness": "جاهزية 72%",
+  "export · PDF": "تصدير · PDF",
+  "Evidence in, report out": "من الدليل إلى التقرير",
 }
 
 /**

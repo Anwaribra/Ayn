@@ -2,9 +2,44 @@
 
 import { useState } from "react"
 import { motion } from "framer-motion"
-import { Database, Brain } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useT } from "@/lib/landing-i18n"
+
+const STAGES = [
+  {
+    time: "09:12",
+    label: "UPLOAD · TAG & MAP",
+    meta: "124 files",
+    lines: [
+      { name: "policy-cba-2026.pdf", state: "mapped · 6.3" },
+      { name: "minutes-sep.pdf", state: "unmapped" },
+    ],
+  },
+  {
+    time: "09:12",
+    label: "MAP · GAPS",
+    meta: "18/26 covered",
+    lines: [
+      { name: "ISO 21001", state: "3 gaps" },
+      { name: "NCAAA", state: "1 gap" },
+    ],
+  },
+  {
+    time: "09:14",
+    label: "ACTIONS",
+    meta: "2 open",
+    lines: [
+      { name: "curriculum mapping · P1", state: "Quality team" },
+      { name: "rubric alignment · P2", state: "Faculty" },
+    ],
+  },
+  {
+    time: "09:15",
+    label: "REPORT",
+    meta: "72% readiness",
+    lines: [{ name: "readiness-report.pdf", state: "export · PDF" }],
+  },
+]
 
 const STEPS = [
   {
@@ -74,7 +109,7 @@ export function HowItWorksSection() {
                   onFocus={() => setActiveStep(idx)}
                   onClick={() => setActiveStep(idx)}
                   className={cn(
-                    "flex w-full gap-5 rounded-2xl border p-5 text-left transition-all duration-300",
+                    "flex w-full gap-5 rounded-2xl border p-5 text-start transition-all duration-300",
                     isActive
                       ? "border-border/80 bg-card/70 shadow-[0_12px_40px_rgba(0,0,0,0.04)]"
                       : "border-transparent bg-transparent hover:border-border/50 hover:bg-card/40"
@@ -116,87 +151,84 @@ export function HowItWorksSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.15 }}
-            className="relative flex min-h-[420px] items-center justify-center lg:min-h-[480px]"
+            className="w-full"
           >
-            <div
-              className="pointer-events-none absolute inset-0 opacity-30"
-              style={{
-                backgroundImage: "radial-gradient(rgba(0,0,0,0.08) 1px, transparent 1px)",
-                backgroundSize: "24px 24px",
-                maskImage: "radial-gradient(circle at center, black 30%, transparent 72%)",
-                WebkitMaskImage: "radial-gradient(circle at center, black 30%, transparent 72%)",
-              }}
-            />
-
-            <div className="relative z-10 flex w-full max-w-sm flex-col items-center gap-6">
-              <div
-                className={cn(
-                  "light-card relative w-full rounded-2xl border px-6 py-4 text-center transition-all duration-500",
-                  activeStep === 0
-                    ? "border-foreground/20 bg-card/80 shadow-lg"
-                    : "border-border/60 bg-card/50"
-                )}
-              >
-                <span className="text-sm font-bold text-foreground">{t("Evidence Vault")}</span>
-                <span className="mt-0.5 block text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
-                  Upload · Tag &amp; map
+            {/* One run: evidence in at the top, report out at the bottom, one spine through it. */}
+            <div className="overflow-hidden rounded-2xl border border-border/60 bg-card/70 shadow-[0_12px_40px_rgba(0,0,0,0.03)] backdrop-blur-md">
+              <div className="flex items-center justify-between border-b border-border/60 px-4 py-2.5 md:px-5">
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                  RUN · CBA-2026
                 </span>
-                <Database
-                  className={cn(
-                    "absolute end-3 top-3 h-6 w-6 transition-all",
-                    activeStep === 0 ? "text-foreground" : "text-muted-foreground/30"
-                  )}
-                />
-              </div>
-
-              <div className={cn("h-8 w-px transition-colors", activeStep >= 1 ? "bg-foreground/30" : "bg-border")} />
-
-              <div
-                className={cn(
-                  "light-card relative w-full rounded-2xl border px-6 py-4 text-center transition-all duration-500",
-                  activeStep === 1
-                    ? "border-foreground/20 bg-card/80 shadow-lg"
-                    : "border-border/60 bg-card/50"
-                )}
-              >
-                <span className="text-sm font-bold text-foreground">{t("Horus AI")}</span>
-                <span className="mt-0.5 block text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
-                  {t("Analyze · Map gaps")}
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground/60">
+                  {t("Sample")}
                 </span>
-                <Brain
-                  className={cn(
-                    "absolute start-3 top-1/2 h-6 w-6 -translate-y-1/2 transition-all",
-                    activeStep === 1 ? "text-foreground" : "text-muted-foreground/30"
-                  )}
-                />
               </div>
 
-              <div className={cn("h-8 w-px transition-colors", activeStep >= 2 ? "bg-foreground/30" : "bg-border")} />
+              <ol className="relative">
+                <span aria-hidden className="absolute inset-y-4 start-[27px] w-px bg-border md:start-[31px]" />
+                {STAGES.map((stage, i) => {
+                  const isActive = activeStep === i
+                  return (
+                    <li
+                      key={stage.label}
+                      onMouseEnter={() => setActiveStep(i)}
+                      className={cn(
+                        "relative border-b border-border/40 px-4 py-3 transition-colors last:border-b-0 md:px-5",
+                        isActive && "bg-muted/40"
+                      )}
+                    >
+                      <div className="flex items-baseline gap-3">
+                        <span
+                          className={cn(
+                            "relative z-10 grid h-3 w-3 shrink-0 translate-y-[2px] place-items-center rounded-full border bg-card transition-colors",
+                            isActive ? "border-foreground/60" : "border-border"
+                          )}
+                        >
+                          <span
+                            className={cn(
+                              "h-1 w-1 rounded-full transition-colors",
+                              isActive ? "bg-foreground/70" : "bg-transparent"
+                            )}
+                          />
+                        </span>
+                        <span className="w-8 shrink-0 font-mono text-[10px] text-muted-foreground/70">
+                          {stage.time}
+                        </span>
+                        <span
+                          className={cn(
+                            "font-mono text-[10px] uppercase tracking-[0.12em] transition-colors",
+                            isActive ? "text-foreground" : "text-muted-foreground"
+                          )}
+                        >
+                          {stage.label}
+                        </span>
+                        <span className="ms-auto shrink-0 font-mono text-[10px] text-muted-foreground/70">
+                          {t(stage.meta)}
+                        </span>
+                      </div>
+                      <ul className="mt-1.5 space-y-1 ps-[52px]">
+                        {stage.lines.map((line) => (
+                          <li key={line.name} className="flex items-baseline gap-2">
+                            <span className="truncate font-mono text-[10.5px] text-foreground/70">
+                              {line.name}
+                            </span>
+                            <span className="ms-auto shrink-0 font-mono text-[10px] text-muted-foreground/70">
+                              {t(line.state)}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </li>
+                  )
+                })}
+              </ol>
 
-              <div className="flex w-[88%] justify-between gap-3">
-                {["Workflows", "Reports"].map((label, i) => (
-                  <div
-                    key={label}
-                    className={cn(
-                      "light-card flex-1 rounded-xl border px-3 py-3 text-center transition-all duration-500",
-                      activeStep >= 2 + i
-                        ? "border-foreground/20 bg-card/80 shadow-md"
-                        : "border-border/60 bg-card/50"
-                    )}
-                  >
-                    <span className="text-xs font-bold text-foreground">{t(label)}</span>
-                  </div>
-                ))}
+              <div className="flex items-center justify-between border-t border-border/60 px-4 py-2.5 md:px-5">
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                  {t("Evidence in, report out")}
+                </span>
+                <span className="font-mono text-[10px] text-muted-foreground/70">72%</span>
               </div>
-
-              <p
-                className={cn(
-                  "text-center text-[11px] font-mono uppercase tracking-[0.16em] transition-colors",
-                  activeStep === 3 ? "font-semibold text-foreground" : "text-muted-foreground/50"
-                )}
-              >
-                {t("Traceable · Audit-ready")}
-              </p>
             </div>
           </motion.div>
         </div>

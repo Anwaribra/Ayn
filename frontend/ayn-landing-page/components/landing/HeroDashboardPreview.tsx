@@ -76,8 +76,8 @@ function HeroDashboardPreviewMobile() {
         </div>
         {evidence.slice(0, 4).map((row) => (
           <div key={t(row.doc)} className="flex items-center gap-1.5 border-b border-border/40 px-2 py-1.5 last:border-0">
-            <FileText className="h-3 w-3 shrink-0 text-slate-400" strokeWidth={1.75} />
-            <span className="min-w-0 flex-1 truncate text-[9px] text-slate-700">{t(row.doc)}</span>
+            <FileText className="h-3 w-3 shrink-0 text-[#a3937f]" strokeWidth={1.75} />
+            <span className="min-w-0 flex-1 truncate text-[9px] text-[#3a2f27]">{t(row.doc)}</span>
             <span
               className={cn(
                 "shrink-0 rounded px-1 py-0.5 text-[7px] font-bold uppercase tracking-[0.06em]",
@@ -306,12 +306,12 @@ export function HeroDashboardPreview() {
                     )}
                   >
                     <span className="flex min-w-0 items-center gap-1.5">
-                      <FileText className="h-3 w-3 shrink-0 text-slate-400" strokeWidth={1.75} />
-                      <span className="min-w-0 truncate text-[10px] text-slate-700">{t(row.doc)}</span>
+                      <FileText className="h-3 w-3 shrink-0 text-[#a3937f]" strokeWidth={1.75} />
+                      <span className="min-w-0 truncate text-[10px] text-[#3a2f27]">{t(row.doc)}</span>
                     </span>
-                    <span className="truncate text-[9px] font-medium text-slate-500">{t(row.criterion)}</span>
-                    <span className="text-[9px] text-slate-400">{row.owner}</span>
-                    <span className="text-[9px] tabular-nums text-slate-400">{t(row.updated)}</span>
+                    <span className="truncate text-[9px] font-medium text-[#7d6f60]">{t(row.criterion)}</span>
+                    <span className="text-[9px] text-[#a3937f]">{row.owner}</span>
+                    <span className="text-[9px] tabular-nums text-[#a3937f]">{t(row.updated)}</span>
                     <span
                       className={cn(
                         "justify-self-end rounded px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-[0.06em]",
@@ -364,8 +364,8 @@ export function HeroDashboardPreview() {
                       className="flex items-baseline gap-2 border-b border-border/40 px-3.5 py-[6px] last:border-0"
                     >
                       <span className="shrink-0 text-[9px] font-semibold text-foreground/80">{a.who}</span>
-                      <span className="min-w-0 flex-1 truncate text-[9px] text-slate-500">{t(a.what)}</span>
-                      <span dir="ltr" className="shrink-0 text-[8px] tabular-nums text-slate-400">{a.when}</span>
+                      <span className="min-w-0 flex-1 truncate text-[9px] text-[#7d6f60]">{t(a.what)}</span>
+                      <span dir="ltr" className="shrink-0 text-[8px] tabular-nums text-[#a3937f]">{a.when}</span>
                     </div>
                   ))}
                 </Panel>

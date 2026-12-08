@@ -58,10 +58,9 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
           <span className="whitespace-nowrap">{t("audit-ready.")}</span>
         </h1>
 
-        <div className="mt-5 flex flex-col gap-6 md:mt-6 md:flex-row md:items-end md:justify-between md:gap-10">
-          <p className="aynh-lede max-w-[32rem]">{t("Map evidence to ISO, NCAAA, and global frameworks — then run guided compliance actions from the same AI workflow.")}</p>
+        <p className="aynh-lede mt-5 max-w-[32rem]">{t("Map evidence to ISO, NCAAA, and global frameworks — then run guided compliance actions from the same AI workflow.")}</p>
 
-          <div className="flex w-full flex-col gap-2.5 sm:flex-row md:w-auto md:shrink-0">
+        <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
             <button
               type="button"
               onClick={() => onOpenDemo("demo")}
@@ -76,7 +75,6 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
             >
               {t("Create account")}
             </Link>
-          </div>
         </div>
 
         {/* Figure: the product as a plate in the report. It settles once on load
@@ -218,7 +216,21 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
           color: rgba(42, 33, 27, 0.5);
         }
 
+        /* The product surface is warmed to the page: neutral greys become paper
+           greys and the accent becomes ink, so the frame and the product read as
+           one company. Amber status chips are left alone; they carry meaning. */
         .aynh-plate {
+          --background: #fffdf9;
+          --card: #fffdf9;
+          --popover: #fffdf9;
+          --muted: #f0e9dd;
+          --muted-foreground: #6f6254;
+          --foreground: #2a211b;
+          --border: rgba(42, 33, 27, 0.14);
+          --primary: #2a211b;
+          --primary-foreground: #f7f2e8;
+          --accent: #f0e9dd;
+          --accent-foreground: #2a211b;
           overflow: hidden;
           border: 1px solid rgba(42, 33, 27, 0.2);
           border-radius: 10px;

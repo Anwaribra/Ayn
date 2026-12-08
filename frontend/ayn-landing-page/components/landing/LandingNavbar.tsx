@@ -158,10 +158,10 @@ export function LandingNavbar({
 
   const demoBtnClass = (overDark: boolean) =>
     cn(
-      "inline-flex items-center justify-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold transition-all duration-300 hover:scale-[1.02]",
+      "inline-flex h-9 items-center justify-center gap-1.5 rounded-[10px] border px-4 text-[13px] font-semibold transition-colors duration-300",
       overDark
-        ? "bg-foreground border-white/25 text-primary-foreground hover:brightness-110 shadow-[0_0_24px_rgba(0,122,255,0.35)]"
-        : "bg-foreground border-primary/40 text-primary-foreground hover:brightness-110 shadow-[0_4px_20px_-6px_rgba(0,122,255,0.55)]",
+        ? "border-white bg-white text-[#14161a] hover:bg-white/90"
+        : "border-[#14161a] bg-[#14161a] text-white hover:bg-black",
     )
 
   const faqNavHref = pathname === "/" ? "/#landing-faq" : "/faq/"
@@ -230,7 +230,7 @@ export function LandingNavbar({
 
   const navLinkClass = (active: boolean) =>
     cn(
-      "shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[12px] md:text-[13px] font-medium transition-colors duration-300 xl:px-3",
+      "shrink-0 whitespace-nowrap rounded-[6px] px-2.5 py-1.5 text-[12px] md:text-[13px] font-medium transition-colors duration-300 xl:px-3",
       active
         ? isOverDark
           ? "bg-white/15 text-white shadow-sm ring-1 ring-white/10"
@@ -291,7 +291,7 @@ export function LandingNavbar({
       <Link
         href="/platform/dashboard"
         className={cn(
-          "hidden md:inline-flex items-center rounded-full px-4 py-2 text-sm font-semibold transition-all duration-300 hover:scale-[1.02]",
+          "hidden md:inline-flex h-9 items-center rounded-[10px] px-4 text-[13px] font-semibold transition-colors duration-300",
           isOverDark
             ? "bg-white text-black hover:bg-white/90 shadow-[0_0_20px_rgba(255,255,255,0.15)]"
             : "bg-[#0A0A0A] text-white hover:bg-black shadow-[0_4px_20px_rgba(0,0,0,0.1)]"
@@ -324,8 +324,8 @@ export function LandingNavbar({
             "pointer-events-auto relative grid w-full items-center transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
             "grid-cols-[auto_minmax(0,1fr)_auto] gap-3 lg:gap-5",
             isCompact
-              ? "max-w-[900px] p-1.5 pl-5 pr-1.5 rounded-full"
-              : "max-w-5xl p-2 pl-6 pr-2 rounded-[2rem]",
+              ? "max-w-[900px] p-2 ps-5 pe-2 rounded-[14px]"
+              : "max-w-[1180px] p-2 ps-6 pe-2 rounded-[14px]",
             "before:pointer-events-none before:absolute before:inset-x-8 before:top-0 before:h-px before:rounded-full before:bg-gradient-to-r before:from-transparent before:via-white/90 before:to-transparent",
             isOverDark
               ? "border border-white/15 bg-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-1px_0_rgba(0,0,0,0.35),0_20px_48px_-20px_rgba(0,0,0,0.7)] backdrop-blur-2xl"

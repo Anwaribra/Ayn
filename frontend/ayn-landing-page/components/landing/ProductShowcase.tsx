@@ -141,10 +141,10 @@ export function ProductShowcase() {
                   <span className="text-[9px] text-slate-400">124</span>
                 </div>
 
-                <div className="mt-2 grid grid-cols-[minmax(0,1fr)_150px_64px_56px] items-center gap-2 border-b border-slate-100 pb-1.5 text-[8px] font-bold uppercase tracking-[0.08em] text-slate-400">
+                <div className="mt-2 flex items-center justify-between border-b border-slate-100 pb-1.5 text-[8px] font-bold uppercase tracking-[0.08em] text-slate-400 md:grid md:grid-cols-[minmax(0,1fr)_150px_64px_56px] md:items-center md:gap-2">
                   <span>{t("Document")}</span>
-                  <span>{t("Criterion")}</span>
-                  <span>{t("Owner")}</span>
+                  <span className="hidden md:block">{t("Criterion")}</span>
+                  <span className="hidden md:block">{t("Owner")}</span>
                   <span className="text-end">{t("Status")}</span>
                 </div>
                 {evidence.slice(0, 6).map((row) => (
@@ -152,24 +152,26 @@ export function ProductShowcase() {
                     key={row.doc}
                     className={
                       row.status === "Gap"
-                        ? "grid grid-cols-[minmax(0,1fr)_150px_64px_56px] items-center gap-2 border-b border-amber-100 bg-amber-50/70 px-0 py-[7px]"
-                        : "grid grid-cols-[minmax(0,1fr)_150px_64px_56px] items-center gap-2 border-b border-slate-100 py-[7px]"
+                        ? "flex flex-col gap-1 border-b border-amber-100 bg-amber-50/70 px-0 py-[7px] md:grid md:grid-cols-[minmax(0,1fr)_150px_64px_56px] md:items-center md:gap-2"
+                        : "flex flex-col gap-1 border-b border-slate-100 py-[7px] md:grid md:grid-cols-[minmax(0,1fr)_150px_64px_56px] md:items-center md:gap-2"
                     }
                   >
                     <span className="flex min-w-0 items-center gap-1.5">
                       <FileText className="h-3 w-3 shrink-0 text-slate-400" strokeWidth={1.75} />
                       <span className="min-w-0 truncate text-[10px] text-slate-700">{t(row.doc)}</span>
                     </span>
-                    <span className="truncate text-[10px] text-slate-500">{t(row.criterion)}</span>
-                    <span className="text-[10px] text-slate-400">{row.owner}</span>
-                    <span
-                      className={
-                        row.tone === "amber"
-                          ? "justify-self-end rounded bg-amber-100 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-[0.06em] text-amber-800"
-                          : "justify-self-end rounded bg-primary/[0.07] px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-[0.06em] text-primary"
-                      }
-                    >
-                      {t(row.status)}
+                    <span className="flex items-center gap-2 ps-[18px] md:contents">
+                      <span className="min-w-0 truncate text-[10px] text-slate-500">{t(row.criterion)}</span>
+                      <span className="hidden text-[10px] text-slate-400 md:block">{row.owner}</span>
+                      <span
+                        className={
+                          row.tone === "amber"
+                            ? "ms-auto shrink-0 justify-self-end rounded bg-amber-100 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-[0.06em] text-amber-800 md:ms-0"
+                            : "ms-auto shrink-0 justify-self-end rounded bg-primary/[0.07] px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-[0.06em] text-primary md:ms-0"
+                        }
+                      >
+                        {t(row.status)}
+                      </span>
                     </span>
                   </div>
                 ))}
@@ -192,7 +194,7 @@ export function ProductShowcase() {
                       {t("Owner: Quality Manager")}
                     </span>
                     <span dir="ltr" className="rounded bg-white px-1.5 py-0.5 text-[9px] font-medium text-slate-500 ring-1 ring-slate-200">
-                      14 Mar
+                      {t("14 Mar")}
                     </span>
                     <span className="ms-auto text-[9px] font-semibold text-primary">
                       {t("Prepared for review")}

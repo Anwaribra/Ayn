@@ -315,6 +315,7 @@ export const AR: Record<string, string> = {
   "72% readiness": "جاهزية 72%",
   "export · PDF": "تصدير · PDF",
   "Evidence in, report out": "من الدليل إلى التقرير",
+  "14 Mar": "14 مارس",
 }
 
 /**

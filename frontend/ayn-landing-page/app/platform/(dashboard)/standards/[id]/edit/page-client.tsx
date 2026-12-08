@@ -218,7 +218,7 @@ export function EditStandardPageClient({ standardId }: { standardId: string }) {
                         key={option.value}
                         type="button"
                         onClick={() => setColor(option.value)}
-                        className={`flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm font-semibold transition-all ${
+                        className={`flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm font-semibold ui-motion ${
                           color === option.value
                             ? "border-primary bg-primary/10 text-primary"
                             : "border-[var(--glass-border)] bg-[var(--glass-bg)] text-foreground"

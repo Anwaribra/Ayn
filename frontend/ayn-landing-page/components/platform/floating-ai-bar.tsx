@@ -307,7 +307,7 @@ const FloatingAIBarComponent = () => {
       ref={panelRef}
       dir={isArabic ? "rtl" : "ltr"}
       className={cn(
-        "fixed z-40 flex flex-col items-end gap-3 transition-all duration-300",
+        "fixed z-40 flex flex-col items-end gap-3 ui-motion duration-300",
         // Desktop positioning
         "lg:end-6 lg:bottom-6 lg:top-auto lg:translate-y-0",
         // Mobile positioning: vertically centered on the screen edge
@@ -482,7 +482,7 @@ const FloatingAIBarComponent = () => {
         type="button"
         onClick={handleToggle}
         className={cn(
-          "group relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border shadow-lg transition-all duration-300 active:scale-95 cursor-pointer",
+          "group relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border shadow-lg ui-motion duration-300 active:scale-95 cursor-pointer",
           // Style: High-contrast premium glassmorphism
           "bg-white/80 dark:bg-zinc-900/80 border-black/10 dark:border-white/10 text-zinc-800 dark:text-zinc-200 hover:text-primary hover:bg-white/90 dark:hover:bg-zinc-800/90 backdrop-blur-lg",
           // Mobile tucked-in positioning (50% translated off-screen, with start padding to keep the icon visible)

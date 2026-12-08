@@ -148,7 +148,7 @@ function HorusMiniChat() {
             <div
               className={`max-w-[82%] break-words whitespace-pre-line px-2.5 py-2 text-xs leading-5 ${
                 m.role === "user"
-                  ? "rounded-xl rounded-tr-sm border border-blue-300/30 bg-gradient-to-br from-blue-500 to-blue-600 text-white shadow-[0_6px_18px_rgba(154,106,44,0.35)]"
+                  ? "rounded-xl rounded-tr-sm border border-blue-300/30 bg-gradient-to-br from-blue-500 to-blue-600 text-white shadow-[0_6px_18px_rgba(37,99,235,0.35)]"
                   : "rounded-xl rounded-tl-sm border border-border/70 bg-background/70 text-foreground"
               }`}
             >
@@ -296,7 +296,7 @@ export function CyberneticBentoGrid() {
           overflow: hidden;
           border-radius: 1rem;
           padding: 1.25rem;
-          border: 1px solid rgba(20, 22, 27, 0.12);
+          border: 1px solid rgba(15, 23, 42, 0.12);
           background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.58));
           backdrop-filter: blur(8px);
           -webkit-backdrop-filter: blur(8px);
@@ -322,7 +322,7 @@ export function CyberneticBentoGrid() {
         .bento-item:hover {
           transform: translateY(-2px);
           border-color: rgba(96, 165, 250, 0.28);
-          box-shadow: 0 12px 30px rgba(20, 22, 27, 0.12);
+          box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
         }
 
         .bento-item:hover::before {

@@ -366,7 +366,7 @@ function RequirementDrawer({
                   onClick={handleCreateTask}
                   disabled={submitting || !taskForm.title.trim()}
                   className={cn(
-                    "w-full flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-all cursor-pointer",
+                    "w-full flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground ui-motion cursor-pointer",
                     "hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50",
                   )}
                 >
@@ -406,7 +406,7 @@ function RequirementRow({
       initial={{ opacity: 0, x: -8 }}
       animate={{ opacity: 1, x: 0 }}
       className={cn(
-        "group flex items-center gap-3 rounded-2xl border px-4 py-3 cursor-pointer transition-all",
+        "group flex items-center gap-3 rounded-2xl border px-4 py-3 cursor-pointer ui-motion",
         normalizedStatus === "COVERED" || normalizedStatus === "FULLY_COVERED"
           ? "border-emerald-400/15 bg-emerald-400/5 hover:border-emerald-400/30"
           : normalizedStatus === "PARTIALLY_COVERED"

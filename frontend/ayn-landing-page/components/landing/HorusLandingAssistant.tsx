@@ -17,12 +17,12 @@ const FAQ_DATA = {
     {
       id: "what-is-ayn",
       q: "What is Ayn?",
-      a: "Ayn (عين) is a quality assurance and accreditation platform. It maps curriculum evidence to the standards you are audited against, shows the gaps, and prepares the remediation draft for your team to review."
+      a: "Ayn (عين) is an AI-powered Quality Assurance & Accreditation platform. It helps universities and schools automate curriculum alignment, gap analysis, and document evidence collection, preparing you for audits in minutes instead of months."
     },
     {
       id: "how-horus-works",
-      q: "How does Horus work?",
-      a: "Horus is the engine that reads your evidence. It takes course specifications, reports, and syllabi, maps them against the standards you work to (ISO 21001 or NCAAA), and flags where the evidence does not yet cover a criterion."
+      q: "How does Horus AI work?",
+      a: "Horus is our core AI reasoning engine. It ingests course specifications, reports, and syllabi, automatically mapping learning outcomes against compliance standards (like ISO 21001 or NCAAA) to instantly flag informational gaps."
     },
     {
       id: "standards-accreditation",
@@ -32,19 +32,19 @@ const FAQ_DATA = {
     {
       id: "free-trial",
       q: "How can I try Ayn?",
-      a: "Access is by request while we onboard early-access teams. Use the button in the header and we will set your workspace up with you."
+      a: "You can start a free trial immediately! Just click 'Get Started' or 'Register' in the top header. You will configure your workspace via our interactive Onboarding and run your first QA evaluation in minutes."
     }
   ],
   ar: [
     {
       id: "what-is-ayn",
       q: "ما هو منصة عين؟",
-      a: "عين منصة لضمان الجودة والاعتماد الأكاديمي. تربط أدلة المناهج بالمعايير التي تُدقَّق عليها، وتُظهر الفجوات، وتُعدّ مسودة المعالجة ليراجعها فريقك."
+      a: "عين هي منصة ذكية مدعومة بالذكاء الاصطناعي لإدارة ضمان الجودة والاعتماد الأكاديمي. تساعد الجامعات والمدارس في أتمتة مطابقة المناهج، تحليل الفجوات، وجمع ملفات الأدلة لتكون جاهزاً للمراجعات والاعتماد في دقائق بدلاً من شهور."
     },
     {
       id: "how-horus-works",
       q: "كيف يعمل حورس AI؟",
-      a: "حورس هو المحرك الذي يقرأ أدلتك: يأخذ توصيفات المقررات والبرامج والتقارير، ويطابقها مع المعايير التي تعملون بها (مثل ISO 21001 أو NCAAA)، ويرصد المواضع التي لا تغطيها الأدلة بعد."
+      a: "محرك حورس هو العقل المدبر للمنصة. يقوم بقراءة توصيفات المقررات والبرامج الدراسية والأدلة الورقية، ويطابق مخرجات التعلم لحظياً مع المعايير المطلوبة (مثل ISO 21001 أو NCAAA) لتحديد الثغرات بدقة."
     },
     {
       id: "standards-accreditation",
@@ -54,14 +54,14 @@ const FAQ_DATA = {
     {
       id: "free-trial",
       q: "كيف يمكنني تجربة عين؟",
-      a: "الوصول بالطلب خلال تهيئة فرق الوصول المبكر. استخدم الزر في أعلى الصفحة ونضبط مساحة عملك معك."
+      a: "يمكنك البدء في تجربة المنصة مجاناً فوراً! فقط اضغط على زر 'ابدأ مجاناً' في أعلى الصفحة. ستتمكن من إعداد مساحة عملك عبر نظام التهيئة الذكي والبدء في تقييم جودة ملفاتك الأكاديمية خلال دقائق."
     }
   ]
 }
 
 const FALLBACK_RESPONSES = {
-  en: "I'm here to help you get started with Ayn. Try one of the suggested questions above, or request access from the header.",
-  ar: "أنا هنا لمساعدتك في البدء مع عين. جرّب أحد الأسئلة المقترحة أعلاه، أو اطلب الوصول من أعلى الصفحة."
+  en: "I'm here to help you get started with Ayn! Try clicking one of the suggested questions above, or click 'Get Started' in the header to set up your free trial.",
+  ar: "أنا هنا لمساعدتك في البدء مع منصة عين! جرب الضغط على أحد الأسئلة المقترحة أعلاه، أو اضغط على 'ابدأ مجاناً' في الأعلى لبدء التجربة المجانية."
 }
 
 export function HorusLandingAssistant() {
@@ -83,8 +83,8 @@ export function HorusLandingAssistant() {
           id: "welcome",
           sender: "horus",
           text: isArabic
-            ? "أهلاً بك! أنا حورس، مساعد منصة عين. كيف أساعدك في ضمان جودة مؤسستك اليوم؟"
-            : "Hello! I am Horus, Ayn's assistant. How can I help with your institution's quality assurance today?"
+            ? "أهلاً بك! أنا حورس، المساعد الذكي لمنصة عين. كيف يمكنني مساعدتك اليوم في أتمتة جودة مؤسستك التعليمية؟"
+            : "Hello! I am Horus, Ayn's AI assistant. How can I help you automate your institution's Quality Assurance and Compliance today?"
         }
       ])
     }
@@ -132,8 +132,8 @@ export function HorusLandingAssistant() {
             : "Ayn offers flexible plans starting for single departments up to university-wide deployments. Click 'Pricing' in the header to review our plans and early-access rates."
         } else if (cleaned.includes("free") || cleaned.includes("trial") || cleaned.includes("تجرب") || cleaned.includes("مجانا")) {
           answer = isArabic
-            ? "الوصول بالطلب خلال تهيئة فرق الوصول المبكر. استخدم الزر في أعلى الصفحة لبدء تهيئة حسابك."
-            : "Access is by request while we onboard early-access teams. Use the button in the header and we will set your workspace up with you."
+            ? "نعم! يمكنك تجربة عين بشكل مجاني بالكامل لمدة 14 يومًا. لا يلزم إدخال بطاقة ائتمان. فقط اضغط على زر 'ابدأ مجاناً' لبدء تهيئة حسابك."
+            : "Yes! You can try Ayn completely free for 14 days with no credit card required. Click 'Get Started' to set up your workspace instantly."
         } else if (cleaned.includes("contact") || cleaned.includes("support") || cleaned.includes("تواصل") || cleaned.includes("دعم")) {
           answer = isArabic
             ? "يسعدنا تواصلك معنا! يمكنك طلب عرض توضيحي مباشر ومخصص لكليتك بالضغط على زر 'طلب عرض توضيحي' بالصفحة، أو إرسال استفسارك لفريق الدعم وسنرد عليك فوراً."
@@ -157,9 +157,13 @@ export function HorusLandingAssistant() {
     <>
       {/* Floating Trigger Button */}
       <div className={cn(
-        "fixed z-[100] hidden select-none transition-all duration-300 ease-out lg:block",
-        // Desktop only: bottom right, fully on screen
-        "lg:bottom-8 lg:end-8 lg:top-auto lg:translate-y-0 lg:translate-x-0"
+        "fixed z-[100] select-none ui-motion duration-300 ease-out",
+        // Desktop: bottom right
+        "lg:bottom-8 lg:right-8 lg:top-auto lg:translate-y-0",
+        // Mobile: vertically centered on the right edge
+        "max-lg:top-1/2 max-lg:-translate-y-1/2 max-lg:right-0",
+        // Mobile tucking behavior (half hidden)
+        isOpen ? "translate-x-0" : "max-lg:translate-x-[26px] max-lg:hover:translate-x-0 lg:translate-x-0"
       )}>
         <motion.button
           onClick={() => setIsOpen(!isOpen)}
@@ -167,8 +171,8 @@ export function HorusLandingAssistant() {
           whileHover={{ scale: 1.06, rotate: 5 }}
           whileTap={{ scale: 0.95 }}
           className={cn(
-            "relative flex h-14 w-14 items-center rounded-full border border-black/10 bg-white/80 text-zinc-800 shadow-lg outline-none backdrop-blur-lg transition-all duration-300 hover:bg-white/90 hover:text-primary active:scale-95 dark:border-white/10 dark:bg-zinc-900/80 dark:text-zinc-200 dark:hover:bg-zinc-800/90",
-            !isOpen ? "max-lg:justify-start max-lg:ps-2.5 justify-center shadow-[0_0_20px_rgba(59,130,246,0.3)]" : "justify-center"
+            "relative flex h-14 w-14 items-center rounded-full border border-black/10 bg-white/80 text-zinc-800 shadow-lg outline-none backdrop-blur-lg ui-motion duration-300 hover:bg-white/90 hover:text-primary active:scale-95 dark:border-white/10 dark:bg-zinc-900/80 dark:text-zinc-200 dark:hover:bg-zinc-800/90",
+            !isOpen ? "max-lg:justify-start max-lg:ps-2.5 justify-center shadow-[0_0_20px_rgba(59,130,246,0.3)] animate-pulse-glow" : "justify-center"
           )}
         >
           <AnimatePresence mode="wait">
@@ -211,7 +215,7 @@ export function HorusLandingAssistant() {
             className={cn(
               "fixed z-[99] flex flex-col overflow-hidden rounded-[28px] border border-white/10 bg-black/75 font-dmsans shadow-[0_24px_50px_rgba(0,0,0,0.6)] backdrop-blur-2xl select-none",
               isArabic && "font-arabic",
-              "max-lg:top-1/2 max-lg:-translate-y-1/2 max-lg:end-4 h-[480px] w-[calc(100vw-32px)] max-h-[calc(100vh-40px)] lg:bottom-28 lg:end-8 lg:w-[360px]",
+              "max-lg:top-1/2 max-lg:-translate-y-1/2 max-lg:right-4 h-[480px] w-[calc(100vw-32px)] max-h-[calc(100vh-40px)] lg:bottom-28 lg:right-8 lg:w-[360px]",
             )}
           >
             <div className="absolute inset-0 border border-white/5 rounded-[28px] pointer-events-none" />
@@ -223,17 +227,16 @@ export function HorusLandingAssistant() {
                   <Brain className="w-4.5 h-4.5" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-white leading-none">Horus</h4>
+                  <h4 className="text-xs font-bold text-white leading-none">Horus AI</h4>
                   <div className="flex items-center gap-1 mt-1">
-                    <span className="text-[9px] text-white/40 leading-none">
-                      {isArabic ? "مساعد تجريبي" : "Demo assistant"}
-                    </span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="text-[9px] text-white/40 leading-none">Online assistant</span>
                   </div>
                 </div>
               </div>
               <button
                 onClick={() => setIsOpen(false)}
-                className="w-7 h-7 rounded-full flex items-center justify-center text-white/40 hover:text-white hover:bg-white/5 transition-all"
+                className="w-7 h-7 rounded-full flex items-center justify-center text-white/40 hover:text-white hover:bg-white/5 ui-motion"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -245,7 +248,7 @@ export function HorusLandingAssistant() {
                 <div
                   key={msg.id}
                   className={cn(
-                    "flex flex-col max-w-[80%] rounded-2xl p-3 text-xs leading-relaxed transition-all",
+                    "flex flex-col max-w-[80%] rounded-2xl p-3 text-xs leading-relaxed ui-motion",
                     msg.sender === "user"
                       ? "ms-auto bg-primary text-primary-foreground rounded-tr-none text-right"
                       : "bg-white/5 border border-white/5 text-white/90 rounded-tl-none text-left"
@@ -278,7 +281,7 @@ export function HorusLandingAssistant() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: i * 0.04 }}
                         onClick={() => handleSend(faq.q)}
-                        className="text-[10px] text-white/70 bg-white/5 hover:bg-white/10 border border-white/5 px-2.5 py-1 rounded-full transition-all cursor-pointer whitespace-nowrap"
+                        className="text-[10px] text-white/70 bg-white/5 hover:bg-white/10 border border-white/5 px-2.5 py-1 rounded-full ui-motion cursor-pointer whitespace-nowrap"
                       >
                         {faq.q}
                       </motion.button>
@@ -296,14 +299,14 @@ export function HorusLandingAssistant() {
                 onChange={e => setInputValue(e.target.value)}
                 onKeyDown={e => e.key === "Enter" && handleSend(inputValue)}
                 placeholder={isArabic ? "اسأل حورس أي شيء..." : "Ask Horus anything..."}
-                className="flex-1 h-9 px-3 rounded-xl bg-black/40 border border-white/5 text-xs text-white outline-none focus:border-primary/40 transition-all placeholder:text-white/20"
+                className="flex-1 h-9 px-3 rounded-xl bg-black/40 border border-white/5 text-xs text-white outline-none focus:border-primary/40 ui-motion placeholder:text-white/20"
                 dir={isArabic ? "rtl" : "ltr"}
               />
               <button
                 onClick={() => handleSend(inputValue)}
                 disabled={!inputValue.trim()}
                 className={cn(
-                  "w-9 h-9 rounded-xl flex items-center justify-center transition-all cursor-pointer",
+                  "w-9 h-9 rounded-xl flex items-center justify-center ui-motion cursor-pointer",
                   inputValue.trim()
                     ? "bg-primary text-primary-foreground shadow-sm shadow-primary/20 hover:bg-primary/90"
                     : "bg-white/5 text-white/20 cursor-not-allowed"

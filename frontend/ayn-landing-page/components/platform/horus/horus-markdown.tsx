@@ -163,7 +163,7 @@ function CodeBlock({ className, children, ...props }: any) {
         </span>
         <button
           onClick={handleCopy}
-          className="flex items-center gap-1.5 rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground transition-all active:scale-95"
+          className="flex items-center gap-1.5 rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground ui-motion active:scale-95"
           title="Copy code"
         >
           {copied ? (
@@ -269,7 +269,7 @@ export function HorusMarkdown({
                             return (
                                 <div
                                     onClick={() => onAction?.(type, payload)}
-                                    className="my-2 inline-flex w-fit items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-white/[0.03] p-2.5 pe-4 align-middle shadow-sm transition-all hover:border-primary/40 hover:bg-primary/[0.04] hover:shadow-md group cursor-pointer"
+                                    className="my-2 inline-flex w-fit items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-white/[0.03] p-2.5 pe-4 align-middle shadow-sm ui-motion hover:border-primary/40 hover:bg-primary/[0.04] hover:shadow-md group cursor-pointer"
                                 >
                                     <div className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-primary/10">
                                         <FileText className="w-4 h-4 text-primary" />
@@ -297,7 +297,7 @@ export function HorusMarkdown({
                                   <HoverCardTrigger asChild>
                                     <a
                                         href={`/platform/evidence?highlight=${encodeURIComponent((children as string).trim())}`}
-                                        className="cursor-pointer font-semibold text-primary underline-offset-4 decoration-primary/30 transition-all hover:underline"
+                                        className="cursor-pointer font-semibold text-primary underline-offset-4 decoration-primary/30 ui-motion hover:underline"
                                     >
                                         {children}
                                     </a>
@@ -323,7 +323,7 @@ export function HorusMarkdown({
                         return (
                             <a
                                 href={href}
-                                className="cursor-pointer font-semibold text-primary underline-offset-4 decoration-primary/30 transition-all hover:underline"
+                                className="cursor-pointer font-semibold text-primary underline-offset-4 decoration-primary/30 ui-motion hover:underline"
                             >
                                 {children}
                             </a>

@@ -75,7 +75,7 @@ function AccountProfileContent() {
           </div>
           <div>
             <Label className="text-sm font-medium text-muted-foreground">{isArabic ? "الدور" : "Role"}</Label>
-            <p className="mt-2 text-sm text-foreground/80">{user?.role}</p>
+            <p className="mt-2 text-sm text-foreground/80">{user?.role || (isArabic ? "غير محدد" : "Not set")}</p>
           </div>
         </div>
 

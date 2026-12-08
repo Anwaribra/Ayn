@@ -52,6 +52,9 @@ function ArchiveContent() {
   const modalRef = useFocusTrap(isPurging, () => setIsPurging(false))
 
   const formatDate = (dateStr: string) => {
+    if (!dateStr || Number.isNaN(new Date(dateStr).getTime())) {
+      return isArabic ? "تاريخ غير صالح" : "Invalid Date"
+    }
     return new Date(dateStr).toLocaleDateString(isArabic ? "ar-EG" : "en-US", {
       month: "short",
       day: "2-digit",
@@ -180,19 +183,19 @@ function ArchiveContent() {
               placeholder={isArabic ? "ابحث في الأرشيف..." : "Search archive..."}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="glass-input rounded-xl ps-9 pe-4 py-2 text-xs transition-all w-72 max-w-full"
+              className="glass-input rounded-xl ps-9 pe-4 py-2 text-xs ui-motion w-72 max-w-full"
             />
           </div>
         </div>
       </header>
 
-      <div className="flex gap-2 px-4 mb-6 overflow-x-auto no-scrollbar pb-2">
+      <div className="flex flex-wrap gap-2 px-4 mb-6 pb-2">
         {["all", "evidence", "record", "gap_analysis"].map((type) => (
           <button
             key={type}
             onClick={() => setFilterType(type)}
             className={cn(
-              "px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-widest transition-all border",
+              "px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-widest ui-motion border",
               filterType === type
                 ? "bg-primary text-primary-foreground border-primary shadow-lg"
                 : "glass-button text-muted-foreground"
@@ -296,13 +299,13 @@ function ArchiveContent() {
             <div className="flex gap-3">
               <button
                 onClick={() => setIsPurging(false)}
-                className="flex-1 py-3 rounded-xl glass-button text-muted-foreground text-xs font-bold uppercase tracking-widest transition-all"
+                className="flex-1 py-3 rounded-xl glass-button text-muted-foreground text-xs font-bold uppercase tracking-widest ui-motion"
               >
                 {isArabic ? "إلغاء" : "Cancel"}
               </button>
               <button
                 onClick={confirmPurge}
-                className="flex-1 py-3 rounded-xl bg-destructive text-destructive-foreground text-xs font-bold uppercase tracking-widest hover:bg-destructive/90 transition-all shadow-lg"
+                className="flex-1 py-3 rounded-xl bg-destructive text-destructive-foreground text-xs font-bold uppercase tracking-widest hover:bg-destructive/90 ui-motion shadow-lg"
               >
                 {isArabic ? "حذف نهائي" : "Delete forever"}
               </button>

@@ -14,6 +14,7 @@ import {
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { cn } from "@/lib/utils"
 import { ICON_MAP } from "./constants"
+import { useUiLanguage } from "@/lib/ui-language-context"
 import type { WorkflowData } from "./types"
 import { statusBadgeClass, statusLabel } from "./status-styles"
 
@@ -54,6 +55,7 @@ export function WorkflowListSection({
   onEditWorkflow: (w: WorkflowData) => void
   onNewWorkflow: () => void
 }) {
+  const { isArabic } = useUiLanguage()
   const filtersDirty =
     statusFilter !== "all" || triggerFilter !== "all"
 
@@ -63,7 +65,7 @@ export function WorkflowListSection({
         <input
           value={query}
           onChange={(e) => onQueryChange(e.target.value)}
-          placeholder="Search automations…"
+          placeholder={isArabic ? "ابحث في الأتمتة…" : "Search automations…"}
           className="w-full h-10 glass-input rounded-xl px-4 text-sm text-foreground"
         />
 
@@ -71,7 +73,7 @@ export function WorkflowListSection({
           <CollapsibleTrigger className="group flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left glass-button text-muted-foreground hover:text-foreground transition-colors">
             <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest">
               <Filter className="w-3.5 h-3.5" />
-              Filters
+              {isArabic ? "عوامل التصفية" : "Filters"}
               {filtersDirty ? (
                 <span className="rounded-full bg-primary/15 px-2 py-0.5 text-[9px] font-bold text-primary">Active</span>
               ) : null}
@@ -87,7 +89,7 @@ export function WorkflowListSection({
                   type="button"
                   onClick={() => onStatusFilterChange(s)}
                   className={cn(
-                    "px-3 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all capitalize",
+                    "px-3 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest ui-motion capitalize",
                     statusFilter === s ? "bg-primary text-primary-foreground" : "glass-button text-muted-foreground",
                   )}
                 >
@@ -101,7 +103,7 @@ export function WorkflowListSection({
                 <button
                   type="button"
                   className={cn(
-                    "px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all",
+                    "px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase tracking-widest ui-motion",
                     triggerFilter === "all" ? "bg-primary text-primary-foreground" : "glass-button text-muted-foreground",
                   )}
                   onClick={() => onTriggerFilterChange("all")}
@@ -113,7 +115,7 @@ export function WorkflowListSection({
                     key={trigger}
                     type="button"
                     className={cn(
-                      "px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all",
+                      "px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase tracking-widest ui-motion",
                       triggerFilter === trigger ? "bg-primary text-primary-foreground" : "glass-button text-muted-foreground",
                     )}
                     onClick={() => onTriggerFilterChange(trigger)}
@@ -161,14 +163,14 @@ export function WorkflowListSection({
         ) : filteredWorkflows.length === 0 ? (
           <div className="glass-panel rounded-2xl p-10 glass-border text-center">
             <Workflow className="w-8 h-8 text-muted-foreground mx-auto mb-3" />
-            <h4 className="text-sm font-bold text-foreground">No automations yet</h4>
-            <p className="text-xs text-muted-foreground mt-1 mb-4">Create one from scratch or use a template above.</p>
+            <h4 className="text-sm font-bold text-foreground">{isArabic ? "لا توجد أتمتة بعد" : "No automations yet"}</h4>
+            <p className="text-xs text-muted-foreground mt-1 mb-4">{isArabic ? "أنشئ واحدة من الصفر أو استخدم قالباً من الأعلى." : "Create one from scratch or use a template above."}</p>
             <button
               type="button"
               className="px-4 py-2 rounded-xl bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-widest"
               onClick={onNewWorkflow}
             >
-              New automation
+              {isArabic ? "أتمتة جديدة" : "New automation"}
             </button>
           </div>
         ) : (
@@ -179,7 +181,7 @@ export function WorkflowListSection({
               <button
                 key={workflow.id}
                 type="button"
-                className="glass-panel p-5 rounded-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-4 group hover:bg-[var(--surface)] transition-all glass-border text-left w-full"
+                className="glass-panel p-5 rounded-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-4 group hover:bg-[var(--surface)] ui-motion glass-border text-left w-full"
                 onClick={() => onSelectWorkflow(workflow)}
               >
                 <div className="flex items-start gap-4">
@@ -211,7 +213,7 @@ export function WorkflowListSection({
                   <button
                     type="button"
                     className={cn(
-                      "px-3 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all flex items-center gap-1.5",
+                      "px-3 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest ui-motion flex items-center gap-1.5",
                       isRunning ? "glass-button text-muted-foreground opacity-60 pointer-events-none" : "glass-button text-muted-foreground hover:text-foreground",
                     )}
                     onClick={() => onStartRun(workflow)}
@@ -221,7 +223,7 @@ export function WorkflowListSection({
                   </button>
                   <button
                     type="button"
-                    className="px-3 py-2 rounded-xl glass-button text-muted-foreground text-[10px] font-bold uppercase tracking-widest hover:text-foreground transition-all flex items-center gap-1.5"
+                    className="px-3 py-2 rounded-xl glass-button text-muted-foreground text-[10px] font-bold uppercase tracking-widest hover:text-foreground ui-motion flex items-center gap-1.5"
                     onClick={() => onEditWorkflow(workflow)}
                   >
                     <Pencil className="w-3 h-3" />

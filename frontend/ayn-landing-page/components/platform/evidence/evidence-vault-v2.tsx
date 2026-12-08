@@ -117,7 +117,7 @@ function FileIcon({ mime, filename, className }: { mime?: string | null; filenam
     )
   if (category === "image")
     return (
-      <div className={cn("flex items-center justify-center rounded-lg bg-purple-500/10 text-purple-400", className)}>
+      <div className={cn("flex items-center justify-center rounded-lg bg-sky-500/10 text-sky-400", className)}>
         <File className="h-4 w-4" />
       </div>
     )
@@ -339,7 +339,7 @@ function UploadModal({ onClose, onDone, isArabic }: UploadModalProps) {
           onDrop={handleDrop}
           onClick={() => inputRef.current?.click()}
           className={cn(
-            "relative mb-4 flex min-h-[220px] cursor-pointer flex-col items-center justify-center gap-4 rounded-3xl border border-dashed p-8 transition-all duration-200 ease-out",
+            "relative mb-4 flex min-h-[220px] cursor-pointer flex-col items-center justify-center gap-4 rounded-3xl border border-dashed p-8 ui-motion duration-200 ease-out",
             isDragActive
               ? "border-primary/60 bg-primary/10 shadow-md"
               : "border-[var(--glass-border-subtle)] bg-[var(--glass-soft-bg)] hover:border-primary/30 hover:bg-primary/5",
@@ -531,7 +531,7 @@ function FilterDropdown({ label, value, options, onChange }: FilterDropdownProps
       <button
         onClick={() => setOpen((p) => !p)}
         className={cn(
-          "flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition-all cursor-pointer",
+          "flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium ui-motion cursor-pointer",
           value
             ? "border-primary/40 bg-primary/10 text-primary"
             : "border-[var(--glass-border)] bg-[var(--glass-soft-bg)] text-muted-foreground hover:border-primary/30 hover:text-foreground",
@@ -754,7 +754,7 @@ export function EvidenceVaultV2() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t.searchPlaceholder}
-            className="h-10 w-full rounded-2xl border border-[var(--glass-border-subtle)] bg-white dark:bg-background/50 border-[var(--glass-border)] dark:border-[var(--glass-border-subtle)] ps-9 pe-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none focus:ring-1 focus:ring-primary/30 transition-all"
+            className="h-10 w-full rounded-2xl border border-[var(--glass-border-subtle)] bg-white dark:bg-background/50 border-[var(--glass-border)] dark:border-[var(--glass-border-subtle)] ps-9 pe-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none focus:ring-1 focus:ring-primary/30 ui-motion"
           />
           {search && (
             <button
@@ -807,7 +807,7 @@ export function EvidenceVaultV2() {
           {/* Upload (Primary Highlighted Action) */}
           <button
             onClick={() => setIsUploadOpen(true)}
-            className="flex h-10 items-center gap-1.5 rounded-2xl bg-primary px-4 text-xs font-semibold text-primary-foreground shadow-md shadow-primary/20 transition-all hover:bg-primary/90 active:scale-95 cursor-pointer border border-primary/20 relative overflow-hidden"
+            className="flex h-10 items-center gap-1.5 rounded-2xl bg-primary px-4 text-xs font-semibold text-primary-foreground shadow-md shadow-primary/20 ui-motion hover:bg-primary/90 active:scale-95 cursor-pointer border border-primary/20 relative overflow-hidden"
           >
             <Upload className="h-3.5 w-3.5" />
             {isArabic ? "رفع أدلة جديدة" : "Upload Evidence"}
@@ -849,7 +849,7 @@ export function EvidenceVaultV2() {
             key={tab.key}
             onClick={() => setInnerTab(tab.key)}
             className={cn(
-              "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-black transition-all cursor-pointer",
+              "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-black ui-motion cursor-pointer",
               innerTab === tab.key
                 ? "bg-[var(--surface-modal)] text-foreground shadow-sm"
                 : "text-muted-foreground hover:text-foreground",
@@ -981,7 +981,7 @@ export function EvidenceVaultV2() {
                     exit={{ opacity: 0, x: -6 }}
                     transition={{ duration: 0.15, delay: idx * 0.015 }}
                     className={cn(
-                      "group grid min-w-[980px] grid-cols-[auto_auto_1.8fr_1.2fr_1.2fr_1.8fr_1.2fr_auto] items-center gap-3 px-4 py-4 transition-all cursor-pointer border-s-2 border-s-transparent",
+                      "group grid min-w-[980px] grid-cols-[auto_auto_1.8fr_1.2fr_1.2fr_1.8fr_1.2fr_auto] items-center gap-3 px-4 py-4 ui-motion cursor-pointer border-s-2 border-s-transparent",
                       isSelected ? "bg-primary/5 border-s-primary/30" : "hover:bg-zinc-50 dark:hover:bg-white/[0.04] even:bg-zinc-50/30 dark:even:bg-white/[0.01] hover:border-s-primary/20",
                     )}
                   >

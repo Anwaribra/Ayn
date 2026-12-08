@@ -278,7 +278,7 @@ function AnalyticsContent() {
 
   const handleExplainPage = async () => {
     if (!analytics) {
-      toast.info("Analytics data is still loading.")
+      toast.info(isArabic ? "بيانات التحليلات لا تزال قيد التحميل." : "Analytics data is still loading.")
       return
     }
     setExplainOpen(true)
@@ -560,7 +560,7 @@ function AnalyticsContent() {
               )}
             >
               <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2 sm:flex-1 sm:gap-2">
-                <div className="flex max-w-full flex-nowrap items-stretch gap-1 overflow-x-auto rounded-2xl border border-[var(--glass-border-subtle)] bg-[var(--glass-soft-bg)] p-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+                <div className="flex max-w-full flex-wrap items-stretch gap-1 rounded-2xl border border-[var(--glass-border-subtle)] bg-[var(--glass-soft-bg)] p-1">
                   {PERIOD_OPTIONS.map((option) => (
                     <button
                       key={option.key}
@@ -660,7 +660,7 @@ function AnalyticsContent() {
                   idx === 0 && "bg-gradient-to-br from-blue-500 to-transparent",
                   idx === 1 && "bg-gradient-to-br from-amber-500 to-transparent",
                   idx === 2 && "bg-gradient-to-br from-emerald-500 to-transparent",
-                  idx === 3 && "bg-gradient-to-br from-purple-500 to-transparent"
+                  idx === 3 && "bg-gradient-to-br from-indigo-500 to-transparent"
                 )} />
                 
                 <div className="relative z-10 flex min-h-[7.5rem] flex-col justify-between">
@@ -685,7 +685,7 @@ function AnalyticsContent() {
                     </p>
                     <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
                       <div className="h-1 w-1 rounded-full bg-primary" />
-                      <span className="text-xs font-semibold uppercase tracking-wider text-primary/70">Live</span>
+                      <span className="text-xs font-semibold uppercase tracking-wider text-primary/70">{isArabic ? "مباشر" : "Live"}</span>
                     </div>
                   </div>
                 </div>

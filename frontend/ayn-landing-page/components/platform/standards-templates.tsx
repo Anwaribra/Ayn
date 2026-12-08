@@ -158,7 +158,7 @@ export function StandardsTemplates({ isOpen, onClose, onSelect }: StandardsTempl
                   <button
                     onClick={() => setSelectedCategory(null)}
                     className={cn(
-                      "px-3 py-1.5 rounded-lg text-xs font-medium transition-all",
+                      "px-3 py-1.5 rounded-lg text-xs font-medium ui-motion",
                       selectedCategory === null
                         ? "bg-primary text-primary-foreground"
                         : "bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -171,7 +171,7 @@ export function StandardsTemplates({ isOpen, onClose, onSelect }: StandardsTempl
                       key={cat}
                       onClick={() => setSelectedCategory(cat)}
                       className={cn(
-                        "px-3 py-1.5 rounded-lg text-xs font-medium transition-all",
+                        "px-3 py-1.5 rounded-lg text-xs font-medium ui-motion",
                         selectedCategory === cat
                           ? "bg-primary text-primary-foreground"
                           : "bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -195,7 +195,7 @@ export function StandardsTemplates({ isOpen, onClose, onSelect }: StandardsTempl
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         className={cn(
-                          "group relative p-5 rounded-2xl border transition-all cursor-pointer",
+                          "group relative p-5 rounded-2xl border ui-motion cursor-pointer",
                           selectedTemplate?.id === template.id
                             ? "bg-accent border-primary/50"
                             : "bg-muted/30 border-border hover:bg-muted/50 hover:border-border"

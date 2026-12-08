@@ -86,7 +86,7 @@ export function ShinyButton({
 }: Omit<React.ComponentProps<typeof Button>, "asChild"> & { href?: string }) {
   const buttonContent = (
     <>
-      <span className="absolute inset-0 overflow-hidden rounded-md transition-all duration-300 group-hover:scale-[1.03] group-active:scale-[0.98]">
+      <span className="absolute inset-0 overflow-hidden rounded-md ui-motion duration-300 group-hover:scale-[1.03] group-active:scale-[0.98]">
         <span
           className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full animate-shimmer"
           style={{ animationDuration: "2.5s", animationIterationCount: "infinite" }}
@@ -136,7 +136,7 @@ export function NavLink({
       className="relative text-sm text-white/70 hover:text-white transition-colors duration-300 py-1 group"
     >
       {children}
-      <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-gradient-to-r from-blue-400 to-sky-300 group-hover:w-full transition-all duration-300" />
+      <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-gradient-to-r from-blue-400 to-sky-300 group-hover:w-full ui-motion duration-300" />
     </Link>
   )
 }

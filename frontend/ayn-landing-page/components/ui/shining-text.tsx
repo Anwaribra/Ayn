@@ -13,7 +13,7 @@ export function ShiningText({
 }: ShiningTextProps) {
     return (
         <motion.p
-            className={`bg-[linear-gradient(110deg,#9a6a2c,30%,#d9b981,50%,#9a6a2c,70%,#7c5320)] bg-[length:200%_100%] bg-clip-text text-sm font-medium text-transparent select-none ${className}`}
+            className={`bg-[linear-gradient(110deg,#3b82f6,30%,#93c5fd,50%,#3b82f6,70%,#1d4ed8)] bg-[length:200%_100%] bg-clip-text text-sm font-medium text-transparent select-none ${className}`}
             initial={{ backgroundPosition: "200% 0" }}
             animate={{ backgroundPosition: "-200% 0" }}
             transition={{

@@ -228,7 +228,7 @@ function WorkspaceCreateModal({
                 <button
                   type="submit"
                   disabled={loading || !name.trim()}
-                  className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-all hover:bg-primary/90 disabled:pointer-events-none disabled:opacity-50"
+                  className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground ui-motion hover:bg-primary/90 disabled:pointer-events-none disabled:opacity-50"
                 >
                   {loading && <Loader2 className="h-4 w-4 animate-spin" />}
                   {isArabic ? "إنشاء" : "Create"}
@@ -319,7 +319,7 @@ function UpgradeContent() {
             <button
               type="button"
               onClick={() => setDemoOpen(true)}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:bg-primary/90 hover:shadow-primary/30 active:scale-[0.98]"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 ui-motion hover:bg-primary/90 hover:shadow-primary/30 active:scale-[0.98]"
             >
               {copy.requestDemo}
               <ArrowRight className={cn("h-4 w-4", isArabic && "rotate-180")} />
@@ -399,7 +399,7 @@ function UpgradeContent() {
             <button
               type="button"
               onClick={() => setWorkspaceOpen(true)}
-              className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-all hover:bg-primary/90 active:scale-[0.98]"
+              className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground ui-motion hover:bg-primary/90 active:scale-[0.98]"
             >
               <Plus className="h-4 w-4" />
               {copy.createWorkspace}
@@ -418,7 +418,7 @@ function UpgradeContent() {
         {/* Starter */}
         <div
           className={cn(
-            "relative rounded-2xl border p-5 transition-all",
+            "relative rounded-2xl border p-5 ui-motion",
             !hasHorus
               ? "border-primary/30 bg-card shadow-lg shadow-primary/5"
               : "border-border bg-card/60",
@@ -466,7 +466,7 @@ function UpgradeContent() {
         {/* Professional */}
         <div
           className={cn(
-            "relative rounded-2xl border-2 p-5 transition-all",
+            "relative rounded-2xl border-2 p-5 ui-motion",
             hasHorus
               ? "border-primary/40 bg-card shadow-xl shadow-primary/10"
               : "border-border bg-card/60",
@@ -511,7 +511,7 @@ function UpgradeContent() {
             <button
               type="button"
               onClick={() => setDemoOpen(true)}
-              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:bg-primary/90 active:scale-[0.98]"
+              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 ui-motion hover:bg-primary/90 active:scale-[0.98]"
             >
               {copy.requestDemo}
               <ArrowRight className={cn("h-4 w-4", isArabic && "rotate-180")} />

@@ -8,7 +8,7 @@ export default function SignupPage() {
     <>
       <AuthUI defaultMode="signup" />
       <div className="pointer-events-none fixed inset-x-0 bottom-4 z-20 flex justify-center text-white">
-        <BuiltByThinker className="pointer-events-auto bg-black/20 backdrop-blur" />
+        <BuiltByThinker className="pointer-events-auto text-slate-800 bg-white/70 opacity-100 backdrop-blur" />
       </div>
     </>
   )

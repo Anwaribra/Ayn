@@ -378,7 +378,7 @@ function AgentOrbInner({ state, size = "hero", className }: AgentOrbProps) {
       {isActive && (
         <div
           className={cn(
-            "absolute rounded-full transition-all duration-700 pointer-events-none",
+            "absolute rounded-full ui-motion duration-700 pointer-events-none",
           )}
           style={{
             width: canvasSize * 0.8,

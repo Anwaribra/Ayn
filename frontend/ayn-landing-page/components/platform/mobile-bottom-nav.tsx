@@ -169,7 +169,7 @@ export function MobileBottomNav() {
                           router.push(item.href)
                         }}
                         className={cn(
-                          "flex shrink-0 items-center gap-2.5 rounded-full border px-4 py-2 shadow-sm backdrop-blur-xl transition-all duration-200",
+                          "flex shrink-0 items-center gap-2.5 rounded-full border px-4 py-2 shadow-sm backdrop-blur-xl ui-motion duration-200",
                           isArabic && "flex-row-reverse",
                           active
                             ? "border-primary/50 bg-primary text-primary-foreground"
@@ -199,7 +199,7 @@ export function MobileBottomNav() {
               exit={{ opacity: 0, y: 30, scale: 0.9, pointerEvents: "none" }}
               transition={DOCK_SPRING}
               className={cn(
-                "fixed bottom-6 z-[100] pointer-events-auto select-none lg:hidden transition-all duration-500 ease-out",
+                "fixed bottom-6 z-[100] pointer-events-auto select-none lg:hidden ui-motion duration-500 ease-out",
                 dockCollapsed
                   ? menuOnStart
                     ? "left-6 translate-x-0"
@@ -228,7 +228,7 @@ export function MobileBottomNav() {
                 "pointer-events-none absolute inset-x-0 bottom-0 top-2 -z-10 overflow-hidden rounded-full border backdrop-blur-xl",
                 isDark
                   ? "border-white/5 bg-black/15 shadow-[0_8px_32px_rgba(0,0,0,0.5)]"
-                  : "border-slate-200 bg-white shadow-[0_8px_24px_rgba(15,23,42,0.12)]",
+                  : "border-black/5 bg-white/12 shadow-[0_8px_32px_rgba(0,0,0,0.08)]",
               )}
               style={{
                 WebkitBackdropFilter: "blur(20px)",

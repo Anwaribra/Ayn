@@ -1,41 +1,33 @@
 "use client"
 
-import { motion } from "framer-motion"
-import { LandingFooter } from "@/components/landing/LandingFooter"
-import { LandingNavbar } from "@/components/landing/LandingNavbar"
+import s from "@/components/landing/thinker-landing.module.css"
+import { PublicShell } from "@/components/public/PublicShell"
 import { useUiLanguage } from "@/lib/ui-language-context"
 import { cn } from "@/lib/utils"
-import { Shield, Mail, ArrowLeft } from "lucide-react"
-import Link from "next/link"
+import { Mail } from "lucide-react"
 
 export default function PrivacyPolicyPage() {
   const { isArabic } = useUiLanguage()
 
   return (
-    <div className={cn("min-h-screen flex flex-col bg-background", isArabic && "font-arabic")} dir={isArabic ? "rtl" : "ltr"}>
-      <LandingNavbar />
+    <PublicShell active="/privacy/">
+      <section className={s.pageHero}>
+        <div>
+          <p className={s.eyebrow}>{isArabic ? "قانوني" : "Legal"}</p>
+          <h1 className={s.pageTitle}>{isArabic ? "سياسة الخصوصية" : "Privacy Policy"}</h1>
+          <p className={s.pageLede}>
+            {isArabic ? "ما نجمعه، ولماذا، وكيف نحميه." : "What we collect, why we collect it, and how it is protected."}
+          </p>
+        </div>
+        <div className={s.pageMeta}>
+          <p className={s.pageMetaLabel}>{isArabic ? "آخر تحديث" : "Last updated"}</p>
+          <p className={s.pageMetaValue}>{isArabic ? "12 مارس 2026" : "March 12, 2026"}</p>
+        </div>
+      </section>
 
-      <main className="flex-1 max-w-3xl mx-auto w-full px-6 py-24">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="rounded-2xl border border-border bg-card p-8 md:p-10"
-        >
-          <div className="flex items-center gap-3 mb-6">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
-              <Shield className="h-5 w-5" />
-            </div>
-            <div>
-              <h1 className="text-3xl font-bold text-foreground tracking-tight">
-                {isArabic ? "سياسة الخصوصية" : "Privacy Policy"}
-              </h1>
-              <p className="text-sm text-muted-foreground mt-0.5">
-                {isArabic ? "آخر تحديث: 12 مارس 2026" : "Last updated: March 12, 2026"}
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-8 text-sm leading-relaxed text-muted-foreground">
+      <div className={s.docPanel}>
+        <div className={s.prose}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 26 }}>
             <Section title={isArabic ? "1. مقدمة" : "1. Introduction"}>
               {isArabic
                 ? "منصة عين (\"عين\"، \"نحن\"، \"نا\"، أو \"خاصتنا\") ملتزمة بحماية خصوصية مستخدمينا. توضح سياسة الخصوصية هذه كيفية جمع واستخدام والكشف عن وحماية معلوماتك عند استخدام منصتنا لضمان الجودة والامتثال المدعومة بالذكاء الاصطناعي."
@@ -106,22 +98,9 @@ export default function PrivacyPolicyPage() {
             <Mail className="h-4 w-4 text-muted-foreground" />
             <a href="mailto:anwarmousa100@gmail.com" className="text-sm text-primary hover:underline font-medium">anwarmousa100@gmail.com</a>
           </div>
-        </motion.div>
-
-        <div className="mt-6 text-center">
-          <Link href="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
-            <ArrowLeft className="h-4 w-4" />
-            {isArabic ? "العودة للرئيسية" : "Back to home"}
-          </Link>
-        </div>
-      </main>
-
-      <div className="mt-auto px-3 py-4 md:px-5">
-        <div data-section-theme="dark" style={{ borderRadius: "1.75rem", overflow: "hidden", backgroundColor: "#050810" }}>
-          <LandingFooter />
         </div>
       </div>
-    </div>
+    </PublicShell>
   )
 }
 

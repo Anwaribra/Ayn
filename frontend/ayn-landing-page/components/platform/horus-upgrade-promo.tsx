@@ -83,7 +83,7 @@ export function HorusUpgradePromo() {
             </p>
             
             <Link href="/platform/horus-ai" className="w-full">
-              <Button className={cn("w-full rounded-xl bg-primary py-5 text-sm font-bold shadow-lg transition-all hover:bg-primary/90 hover:shadow-primary/25", isArabic && "flex-row-reverse")}>
+              <Button className={cn("w-full rounded-xl bg-primary py-5 text-sm font-bold shadow-lg ui-motion hover:bg-primary/90 hover:shadow-primary/25", isArabic && "flex-row-reverse")}>
                 {isArabic ? "طلب الترقية الآن" : "Upgrade Now"}
                 <ArrowRight className={cn("h-4 w-4", isArabic ? "me-2 rotate-180" : "ms-2")} />
               </Button>

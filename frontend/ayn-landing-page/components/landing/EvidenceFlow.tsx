@@ -54,7 +54,7 @@ export function EvidenceFlow() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              dir="ltr"
+              dir={isArabic ? "rtl" : "ltr"}
               className="relative"
             >
               {/* the sheets behind it: this is one document out of a stack */}
@@ -106,7 +106,7 @@ export function EvidenceFlow() {
                   <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-semibold text-slate-500">
                     PDF
                   </span>
-                  <span className="text-[9px] text-slate-300">3 / 14</span>
+                  <span dir="ltr" className="text-[9px] text-slate-300">3 / 14</span>
                 </div>
               </div>
             </motion.div>
@@ -139,7 +139,7 @@ export function EvidenceFlow() {
               <div className="space-y-2">
                 <motion.div
                   variants={rowIn}
-                  dir="ltr"
+                  dir={isArabic ? "rtl" : "ltr"}
                   className="flex items-center gap-2.5 rounded-lg border border-slate-200 bg-white px-3 py-2.5"
                 >
                   <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-semibold tracking-tight text-slate-600">
@@ -154,7 +154,7 @@ export function EvidenceFlow() {
                 {/* the gap: same row, opened */}
                 <motion.div
                   variants={rowIn}
-                  dir="ltr"
+                  dir={isArabic ? "rtl" : "ltr"}
                   className="rounded-lg border border-amber-300/80 bg-amber-50/70 px-3 py-2.5 shadow-[0_10px_30px_-24px_rgba(180,83,9,0.6)]"
                 >
                   <div className="flex items-center gap-2.5">
@@ -175,7 +175,7 @@ export function EvidenceFlow() {
                   <motion.div
                     key={m.code}
                     variants={rowIn}
-                    dir="ltr"
+                    dir={isArabic ? "rtl" : "ltr"}
                     className="flex items-center gap-2.5 rounded-lg border border-slate-200 bg-white px-3 py-2.5"
                   >
                     <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-semibold tracking-tight text-slate-600">

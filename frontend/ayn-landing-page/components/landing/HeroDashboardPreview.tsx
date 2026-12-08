@@ -21,6 +21,7 @@ import { cn } from "@/lib/utils"
 import { motion } from "framer-motion"
 import { HERO_MOCK } from "./hero-mock-data"
 import { useT } from "@/lib/landing-i18n"
+import { useUiLanguage } from "@/lib/ui-language-context"
 
 const NAV_ICONS = {
   Dashboard: LayoutDashboard,
@@ -43,6 +44,7 @@ function Panel({ children, className }: { children: ReactNode; className?: strin
 /** Compact product glimpse for small screens (the full surface is md+). */
 function HeroDashboardPreviewMobile() {
   const t = useT()
+  const { isArabic } = useUiLanguage()
   const { user, stats, standards, evidence } = HERO_MOCK
   const topStandard = standards[0]
 
@@ -106,6 +108,7 @@ function HeroDashboardPreviewMobile() {
 
 export function HeroDashboardPreview() {
   const t = useT()
+  const { isArabic } = useUiLanguage()
   const { user, stats, standards, evidence, activity, nav } = HERO_MOCK
 
   return (
@@ -117,7 +120,7 @@ export function HeroDashboardPreview() {
           first thing a visitor sees is the interface, not an empty panel. */}
       <motion.div
         aria-hidden
-        dir="ltr"
+        dir={isArabic ? "rtl" : "ltr"}
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
@@ -128,7 +131,7 @@ export function HeroDashboardPreview() {
           {/* The rail is exactly as wide as the navbar's own left margin, so the
               bar above and the product below share one vertical line. The brand
               mark lives in the bar only; the rail opens with the workspace. */}
-          <aside className="hidden w-[208px] shrink-0 flex-col border-r border-border/60 bg-muted/25 p-4 lg:flex">
+          <aside className="hidden w-[208px] shrink-0 flex-col overflow-hidden border-e border-border/60 bg-muted/25 p-4 lg:flex">
             <div className="mb-4 flex items-center gap-2 rounded-lg border border-border/60 bg-background px-2 py-1.5">
               <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-foreground/[0.06] text-[9px] font-bold text-foreground">
                 {HERO_MOCK.institution
@@ -153,17 +156,17 @@ export function HeroDashboardPreview() {
                   <div
                     key={label}
                     className={cn(
-                      "flex items-center gap-2 rounded-lg px-2.5 py-1.5 font-medium text-muted-foreground",
+                      "flex w-full min-w-0 items-center gap-2 rounded-lg px-2.5 py-1.5 font-medium text-muted-foreground",
                     )}
                   >
                     <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
-                    <span className="truncate">{t(label)}</span>
+                    <span className="min-w-0 truncate">{t(label)}</span>
                   </div>
                 )
               })}
 
               <p className="mb-0.5 mt-4 px-2.5 text-[9px] font-bold uppercase tracking-[0.16em] text-muted-foreground/70">
-                Compliance
+                {t("Compliance")}
               </p>
               {nav.compliance.map((label) => {
                 const Icon = NAV_ICONS[label as keyof typeof NAV_ICONS]
@@ -172,25 +175,25 @@ export function HeroDashboardPreview() {
                   <div
                     key={label}
                     className={cn(
-                      "flex items-center gap-2 rounded-lg px-2.5 py-1.5",
+                      "flex w-full min-w-0 items-center gap-2 rounded-lg px-2.5 py-1.5",
                       active ? "bg-foreground/[0.06] font-medium text-foreground" : "text-muted-foreground",
                     )}
                   >
                     <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
-                    <span className="truncate">{t(label)}</span>
+                    <span className="min-w-0 truncate">{t(label)}</span>
                   </div>
                 )
               })}
 
               <p className="mb-0.5 mt-3 px-2.5 text-[9px] font-bold uppercase tracking-[0.16em] text-muted-foreground/70">
-                Automation
+                {t("Automation")}
               </p>
               {nav.automation.map((label) => {
                 const Icon = NAV_ICONS[label as keyof typeof NAV_ICONS]
                 return (
-                  <div key={label} className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-muted-foreground">
+                  <div key={label} className="flex w-full min-w-0 items-center gap-2 rounded-lg px-2.5 py-1.5 text-muted-foreground">
                     <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
-                    <span className="truncate">{t(label)}</span>
+                    <span className="min-w-0 truncate">{t(label)}</span>
                   </div>
                 )
               })}
@@ -199,9 +202,9 @@ export function HeroDashboardPreview() {
                 {nav.footer.map((label) => {
                   const Icon = NAV_ICONS[label as keyof typeof NAV_ICONS]
                   return (
-                    <div key={label} className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-muted-foreground">
+                    <div key={label} className="flex w-full min-w-0 items-center gap-2 rounded-lg px-2.5 py-1.5 text-muted-foreground">
                       <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
-                      <span>{t(label)}</span>
+                      <span className="min-w-0 truncate">{t(label)}</span>
                     </div>
                   )
                 })}
@@ -288,7 +291,7 @@ export function HeroDashboardPreview() {
                   <span>{t("Criterion")}</span>
                   <span>{t("Owner")}</span>
                   <span>{t("Updated")}</span>
-                  <span className="text-right">{t("Status")}</span>
+                  <span className="text-end">{t("Status")}</span>
                 </div>
 
                 {evidence.map((row, i) => (
@@ -334,7 +337,7 @@ export function HeroDashboardPreview() {
                       <div key={s.name}>
                         <div className="mb-1 flex items-baseline justify-between gap-2">
                           <span className="truncate text-[10px] font-medium text-foreground/90">{s.name}</span>
-                          <span className="shrink-0 text-[9px] tabular-nums text-muted-foreground">
+                          <span dir="ltr" className="shrink-0 text-[9px] tabular-nums text-muted-foreground">
                             {s.covered}/{s.total}
                           </span>
                         </div>
@@ -362,7 +365,7 @@ export function HeroDashboardPreview() {
                     >
                       <span className="shrink-0 text-[9px] font-semibold text-foreground/80">{a.who}</span>
                       <span className="min-w-0 flex-1 truncate text-[9px] text-slate-500">{t(a.what)}</span>
-                      <span className="shrink-0 text-[8px] tabular-nums text-slate-400">{a.when}</span>
+                      <span dir="ltr" className="shrink-0 text-[8px] tabular-nums text-slate-400">{a.when}</span>
                     </div>
                   ))}
                 </Panel>

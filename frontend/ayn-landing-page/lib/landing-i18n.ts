@@ -88,6 +88,8 @@ export const AR: Record<string, string> = {
   "Archive": "الأرشيف",
   "Settings": "الإعدادات",
   "Workspace": "مساحة العمل",
+  "Compliance": "الامتثال",
+  "Automation": "الأتمتة",
   "Compliance / Evidence Vault": "الامتثال / خزينة الأدلة",
   "Search workspace…": "ابحث في مساحة العمل…",
   "Evidence vault": "خزينة الأدلة",

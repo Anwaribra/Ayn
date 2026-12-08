@@ -128,6 +128,10 @@ export default function Home() {
         <DarkCardReveal>
           <div data-section-theme="dark">
             <LandingFooter onOpenDemo={triggerDemo} />
+
+            {/* Room under the last line of the page for the floating phone dock,
+                so nothing is trapped beneath it when the page is scrolled out. */}
+            <div aria-hidden className="h-24 md:hidden" />
           </div>
         </DarkCardReveal>
       </div>

@@ -2596,3 +2596,275 @@
   direction: ltr;
   unicode-bidi: isolate;
 }
+
+/* ---------- auth --------------------------------------------------------- */
+
+.authBody {
+  display: flex;
+  align-items: center;
+  min-height: calc(100vh - 66px);
+  padding: 56px 0 64px;
+}
+
+.authGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  align-items: start;
+  gap: 56px;
+}
+
+.authForm {
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+  padding: 28px;
+  background: var(--paper);
+}
+
+.authFormHead {
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.authFormTitle {
+  font-size: 24px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+}
+
+.shellAr .authFormTitle {
+  letter-spacing: 0;
+}
+
+.authFormSub {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+
+.authFields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fieldHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fieldAction {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.fieldAction:hover {
+  color: var(--ink);
+}
+
+.authSubmit {
+  width: 100%;
+  margin-top: 22px;
+  height: 44px;
+}
+
+.authFoot {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 13px;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+.authFoot a {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.authAside {
+  padding-top: 4px;
+}
+
+.authAsideTitle {
+  margin-top: 14px;
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.024em;
+  font-weight: 500;
+}
+
+.shellAr .authAsideTitle {
+  letter-spacing: 0;
+}
+
+.authAsideSub {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+
+.authProof {
+  display: flex;
+  flex-direction: column;
+  margin-top: 22px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.authProofItem {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.authProofHead {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.authProofNum {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  color: var(--ink-4);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.authProofTitle {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.authProofBody {
+  margin-top: 5px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+
+.authSwitchLine {
+  margin-top: 20px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.authSwitchLine a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.authCredit {
+  margin-top: 20px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+.authCredit a:hover {
+  color: var(--ink-2);
+}
+
+/* The auth screens have no other way home on a phone. */
+@media (max-width: 820px) {
+  .authBack {
+    display: inline-flex;
+  }
+}
+
+.authSpinner {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid rgb(255 255 255 / 0.45);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: authSpin 0.7s linear infinite;
+}
+
+@keyframes authSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .authSpinner {
+    animation-duration: 2s;
+  }
+}
+
+@media (max-width: 900px) {
+  .authGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .authBody {
+    min-height: 0;
+    padding: 32px 0 44px;
+  }
+
+  .authForm {
+    padding: 22px;
+  }
+}
+
+.fieldSelect {
+  position: relative;
+}
+
+.fieldSelect select {
+  appearance: none;
+  width: 100%;
+  height: 42px;
+  padding-inline: 12px 34px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  background: var(--paper);
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color var(--fast) var(--ease);
+}
+
+.fieldSelect select:hover {
+  border-color: var(--ink-4);
+}
+
+.fieldSelect select:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--blue-wash);
+}
+
+.fieldSelect::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 14px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid var(--ink-3);
+  border-bottom: 1.5px solid var(--ink-3);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}

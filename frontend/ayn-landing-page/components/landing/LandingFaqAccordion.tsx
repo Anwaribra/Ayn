@@ -68,7 +68,7 @@ export function LandingFaqAccordion() {
       <div className="relative z-10 mx-auto max-w-4xl flex flex-col items-center">
         
         <div className="mb-8 text-center">
-          <span className="inline-flex items-center px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold tracking-[0.12em] uppercase mb-4">
+          <span className="inline-flex items-center px-3 py-1 rounded-[4px] bg-primary/10 border border-primary/20 text-primary text-xs font-semibold tracking-[0.12em] uppercase mb-4">
             {t("Questions")}
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-foreground mb-4">

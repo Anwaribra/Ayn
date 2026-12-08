@@ -3,11 +3,11 @@
 import { useEffect, useMemo, useState } from "react"
 import Link from "next/link"
 import {
+  Brain,
   FileStack,
   Layers3,
   ShieldCheck,
-  Sparkles,
-} from "lucide-react"
+  } from "lucide-react"
 
 import { MaterialDock } from "@/components/thinker-ui/MaterialDock"
 import { MaterialSwitch } from "@/components/thinker-ui/MaterialSwitch"
@@ -336,8 +336,7 @@ export default function ThinkerLanding() {
                 description={c.horus.inputDesc}
               />
               <div className={s.actions}>
-                <MaterialButton onClick={() => setAsk("")}>
-                  <Sparkles size={15} aria-hidden="true" /> {c.horus.askButton}
+                <MaterialButton onClick={() => setAsk("")}> {c.horus.askButton}
                 </MaterialButton>
               </div>
               <div style={{ marginTop: 16 }}>
@@ -550,7 +549,7 @@ export default function ThinkerLanding() {
             { id: "readiness", label: c.dock.readiness, icon: <ShieldCheck size={18} aria-hidden="true" /> },
             { id: "product", label: c.dock.product, icon: <FileStack size={18} aria-hidden="true" /> },
             { id: "standards", label: c.dock.standards, icon: <Layers3 size={18} aria-hidden="true" /> },
-            { id: "horus", label: c.dock.horus, icon: <Sparkles size={18} aria-hidden="true" /> },
+            { id: "horus", label: c.dock.horus, icon: <Brain size={18} aria-hidden="true" /> },
           ]}
           value={active}
           onChange={scrollTo}

@@ -55,7 +55,7 @@ function HeroDashboardPreviewMobile() {
     >
       <div className="mb-3 flex items-center justify-between gap-2">
         <AynLogo size="xs" variant="on-light" className="[&_span]:text-[15px]" />
-        <span className="inline-flex items-center gap-1 rounded-full border border-primary/25 bg-primary/[0.06] px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-primary">
+        <span className="inline-flex items-center gap-1 rounded-[4px] border border-primary/25 bg-primary/[0.06] px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-primary">
           {t(HERO_MOCK.brainStatus)}
         </span>
       </div>
@@ -124,7 +124,7 @@ export function HeroDashboardPreview() {
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="pointer-events-none relative hidden w-full select-none overflow-hidden border-y border-border/60 bg-background md:block"
+        className="pointer-events-none relative hidden w-full select-none overflow-hidden bg-background md:block"
       >
         <div className="flex min-h-[560px]">
           {/* Sidebar */}
@@ -241,7 +241,7 @@ export function HeroDashboardPreview() {
                 <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-border/60 bg-background text-muted-foreground">
                   <Bell className="h-3.5 w-3.5" />
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/[0.06] px-2 py-1 text-[9px] font-bold uppercase tracking-[0.1em] text-primary">
+                <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-primary/25 bg-primary/[0.06] px-2 py-1 text-[9px] font-bold uppercase tracking-[0.1em] text-primary">
                   <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                   {t(HERO_MOCK.brainStatus)}
                 </span>

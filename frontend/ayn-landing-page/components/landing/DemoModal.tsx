@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect, useCallback } from "react"
 import { createPortal } from "react-dom"
 import { motion, AnimatePresence } from "framer-motion"
-import { X, Sparkles, CheckCircle2, Loader2, ArrowRight, ChevronDown, Check, ShieldCheck, Clock3 } from "lucide-react"
+import { X, CheckCircle2, Loader2, ArrowRight, ChevronDown, Check, ShieldCheck, Clock3 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -292,7 +292,6 @@ export function DemoModal({
               <div className="relative flex h-full flex-col justify-between">
                 <div>
                   <div className="mb-8 flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/25 bg-primary/12 shadow-[0_0_36px_rgba(0,122,255,0.18)]">
-                    <Sparkles className="h-5 w-5 text-primary" />
                   </div>
                   <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary/80">
                     Ayn readiness
@@ -339,7 +338,6 @@ export function DemoModal({
                   >
                     <div className="mb-6 pr-10 sm:mb-8 flex-shrink-0">
                       <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-2xl border border-primary/25 bg-primary/12 sm:hidden">
-                        <Sparkles className="h-5 w-5 text-primary" />
                       </div>
                       <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary/75">
                         {formData.type === "pricing" ? "Institution plan" : "Guided walkthrough"}

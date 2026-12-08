@@ -117,7 +117,7 @@ export function LandingFooter({
                 <button
                   type="submit"
                   disabled={newsletterLoading}
-                  className="flex shrink-0 items-center justify-center gap-1.5 sheen-blue-soft rounded-xl px-4 py-2 text-sm font-semibold text-primary-foreground transition-all hover:brightness-110 disabled:opacity-70"
+                  className="flex shrink-0 items-center justify-center gap-1.5 bg-foreground rounded-xl px-4 py-2 text-sm font-semibold text-primary-foreground transition-all hover:brightness-110 disabled:opacity-70"
                 >
                   {newsletterLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : t("Subscribe")}
                 </button>

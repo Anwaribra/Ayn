@@ -2,7 +2,7 @@
 
 import { useT } from "@/lib/landing-i18n"
 
-import { Check, X, ShieldAlert, Sparkles, Files, Layers, TrendingUp, ArrowLeftRight } from "lucide-react"
+import { Check, X, ShieldAlert, Files, Layers, TrendingUp, ArrowLeftRight } from "lucide-react"
 
 interface ComparisonRow {
   feature: string
@@ -48,7 +48,7 @@ export function ComparisonTable() {
       description: "Calculating compliance metrics and performance indexes.",
       traditional: "Manually collecting survey data and generating static Excel charts.",
       ayn: "Charts that move with the evidence. Feedback is tied to the performance indicator it belongs to.",
-      icon: <Sparkles className="w-4.5 h-4.5 text-primary shrink-0" />,
+      icon: <Check className="w-4.5 h-4.5 text-primary shrink-0" />,
     },
   ]
 

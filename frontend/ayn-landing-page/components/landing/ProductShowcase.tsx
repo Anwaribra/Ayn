@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { FileText, CircleAlert, Check, Sparkles } from "lucide-react"
+import { FileText, CircleAlert, Check } from "lucide-react"
 import { HERO_MOCK } from "./hero-mock-data"
 import { useT } from "@/lib/landing-i18n"
 import { useUiLanguage } from "@/lib/ui-language-context"
@@ -178,9 +178,8 @@ export function ProductShowcase() {
 
                 {/* the draft, inline, where the gap is */}
                 <div className="mt-3 rounded-lg border border-primary/20 bg-primary/[0.03] p-3">
-                  <p className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-primary">
-                    <Sparkles className="h-3 w-3" /> {t("Remediation draft")}
-                    <span className="ms-auto rounded-full border border-primary/25 bg-primary/[0.05] px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.1em] text-primary">
+                  <p className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-primary"> {t("Remediation draft")}
+                    <span className="ms-auto rounded-[4px] border border-primary/25 bg-primary/[0.05] px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.1em] text-primary">
                       {t("Horus draft")}
                     </span>
                   </p>

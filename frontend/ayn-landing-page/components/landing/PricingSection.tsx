@@ -3,7 +3,7 @@
 import { useT } from "@/lib/landing-i18n"
 
 import { motion } from "framer-motion"
-import { ArrowRight, Sparkles, Building2, Shield, TrendingUp, Users, CheckCircle } from "lucide-react"
+import { ArrowRight, Building2, Shield, TrendingUp, Users, CheckCircle } from "lucide-react"
 import Link from "next/link"
 
 const BULLETS = [
@@ -27,9 +27,8 @@ export function PricingSection({ onOpenDemo }: { onOpenDemo?: (type: "demo" | "p
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-blue-700"
+            className="mb-5 inline-flex items-center gap-2 rounded-[4px] border border-primary/20 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-blue-700"
           >
-            <Sparkles className="h-3.5 w-3.5 text-primary" />
             {t("Early Access")}
           </motion.div>
 

@@ -99,7 +99,7 @@ function HeroDashboardPreviewMobile() {
           <div className="h-full rounded-full bg-primary" style={{ width: `${topStandard.coverage}%` }} />
         </div>
         <p className="mt-1.5 text-[8px] text-muted-foreground">
-          {topStandard.covered} of {topStandard.total} criteria · {t(user.role)}
+          {topStandard.covered} {t("of")} {topStandard.total} {t("criteria")} · {t(user.role)}
         </p>
       </div>
     </div>

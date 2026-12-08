@@ -137,9 +137,9 @@ export function HowItWorksSection() {
                     : "border-border/60 bg-card/50"
                 )}
               >
-                <span className="text-sm font-bold text-foreground">Evidence Vault</span>
+                <span className="text-sm font-bold text-foreground">{t("Evidence Vault")}</span>
                 <span className="mt-0.5 block text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
-                  Upload · Auto-tag
+                  Upload · Tag &amp; map
                 </span>
                 <Database
                   className={cn(
@@ -159,9 +159,9 @@ export function HowItWorksSection() {
                     : "border-border/60 bg-card/50"
                 )}
               >
-                <span className="text-sm font-bold text-foreground">Horus AI</span>
+                <span className="text-sm font-bold text-foreground">{t("Horus AI")}</span>
                 <span className="mt-0.5 block text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
-                  Analyze · Map gaps
+                  {t("Analyze · Map gaps")}
                 </span>
                 <Brain
                   className={cn(
@@ -184,7 +184,7 @@ export function HowItWorksSection() {
                         : "border-border/60 bg-card/50"
                     )}
                   >
-                    <span className="text-xs font-bold text-foreground">{label}</span>
+                    <span className="text-xs font-bold text-foreground">{t(label)}</span>
                   </div>
                 ))}
               </div>
@@ -195,7 +195,7 @@ export function HowItWorksSection() {
                   activeStep === 3 ? "font-semibold text-foreground" : "text-muted-foreground/50"
                 )}
               >
-                Traceable · Audit-ready
+                {t("Traceable · Audit-ready")}
               </p>
             </div>
           </motion.div>

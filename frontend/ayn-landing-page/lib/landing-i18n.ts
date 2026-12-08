@@ -144,7 +144,7 @@ export const AR: Record<string, string> = {
   "Evidence": "الأدلة",
   "Standards": "المعايير",
   "Insights": "الرؤى",
-  "Auto-tagged and mapped to standards": "تُوسم وتُربط بالمعايير تلقائيًا",
+  "Tagged and mapped to standards, with your sign-off": "تُوسم الأدلة وتُربط بالمعايير، والاعتماد النهائي بيدك",
   "ISO 21001, NCAAA, ABET, and more": "ISO 21001 وNCAAA وABET وغيرها",
   "Flags what's missing before audits": "يرصد الناقص قبل التدقيق",
   "Prioritized reports and remediation": "تقارير ومعالجات مرتبة بالأولوية",
@@ -161,8 +161,8 @@ export const AR: Record<string, string> = {
   // ── Capabilities ──
   "Platform Capabilities": "قدرات المنصة",
   "Intelligence packed in every workflow.": "ذكاء في كل سير عمل.",
-  "Whether it's auto-tagging evidence or detecting compliance gaps, Ayn brings everything into one unified, liquid interface.":
-    "سواء كان توسيم الأدلة تلقائيًا أو رصد فجوات الامتثال، تجمع عين كل شيء في واجهة واحدة.",
+  "Whether it is tagging evidence or surfacing compliance gaps, Ayn brings everything into one unified interface.":
+    "سواء كان توسيم الأدلة أو رصد فجوات الامتثال، تجمع عين كل شيء في واجهة موحّدة.",
   "Maps each uploaded document to the compliance criterion it belongs to and tags it. A thousand files arrive organised, not as one folder.":
     "يربط كل مستند مرفوع بالمعيار الذي ينتمي إليه ويوسمه. ألف ملف تصل منظّمة، لا مجرد مجلد.",
   "Gaps surface as the evidence lands, ranked by what an auditor would raise first.":
@@ -287,6 +287,14 @@ export const AR: Record<string, string> = {
   "Prefer a walkthrough? Book a demo →": "تفضّل جولة إرشادية؟ احجز عرضًا ←",
   "Skip to main content": "تخطَّ إلى المحتوى الرئيسي",
   "Illustrative example with sample data": "مثال توضيحي ببيانات تجريبية",
+  "Workflows": "سير العمل",
+  "Reports": "التقارير",
+  "Analyze · Map gaps": "تحليل · ربط الفجوات",
+  "Traceable · Audit-ready": "قابل للتتبع · جاهز للتدقيق",
+  "Horus Gap Analysis": "تحليل الفجوات من حورس",
+  "Built by Thinker": "صُنع بواسطة Thinker",
+  "of": "من",
+  "criteria": "معيارًا",
 }
 
 /**

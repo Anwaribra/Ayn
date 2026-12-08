@@ -2,66 +2,113 @@
 
 import { useEffect, useMemo, useState } from "react"
 import Link from "next/link"
-import {
-  FileStack,
-  Layers3,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react"
+import { FileStack, Layers3, ShieldCheck, Sparkles } from "lucide-react"
 
-import { MaterialDock } from "@/components/thinker-ui/MaterialDock"
-import { MaterialSwitch } from "@/components/thinker-ui/MaterialSwitch"
-import { GlassSelect } from "@/components/thinker-ui/GlassSelect"
-import {
-  MaterialButton,
-  MaterialInput,
-  MaterialTabs,
-} from "@/components/thinker-ui/MaterialControls"
-import {
-  EmptyState,
-  InlineNotice,
-  ProgressRing,
-  SoftAccordion,
-  StorageMeter,
-} from "@/components/thinker-ui/FeedbackControls"
-import { LanguagePill } from "@/components/language-pill"
 import { useUiLanguage } from "@/lib/ui-language-context"
 import { landingCopy } from "@/lib/i18n-landing"
 import s from "./thinker-landing.module.css"
 
+const RING_R = 41
+const RING_C = 2 * Math.PI * RING_R
+
+/** Reveal on first sight, once. Sections carry data-reveal; this flips the flag. */
+function useReveal() {
+  useEffect(() => {
+    const nodes = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"))
+    if (!nodes.length) return
+    if (typeof IntersectionObserver === "undefined") {
+      nodes.forEach((node) => node.setAttribute("data-reveal-in", "true"))
+      return
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return
+          entry.target.setAttribute("data-reveal-in", "true")
+          observer.unobserve(entry.target)
+        })
+      },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.06 },
+    )
+    nodes.forEach((node) => observer.observe(node))
+    return () => observer.disconnect()
+  }, [])
+}
+
+/** The readiness figure: the ring draws itself and the number counts up once. */
+function ReadinessRing({ value }: { value: number }) {
+  const [drawn, setDrawn] = useState(false)
+  const [shown, setShown] = useState(0)
+
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (reduced) {
+      setShown(value)
+      setDrawn(true)
+      return
+    }
+    const startTimer = window.setTimeout(() => setDrawn(true), 140)
+    const start = performance.now()
+    const duration = 1150
+    let frame = 0
+    const tick = (now: number) => {
+      const p = Math.min(1, (now - start) / duration)
+      const eased = 1 - Math.pow(1 - p, 3)
+      setShown(Math.round(eased * value))
+      if (p < 1) frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => {
+      window.clearTimeout(startTimer)
+      cancelAnimationFrame(frame)
+    }
+  }, [value])
+
+  const offset = drawn ? RING_C * (1 - value / 100) : RING_C
+
+  return (
+    <div className={s.ringWrap}>
+      <svg viewBox="0 0 96 96" role="img" aria-label={`${value}%`}>
+        <circle className={s.ringTrack} cx="48" cy="48" r={RING_R} />
+        <circle
+          className={s.ringValue}
+          cx="48"
+          cy="48"
+          r={RING_R}
+          strokeDasharray={RING_C}
+          strokeDashoffset={offset}
+        />
+      </svg>
+      <span className={s.ringNum}>
+        <span className="num">{shown}</span>
+        <sub>%</sub>
+      </span>
+    </div>
+  )
+}
+
 export default function ThinkerLanding() {
-  const { isArabic } = useUiLanguage()
+  const { isArabic, toggleLanguage } = useUiLanguage()
   const c = landingCopy(isArabic)
 
   const [active, setActive] = useState("readiness")
   const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const [framework, setFramework] = useState("iso")
   const [step, setStep] = useState("upload")
   const [ask, setAsk] = useState("")
-  const [drafts, setDrafts] = useState(true)
-  const [autoMap, setAutoMap] = useState(true)
+  const [ledgerFilter, setLedgerFilter] = useState<"all" | "covered" | "partial" | "missing">("all")
+  const [openFaq, setOpenFaq] = useState<string | null>(c.faq.items[0]?.id ?? null)
 
-  const stepView = useMemo(
-    () =>
-      c.how.steps.map((item) => ({
-        id: item.id,
-        label: item.label,
-        content: (
-          <div className={s.stack}>
-            <h3 className={s.cardTitle}>{item.title}</h3>
-            <p className={s.cardBody}>{item.body}</p>
-            <ul className={s.stepPoints}>
-              {item.points.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
-          </div>
-        ),
-      })),
-    [c]
-  )
+  useReveal()
 
-  // Keep the nav and the dock on the section the reader is actually looking at.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 6)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
+
   useEffect(() => {
     const ids = ["readiness", "product", "standards", "how-it-works", "horus", "evidence", "comparison", "security", "faq"]
     const sections = ids
@@ -83,6 +130,10 @@ export default function ThinkerLanding() {
     return () => observer.disconnect()
   }, [])
 
+  const go = (href: string) => {
+    window.location.href = href
+  }
+
   const scrollTo = (id: string) => {
     setActive(id)
     const el = document.getElementById(id)
@@ -98,23 +149,218 @@ export default function ThinkerLanding() {
     ["faq", c.nav.faq],
   ]
 
+  const ledgerRows = useMemo(
+    () => c.hero.ledger.filter((row) => ledgerFilter === "all" || row.state === ledgerFilter),
+    [c, ledgerFilter],
+  )
+
+  const stateClass = (state: string) =>
+    state === "covered" ? s.stateOk : state === "partial" ? s.stateWarn : s.stateOff
+
+  const stateLabel = (state: "covered" | "partial" | "missing") => c.hero.states[state]
+
+  const activeStep = c.how.steps.find((item) => item.id === step) ?? c.how.steps[0]
+  const a = c.artifacts
+
+  const stepArtifact = (id: string) => {
+    if (id === "upload") {
+      return (
+        <div className={s.artifact}>
+          <div className={s.artifactHead}>
+            <span className={s.label}>{a.upload.label}</span>
+            <span className={s.frameTag}>{a.upload.tag}</span>
+          </div>
+          <div className={s.artifactBody}>
+            <div className={s.dropzone}>
+              <span className={s.dropTitle}>{a.upload.drop}</span>
+              <span className={s.dropHint}>{a.upload.dropHint}</span>
+            </div>
+            <div>
+              {a.upload.files.map((file, index) => (
+                <div key={file.name} className={s.fileRow}>
+                  <span className={s.fileName}>{file.name}</span>
+                  <span className={s.fileMeta}>{file.meta}</span>
+                  <span
+                    className={`${s.state} ${index === 0 ? s.stateOk : index === 1 ? s.stateWarn : s.stateOff}`}
+                  >
+                    {file.state}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )
+    }
+
+    if (id === "map") {
+      return (
+        <div className={s.artifact}>
+          <div className={s.artifactHead}>
+            <span className={s.label}>{a.map.label}</span>
+            <span className={s.frameTag}>{a.map.tag}</span>
+          </div>
+          <div className={s.artifactBody}>
+            <div className={s.mapWrap}>
+              <div className={s.docCard}>
+                <span className={s.docIcon} aria-hidden="true">
+                  <FileStack size={16} />
+                </span>
+                <div style={{ minWidth: 0 }}>
+                  <p className={s.docName}>{a.map.docName}</p>
+                  <p className={s.docMeta}>{a.map.docMeta}</p>
+                </div>
+              </div>
+              <svg className={s.mapLines} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 50 L 100 16" />
+                <path d="M0 50 L 100 50" />
+                <path d="M0 50 L 100 84" data-accent="true" />
+              </svg>
+              <div className={s.critList}>
+                {c.mapping.criteria.map((criterion, index) => (
+                  <div key={criterion.code} className={s.critChip}>
+                    <span className={s.critCode}>{criterion.code}</span>
+                    <span className={s.critText}>{criterion.text}</span>
+                    <span className={index === 2 ? `${s.critState} ${s.critStateThin}` : s.critState}>
+                      {index === 2 ? c.mapping.partial : c.mapping.covered}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <p className={s.body} style={{ marginTop: 14, fontSize: 11.5 }}>
+              {a.map.note}
+            </p>
+          </div>
+        </div>
+      )
+    }
+
+    if (id === "gaps") {
+      return (
+        <div className={s.artifact}>
+          <div className={s.artifactHead}>
+            <span className={s.label}>{a.gaps.label}</span>
+            <span className={s.frameTag}>{a.gaps.tag}</span>
+          </div>
+          <div className={s.artifactBody}>
+            {a.gaps.rows.map((row, index) => (
+              <div
+                key={row.code}
+                className={s.fileRow}
+                style={{ gridTemplateColumns: "16px 38px minmax(0,1fr) auto" }}
+              >
+                <span className={s.rank}>{index + 1}</span>
+                <span className={s.ledgerCode}>{row.code}</span>
+                <span className={s.fileName}>{row.text}</span>
+                <span className={`${s.state} ${row.state === "missing" ? s.stateOff : s.stateWarn}`}>
+                  {stateLabel(row.state as "partial" | "missing")}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )
+    }
+
+    return (
+      <div className={s.artifact}>
+        <div className={s.artifactHead}>
+          <span className={s.label}>{a.act.label}</span>
+          <span className={s.frameTag}>{a.act.tag}</span>
+        </div>
+        <div className={s.artifactBody}>
+          <div className={s.draftCard}>
+            <div className={s.draftMeta}>
+              <div className={s.draftMetaRow}>
+                <span className={s.draftMetaKey}>To</span>
+                <span className={s.draftMetaVal}>{a.act.to}</span>
+              </div>
+              <div className={s.draftMetaRow}>
+                <span className={s.draftMetaKey}>Re</span>
+                <span className={s.draftMetaVal}>{a.act.subject}</span>
+              </div>
+            </div>
+            <p className={s.draftBody}>{a.act.body}</p>
+            <div className={s.draftFoot}>
+              <span className={`${s.btn} ${s.btnPrimary} ${s.btnQuiet}`} role="presentation">
+                {a.act.approve}
+              </span>
+              <span className={`${s.btn} ${s.btnQuiet}`} role="presentation">
+                {a.act.edit}
+              </span>
+            </div>
+          </div>
+          <p className={s.body} style={{ marginTop: 12, fontSize: 12 }}>
+            {a.act.note}
+          </p>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className={isArabic ? `${s.shell} ${s.shellAr}` : s.shell} dir={isArabic ? "rtl" : "ltr"}>
-      <header className={s.header}>
-        <div className={s.headerTop}>
+      <header className={s.header} data-scrolled={scrolled ? "true" : "false"}>
+        <div className={s.headerInner}>
           <Link href="/" className={s.brand} aria-label={c.brandHome}>
             {isArabic ? "عين" : "Ayn"}
           </Link>
+
+          <nav
+            id="landing-nav"
+            className={menuOpen ? `${s.nav} ${s.navOpen}` : s.nav}
+            aria-label={c.navLabel}
+          >
+            {navLinks.map(([id, label]) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                data-active={active === id}
+                aria-current={active === id ? "true" : undefined}
+                onClick={() => {
+                  setActive(id)
+                  setMenuOpen(false)
+                }}
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+
           <div className={s.headerRight}>
             <Link href="/login" className={s.ghostLink}>
               {c.login}
             </Link>
-            <span className={s.primaryCta}>
-              <MaterialButton variant="graphite" onClick={() => { window.location.href = "/signup" }}>
-                {c.demo}
-              </MaterialButton>
-            </span>
-            <LanguagePill />
+            <button
+              type="button"
+              className={`${s.btn} ${s.btnPrimary} ${s.btnQuiet}`}
+              onClick={() => go("/signup")}
+            >
+              {c.demo}
+            </button>
+            <div className={s.langToggle} role="group" aria-label={c.language}>
+              <button
+                type="button"
+                data-on={isArabic ? "false" : "true"}
+                aria-pressed={!isArabic}
+                onClick={() => {
+                  if (isArabic) toggleLanguage()
+                }}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                data-on={isArabic ? "true" : "false"}
+                aria-pressed={isArabic}
+                onClick={() => {
+                  if (!isArabic) toggleLanguage()
+                }}
+              >
+                AR
+              </button>
+            </div>
             <button
               type="button"
               className={s.menuButton}
@@ -127,161 +373,177 @@ export default function ThinkerLanding() {
             </button>
           </div>
         </div>
-        <nav
-          id="landing-nav"
-          className={menuOpen ? `${s.nav} ${s.navOpen}` : s.nav}
-          aria-label={c.navLabel}
-        >
-          {navLinks.map(([id, label]) => (
-            <a
-              key={id}
-              href={`#${id}`}
-              data-active={active === id}
-              aria-current={active === id ? "true" : undefined}
-              onClick={() => {
-                setActive(id)
-                setMenuOpen(false)
-              }}
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
       </header>
 
       <main className={s.wrap}>
         <section className={s.hero} id="readiness">
-          <div>
-            <p className={s.eyebrow}>
-              <span className={s.dot} aria-hidden="true" />
-              {c.hero.eyebrow}
-            </p>
-            <h1 className={`${s.display}`} style={{ marginTop: 18 }}>
+          <div className={s.heroCopy} data-reveal>
+            <p className={s.eyebrow}>{c.hero.eyebrow}</p>
+            <h1 className={s.display}>
               {c.hero.titleTop}
               <br />
               <span className={s.displayMuted}>{c.hero.titleBottom}</span>
             </h1>
             <p className={s.lede}>{c.hero.lede}</p>
             <div className={s.actions}>
-              <span className={s.primaryCta}>
-                <MaterialButton variant="graphite" onClick={() => { window.location.href = "/signup" }}>
-                  {c.demo}
-                </MaterialButton>
-              </span>
-              <MaterialButton onClick={() => { window.location.href = "/login" }}>
+              <button type="button" className={`${s.btn} ${s.btnPrimary}`} onClick={() => go("/signup")}>
+                {c.demo}
+              </button>
+              <button type="button" className={s.btn} onClick={() => go("/login")}>
                 {c.createAccount}
-              </MaterialButton>
+              </button>
+            </div>
+
+            <div className={s.heroFacts}>
+              {c.hero.facts.map((fact) => (
+                <div key={fact.label} className={s.heroFact}>
+                  <p className={`${s.heroFactValue} num`}>{fact.value}</p>
+                  <p className={s.heroFactLabel}>{fact.label}</p>
+                </div>
+              ))}
             </div>
           </div>
 
-          <div className={s.panel}>
-            <p className={s.panelLabel}>{c.hero.panelLabel}</p>
-            <div className={s.readinessGrid}>
-              <ProgressRing value={72} label={c.hero.ringLabel} />
-              <div className={s.stack}>
-                <StorageMeter
-                  used={1240}
-                  total={2000}
-                  unit={c.hero.meterUnit}
-                  label={c.hero.meterLabel}
-                  usedSuffix={c.hero.meterUsed}
-                />
-                <MaterialSwitch
-                  checked={autoMap}
-                  onChange={setAutoMap}
-                  label={c.hero.autoMapLabel}
-                  description={c.hero.autoMapDesc}
-                  showLabel
-                />
-                <MaterialSwitch
-                  checked={drafts}
-                  onChange={setDrafts}
-                  label={c.hero.draftsLabel}
-                  description={c.hero.draftsDesc}
-                  showLabel
-                />
+          <div className={s.dossier} data-reveal>
+            <div className={s.dossierHead}>
+              <span className={s.label}>{c.hero.panelLabel}</span>
+              <span className={s.frameTag}>{c.hero.sample}</span>
+            </div>
+            <div className={s.dossierBody}>
+              <div className={s.dossierRingRow}>
+                <ReadinessRing value={72} />
+                <div className={s.dossierRingMeta}>
+                  <p className={s.dossierRingTitle}>{c.hero.ringLabel}</p>
+                  <p className={s.dossierRingNote}>{c.hero.ringNote}</p>
+                </div>
+              </div>
+
+              <div className={s.ledger}>
+                <div className={s.ledgerHead}>
+                  <span className={s.label}>{c.hero.ledgerLabel}</span>
+                  <div className={s.chipRow}>
+                    {(["all", "missing", "partial", "covered"] as const).map((key) => (
+                      <button
+                        key={key}
+                        type="button"
+                        className={s.chip}
+                        data-on={ledgerFilter === key}
+                        onClick={() => setLedgerFilter(key)}
+                      >
+                        {key === "all" ? c.hero.filterAll : c.hero.states[key]}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                {ledgerRows.map((row) => (
+                  <div key={row.code} className={s.ledgerRow}>
+                    <span className={s.ledgerCode}>{row.code}</span>
+                    <span className={s.ledgerText}>{row.text}</span>
+                    <span className={`${s.state} ${stateClass(row.state)}`}>{stateLabel(row.state)}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className={s.dossierFoot}>
+              <div className={s.meterHead}>
+                <span>{c.hero.meterLabel}</span>
+                <span>
+                  <b className="num">1240</b> <span className="num">/ 2000</span> {c.hero.meterUnit}
+                </span>
+              </div>
+              <div className={s.meter}>
+                <span className={s.meterFill} style={{ ["--fill" as string]: "62%" } as React.CSSProperties} />
               </div>
             </div>
           </div>
         </section>
 
         <section className={s.section} id="product">
-          <div className={s.sectionHead}>
+          <div className={s.sectionHead} data-reveal>
             <div>
               <p className={s.eyebrow}>{c.product.eyebrow}</p>
-              <h2 className={s.sectionTitle} style={{ marginTop: 10 }}>
-                {c.product.title}
-              </h2>
+              <h2 className={s.sectionTitle}>{c.product.title}</h2>
             </div>
           </div>
-          <figure className={s.shotBig}>
-            <img
-              src="/app/standard.png"
-              alt={c.product.shots[0].alt}
-              width={1440}
-              height={900}
-              loading="lazy"
-            />
-            <figcaption>
+
+          <figure className={s.shotBig} data-reveal>
+            <div className={s.frame}>
+              <div className={s.frameBar}>
+                <span className={s.framePath}>{c.product.shots[0].path}</span>
+                <span className={s.frameTag}>EN</span>
+              </div>
+              <img src="/app/standard.png" alt={c.product.shots[0].alt} width={1440} height={900} loading="lazy" />
+            </div>
+            <figcaption className={s.frameCap}>
               <span className={s.shotTitle}>{c.product.shots[0].title}</span>
               <span className={s.shotNote}>{c.product.shots[0].note}</span>
             </figcaption>
           </figure>
+
           <div className={s.shotRow}>
-            <figure className={s.shot}>
-              <img
-                src="/app/dashboard.png"
-                alt={c.product.shots[1].alt}
-                width={1440}
-                height={900}
-                loading="lazy"
-              />
-              <figcaption>
-                <span className={s.shotTitle}>{c.product.shots[1].title}</span>
-                <span className={s.shotNote}>{c.product.shots[1].note}</span>
-              </figcaption>
-            </figure>
-            <figure className={s.shot}>
-              <img
-                src="/app/standards.png"
-                alt={c.product.shots[2].alt}
-                width={1440}
-                height={900}
-                loading="lazy"
-              />
-              <figcaption>
-                <span className={s.shotTitle}>{c.product.shots[2].title}</span>
-                <span className={s.shotNote}>{c.product.shots[2].note}</span>
-              </figcaption>
-            </figure>
+            {[1, 2].map((index) => (
+              <figure
+                key={index}
+                className={s.shot}
+                data-reveal
+                style={{ ["--d" as string]: "90ms" } as React.CSSProperties}
+              >
+                <div className={s.frame}>
+                  <div className={s.frameBar}>
+                    <span className={s.framePath}>{c.product.shots[index].path}</span>
+                    <span className={s.frameTag}>EN</span>
+                  </div>
+                  <img
+                    src={index === 1 ? "/app/dashboard.png" : "/app/standards.png"}
+                    alt={c.product.shots[index].alt}
+                    width={1440}
+                    height={900}
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption className={s.frameCap}>
+                  <span className={s.shotTitle}>{c.product.shots[index].title}</span>
+                  <span className={s.shotNote}>{c.product.shots[index].note}</span>
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </section>
 
         <section className={s.section} id="standards">
-          <div className={s.sectionHead}>
+          <div className={s.sectionHead} data-reveal>
             <div>
               <p className={s.eyebrow}>{c.standards.eyebrow}</p>
-              <h2 className={s.sectionTitle} style={{ marginTop: 10 }}>
-                {c.standards.title}
-              </h2>
+              <h2 className={s.sectionTitle}>{c.standards.title}</h2>
             </div>
-            <div style={{ minWidth: 220 }}>
-              <GlassSelect
+            <div className={s.select}>
+              <select
                 value={framework}
-                onChange={setFramework}
-                options={c.standards.frameworks}
-                ariaLabel={c.standards.selectLabel}
-              />
+                onChange={(event) => setFramework(event.target.value)}
+                aria-label={c.standards.selectLabel}
+              >
+                {c.standards.frameworks.map((item) => (
+                  <option key={item.value} value={item.value}>
+                    {item.label}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
-          <div className={s.panel}>
-            <p className={s.panelLabel}>{c.standards.panelLabel}</p>
+
+          <div className={s.panel} data-reveal>
+            <div className={s.ledgerHead} style={{ padding: 0, marginBottom: 8 }}>
+              <span className={s.label}>{c.standards.panelLabel}</span>
+              <span className={s.frameTag} style={{ marginInlineStart: "auto" }}>
+                {c.standards.note}
+              </span>
+            </div>
             <div className={s.covList}>
               {c.standards.rows.map((row) => (
                 <div key={row.id} className={s.covRow}>
                   <div className={s.covMain}>
-                    <div className={s.covName}>{row.name}</div>
-                    <div className={s.covMeta}>{row.category}</div>
+                    <span className={s.covName}>{row.name}</span>
+                    <span className={s.covMeta}>{row.category}</span>
                   </div>
                   <div className={s.covBar}>
                     <i
@@ -297,75 +559,120 @@ export default function ThinkerLanding() {
         </section>
 
         <section className={s.section} id="how-it-works">
-          <div className={s.sectionHead}>
+          <div className={s.sectionHead} data-reveal>
             <div>
               <p className={s.eyebrow}>{c.how.eyebrow}</p>
-              <h2 className={s.sectionTitle} style={{ marginTop: 10 }}>
-                {c.how.title}
-              </h2>
+              <h2 className={s.sectionTitle}>{c.how.title}</h2>
             </div>
           </div>
-          <div className={s.panel}>
-            <MaterialTabs
-              items={stepView}
-              value={step}
-              onChange={setStep}
-              label={c.how.tabsLabel}
-            />
+
+          <div data-reveal>
+            <div className={s.tabs} role="tablist" aria-label={c.how.tabsLabel}>
+              {c.how.steps.map((item, index) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  className={s.tab}
+                  data-on={step === item.id}
+                  aria-selected={step === item.id}
+                  onClick={() => setStep(item.id)}
+                >
+                  <span className={s.tabIndex}>{String(index + 1).padStart(2, "0")}</span>
+                  {item.label}
+                </button>
+              ))}
+            </div>
+
+            <div className={s.stepGrid}>
+              <div className={s.stepCopy}>
+                <h3 className={s.cardTitle} style={{ fontSize: 21 }}>
+                  {activeStep.title}
+                </h3>
+                <p>{activeStep.body}</p>
+                <ul className={s.stepPoints}>
+                  {activeStep.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </div>
+              {stepArtifact(activeStep.id)}
+            </div>
           </div>
         </section>
 
         <section className={s.section} id="horus">
-          <div className={s.sectionHead}>
+          <div className={s.sectionHead} data-reveal>
             <div>
               <p className={s.eyebrow}>{c.horus.eyebrow}</p>
-              <h2 className={s.sectionTitle} style={{ marginTop: 10 }}>
-                {c.horus.title}
-              </h2>
+              <h2 className={s.sectionTitle}>{c.horus.title}</h2>
             </div>
           </div>
+
           <div className={s.grid2}>
-            <div className={s.panel}>
+            <div className={s.panel} data-reveal>
               <p className={s.panelLabel}>{c.horus.askLabel}</p>
-              <MaterialInput
-                label={c.horus.inputLabel}
-                value={ask}
-                onChange={setAsk}
-                placeholder={c.horus.placeholder}
-                maxLength={160}
-                description={c.horus.inputDesc}
-              />
-              <div className={s.actions}>
-                <MaterialButton onClick={() => setAsk("")}>
-                  <Sparkles size={15} aria-hidden="true" /> {c.horus.askButton}
-                </MaterialButton>
-              </div>
-              <div style={{ marginTop: 16 }}>
-                <InlineNotice
-                  title={c.horus.gapTitle}
-                  description={c.horus.gapDesc}
-                  tone="warning"
+              <div className={s.field}>
+                <label className={s.fieldLabel} htmlFor="horus-ask">
+                  {c.horus.inputLabel}
+                </label>
+                <input
+                  id="horus-ask"
+                  value={ask}
+                  onChange={(event) => setAsk(event.target.value)}
+                  placeholder={c.horus.placeholder}
+                  maxLength={160}
                 />
+                <span className={s.fieldHint}>{c.horus.inputDesc}</span>
+              </div>
+              <div className={s.actions} style={{ marginTop: 16 }}>
+                <button type="button" className={s.btn} onClick={() => setAsk("")}>
+                  <Sparkles size={15} aria-hidden="true" /> {c.horus.askButton}
+                </button>
+              </div>
+              <div className={s.answer} style={{ marginTop: 16 }}>
+                <div className={s.answerHead}>
+                  <span className={s.answerTitle}>{c.horus.answerTitle}</span>
+                  <span className={s.frameTag}>{c.hero.sample}</span>
+                </div>
+                {c.mapping.criteria.map((criterion, index) => (
+                  <div key={criterion.code} className={s.answerLine}>
+                    <span className={s.critCode}>{criterion.code}</span>
+                    <span>{criterion.text}</span>
+                    <span className={index === 2 ? `${s.critState} ${s.critStateThin}` : s.critState}>
+                      {index === 2 ? c.mapping.partial : c.mapping.covered}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
-            <div className={s.panel}>
+
+            <div className={s.panel} data-reveal style={{ ["--d" as string]: "90ms" } as React.CSSProperties}>
               <p className={s.panelLabel}>{c.horus.draftLabel}</p>
-              <div className={s.stack}>
-                <div className={s.panelFlat}>
-                  <h3 className={s.cardTitle}>{c.horus.draftTitle}</h3>
-                  <p className={s.cardBody}>{c.horus.draftBody}</p>
+              <div className={s.draftCard}>
+                <div className={s.draftMeta}>
+                  <div className={s.draftMetaRow}>
+                    <span className={s.draftMetaKey}>To</span>
+                    <span className={s.draftMetaVal}>{a.act.to}</span>
+                  </div>
+                  <div className={s.draftMetaRow}>
+                    <span className={s.draftMetaKey}>Re</span>
+                    <span className={s.draftMetaVal}>{a.act.subject}</span>
+                  </div>
                 </div>
-                <InlineNotice
-                  title={c.horus.approveTitle}
-                  description={c.horus.approveDesc}
-                  tone="success"
-                />
-                <div className={s.actions} style={{ marginTop: 0 }}>
-                  <span className={s.primaryCta}>
-                    <MaterialButton variant="graphite" onClick={() => setAsk("")}>
-                      {c.horus.approveButton}
-                    </MaterialButton>
+                <p className={s.draftBody}>{c.horus.draftBody}</p>
+                <div className={s.draftFoot}>
+                  <span className={`${s.btn} ${s.btnPrimary} ${s.btnQuiet}`} role="presentation">
+                    {c.horus.approveButton}
                   </span>
+                  <span className={s.frameTag}>{a.act.tag}</span>
+                </div>
+              </div>
+              <div className={s.notice} data-tone="ok" style={{ marginTop: 14 }}>
+                <span className={s.noticeMark} aria-hidden="true" />
+                <div>
+                  <p className={s.noticeTitle}>{c.horus.approveTitle}</p>
+                  <p className={s.noticeDesc}>{c.horus.approveDesc}</p>
                 </div>
               </div>
             </div>
@@ -373,79 +680,78 @@ export default function ThinkerLanding() {
         </section>
 
         <section className={s.section} id="evidence">
-          <div className={s.sectionHead}>
+          <div className={s.sectionHead} data-reveal>
             <div>
               <p className={s.eyebrow}>{c.mapping.eyebrow}</p>
-              <h2 className={s.sectionTitle} style={{ marginTop: 10 }}>
-                {c.mapping.title}
-              </h2>
+              <h2 className={s.sectionTitle}>{c.mapping.title}</h2>
             </div>
           </div>
-          <div className={s.panel}>
+
+          <div className={s.panel} data-reveal>
             <div className={s.mapWrap}>
               <div className={s.docCard}>
-                <div className={s.docIcon} aria-hidden="true">
+                <span className={s.docIcon} aria-hidden="true">
                   <FileStack size={18} />
-                </div>
-                <div>
+                </span>
+                <div style={{ minWidth: 0 }}>
                   <p className={s.docName}>{c.mapping.docName}</p>
                   <p className={s.docMeta}>{c.mapping.docMeta}</p>
                 </div>
               </div>
-              <svg className={s.mapLines} viewBox="0 0 120 180" aria-hidden="true">
-                <path d="M4 90 C 50 90, 60 26, 116 26" />
-                <path d="M4 90 C 50 90, 60 90, 116 90" />
-                <path d="M4 90 C 50 90, 60 154, 116 154" />
+              <svg className={s.mapLines} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 50 L 100 16" />
+                <path d="M0 50 L 100 50" />
+                <path d="M0 50 L 100 84" data-accent="true" />
               </svg>
               <div className={s.critList}>
-                <div className={s.critChip}>
-                  <span className={s.critCode}>{c.mapping.criteria[0].code}</span>
-                  <span className={s.critText}>{c.mapping.criteria[0].text}</span>
-                  <span className={s.critState}>{c.mapping.covered}</span>
-                </div>
-                <div className={s.critChip}>
-                  <span className={s.critCode}>{c.mapping.criteria[1].code}</span>
-                  <span className={s.critText}>{c.mapping.criteria[1].text}</span>
-                  <span className={s.critState}>{c.mapping.covered}</span>
-                </div>
-                <div className={s.critChip}>
-                  <span className={s.critCode}>{c.mapping.criteria[2].code}</span>
-                  <span className={s.critText}>{c.mapping.criteria[2].text}</span>
-                  <span className={`${s.critState} ${s.critStateThin}`}>{c.mapping.partial}</span>
-                </div>
+                {c.mapping.criteria.map((criterion, index) => (
+                  <div key={criterion.code} className={s.critChip}>
+                    <span className={s.critCode}>{criterion.code}</span>
+                    <span className={s.critText}>{criterion.text}</span>
+                    <span className={index === 2 ? `${s.critState} ${s.critStateThin}` : s.critState}>
+                      {index === 2 ? c.mapping.partial : c.mapping.covered}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
-            <InlineNotice
-              title={c.mapping.noticeTitle}
-              description={c.mapping.noticeDesc}
-              tone="success"
-            />
+            <div className={s.notice} data-tone="accent" style={{ marginTop: 18 }}>
+              <span className={s.noticeMark} aria-hidden="true" />
+              <div>
+                <p className={s.noticeTitle}>{c.mapping.noticeTitle}</p>
+                <p className={s.noticeDesc}>{c.mapping.noticeDesc}</p>
+              </div>
+            </div>
           </div>
         </section>
 
         <section className={s.section} id="comparison">
-          <div className={s.sectionHead}>
+          <div className={s.sectionHead} data-reveal>
             <div>
               <p className={s.eyebrow}>{c.comparison.eyebrow}</p>
-              <h2 className={s.sectionTitle} style={{ marginTop: 10 }}>
-                {c.comparison.title}
-              </h2>
+              <h2 className={s.sectionTitle}>{c.comparison.title}</h2>
             </div>
           </div>
           <div className={s.compareRow}>
-            <div className={s.panelFlat}>
+            <div className={s.panelFlat} data-reveal>
               <p className={s.panelLabel}>{c.comparison.without}</p>
               <ul className={s.compareList}>
                 {c.comparison.bad.map((line) => (
-                  <li key={line}><span aria-hidden="true">×</span><span>{line}</span></li>
+                  <li key={line}>
+                    <span aria-hidden="true">×</span>
+                    <span>{line}</span>
+                  </li>
                 ))}
               </ul>
             </div>
-            <div className={s.panelFlat}>
+            <div className={s.panelFlat} data-reveal style={{ ["--d" as string]: "90ms" } as React.CSSProperties}>
               <p className={s.panelLabel}>{c.comparison.with}</p>
               <ul className={`${s.compareList} ${s.compareListGood}`}>
                 {c.comparison.good.map((line) => (
-                  <li key={line}><span aria-hidden="true">✓</span><span>{line}</span></li>
+                  <li key={line}>
+                    <span aria-hidden="true">✓</span>
+                    <span>{line}</span>
+                  </li>
                 ))}
               </ul>
             </div>
@@ -453,45 +759,71 @@ export default function ThinkerLanding() {
         </section>
 
         <section className={s.section} id="security">
-          <div className={s.panel}>
-            <InlineNotice
-              title={c.security.noticeTitle}
-              description={c.security.noticeDesc}
-              tone="neutral"
-            />
+          <div className={s.sectionHead} data-reveal>
+            <div>
+              <p className={s.eyebrow}>{c.security.eyebrow}</p>
+              <h2 className={s.sectionTitle}>{c.security.title}</h2>
+            </div>
+          </div>
+          <div className={s.factGrid} data-reveal>
+            {c.security.facts.map((fact) => (
+              <div key={fact.title} className={s.fact}>
+                <p className={s.factTitle}>
+                  <ShieldCheck
+                    size={14}
+                    aria-hidden="true"
+                    style={{ marginInlineEnd: 7, verticalAlign: "-2px", color: "var(--ink-3)" }}
+                  />
+                  {fact.title}
+                </p>
+                <p className={s.factDesc}>{fact.desc}</p>
+              </div>
+            ))}
           </div>
         </section>
 
         <section className={s.section} id="faq">
-          <div className={s.sectionHead}>
+          <div className={s.sectionHead} data-reveal>
             <div>
               <p className={s.eyebrow}>{c.faq.eyebrow}</p>
-              <h2 className={s.sectionTitle} style={{ marginTop: 10 }}>
-                {c.faq.title}
-              </h2>
+              <h2 className={s.sectionTitle}>{c.faq.title}</h2>
             </div>
           </div>
-          <div className={s.panel}>
-            <SoftAccordion items={c.faq.items} />
+          <div className={s.faqList} data-reveal>
+            {c.faq.items.map((item) => {
+              const open = openFaq === item.id
+              return (
+                <div key={item.id} className={s.faqItem}>
+                  <button
+                    type="button"
+                    className={s.faqQuestion}
+                    aria-expanded={open}
+                    onClick={() => setOpenFaq(open ? null : item.id)}
+                  >
+                    <span>{item.title}</span>
+                    <span className={s.faqSign} aria-hidden="true" />
+                  </button>
+                  {open ? <p className={s.faqAnswer}>{item.content}</p> : null}
+                </div>
+              )
+            })}
           </div>
         </section>
 
-        <section className={s.cta}>
+        <section className={s.ctaBand} data-reveal>
           <div>
             <p className={s.eyebrow}>{c.cta.eyebrow}</p>
-            <h2 className={s.sectionTitle} style={{ marginTop: 10 }}>
+            <h2 className={s.ctaBandTitle} style={{ marginTop: 12 }}>
               {c.cta.title}
             </h2>
           </div>
           <div className={s.actions} style={{ marginTop: 0 }}>
-            <span className={s.primaryCta}>
-              <MaterialButton variant="graphite" onClick={() => { window.location.href = "/signup" }}>
-                {c.demo}
-              </MaterialButton>
-            </span>
-            <MaterialButton onClick={() => { window.location.href = "/pricing" }}>
+            <button type="button" className={`${s.btn} ${s.btnPrimary}`} onClick={() => go("/signup")}>
+              {c.demo}
+            </button>
+            <button type="button" className={s.btn} onClick={() => go("/pricing")}>
               {c.cta.pricing}
-            </MaterialButton>
+            </button>
           </div>
         </section>
 
@@ -528,13 +860,7 @@ export default function ThinkerLanding() {
           </div>
           <div className={s.footerBottom}>
             <span>{c.footer.rights}</span>
-            <a
-              className={s.creditLink}
-              href="https://www.thinkerlab.tech"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className={s.creditMark} aria-hidden="true" />
+            <a className={s.creditLink} href="https://www.thinkerlab.tech" target="_blank" rel="noopener noreferrer">
               {c.footer.builtBy}
               <span className={s.creditArrow} aria-hidden="true">
                 ↗
@@ -545,17 +871,26 @@ export default function ThinkerLanding() {
       </main>
 
       <div className={s.dockWrap}>
-        <MaterialDock
-          items={[
-            { id: "readiness", label: c.dock.readiness, icon: <ShieldCheck size={18} aria-hidden="true" /> },
-            { id: "product", label: c.dock.product, icon: <FileStack size={18} aria-hidden="true" /> },
-            { id: "standards", label: c.dock.standards, icon: <Layers3 size={18} aria-hidden="true" /> },
-            { id: "horus", label: c.dock.horus, icon: <Sparkles size={18} aria-hidden="true" /> },
-          ]}
-          value={active}
-          onChange={scrollTo}
-          label={c.dockLabel}
-        />
+        <div className={s.dock} role="toolbar" aria-label={c.dockLabel}>
+          {[
+            { id: "readiness", label: c.dock.readiness, icon: <ShieldCheck size={16} aria-hidden="true" /> },
+            { id: "product", label: c.dock.product, icon: <FileStack size={16} aria-hidden="true" /> },
+            { id: "standards", label: c.dock.standards, icon: <Layers3 size={16} aria-hidden="true" /> },
+            { id: "horus", label: c.dock.horus, icon: <Sparkles size={16} aria-hidden="true" /> },
+          ].map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={s.dockItem}
+              aria-pressed={active === item.id}
+              onClick={() => scrollTo(item.id)}
+              title={item.label}
+            >
+              {item.icon}
+              <span className={s.dockLabel}>{item.label}</span>
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   )

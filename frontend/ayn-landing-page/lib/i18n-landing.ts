@@ -10,15 +10,23 @@ export type LandingStep = {
   points: string[]
 }
 
+export type LedgerRow = {
+  code: string
+  text: string
+  state: "covered" | "partial" | "missing"
+}
+
 export const LANDING_COPY = {
   en: {
     brandHome: "Ayn home",
+    brandSub: "Quality platform",
     login: "Log in",
     demo: "Book a demo",
     createAccount: "Create account",
     menuOpen: "Open menu",
     menuClose: "Close menu",
     navLabel: "Sections",
+    language: "Language",
     nav: {
       readiness: "Readiness",
       standards: "Standards",
@@ -28,19 +36,30 @@ export const LANDING_COPY = {
       faq: "FAQ",
     },
     hero: {
-      eyebrow: "For universities and colleges preparing for accreditation",
+      eyebrow: "For universities preparing for accreditation",
       titleTop: "Audit-ready,",
       titleBottom: "all year.",
       lede: "Every document, every criterion, one place. Horus does the mapping and drafts the follow-up. Your team reviews instead of chasing files.",
+      sample: "Sample data",
       panelLabel: "Readiness",
-      ringLabel: "Overall",
+      ringLabel: "Overall readiness",
+      ringNote: "Across the standards this institution tracks.",
       meterLabel: "Evidence indexed",
       meterUnit: "files",
       meterUsed: "used",
-      autoMapLabel: "Auto-map new files",
-      autoMapDesc: "Horus tags each upload against the active framework.",
-      draftsLabel: "Draft follow-ups",
-      draftsDesc: "It writes the request and waits for your approval.",
+      ledgerLabel: "Criteria to look at",
+      filterAll: "All",
+      states: { covered: "Covered", partial: "Partial", missing: "No evidence" },
+      ledger: [
+        { code: "7.5", text: "Documented information", state: "missing" },
+        { code: "9.1", text: "Monitoring and measurement", state: "partial" },
+        { code: "8.2", text: "Requirements for products and services", state: "covered" },
+      ] as LedgerRow[],
+      facts: [
+        { value: "52", label: "criteria in the ISO 21001 library" },
+        { value: "4", label: "frameworks mapped out of the box" },
+        { value: "0", label: "changes made without a person approving them" },
+      ],
     },
     product: {
       eyebrow: "The product",
@@ -50,16 +69,19 @@ export const LANDING_COPY = {
           title: "Standard detail",
           note: "Every criterion of a standard, the evidence attached to it, and the clause it proves.",
           alt: "Ayn standard detail: the ISO 21001 criteria with their attached evidence",
+          path: "aynplatform.app/standards/iso-21001",
         },
         {
           title: "Dashboard",
           note: "Readiness across tracked standards.",
           alt: "Ayn dashboard: readiness score, evidence items, compliance health",
+          path: "aynplatform.app/dashboard",
         },
         {
           title: "Standards hub",
           note: "Weakest framework surfaced first.",
           alt: "Ayn standards hub: every framework in one library, sorted by weakest coverage first",
+          path: "aynplatform.app/standards",
         },
       ],
     },
@@ -68,6 +90,7 @@ export const LANDING_COPY = {
       title: "One library, every framework you answer to.",
       selectLabel: "Active framework",
       panelLabel: "Coverage by standard",
+      note: "Sample data",
       frameworks: [
         { value: "iso", label: "ISO 21001" },
         { value: "ncaaa", label: "NCAAA" },
@@ -134,6 +157,46 @@ export const LANDING_COPY = {
         },
       ] as LandingStep[],
     },
+    artifacts: {
+      upload: {
+        label: "Intake",
+        tag: "3 files",
+        drop: "Drop files here",
+        dropHint: "PDF · Word · scans",
+        files: [
+          { name: "Strategic plan 2026 (signed).pdf", meta: "42 pp", state: "Indexed" },
+          { name: "Programme review 2025.docx", meta: "18 pp", state: "Reading" },
+          { name: "Council minutes, Nov.pdf", meta: "6 pp", state: "Queued" },
+        ],
+      },
+      map: {
+        label: "Mapping",
+        tag: "ISO 21001",
+        docName: "Strategic plan 2026 (signed).pdf",
+        docMeta: "42 pages",
+        note: "Proposed by Horus, confirmed by the quality office.",
+      },
+      gaps: {
+        label: "Gaps",
+        tag: "Ranked by risk",
+        rows: [
+          { code: "7.5", text: "Documented information", state: "missing", owner: "QO" },
+          { code: "9.2", text: "Internal audit", state: "missing", owner: "QA" },
+          { code: "8.2", text: "Requirements for products", state: "partial", owner: "PD" },
+          { code: "9.1", text: "Monitoring and measurement", state: "partial", owner: "QA" },
+        ],
+      },
+      act: {
+        label: "Draft",
+        tag: "Awaiting approval",
+        to: "Quality office",
+        subject: "Evidence request · clause 7.5",
+        body: "Please upload the signed strategic plan for clause 7.5 before the review window opens. The file is linked to the criterion once it lands.",
+        approve: "Approve and send",
+        edit: "Edit first",
+        note: "Nothing leaves Ayn until a person approves it.",
+      },
+    },
     horus: {
       eyebrow: "Horus",
       title: "An assistant that knows your records.",
@@ -142,6 +205,8 @@ export const LANDING_COPY = {
       placeholder: "Which criteria still have no evidence?",
       inputDesc: "Ask in Arabic or English. Horus answers from your documents.",
       askButton: "Ask Horus",
+      answerLabel: "Answer",
+      answerTitle: "Three criteria still have no evidence",
       gapTitle: "Three criteria still have no evidence",
       gapDesc: "Clause 7.5, strategic plan has no signature, and two audit reports are missing.",
       draftLabel: "Draft",
@@ -185,8 +250,16 @@ export const LANDING_COPY = {
       ],
     },
     security: {
+      eyebrow: "Security",
+      title: "Built for institutions that answer to auditors.",
       noticeTitle: "Built for institutions that answer to auditors",
       noticeDesc: "Encrypted in transit and at rest, role-based access for deans, quality leads and reviewers, and nothing changes without a person approving it.",
+      facts: [
+        { title: "Encrypted in transit and at rest", desc: "TLS on every request, encryption at rest for every stored document." },
+        { title: "Access by role", desc: "Deans, quality leads and reviewers each see the part of the record their role covers." },
+        { title: "Approval before change", desc: "Horus drafts. Nothing is sent, moved or edited until a person approves it." },
+        { title: "Every change recorded", desc: "Each mapping, approval and edit is written against the person who made it." },
+      ],
     },
     faq: {
       eyebrow: "FAQ",
@@ -249,12 +322,14 @@ export const LANDING_COPY = {
   },
   ar: {
     brandHome: "عين، الصفحة الرئيسية",
+    brandSub: "منصة الجودة",
     login: "تسجيل الدخول",
     demo: "احجز عرضًا",
     createAccount: "إنشاء حساب",
     menuOpen: "فتح القائمة",
     menuClose: "إغلاق القائمة",
     navLabel: "الأقسام",
+    language: "اللغة",
     nav: {
       readiness: "الجاهزية",
       standards: "المعايير",
@@ -268,15 +343,26 @@ export const LANDING_COPY = {
       titleTop: "جاهزون للتدقيق،",
       titleBottom: "طوال العام.",
       lede: "كل مستند، وكل معيار، في مكان واحد. يتولى حورس الربط ويصوغ المتابعة، وفريقك يراجع بدل أن يجري خلف الملفات.",
+      sample: "بيانات تجريبية",
       panelLabel: "الجاهزية",
-      ringLabel: "الإجمالي",
+      ringLabel: "الجاهزية الإجمالية",
+      ringNote: "عبر المعايير التي تتابعها المؤسسة.",
       meterLabel: "أدلة مفهرسة",
       meterUnit: "ملف",
       meterUsed: "مستخدم",
-      autoMapLabel: "ربط الملفات الجديدة تلقائيًا",
-      autoMapDesc: "يصنّف حورس كل ملف مرفوع على الإطار النشط.",
-      draftsLabel: "صياغة المتابعات",
-      draftsDesc: "يكتب الطلب وينتظر موافقتك.",
+      ledgerLabel: "معايير تستحق النظر",
+      filterAll: "الكل",
+      states: { covered: "مغطى", partial: "جزئي", missing: "بلا دليل" },
+      ledger: [
+        { code: "7.5", text: "المعلومات الموثقة", state: "missing" },
+        { code: "9.1", text: "الرصد والقياس", state: "partial" },
+        { code: "8.2", text: "متطلبات المنتجات والخدمات", state: "covered" },
+      ] as LedgerRow[],
+      facts: [
+        { value: "52", label: "معيارًا في مكتبة ISO 21001" },
+        { value: "4", label: "أطر مربوطة وجاهزة" },
+        { value: "0", label: "تغيير يحدث بلا موافقة شخص" },
+      ],
     },
     product: {
       eyebrow: "المنتج",
@@ -286,16 +372,19 @@ export const LANDING_COPY = {
           title: "تفاصيل المعيار",
           note: "كل بند في المعيار، والدليل المرتبط به، والنص الذي يثبته.",
           alt: "تفاصيل معيار في عين: ISO 21001 باثنين وخمسين معيارًا و43 مغطى وتغطية 83%",
+          path: "aynplatform.app/standards/iso-21001",
         },
         {
           title: "لوحة التحكم",
           note: "الجاهزية عبر المعايير المتابعة.",
           alt: "لوحة تحكم عين: درجة الجاهزية وعناصر الأدلة وصحة الامتثال",
+          path: "aynplatform.app/dashboard",
         },
         {
           title: "مركز المعايير",
           note: "الإطار الأضعف يظهر أولًا.",
           alt: "مركز معايير عين: كل الأطر في مكتبة واحدة مرتبة بحسب أضعف تغطية",
+          path: "aynplatform.app/standards",
         },
       ],
     },
@@ -304,6 +393,7 @@ export const LANDING_COPY = {
       title: "مكتبة واحدة، لكل إطار تلتزم به.",
       selectLabel: "الإطار النشط",
       panelLabel: "التغطية حسب المعيار",
+      note: "بيانات تجريبية",
       frameworks: [
         { value: "iso", label: "ISO 21001" },
         { value: "ncaaa", label: "NCAAA" },
@@ -370,6 +460,46 @@ export const LANDING_COPY = {
         },
       ] as LandingStep[],
     },
+    artifacts: {
+      upload: {
+        label: "الاستلام",
+        tag: "3 ملفات",
+        drop: "أفلت الملفات هنا",
+        dropHint: "PDF · Word · ممسوحة",
+        files: [
+          { name: "الخطة الاستراتيجية 2026 (موقعة).pdf", meta: "42 ص", state: "مفهرس" },
+          { name: "مراجعة البرنامج 2025.docx", meta: "18 ص", state: "قيد القراءة" },
+          { name: "محضر المجلس، نوفمبر.pdf", meta: "6 ص", state: "في الانتظار" },
+        ],
+      },
+      map: {
+        label: "الربط",
+        tag: "ISO 21001",
+        docName: "الخطة الاستراتيجية 2026 (موقعة).pdf",
+        docMeta: "42 صفحة",
+        note: "يقترحه حورس ويؤكده مكتب الجودة.",
+      },
+      gaps: {
+        label: "الفجوات",
+        tag: "مرتبة بحسب الخطر",
+        rows: [
+          { code: "7.5", text: "المعلومات الموثقة", state: "missing", owner: "جودة" },
+          { code: "9.2", text: "التدقيق الداخلي", state: "missing", owner: "تأهيل" },
+          { code: "8.2", text: "متطلبات المنتجات", state: "partial", owner: "برامج" },
+          { code: "9.1", text: "الرصد والقياس", state: "partial", owner: "تأهيل" },
+        ],
+      },
+      act: {
+        label: "مسودة",
+        tag: "بانتظار الموافقة",
+        to: "مكتب الجودة",
+        subject: "طلب أدلة · البند 7.5",
+        body: "يُرجى رفع الخطة الاستراتيجية الموقعة للبند 7.5 قبل فتح نافذة المراجعة. يُربط الملف بالمعيار فور وصوله.",
+        approve: "اعتمد وأرسل",
+        edit: "عدّل أولًا",
+        note: "لا شيء يخرج من عين قبل موافقة شخص.",
+      },
+    },
     horus: {
       eyebrow: "حورس",
       title: "مساعد يعرف سجلاتك.",
@@ -378,6 +508,8 @@ export const LANDING_COPY = {
       placeholder: "أي المعايير ما زالت بلا أدلة؟",
       inputDesc: "اسأل بالعربية أو الإنجليزية. يجيب حورس من مستنداتك.",
       askButton: "اسأل حورس",
+      answerLabel: "الإجابة",
+      answerTitle: "ثلاثة معايير ما زالت بلا أدلة",
       gapTitle: "ثلاثة معايير ما زالت بلا أدلة",
       gapDesc: "البند 7.5، الخطة الاستراتيجية بلا توقيع، وتقريرا تدقيق مفقودان.",
       draftLabel: "مسودة",
@@ -421,8 +553,16 @@ export const LANDING_COPY = {
       ],
     },
     security: {
+      eyebrow: "الأمان",
+      title: "مبنية لمؤسسات تُحاسَب أمام المدققين.",
       noticeTitle: "مبنية لمؤسسات تُحاسَب أمام المدققين",
       noticeDesc: "تشفير أثناء النقل والتخزين، وصلاحيات حسب الدور للعمداء ومسؤولي الجودة والمراجعين، ولا شيء يتغير دون موافقة شخص.",
+      facts: [
+        { title: "تشفير أثناء النقل والتخزين", desc: "TLS على كل طلب، وتشفير عند التخزين لكل مستند محفوظ." },
+        { title: "صلاحيات حسب الدور", desc: "العمداء ومسؤولو الجودة والمراجعون يرى كل منهم ما يغطيه دوره." },
+        { title: "موافقة قبل أي تغيير", desc: "حورس يصوغ فقط. لا شيء يُرسل أو يُنقل أو يُعدّل قبل موافقة شخص." },
+        { title: "كل تغيير مسجّل", desc: "كل ربط وموافقة وتعديل يُكتب باسم من قام به." },
+      ],
     },
     faq: {
       eyebrow: "الأسئلة الشائعة",

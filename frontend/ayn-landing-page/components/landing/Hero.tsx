@@ -85,7 +85,7 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
           transition={{ delay: 0.35, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
           className="mt-9 md:mt-11"
         >
-          <div className="flex flex-col gap-1 border-t border-[color:var(--aynh-rule)] pt-2.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+          <div className="flex flex-col gap-1 border-t border-[color:var(--border)] pt-2.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
             <figcaption className="aynh-fig-label">{t("Fig. 1 — Evidence mapped to criterion 4.2")}</figcaption>
             <span className="aynh-fig-note">{t("Illustrative example with sample data")}</span>
           </div>
@@ -97,7 +97,7 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
 
         {/* Colophon: the frameworks the product works against, set as a line of
             text rather than a scrolling strip. */}
-        <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-[color:var(--aynh-rule)] pt-3">
+        <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-[color:var(--border)] pt-3">
           {STANDARDS.map((s) => (
             <span key={s} className="aynh-colophon">
               {s}
@@ -107,19 +107,19 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
       </div>
 
       <style>{`
+        /* Palette is the product's own: white surface, Thinker blue on the small
+           editorial marks and the primary action, Thinker neutrals everywhere
+           else. The distinctiveness here is the structure and the serif, not a
+           third colour. */
         .aynh {
-          --aynh-paper: #f4eee3;
-          --aynh-brown: #2a211b;
-          --aynh-brown-soft: #5b4e43;
-          --aynh-seal: #8c3a22;
-          --aynh-rule: rgba(42, 33, 27, 0.15);
+          --aynh-accent: #2f6bff;
         }
 
-        /* The paper ground belongs to the whole hero block, so the navbar sits
-           on paper too and there is no seam above the headline. */
+        /* The hero block shares the page's own white ground, so the navbar sits
+           on the same surface and there is no seam above the headline. */
         .aynh-page {
-          background-color: #f4eee3;
-          border-bottom: 1px solid rgba(42, 33, 27, 0.15);
+          background-color: transparent;
+          border-bottom: 1px solid var(--border);
         }
 
         .aynh-eyebrow {
@@ -127,12 +127,12 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
           font-weight: 500;
           letter-spacing: 0.14em;
           text-transform: uppercase;
-          color: var(--aynh-brown-soft);
+          color: var(--muted-foreground);
         }
         .aynh-seal-square {
           width: 6px;
           height: 6px;
-          background: var(--aynh-seal);
+          background: var(--aynh-accent);
           display: inline-block;
         }
 
@@ -141,13 +141,13 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
           font-weight: 500;
           letter-spacing: 0.14em;
           text-transform: uppercase;
-          color: var(--aynh-seal);
+          color: var(--aynh-accent);
         }
         .aynh-meta-value {
           margin-top: 3px;
           font-size: 11.5px;
           letter-spacing: 0.01em;
-          color: var(--aynh-brown-soft);
+          color: var(--muted-foreground);
         }
 
         .aynh-title {
@@ -156,7 +156,7 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
           font-size: 2rem;
           line-height: 1.04;
           letter-spacing: -0.015em;
-          color: var(--aynh-brown);
+          color: var(--foreground);
           text-wrap: balance;
         }
         .aynh-title-ar {
@@ -179,7 +179,7 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
           font-size: 14.5px;
           line-height: 1.65;
           font-weight: 300;
-          color: var(--aynh-brown-soft);
+          color: var(--muted-foreground);
         }
         .aynh-title-ar + div .aynh-lede,
         .aynh-lede:lang(ar) {
@@ -188,54 +188,46 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
         }
 
         .aynh-cta {
-          background: var(--aynh-brown);
-          color: #f7f2e8;
+          background: var(--aynh-accent);
+          color: #fff;
           border-radius: 8px;
           transition: background-color 0.2s ease;
         }
-        .aynh-cta:hover { background: #3a2f27; }
+        .aynh-cta:hover { background: #2458d8; }
 
         .aynh-cta-ghost {
-          border: 1px solid rgba(42, 33, 27, 0.28);
+          border: 1px solid var(--border);
           border-radius: 8px;
-          color: var(--aynh-brown);
+          color: var(--foreground);
           transition: background-color 0.2s ease;
         }
-        .aynh-cta-ghost:hover { background: rgba(42, 33, 27, 0.05); }
+        .aynh-cta-ghost:hover { background: color-mix(in srgb, var(--foreground) 4%, transparent); }
 
         .aynh-fig-label {
           font-size: 10px;
           font-weight: 500;
           letter-spacing: 0.13em;
           text-transform: uppercase;
-          color: var(--aynh-seal);
+          color: var(--aynh-accent);
         }
         .aynh-fig-note {
           font-size: 10.5px;
           letter-spacing: 0.04em;
-          color: rgba(42, 33, 27, 0.5);
+          color: var(--muted-foreground);
         }
 
-        /* The product surface is warmed to the page: neutral greys become paper
-           greys and the accent becomes ink, so the frame and the product read as
-           one company. Amber status chips are left alone; they carry meaning. */
+        /* No re-tinting: the plate holds the product as it really looks. The
+           only thing restored is the accent, because the landing scale sets the
+           page accent to ink and the product's own accent is Thinker blue. */
         .aynh-plate {
-          --background: #fffdf9;
-          --card: #fffdf9;
-          --popover: #fffdf9;
-          --muted: #f0e9dd;
-          --muted-foreground: #6f6254;
-          --foreground: #2a211b;
-          --border: rgba(42, 33, 27, 0.14);
-          --primary: #2a211b;
-          --primary-foreground: #f7f2e8;
-          --accent: #f0e9dd;
-          --accent-foreground: #2a211b;
+          --primary: #2f6bff;
+          --primary-foreground: #ffffff;
+          --ring: #2f6bff;
           overflow: hidden;
-          border: 1px solid rgba(42, 33, 27, 0.2);
+          border: 1px solid var(--border);
           border-radius: 10px;
-          background: #fffdf9;
-          box-shadow: 0 18px 44px -34px rgba(42, 33, 27, 0.55);
+          background: var(--card);
+          box-shadow: 0 18px 44px -34px rgba(15, 23, 42, 0.35);
         }
 
         .aynh-colophon {
@@ -243,12 +235,12 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
           font-weight: 500;
           letter-spacing: 0.16em;
           text-transform: uppercase;
-          color: rgba(42, 33, 27, 0.45);
+          color: var(--muted-foreground);
         }
         .aynh-colophon + .aynh-colophon::before {
           content: "·";
           margin-inline-end: 12px;
-          color: rgba(42, 33, 27, 0.3);
+          color: var(--border);
         }
       `}</style>
     </section>

@@ -50,13 +50,11 @@ export function LandingNavbar({
   const pathname = usePathname()
   const { user, logout } = useAuth()
   const [isOverDark, setIsOverDark] = useState(false)
-  const [isCompact, setIsCompact] = useState(false)
   const [activeSection, setActiveSection] = useState<string>("home")
   const isScrollingRef = useRef(false)
 
   useEffect(() => {
     const onScroll = () => {
-      setIsCompact(window.scrollY > 72)
       const darkSections = Array.from(document.querySelectorAll('[data-section-theme="dark"]'))
 
       // Sample the navbar's whole height, not one line through the middle. The
@@ -158,10 +156,10 @@ export function LandingNavbar({
 
   const demoBtnClass = (overDark: boolean) =>
     cn(
-      "inline-flex h-9 items-center justify-center gap-1.5 rounded-[10px] border px-4 text-[13px] font-semibold transition-colors duration-300",
+      "inline-flex h-10 items-center justify-center gap-1.5 rounded-[26px] border px-4 text-[13px] font-medium transition-colors duration-200",
       overDark
-        ? "border-white bg-white text-[#2a211b] hover:bg-white/90"
-        : "border-[#2a211b] bg-[#2a211b] text-white hover:bg-[#3a2f27]",
+        ? "border-white bg-white text-[#2f6bff] hover:bg-white/90"
+        : "border-[#2f6bff] bg-[#2f6bff] text-white hover:bg-[#2458d8]",
     )
 
   const faqNavHref = pathname === "/" ? "/#landing-faq" : "/faq/"
@@ -230,14 +228,14 @@ export function LandingNavbar({
 
   const navLinkClass = (active: boolean) =>
     cn(
-      "shrink-0 whitespace-nowrap rounded-[6px] px-2.5 py-1.5 text-[12px] md:text-[13px] font-medium transition-colors duration-300 xl:px-3",
+      "inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-[24px] px-4 text-[13px] font-normal transition-colors duration-200",
       active
         ? isOverDark
-          ? "bg-white/15 text-white shadow-sm ring-1 ring-white/10"
-          : "bg-primary/10 text-primary ring-1 ring-primary/20"
+          ? "bg-white/15 text-white"
+          : "bg-white text-foreground shadow-[0_1px_2px_rgba(15,23,42,0.08)]"
         : isOverDark
-          ? "text-white/75 hover:bg-white/10 hover:text-white"
-          : "text-black/75 hover:bg-black/5 hover:text-black",
+          ? "text-white/70 hover:bg-white/10 hover:text-white"
+          : "text-muted-foreground hover:bg-white/80 hover:text-foreground",
     )
 
   const rightSide = !user ? (
@@ -245,7 +243,7 @@ export function LandingNavbar({
       <Link
         href="/login"
         className={cn(
-          "px-3 py-1.5 text-sm font-medium transition-colors duration-200 rounded-full hover:bg-black/5 dark:hover:bg-white/10",
+          "inline-flex h-10 items-center px-3 text-[13px] font-normal transition-colors duration-200 rounded-[24px] hover:bg-black/[0.04]",
           isOverDark ? "text-white/70 hover:text-white" : "text-black/70 hover:text-black"
         )}
       >
@@ -294,7 +292,7 @@ export function LandingNavbar({
           "hidden md:inline-flex h-9 items-center rounded-[10px] px-4 text-[13px] font-semibold transition-colors duration-300",
           isOverDark
             ? "bg-white text-black hover:bg-white/90 shadow-[0_0_20px_rgba(255,255,255,0.15)]"
-            : "bg-[#2a211b] text-white hover:bg-[#3a2f27] shadow-[0_4px_20px_rgba(42,33,27,0.12)]"
+            : "bg-[#2f6bff] text-white hover:bg-[#2458d8] shadow-[0_4px_20px_rgba(47,107,255,0.22)]"
         )}
       >
         Dashboard
@@ -316,20 +314,15 @@ export function LandingNavbar({
         initial={{ opacity: 0, y: -20 }}
         animate={footerInView ? { opacity: 0, y: -28, scale: 0.985 } : { opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className={`fixed top-5 left-0 right-0 z-50 flex justify-center px-4 ${footerInView ? "pointer-events-none" : "pointer-events-none"}`}
+        className="relative z-50 px-5 pt-3.5 md:px-8"
       >
         <motion.div
           layout
           className={cn(
-            "pointer-events-auto relative grid w-full items-center transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
-            "grid-cols-[auto_minmax(0,1fr)_auto] gap-3 lg:gap-5",
-            isCompact
-              ? "max-w-[900px] p-2 ps-5 pe-2 rounded-[14px]"
-              : "max-w-[1180px] p-2 ps-6 pe-2 rounded-[14px]",
-            "before:pointer-events-none before:absolute before:inset-x-8 before:top-0 before:h-px before:rounded-full before:bg-gradient-to-r before:from-transparent before:via-[#2a211b]/12 before:to-transparent",
+            "pointer-events-auto relative mx-auto flex h-[66px] w-full max-w-[920px] items-center justify-between gap-4 rounded-[34px] border px-3.5 ps-[22px]",
             isOverDark
-              ? "border border-white/15 bg-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-1px_0_rgba(0,0,0,0.35),0_20px_48px_-20px_rgba(0,0,0,0.7)] backdrop-blur-2xl"
-              : "border border-[#2a211b]/15 bg-[#f7f2e8]/85 shadow-[0_10px_24px_-22px_rgba(42,33,27,0.55)] backdrop-blur-md"
+              ? "border-white/[0.07] bg-white/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_15px_30px_rgba(0,0,0,0.1)] backdrop-blur-xl"
+              : "border-black/[0.08] bg-white/70 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_15px_30px_rgba(15,23,42,0.08)] backdrop-blur-xl"
           )}
         >
           {/* ── Logo (Left) ── */}
@@ -343,10 +336,8 @@ export function LandingNavbar({
           <div className="hidden lg:flex min-w-0 justify-center px-1">
             <nav
               className={cn(
-                "flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full px-1.5 py-1 transition-all duration-500 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-                isOverDark
-                  ? "bg-white/[0.07] border border-white/10"
-                  : "bg-slate-900/[0.04] border border-white/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]"
+                "flex h-11 max-w-full items-center gap-1 overflow-x-auto rounded-[30px] p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+                isOverDark ? "bg-white/[0.07]" : "bg-slate-900/[0.04]"
               )}
             >
               {mainNavItems.slice(0, 2).map(({ label, href, key }) => {

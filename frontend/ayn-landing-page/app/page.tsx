@@ -50,10 +50,9 @@ export default function Home() {
         {t("Skip to main content")}
       </a>
 
-      <LandingNavbar onOpenDemo={triggerDemo} />
-
       {/* ── Hero ── */}
-      <div id="main-content" className="aynh-page relative scroll-mt-28 overflow-hidden pt-20 text-foreground md:pt-24">
+      <div id="main-content" className="aynh-page relative scroll-mt-28 overflow-hidden text-foreground">
+        <LandingNavbar onOpenDemo={triggerDemo} />
         <Hero onOpenDemo={triggerDemo} />
       </div>
 

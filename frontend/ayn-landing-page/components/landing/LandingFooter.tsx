@@ -158,10 +158,10 @@ export function LandingFooter({
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-slate-900/10 pt-5 sm:justify-between">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-light text-slate-500">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-light text-slate-600">
             <p>© {new Date().getFullYear()} {t("Ayn Platform")}. {t("All rights reserved.")}</p>
             {LANDING_AR_READY && <LanguagePill className="border-slate-900/10 bg-white/70 text-slate-700 hover:bg-white hover:text-slate-900" />}
-            <BuiltByThinker className="text-slate-600" />
+            <BuiltByThinker className="text-slate-700" />
           </div>
           <div className="flex items-center gap-6 text-[13px] font-light text-slate-500">
             <Link href="/privacy" className="transition-colors hover:text-white">

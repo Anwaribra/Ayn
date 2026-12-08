@@ -8,7 +8,7 @@ import { useT } from "@/lib/landing-i18n"
 const LAYERS = [
   { n: "01", title: "Evidence", detail: "124 files connected", chip: "18/26" },
   { n: "02", title: "Standards", detail: "ISO 21001 · NCAAA · ABET", chip: "3 frameworks" },
-  { n: "03", title: "Gaps", detail: "3 open, top priority first", chip: "3 open" },
+  { n: "03", title: "Gaps", detail: "Curriculum mapping · rubric alignment", chip: "3" },
   { n: "04", title: "Insights", detail: "Report ready to export", chip: "PDF" },
 ]
 

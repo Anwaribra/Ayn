@@ -75,15 +75,17 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
           </motion.div>
         </motion.div>
 
-        {/* The product itself, tilted back a few degrees and settling flat once.
-            It plays on load and holds; nothing here loops. */}
-        <motion.div
-          initial={{ opacity: 0, y: 28, rotateX: 9, scale: 0.985 }}
-          animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
-          transition={{ delay: 0.42, duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
-          style={{ transformPerspective: 1400, transformOrigin: "50% 0%" }}
-          className="relative -mx-5 mt-6 md:-mx-8 md:mt-8"
-        >
+      </div>
+
+      {/* The product itself: real size, edge to edge, cropped by the fold.
+          It plays once on load and holds; nothing here loops. */}
+      <motion.div
+        initial={{ opacity: 0, y: 28, rotateX: 9, scale: 0.985 }}
+        animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+        transition={{ delay: 0.42, duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
+        style={{ transformPerspective: 1400, transformOrigin: "50% 0%" }}
+        className="relative z-10 -mx-5 mt-6 md:-mx-8 md:mt-8"
+      >
           <div
             aria-hidden
             className="pointer-events-none absolute inset-x-10 top-12 h-[65%] rounded-[40px] bg-[radial-gradient(closest-side,rgba(37,99,235,0.12),rgba(37,99,235,0))]"
@@ -94,6 +96,7 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
           </p>
         </motion.div>
 
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center text-center">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

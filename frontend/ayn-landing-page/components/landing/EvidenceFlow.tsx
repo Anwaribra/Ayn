@@ -63,18 +63,18 @@ export function EvidenceFlow() {
               <div className="relative rounded-lg border border-slate-200 bg-white p-4 shadow-[0_24px_50px_-32px_rgba(15,23,42,0.45)]">
                 <div className="flex items-baseline justify-between border-b border-slate-100 pb-2">
                   <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-                    Course specification
+                    {t("Course specification")}
                   </span>
                   <span className="text-[10px] font-medium text-slate-400">CS301</span>
                 </div>
 
-                <p className="mt-2.5 text-[13px] font-semibold text-slate-800">Database Systems</p>
+                <p className="mt-2.5 text-[13px] font-semibold text-slate-800">{t("Database Systems")}</p>
                 <p className="mt-0.5 text-[10px] text-slate-400">
-                  Faculty of Computing · 2026 · 14 pages
+                  {t("Faculty of Computing · 2026 · 14 pages")}
                 </p>
 
                 <p className="mt-3 text-[9px] font-semibold uppercase tracking-[0.12em] text-slate-400">
-                  Intended learning outcomes
+                  {t("Intended learning outcomes")}
                 </p>
                 <div className="mt-1.5 space-y-1">
                   {OUTCOMES.map((o) => (
@@ -89,7 +89,7 @@ export function EvidenceFlow() {
                             : "px-1 py-[3px] text-[10px] leading-[1.45] text-slate-600"
                         }
                       >
-                        {o.text}
+                        {t(o.text)}
                       </span>
                     </div>
                   ))}
@@ -97,9 +97,9 @@ export function EvidenceFlow() {
 
                 <div className="mt-3 border-t border-slate-100 pt-2">
                   <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-slate-400">
-                    Assessment
+                    {t("Assessment")}
                   </p>
-                  <p className="mt-1 text-[10px] text-slate-600">Written exam 60% · Project 40%</p>
+                  <p className="mt-1 text-[10px] text-slate-600">{t("Written exam 60% · Project 40%")}</p>
                 </div>
 
                 <div className="mt-3 flex items-center justify-between">
@@ -146,7 +146,7 @@ export function EvidenceFlow() {
                     {MAPPED[0].code}
                   </span>
                   <span className="min-w-0 flex-1 truncate text-[11px] text-slate-600">
-                    {MAPPED[0].label}
+                    {t(MAPPED[0].label)}
                   </span>
                   <Check className="h-3.5 w-3.5 shrink-0 text-blue-600" strokeWidth={2.5} />
                 </motion.div>
@@ -162,13 +162,12 @@ export function EvidenceFlow() {
                       ISO 21001 · 6.3
                     </span>
                     <span className="min-w-0 flex-1 truncate text-[11px] text-amber-900">
-                      Assessment methods evidenced
+                      {t("Assessment methods evidenced")}
                     </span>
                     <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-amber-600" strokeWidth={2.25} />
                   </div>
                   <p className="mt-1.5 text-[10px] leading-relaxed text-amber-900/80">
-                    No rubric attached to CLO2 or CLO3. The outcomes are stated; the evidence behind
-                    them is not.
+                    {t("No rubric attached to CLO2 or CLO3. The outcomes are stated; the evidence behind them is not.")}
                   </p>
                 </motion.div>
 
@@ -182,7 +181,7 @@ export function EvidenceFlow() {
                     <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-semibold tracking-tight text-slate-600">
                       {m.code}
                     </span>
-                    <span className="min-w-0 flex-1 truncate text-[11px] text-slate-600">{m.label}</span>
+                    <span className="min-w-0 flex-1 truncate text-[11px] text-slate-600">{t(m.label)}</span>
                     <Check className="h-3.5 w-3.5 shrink-0 text-blue-600" strokeWidth={2.5} />
                   </motion.div>
                 ))}

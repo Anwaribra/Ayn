@@ -42,6 +42,7 @@ function Panel({ children, className }: { children: ReactNode; className?: strin
 
 /** Compact product glimpse for small screens (the full surface is md+). */
 function HeroDashboardPreviewMobile() {
+  const t = useT()
   const { user, stats, standards, evidence } = HERO_MOCK
   const topStandard = standards[0]
 
@@ -53,14 +54,14 @@ function HeroDashboardPreviewMobile() {
       <div className="mb-3 flex items-center justify-between gap-2">
         <AynLogo size="xs" variant="on-light" className="[&_span]:text-[15px]" />
         <span className="inline-flex items-center gap-1 rounded-full border border-primary/25 bg-primary/[0.06] px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-primary">
-          {HERO_MOCK.brainStatus}
+          {t(HERO_MOCK.brainStatus)}
         </span>
       </div>
 
       <div className="mb-2 grid grid-cols-3 divide-x divide-border/60 rounded-lg border border-border/60">
         {stats.slice(0, 3).map((tile) => (
-          <div key={tile.label} className="px-2 py-2">
-            <p className="text-[7px] font-bold uppercase tracking-[0.08em] text-muted-foreground">{tile.label}</p>
+          <div key={t(tile.label)} className="px-2 py-2">
+            <p className="text-[7px] font-bold uppercase tracking-[0.08em] text-muted-foreground">{t(tile.label)}</p>
             <p className="mt-0.5 text-[15px] font-black leading-none text-foreground">{tile.value}</p>
           </div>
         ))}
@@ -68,20 +69,20 @@ function HeroDashboardPreviewMobile() {
 
       <div className="rounded-lg border border-border/60">
         <div className="flex items-center justify-between border-b border-border/60 px-2 py-1.5">
-          <p className="text-[8px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Evidence vault</p>
-          <p className="text-[8px] font-semibold text-muted-foreground">124 items</p>
+          <p className="text-[8px] font-bold uppercase tracking-[0.1em] text-muted-foreground">{t("Evidence vault")}</p>
+          <p className="text-[8px] font-semibold text-muted-foreground">{t("124 items")}</p>
         </div>
         {evidence.slice(0, 4).map((row) => (
-          <div key={row.doc} className="flex items-center gap-1.5 border-b border-border/40 px-2 py-1.5 last:border-0">
+          <div key={t(row.doc)} className="flex items-center gap-1.5 border-b border-border/40 px-2 py-1.5 last:border-0">
             <FileText className="h-3 w-3 shrink-0 text-slate-400" strokeWidth={1.75} />
-            <span className="min-w-0 flex-1 truncate text-[9px] text-slate-700">{row.doc}</span>
+            <span className="min-w-0 flex-1 truncate text-[9px] text-slate-700">{t(row.doc)}</span>
             <span
               className={cn(
                 "shrink-0 rounded px-1 py-0.5 text-[7px] font-bold uppercase tracking-[0.06em]",
                 row.tone === "amber" ? "bg-amber-50 text-amber-700" : "bg-primary/[0.07] text-primary",
               )}
             >
-              {row.status}
+              {t(row.status)}
             </span>
           </div>
         ))}
@@ -96,7 +97,7 @@ function HeroDashboardPreviewMobile() {
           <div className="h-full rounded-full bg-primary" style={{ width: `${topStandard.coverage}%` }} />
         </div>
         <p className="mt-1.5 text-[8px] text-muted-foreground">
-          {topStandard.covered} of {topStandard.total} criteria · {user.role}
+          {topStandard.covered} of {topStandard.total} criteria · {t(user.role)}
         </p>
       </div>
     </div>
@@ -138,9 +139,9 @@ export function HeroDashboardPreview() {
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-[10px] font-semibold leading-[1.2] text-foreground">
-                  {HERO_MOCK.institution}
+                  {t(HERO_MOCK.institution)}
                 </p>
-                <p className="mt-0.5 text-[8px] uppercase tracking-[0.12em] text-muted-foreground">Workspace</p>
+                <p className="mt-0.5 text-[8px] uppercase tracking-[0.12em] text-muted-foreground">{t("Workspace")}</p>
               </div>
               <ChevronsUpDown className="h-3 w-3 shrink-0 text-muted-foreground" />
             </div>
@@ -156,7 +157,7 @@ export function HeroDashboardPreview() {
                     )}
                   >
                     <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
-                    <span className="truncate">{label}</span>
+                    <span className="truncate">{t(label)}</span>
                   </div>
                 )
               })}
@@ -176,7 +177,7 @@ export function HeroDashboardPreview() {
                     )}
                   >
                     <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
-                    <span className="truncate">{label}</span>
+                    <span className="truncate">{t(label)}</span>
                   </div>
                 )
               })}
@@ -189,7 +190,7 @@ export function HeroDashboardPreview() {
                 return (
                   <div key={label} className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-muted-foreground">
                     <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
-                    <span className="truncate">{label}</span>
+                    <span className="truncate">{t(label)}</span>
                   </div>
                 )
               })}
@@ -200,7 +201,7 @@ export function HeroDashboardPreview() {
                   return (
                     <div key={label} className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-muted-foreground">
                       <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
-                      <span>{label}</span>
+                      <span>{t(label)}</span>
                     </div>
                   )
                 })}
@@ -210,7 +211,7 @@ export function HeroDashboardPreview() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[11px] font-semibold text-foreground">{user.displayName}</p>
-                    <p className="truncate text-[9px] text-muted-foreground">{user.role}</p>
+                    <p className="truncate text-[9px] text-muted-foreground">{t(user.role)}</p>
                   </div>
                 </div>
               </div>
@@ -223,23 +224,23 @@ export function HeroDashboardPreview() {
             <div className="flex items-center gap-3 border-b border-border/60 px-5 py-3">
               <div>
                 <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
-                  Compliance / Evidence Vault
+                  {t("Compliance / Evidence Vault")}
                 </p>
                 <p className="mt-0.5 text-[13px] font-semibold text-foreground">
-                  {HERO_MOCK.greeting}, <span className="font-normal text-muted-foreground">{user.displayName}</span>
+                  {t(HERO_MOCK.greeting)}, <span className="font-normal text-muted-foreground">{user.displayName}</span>
                 </p>
               </div>
               <div className="ml-auto flex items-center gap-2">
                 <div className="flex w-[220px] items-center gap-2 rounded-lg border border-border/60 bg-muted/20 px-2.5 py-1.5 text-muted-foreground">
                   <Search className="h-3.5 w-3.5 shrink-0" />
-                  <span className="text-[11px]">Search workspace…</span>
+                  <span className="text-[11px]">{t("Search workspace…")}</span>
                 </div>
                 <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-border/60 bg-background text-muted-foreground">
                   <Bell className="h-3.5 w-3.5" />
                 </div>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/[0.06] px-2 py-1 text-[9px] font-bold uppercase tracking-[0.1em] text-primary">
                   <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                  {HERO_MOCK.brainStatus}
+                  {t(HERO_MOCK.brainStatus)}
                 </span>
               </div>
             </div>
@@ -247,11 +248,11 @@ export function HeroDashboardPreview() {
             {/* stat strip */}
             <div className="grid grid-cols-4 divide-x divide-border/60 border-b border-border/60">
               {stats.map((tile) => (
-                <div key={tile.label} className="px-5 py-3">
-                  <p className="text-[9px] font-bold uppercase tracking-[0.1em] text-muted-foreground">{tile.label}</p>
+                <div key={t(tile.label)} className="px-5 py-3">
+                  <p className="text-[9px] font-bold uppercase tracking-[0.1em] text-muted-foreground">{t(tile.label)}</p>
                   <p className="mt-1 flex items-baseline gap-1.5">
                     <span className="text-[19px] font-black leading-none tabular-nums text-foreground">{tile.value}</span>
-                    <span className="text-[9px] font-semibold text-muted-foreground">{tile.status}</span>
+                    <span className="text-[9px] font-semibold text-muted-foreground">{t(tile.status)}</span>
                   </p>
                 </div>
               ))}
@@ -262,7 +263,7 @@ export function HeroDashboardPreview() {
               <Panel className="overflow-hidden lg:col-span-8">
                 <div className="flex items-center gap-2 border-b border-border/60 px-3.5 py-2.5">
                   <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
-                    Evidence vault
+                    {t("Evidence vault")}
                   </p>
                   <span className="rounded bg-muted px-1.5 py-0.5 text-[8px] font-bold text-muted-foreground">
                     124
@@ -276,23 +277,23 @@ export function HeroDashboardPreview() {
                           i === 0 ? "bg-foreground/[0.06] text-foreground" : "text-muted-foreground",
                         )}
                       >
-                        {f}
+                        {t(f)}
                       </span>
                     ))}
                   </div>
                 </div>
 
                 <div className="grid grid-cols-[minmax(0,1fr)_104px_44px_52px_60px] items-center gap-2 border-b border-border/50 bg-muted/20 px-3.5 py-1.5 text-[8px] font-bold uppercase tracking-[0.08em] text-muted-foreground">
-                  <span>Document</span>
-                  <span>Criterion</span>
-                  <span>Owner</span>
-                  <span>Updated</span>
-                  <span className="text-right">Status</span>
+                  <span>{t("Document")}</span>
+                  <span>{t("Criterion")}</span>
+                  <span>{t("Owner")}</span>
+                  <span>{t("Updated")}</span>
+                  <span className="text-right">{t("Status")}</span>
                 </div>
 
                 {evidence.map((row, i) => (
                   <motion.div
-                    key={row.doc}
+                    key={t(row.doc)}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ duration: 0.3, delay: 0.35 + i * 0.05 }}
@@ -303,11 +304,11 @@ export function HeroDashboardPreview() {
                   >
                     <span className="flex min-w-0 items-center gap-1.5">
                       <FileText className="h-3 w-3 shrink-0 text-slate-400" strokeWidth={1.75} />
-                      <span className="min-w-0 truncate text-[10px] text-slate-700">{row.doc}</span>
+                      <span className="min-w-0 truncate text-[10px] text-slate-700">{t(row.doc)}</span>
                     </span>
-                    <span className="truncate text-[9px] font-medium text-slate-500">{row.criterion}</span>
+                    <span className="truncate text-[9px] font-medium text-slate-500">{t(row.criterion)}</span>
                     <span className="text-[9px] text-slate-400">{row.owner}</span>
-                    <span className="text-[9px] tabular-nums text-slate-400">{row.updated}</span>
+                    <span className="text-[9px] tabular-nums text-slate-400">{t(row.updated)}</span>
                     <span
                       className={cn(
                         "justify-self-end rounded px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-[0.06em]",
@@ -316,7 +317,7 @@ export function HeroDashboardPreview() {
                           : "bg-primary/[0.07] text-primary",
                       )}
                     >
-                      {row.status}
+                      {t(row.status)}
                     </span>
                   </motion.div>
                 ))}
@@ -326,7 +327,7 @@ export function HeroDashboardPreview() {
               <div className="space-y-3 lg:col-span-4">
                 <Panel className="p-3.5">
                   <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
-                    Standards coverage
+                    {t("Standards coverage")}
                   </p>
                   <div className="mt-2.5 space-y-2.5">
                     {standards.map((s, i) => (
@@ -352,15 +353,15 @@ export function HeroDashboardPreview() {
 
                 <Panel className="overflow-hidden">
                   <p className="border-b border-border/60 px-3.5 py-2 text-[9px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
-                    Activity
+                    {t("Activity")}
                   </p>
                   {activity.map((a) => (
                     <div
-                      key={a.what}
+                      key={t(a.what)}
                       className="flex items-baseline gap-2 border-b border-border/40 px-3.5 py-[6px] last:border-0"
                     >
                       <span className="shrink-0 text-[9px] font-semibold text-foreground/80">{a.who}</span>
-                      <span className="min-w-0 flex-1 truncate text-[9px] text-slate-500">{a.what}</span>
+                      <span className="min-w-0 flex-1 truncate text-[9px] text-slate-500">{t(a.what)}</span>
                       <span className="shrink-0 text-[8px] tabular-nums text-slate-400">{a.when}</span>
                     </div>
                   ))}

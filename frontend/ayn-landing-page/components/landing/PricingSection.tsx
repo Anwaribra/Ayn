@@ -21,7 +21,7 @@ export function PricingSection({ onOpenDemo }: { onOpenDemo?: (type: "demo" | "p
         <div className="absolute top-0 left-1/2 h-[700px] w-[900px] -translate-x-1/2 rounded-full bg-primary/8 blur-[160px]" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-5xl">
+      <div className="relative z-10 mx-auto max-w-6xl">
         <div className="mb-10 text-center">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}

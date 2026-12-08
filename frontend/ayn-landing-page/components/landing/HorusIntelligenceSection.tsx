@@ -1,14 +1,15 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Brain, FolderLock, ShieldCheck, GitCompare, Lightbulb } from "lucide-react"
+import { Brain } from "lucide-react"
 import { useT } from "@/lib/landing-i18n"
 
-const cards = [
-  { icon: FolderLock, title: "Evidence", desc: "Tagged and mapped to standards, with your sign-off" },
-  { icon: ShieldCheck, title: "Standards", desc: "ISO 21001, NCAAA, ABET, and more" },
-  { icon: GitCompare, title: "Gap Analysis", desc: "Flags what's missing before audits" },
-  { icon: Lightbulb, title: "Insights", desc: "Prioritized reports and remediation" },
+/** The four layers Horus reads, as one list on one line rather than four cards. */
+const LAYERS = [
+  { n: "01", title: "Evidence", detail: "124 files connected", chip: "18/26" },
+  { n: "02", title: "Standards", detail: "ISO 21001 · NCAAA · ABET", chip: "3 frameworks" },
+  { n: "03", title: "Gaps", detail: "3 open, top priority first", chip: "3 open" },
+  { n: "04", title: "Insights", detail: "Report ready to export", chip: "PDF" },
 ]
 
 export function HorusIntelligenceSection() {
@@ -34,82 +35,57 @@ export function HorusIntelligenceSection() {
           </p>
         </motion.div>
 
-        {/* Desktop: hub + 4 cards */}
-        <div className="hidden md:grid grid-cols-3 grid-rows-3 gap-5 max-w-3xl mx-auto">
-          {/* Top-left */}
-          <Card {...cards[0]} index={0} />
-          {/* Top-center spacer */}
-          <div className="flex items-center justify-center">
-            <div className="w-px h-full bg-white/10" />
-          </div>
-          {/* Top-right */}
-          <Card {...cards[2]} index={2} />
-
-          {/* Middle-left spacer */}
-          <div className="flex items-center justify-center">
-            <div className="w-full h-px bg-white/10" />
-          </div>
-          {/* Center: Horus */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.92 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="flex flex-col items-center justify-center"
-          >
-            <div className="relative">
-              <div className="absolute inset-0 bg-primary/10 rounded-full blur-2xl" />
-              <div className="relative w-20 h-20 rounded-full bg-[#0b1220] border-2 border-primary/30 flex items-center justify-center shadow-lg shadow-primary/10">
-                <Brain className="w-9 h-9 text-primary" />
+        {/* One surface: the four layers hanging off a single spine */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          className="mx-auto max-w-3xl"
+        >
+          <div className="overflow-hidden rounded-2xl border border-white/[0.12] bg-gradient-to-b from-[#101827] to-[#0a0f17] md:rounded-[20px]">
+            <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-3 md:px-5">
+              <div className="flex items-center gap-2">
+                <Brain className="h-3.5 w-3.5 text-primary" />
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-white/70">
+                  HORUS
+                </span>
               </div>
+              <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-emerald-300/80">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400/80" />
+                {t("Live")}
+              </span>
             </div>
-            <p className="text-xs text-white/60 font-medium mt-3">{t("Horus AI")}</p>
-          </motion.div>
-          {/* Middle-right spacer */}
-          <div className="flex items-center justify-center">
-            <div className="w-full h-px bg-white/10" />
-          </div>
 
-          {/* Bottom-left */}
-          <Card {...cards[1]} index={1} />
-          {/* Bottom-center spacer */}
-          <div className="flex items-center justify-center">
-            <div className="w-px h-full bg-white/10" />
-          </div>
-          {/* Bottom-right */}
-          <Card {...cards[3]} index={3} />
-        </div>
+            <ol className="relative">
+              <span aria-hidden className="absolute inset-y-3 start-[23px] w-px bg-white/10 md:start-[27px]" />
+              {LAYERS.map((layer) => (
+                <li
+                  key={layer.n}
+                  className="relative flex items-center gap-3 border-b border-white/[0.06] px-4 py-3 last:border-b-0 md:px-5"
+                >
+                  <span className="relative z-10 grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full border border-primary/40 bg-[#0d1421]">
+                    <span className="h-1 w-1 rounded-full bg-primary/80" />
+                  </span>
+                  <span className="w-4 shrink-0 font-mono text-[10px] text-white/35">{layer.n}</span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold text-foreground">{t(layer.title)}</p>
+                    <p className="truncate font-mono text-[10.5px] uppercase tracking-[0.08em] text-white/45">
+                      {t(layer.detail)}
+                    </p>
+                  </div>
+                  <span className="shrink-0 rounded-md border border-white/[0.12] bg-white/[0.06] px-2 py-1 font-mono text-[10px] text-white/70">
+                    {t(layer.chip)}
+                  </span>
+                </li>
+              ))}
+            </ol>
 
-        {/* Mobile: stacked */}
-        <div className="md:hidden space-y-4">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="flex flex-col items-center rounded-2xl border border-white/[0.12] bg-white/[0.045] py-6"
-          >
-            <div className="w-14 h-14 rounded-full bg-primary/[0.08] border-2 border-primary/25 flex items-center justify-center mb-3">
-              <Brain className="w-7 h-7 text-primary" />
+            <div className="flex items-center gap-2 border-t border-white/[0.08] px-4 py-3 md:px-5">
+              <Brain className="h-3.5 w-3.5 text-blue-300/80" />
+              <p className="text-xs text-white/70">{t("Everything flows through Horus")}</p>
             </div>
-            <h3 className="text-base font-bold text-foreground">{t("Horus AI")}</h3>
-            <p className="text-xs text-white/60 mt-1">{t("Central intelligence monitoring every layer")}</p>
-          </motion.div>
-          <div className="grid grid-cols-2 gap-4">
-            {cards.map((c, i) => (
-              <motion.div
-                key={t(c.title)}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.06 }}
-                className="rounded-2xl border border-white/[0.12] bg-white/[0.045] p-5 text-center"
-              >
-                <c.icon className="w-5 h-5 text-primary mx-auto mb-2" />
-                <h4 className="text-sm font-bold text-foreground mb-0.5">{t(c.title)}</h4>
-                <p className="text-[11px] text-white/60">{t(c.desc)}</p>
-              </motion.div>
-            ))}
           </div>
-        </div>
+        </motion.div>
 
         {/* Horus chat snippet */}
         <motion.div
@@ -150,42 +126,7 @@ export function HorusIntelligenceSection() {
           </div>
         </motion.div>
 
-        {/* Bottom connector line + eye */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-          className="mt-8 text-center"
-        >
-          <div className="flex justify-center mb-4">
-            <div className="w-px h-6 bg-border/40" />
-          </div>
-          <p className="text-xs text-white/70 font-medium flex items-center justify-center gap-2">
-            <Brain className="w-3.5 h-3.5 text-blue-300/80" />
-            {t("Everything flows through Horus")}
-          </p>
-        </motion.div>
       </div>
     </section>
-  )
-}
-
-function Card({ icon: Icon, title, desc, index }: { icon: React.ComponentType<{ className?: string }>; title: string; desc: string; index: number }) {
-  const t = useT()
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ delay: index * 0.06, duration: 0.4 }}
-      className="rounded-2xl border border-white/[0.12] bg-white/[0.045] p-5 text-center hover:bg-white/[0.045] hover:-translate-y-0.5 transition-all"
-    >
-      <div className="w-9 h-9 rounded-xl bg-primary/[0.06] border border-primary/10 flex items-center justify-center mx-auto mb-3">
-        <Icon className="w-4 h-4 text-primary" />
-      </div>
-      <h4 className="text-sm font-bold text-foreground mb-1">{t(title)}</h4>
-      <p className="text-[11px] text-white/60 leading-relaxed">{t(desc)}</p>
-    </motion.div>
   )
 }

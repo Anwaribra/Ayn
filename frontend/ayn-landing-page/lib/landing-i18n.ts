@@ -297,6 +297,13 @@ export const AR: Record<string, string> = {
   "criteria": "معيارًا",
   "Comparison table": "جدول المقارنة",
   "Swipe the table to compare": "اسحب الجدول للمقارنة",
+  "Live": "مباشر",
+  "124 files connected": "124 ملفًا موصولًا",
+  "3 open, top priority first": "3 مفتوحة · الأهم أولًا",
+  "Report ready to export": "تقرير جاهز للتصدير",
+  "3 frameworks": "3 أطر",
+  "3 open": "3 مفتوحة",
+  "Gaps": "الفجوات",
 }
 
 /**

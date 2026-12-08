@@ -5,7 +5,7 @@ import { Brain, FolderLock, ShieldCheck, GitCompare, Lightbulb } from "lucide-re
 import { useT } from "@/lib/landing-i18n"
 
 const cards = [
-  { icon: FolderLock, title: "Evidence", desc: "Auto-tagged and mapped to standards" },
+  { icon: FolderLock, title: "Evidence", desc: "Tagged and mapped to standards, with your sign-off" },
   { icon: ShieldCheck, title: "Standards", desc: "ISO 21001, NCAAA, ABET, and more" },
   { icon: GitCompare, title: "Gap Analysis", desc: "Flags what's missing before audits" },
   { icon: Lightbulb, title: "Insights", desc: "Prioritized reports and remediation" },

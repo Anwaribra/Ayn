@@ -114,7 +114,7 @@ export function AnalysisEngineFeatures() {
           {t("Intelligence packed in every workflow.")}
         </h2>
         <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto font-light">
-          {t("Whether it's auto-tagging evidence or detecting compliance gaps, Ayn brings everything into one unified, liquid interface.")}
+          {t("Whether it is tagging evidence or surfacing compliance gaps, Ayn brings everything into one unified interface.")}
         </p>
       </motion.div>
 

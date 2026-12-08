@@ -62,7 +62,7 @@ export function ComparisonTable() {
           {t("Traditional Compliance vs Ayn")}
         </h2>
         <p className="text-sm text-muted-foreground leading-relaxed mt-1">
-          {t("See how automation and Horus AI redefine quality assurance in educational institutions.")}
+          {t("See how Ayn and Horus change the work of quality assurance in educational institutions.")}
         </p>
       </div>
 

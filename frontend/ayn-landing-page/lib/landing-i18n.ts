@@ -106,7 +106,7 @@ export const AR: Record<string, string> = {
   "Live readiness dashboards and exportable reports keep your team aligned long before formal accreditation visits.": "لوحات الجاهزية الحيّة والتقارير القابلة للتصدير تُبقي فريقك متوافقًا قبل الزيارات الرسمية بوقت طويل.",
   "Comparison": "المقارنة",
   "Traditional Compliance vs Ayn": "الامتثال التقليدي مقابل عين",
-  "See how automation and Horus AI redefine quality assurance in educational institutions.": "شاهد كيف يعيد الأتمتة وذكاء حورس تعريف ضمان الجودة في المؤسسات التعليمية.",
+  "See how Ayn and Horus change the work of quality assurance in educational institutions.": "شاهد كيف تغيّر عين وحورس عمل ضمان الجودة في المؤسسات التعليمية.",
   "Compliance Feature": "الميزة",
   "Traditional Methods": "الطرق التقليدية",
   "Ayn Platform": "منصة عين",

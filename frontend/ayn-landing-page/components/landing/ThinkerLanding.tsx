@@ -447,7 +447,7 @@ export default function ThinkerLanding() {
             <div className={s.frame}>
               <div className={s.frameBar}>
                 <span className={s.framePath}>{c.product.shots[0].path}</span>
-                <span className={s.frameTag}>EN</span>
+                <span className={s.frameTag}>AR</span>
               </div>
               <img src="/app/standard.png" alt={c.product.shots[0].alt} width={1440} height={900} loading="lazy" />
             </div>
@@ -468,7 +468,7 @@ export default function ThinkerLanding() {
                 <div className={s.frame}>
                   <div className={s.frameBar}>
                     <span className={s.framePath}>{c.product.shots[index].path}</span>
-                    <span className={s.frameTag}>EN</span>
+                    <span className={s.frameTag}>AR</span>
                   </div>
                   <img
                     src={index === 1 ? "/app/dashboard.png" : "/app/standards.png"}

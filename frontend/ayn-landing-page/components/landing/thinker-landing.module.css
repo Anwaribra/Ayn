@@ -1770,6 +1770,14 @@
   display: none;
 }
 
+/* On desktop the sticky header already carries every section, and a floating
+   bar at the bottom only covers the content it is meant to help with. */
+@media (min-width: 820px) {
+  .dockWrap {
+    display: none;
+  }
+}
+
 @media (min-width: 760px) {
   .dockItem[aria-pressed="true"] .dockLabel {
     display: inline;

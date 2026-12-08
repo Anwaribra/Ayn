@@ -38,6 +38,7 @@ export const AR: Record<string, string> = {
   // ── Evidence flow ──
   "Evidence flow": "مسار الأدلة",
   "Mapped from this document": "مُستخرج من هذا المستند",
+  "1 open": "1 مفتوح",
 
   // ── Mock surfaces (translated: the product reads Arabic in Arabic mode) ──
   "Course specification": "مواصفات المقرر",

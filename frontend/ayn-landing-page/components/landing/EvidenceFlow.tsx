@@ -132,7 +132,7 @@ export function EvidenceFlow() {
                   {t("Mapped from this document")}
                 </span>
                 <span dir="ltr" className="text-[10px] font-medium tabular-nums text-slate-400">
-                  3 / 4 <span className="text-amber-600">· 1 open</span>
+                  3 / 4 <span className="text-amber-600">· {t("1 open")}</span>
                 </span>
               </div>
 

@@ -159,7 +159,7 @@ export function HorusLandingAssistant() {
       <div className={cn(
         "fixed z-[100] hidden select-none transition-all duration-300 ease-out lg:block",
         // Desktop only: bottom right, fully on screen
-        "lg:bottom-8 lg:right-8 lg:top-auto lg:translate-y-0 lg:translate-x-0"
+        "lg:bottom-8 lg:end-8 lg:top-auto lg:translate-y-0 lg:translate-x-0"
       )}>
         <motion.button
           onClick={() => setIsOpen(!isOpen)}
@@ -211,7 +211,7 @@ export function HorusLandingAssistant() {
             className={cn(
               "fixed z-[99] flex flex-col overflow-hidden rounded-[28px] border border-white/10 bg-black/75 font-dmsans shadow-[0_24px_50px_rgba(0,0,0,0.6)] backdrop-blur-2xl select-none",
               isArabic && "font-arabic",
-              "max-lg:top-1/2 max-lg:-translate-y-1/2 max-lg:right-4 h-[480px] w-[calc(100vw-32px)] max-h-[calc(100vh-40px)] lg:bottom-28 lg:right-8 lg:w-[360px]",
+              "max-lg:top-1/2 max-lg:-translate-y-1/2 max-lg:end-4 h-[480px] w-[calc(100vw-32px)] max-h-[calc(100vh-40px)] lg:bottom-28 lg:end-8 lg:w-[360px]",
             )}
           >
             <div className="absolute inset-0 border border-white/5 rounded-[28px] pointer-events-none" />

@@ -11,7 +11,7 @@ const ease = [0.16, 1, 0.3, 1] as const
 export function ProductShowcase() {
   const t = useT()
   return (
-    <section id="product" className="relative scroll-mt-28 px-6 pt-4 pb-14 md:pt-6 md:pb-16">
+    <section id="product" className="relative scroll-mt-28 px-5 pb-14 pt-6 md:px-8 md:pb-20 md:pt-8">
       <div className="mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 14 }}

@@ -36,7 +36,7 @@ const stats = [
 export function AboutSection() {
   const t = useT()
   return (
-    <section id="about" className="relative scroll-mt-28 py-10 md:py-12 px-6 overflow-hidden">
+    <section id="about" className="relative scroll-mt-28 overflow-hidden px-5 py-14 md:px-8 md:py-20">
       {/* Background — subtle edge gradient, no blobs */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border/50 to-transparent" />

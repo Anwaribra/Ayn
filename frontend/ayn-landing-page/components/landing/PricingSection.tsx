@@ -16,7 +16,7 @@ const BULLETS = [
 export function PricingSection({ onOpenDemo }: { onOpenDemo?: (type: "demo" | "pricing") => void }) {
   const t = useT()
   return (
-    <section id="pricing" className="relative overflow-hidden bg-transparent px-6 py-20 md:py-24 scroll-mt-24">
+    <section id="pricing" className="relative overflow-hidden scroll-mt-24 bg-transparent px-5 py-14 md:px-8 md:py-20">
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute top-0 left-1/2 h-[700px] w-[900px] -translate-x-1/2 rounded-full bg-primary/8 blur-[160px]" />
       </div>

@@ -53,7 +53,7 @@ export function ComparisonTable() {
   ]
 
   return (
-    <section id="comparison" className="relative w-full scroll-mt-28 py-6 font-dmsans max-w-7xl mx-auto px-4 sm:px-6 md:py-8">
+    <section id="comparison" className="relative mx-auto w-full max-w-6xl scroll-mt-28 px-5 py-10 font-dmsans md:px-8 md:py-12">
       
       {/* Header */}
       <div className="flex flex-col gap-2 text-center mb-6 max-w-2xl mx-auto">

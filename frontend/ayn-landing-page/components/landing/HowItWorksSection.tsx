@@ -38,7 +38,7 @@ export function HowItWorksSection() {
   const t = useT()
 
   return (
-    <section id="how-it-works" className="relative overflow-hidden px-6 py-12 md:py-14 scroll-mt-24">
+    <section id="how-it-works" className="relative overflow-hidden scroll-mt-24 px-5 py-14 md:px-8 md:py-20">
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border/50 to-transparent" />
       </div>

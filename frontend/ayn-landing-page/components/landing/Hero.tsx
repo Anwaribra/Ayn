@@ -18,7 +18,7 @@ const STANDARDS = [
 export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") => void }) {
   const t = useT()
   return (
-    <section className="relative overflow-hidden px-4 py-16 sm:px-6 md:px-10 md:py-20 lg:px-14">
+    <section className="relative overflow-hidden px-5 pb-14 pt-10 md:px-8 md:pb-20 md:pt-12">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border/50 to-transparent z-20" />
         

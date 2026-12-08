@@ -9,7 +9,7 @@ export const HERO_MOCK = {
     email: "quality@northbridge.edu",
   },
   greeting: "Good morning",
-  brainStatus: "Horus AI",
+  brainStatus: "Horus",
   readinessScore: 72,
   trackedStandards: 4,
   systemHealth: { label: "System health", status: "Optimal", tone: "success" as const },
@@ -45,7 +45,7 @@ export const HERO_MOCK = {
     { who: "Rana A.", what: "requested a review on MOE · 2.4", when: "08:04" },
   ],
   nav: {
-    main: ["Dashboard", "Horus AI"],
+    main: ["Dashboard", "Horus"],
     compliance: ["Evidence Vault", "Standards Hub", "Gap Analysis"],
     automation: ["Workflow Engine", "Analytics"],
     footer: ["Archive", "Settings"],

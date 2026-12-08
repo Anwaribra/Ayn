@@ -151,7 +151,7 @@ export function HeroDashboardPreview() {
 
             <nav className="flex flex-1 flex-col gap-0.5 text-[12px]">
               {nav.main.map((label) => {
-                const Icon = NAV_ICONS[label as keyof typeof NAV_ICONS]
+                const Icon = NAV_ICONS[label as keyof typeof NAV_ICONS] ?? Brain
                 return (
                   <div
                     key={label}
@@ -169,7 +169,7 @@ export function HeroDashboardPreview() {
                 {t("Compliance")}
               </p>
               {nav.compliance.map((label) => {
-                const Icon = NAV_ICONS[label as keyof typeof NAV_ICONS]
+                const Icon = NAV_ICONS[label as keyof typeof NAV_ICONS] ?? Brain
                 const active = label === "Evidence Vault"
                 return (
                   <div
@@ -189,7 +189,7 @@ export function HeroDashboardPreview() {
                 {t("Automation")}
               </p>
               {nav.automation.map((label) => {
-                const Icon = NAV_ICONS[label as keyof typeof NAV_ICONS]
+                const Icon = NAV_ICONS[label as keyof typeof NAV_ICONS] ?? Brain
                 return (
                   <div key={label} className="flex w-full min-w-0 items-center gap-2 rounded-lg px-2.5 py-1.5 text-muted-foreground">
                     <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
@@ -200,7 +200,7 @@ export function HeroDashboardPreview() {
 
               <div className="mt-auto space-y-0.5 border-t border-border/60 pt-3">
                 {nav.footer.map((label) => {
-                  const Icon = NAV_ICONS[label as keyof typeof NAV_ICONS]
+                  const Icon = NAV_ICONS[label as keyof typeof NAV_ICONS] ?? Brain
                   return (
                     <div key={label} className="flex w-full min-w-0 items-center gap-2 rounded-lg px-2.5 py-1.5 text-muted-foreground">
                       <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />

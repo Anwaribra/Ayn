@@ -71,3 +71,10 @@ notuse/*
 # Frontend generated artifacts
 frontend/ayn-landing-page/playwright-report/
 frontend/ayn-landing-page/test-results/
+
+# local QA capture scripts (never shipped)
+frontend/ayn-landing-page/*.cjs
+frontend/ayn-landing-page/*.mjs
+frontend/ayn-landing-page/audit.js
+frontend/ayn-landing-page/check.mjs
+frontend/ayn-landing-page/check390.js

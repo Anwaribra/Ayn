@@ -4,36 +4,13 @@ import { useEffect, useMemo, useState } from "react"
 import Link from "next/link"
 import { FileStack, Layers3, ShieldCheck, Sparkles } from "lucide-react"
 
+import { useReveal } from "@/lib/use-reveal"
 import { useUiLanguage } from "@/lib/ui-language-context"
 import { landingCopy } from "@/lib/i18n-landing"
 import s from "./thinker-landing.module.css"
 
 const RING_R = 41
 const RING_C = 2 * Math.PI * RING_R
-
-/** Reveal on first sight, once. Sections carry data-reveal; this flips the flag. */
-function useReveal() {
-  useEffect(() => {
-    const nodes = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"))
-    if (!nodes.length) return
-    if (typeof IntersectionObserver === "undefined") {
-      nodes.forEach((node) => node.setAttribute("data-reveal-in", "true"))
-      return
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return
-          entry.target.setAttribute("data-reveal-in", "true")
-          observer.unobserve(entry.target)
-        })
-      },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.06 },
-    )
-    nodes.forEach((node) => observer.observe(node))
-    return () => observer.disconnect()
-  }, [])
-}
 
 /** The readiness figure: the ring draws itself and the number counts up once. */
 function ReadinessRing({ value }: { value: number }) {

@@ -4,8 +4,8 @@ import { useState } from "react"
 import { ChevronDown, Search, HelpCircle, MessageCircle, BookOpen, Shield } from "lucide-react"
 import s from "@/components/landing/thinker-landing.module.css"
 import { PublicShell } from "@/components/public/PublicShell"
-import { MaterialButton } from "@/components/thinker-ui/MaterialControls"
 import { useUiLanguage } from "@/lib/ui-language-context"
+import { useReveal } from "@/lib/use-reveal"
 
 type Language = "en" | "ar"
 
@@ -177,6 +177,8 @@ export default function FAQPage() {
   const [activeCategory, setActiveCategory] = useState<string | null>(null)
   const [openId, setOpenId] = useState<string | null>(null)
 
+  useReveal()
+
   const content = FAQ_CONTENT[lang]
   const totalQuestions = content.categories.reduce((sum, cat) => sum + cat.questions.length, 0)
 
@@ -285,7 +287,7 @@ export default function FAQPage() {
         ))
       )}
 
-      <section className={s.ctaBand}>
+      <section className={s.ctaBand} data-reveal>
         <div>
           <p className={s.eyebrow}>{isArabic ? "لم تجد إجابتك؟" : "Still stuck"}</p>
           <h2 className={s.ctaBandTitle}>
@@ -293,16 +295,15 @@ export default function FAQPage() {
           </h2>
         </div>
         <div className={s.actions} style={{ marginTop: 0 }}>
-          <span className={s.primaryCta}>
-            <MaterialButton
-              variant="graphite"
-              onClick={() => {
-                window.location.href = "/signup/"
-              }}
-            >
-              {isArabic ? "احجز عرضًا" : "Book a demo"}
-            </MaterialButton>
-          </span>
+          <button
+            type="button"
+            className={`${s.btn} ${s.btnPrimary}`}
+            onClick={() => {
+              window.location.href = "/signup/"
+            }}
+          >
+            {isArabic ? "احجز عرضًا" : "Book a demo"}
+          </button>
         </div>
       </section>
     </PublicShell>

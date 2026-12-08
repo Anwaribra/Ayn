@@ -5,14 +5,16 @@ import { Check, X } from "lucide-react"
 
 import s from "@/components/landing/thinker-landing.module.css"
 import { PublicShell } from "@/components/public/PublicShell"
-import { MaterialButton } from "@/components/thinker-ui/MaterialControls"
 import { useUiLanguage } from "@/lib/ui-language-context"
 import { publicCopy } from "@/lib/i18n-public"
+import { useReveal } from "@/lib/use-reveal"
 
 export default function PricingPage() {
   const { isArabic } = useUiLanguage()
   const c = publicCopy(isArabic)
   const p = c.pricing
+
+  useReveal()
 
   const go = (href: string) => {
     window.location.href = href
@@ -34,7 +36,7 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <div className={s.plans}>
+      <div className={s.plans} data-reveal>
         {p.plansData.map((plan) => (
           <article key={plan.name} className={plan.popular ? `${s.plan} ${s.planFeatured}` : s.plan}>
             <div className={s.planHead}>
@@ -47,12 +49,13 @@ export default function PricingPage() {
               <p className={s.planBilling}>{plan.billing}</p>
             </div>
             <div className={s.planCta}>
-              <MaterialButton
-                variant={plan.popular ? "graphite" : "ivory"}
+              <button
+                type="button"
+                className={plan.popular ? `${s.btn} ${s.btnPrimary}` : s.btn}
                 onClick={() => go("/signup/")}
               >
                 {plan.cta}
-              </MaterialButton>
+              </button>
             </div>
             <div className={s.planDivider} />
             <p className={s.planListLabel}>{p.included}</p>
@@ -118,18 +121,18 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section className={s.ctaBand}>
+      <section className={s.ctaBand} data-reveal>
         <div>
           <p className={s.eyebrow}>{p.ctaEyebrow}</p>
           <h2 className={s.ctaBandTitle}>{p.ctaTitle}</h2>
         </div>
         <div className={s.actions} style={{ marginTop: 0 }}>
-          <span className={s.primaryCta}>
-            <MaterialButton variant="graphite" onClick={() => go("/signup/")}>
-              {p.ctaDemo}
-            </MaterialButton>
-          </span>
-          <MaterialButton onClick={() => go("/login")}>{p.ctaSignup}</MaterialButton>
+          <button type="button" className={`${s.btn} ${s.btnPrimary}`} onClick={() => go("/signup/")}>
+            {p.ctaDemo}
+          </button>
+          <button type="button" className={s.btn} onClick={() => go("/login")}>
+            {p.ctaSignup}
+          </button>
         </div>
       </section>
     </PublicShell>

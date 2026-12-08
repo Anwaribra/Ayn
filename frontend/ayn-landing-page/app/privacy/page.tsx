@@ -3,11 +3,13 @@
 import s from "@/components/landing/thinker-landing.module.css"
 import { PublicShell } from "@/components/public/PublicShell"
 import { useUiLanguage } from "@/lib/ui-language-context"
+import { useReveal } from "@/lib/use-reveal"
 import { cn } from "@/lib/utils"
 import { Mail } from "lucide-react"
 
 export default function PrivacyPolicyPage() {
   const { isArabic } = useUiLanguage()
+  useReveal()
 
   return (
     <PublicShell active="/privacy/">
@@ -25,7 +27,7 @@ export default function PrivacyPolicyPage() {
         </div>
       </section>
 
-      <div className={s.docPanel}>
+      <div className={s.docPanel} data-reveal>
         <div className={s.prose}>
           <div style={{ display: "flex", flexDirection: "column", gap: 26 }}>
             <Section title={isArabic ? "1. مقدمة" : "1. Introduction"}>

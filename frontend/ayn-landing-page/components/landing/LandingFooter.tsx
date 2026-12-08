@@ -133,11 +133,11 @@ export function LandingFooter({
           </div>
 
 
-          <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3 lg:col-span-4">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 lg:col-span-4">
             {Object.entries(links).map(([category, items]) => (
               <div key={t(category)} className="flex flex-col">
-                <h4 className="mb-5 text-[13px] font-semibold tracking-wide text-slate-900">{t(category)}</h4>
-                <ul className="flex-1 space-y-4">
+                <h4 className="mb-3 text-[13px] font-semibold tracking-wide text-slate-900 lg:mb-4">{t(category)}</h4>
+                <ul className="flex-1 space-y-2.5">
                   {items.map(({ label, href }) => (
                     <li key={label}>
                       <Link
@@ -161,7 +161,7 @@ export function LandingFooter({
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-light text-slate-500">
             <p>© {new Date().getFullYear()} {t("Ayn Platform")}. {t("All rights reserved.")}</p>
             {LANDING_AR_READY && <LanguagePill className="border-slate-900/10 bg-white/70 text-slate-700 hover:bg-white hover:text-slate-900" />}
-            <BuiltByThinker className="text-slate-500" />
+            <BuiltByThinker className="text-slate-600" />
           </div>
           <div className="flex items-center gap-6 text-[13px] font-light text-slate-500">
             <Link href="/privacy" className="transition-colors hover:text-white">

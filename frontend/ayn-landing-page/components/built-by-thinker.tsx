@@ -8,7 +8,7 @@ export function BuiltByThinker({ className }: { className?: string }) {
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border border-current/15 px-3 py-1.5 text-[13px] opacity-60 transition-opacity hover:opacity-100",
+        "inline-flex items-center gap-2 rounded-full border border-current/15 px-3 py-1.5 text-[13px] opacity-80 transition-opacity hover:opacity-100",
         className,
       )}
     >

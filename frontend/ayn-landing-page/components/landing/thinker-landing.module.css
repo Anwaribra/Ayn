@@ -64,7 +64,7 @@
   --type-small-lh: 1.66;
   --type-label: 10.5px;
   --type-label-track: 0.14em;
-  --type-ar-scale: 1.06;
+  --type-ar-scale: 1;
   --type-ar-lh: 1.36;
 
   /* motion */
@@ -606,6 +606,7 @@
 }
 
 .ringNum {
+  direction: ltr;
   position: absolute;
   inset: 0;
   display: flex;
@@ -2382,16 +2383,16 @@
 
 .shellAr .display {
   font-size: calc(var(--type-display) * var(--type-ar-scale));
-  line-height: var(--type-ar-lh);
+  line-height: 1.24;
   letter-spacing: 0;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .shellAr .sectionTitle {
   font-size: calc(var(--type-title) * var(--type-ar-scale));
-  line-height: 1.32;
+  line-height: 1.3;
   letter-spacing: 0;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .shellAr .pageTitle {

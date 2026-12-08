@@ -86,9 +86,9 @@ export function LandingFooter({
         aria-hidden
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl overflow-hidden rounded-[22px] border border-white/70 bg-white/75 px-5 pb-6 pt-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-1px_0_rgba(15,23,42,0.05),0_18px_44px_-26px_rgba(15,23,42,0.3)] backdrop-blur-2xl md:rounded-[26px] md:px-8 md:pb-7 md:pt-9">
-        <div className="mb-7 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-6">
-          <div className="lg:col-span-3">
+      <div className="relative z-10 mx-auto max-w-6xl overflow-hidden rounded-[22px] border border-white/70 bg-white/75 px-5 pb-28 pt-8 md:pb-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-1px_0_rgba(15,23,42,0.05),0_18px_44px_-26px_rgba(15,23,42,0.3)] backdrop-blur-2xl md:rounded-[26px] md:px-8 md:pb-7 md:pt-9">
+        <div className="mb-7 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-4">
             <Link href="/" className="group mb-6 inline-block transition-opacity hover:opacity-90">
               <AynLogo size="md" isArabic={isArabic} variant="on-light" />
             </Link>
@@ -97,7 +97,9 @@ export function LandingFooter({
               {t("AI-powered quality assurance and compliance platform for educational institutions. Map evidence, identify gaps, and execute actions with minimal effort.")}
             </p>
 
-            <div className="mb-8 max-w-sm">
+          </div>
+          <div className="md:col-span-2 lg:col-span-4">
+            <div className="max-w-sm">
               <h4 className="mb-1 text-[13px] font-medium text-slate-900">{t("Stay in the loop")}</h4>
               <p className="mb-3 text-xs font-light text-slate-500">{t("Product updates and pilot announcements.")}</p>
               <form
@@ -123,14 +125,15 @@ export function LandingFooter({
               <button
                 type="button"
                 onClick={() => onOpenDemo?.("demo")}
-                className="mt-3 text-xs font-medium text-slate-600 transition-colors hover:text-white"
+                className="mt-3 text-xs font-medium text-slate-600 transition-colors hover:text-slate-900"
               >
                 {t("Prefer a walkthrough? Book a demo →")}
               </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-3">
+
+          <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3 lg:col-span-4">
             {Object.entries(links).map(([category, items]) => (
               <div key={t(category)} className="flex flex-col">
                 <h4 className="mb-5 text-[13px] font-semibold tracking-wide text-slate-900">{t(category)}</h4>

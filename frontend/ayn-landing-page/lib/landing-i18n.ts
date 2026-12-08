@@ -35,6 +35,10 @@ export const AR: Record<string, string> = {
   "Map evidence to ISO, NCAAA, and global frameworks — then run guided compliance actions from the same AI workflow.":
     "اربط الأدلة بمعايير ISO وNCAAA والأطر العالمية — ثم نفّذ إجراءات الامتثال الموجّهة من سير عمل واحد بالذكاء الاصطناعي.",
 
+  // ── Evidence flow ──
+  "Evidence flow": "مسار الأدلة",
+  "Mapped from this document": "مُستخرج من هذا المستند",
+
   // ── Product showcase ──
   "Inside Ayn": "داخل عين",
   "The whole audit trail, on one screen.": "مسار التدقيق كامل في شاشة واحدة.",

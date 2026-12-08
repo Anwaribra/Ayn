@@ -6,6 +6,7 @@ import { useUiLanguage } from "@/lib/ui-language-context"
 import dynamic from "next/dynamic"
 import { LandingNavbar }           from "@/components/landing/LandingNavbar"
 import { Hero }                    from "@/components/landing/Hero"
+import { EvidenceFlow }            from "@/components/landing/EvidenceFlow"
 import { ProductShowcase }         from "@/components/landing/ProductShowcase"
 import { DarkCardReveal }          from "@/components/landing/dark-card-reveal"
 import { SectionSkeleton } from "@/components/landing/landing-utils"
@@ -61,6 +62,11 @@ export default function Home() {
           <div className="absolute left-1/2 top-[-28%] h-[780px] w-[1240px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(37,99,235,0.15),rgba(37,99,235,0))]" />
         </div>
         <Hero onOpenDemo={triggerDemo} />
+      </div>
+
+      {/* ── Evidence flow: what the hero shows, explained ── */}
+      <div style={{ backgroundColor: PAGE_BG }} className="text-foreground">
+        <EvidenceFlow />
       </div>
 
       {/* ── Dark: Horus + Features ── */}

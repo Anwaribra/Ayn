@@ -15,6 +15,7 @@ import {
   Search,
   Bell,
   FileText,
+  ChevronsUpDown,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { motion } from "framer-motion"
@@ -123,20 +124,35 @@ export function HeroDashboardPreview() {
       >
         <div className="flex min-h-[560px]">
           {/* Sidebar */}
-          <aside className="hidden w-[212px] shrink-0 flex-col border-r border-border/60 bg-muted/25 p-4 lg:flex">
-            <div className="mb-4 px-2">
-              <AynLogo size="xs" variant="on-light" className="[&_span]:text-[15px]" />
+          {/* The rail is exactly as wide as the navbar's own left margin, so the
+              bar above and the product below share one vertical line. The brand
+              mark lives in the bar only; the rail opens with the workspace. */}
+          <aside className="hidden w-[208px] shrink-0 flex-col border-r border-border/60 bg-muted/25 p-4 lg:flex">
+            <div className="mb-4 flex items-center gap-2 rounded-lg border border-border/60 bg-background px-2 py-1.5">
+              <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-foreground/[0.06] text-[9px] font-bold text-foreground">
+                {HERO_MOCK.institution
+                  .split(" ")
+                  .map((w) => w[0])
+                  .join("")
+                  .slice(0, 2)}
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-[10px] font-semibold leading-[1.2] text-foreground">
+                  {HERO_MOCK.institution}
+                </p>
+                <p className="mt-0.5 text-[8px] uppercase tracking-[0.12em] text-muted-foreground">Workspace</p>
+              </div>
+              <ChevronsUpDown className="h-3 w-3 shrink-0 text-muted-foreground" />
             </div>
 
             <nav className="flex flex-1 flex-col gap-0.5 text-[12px]">
-              {nav.main.map((label, i) => {
+              {nav.main.map((label) => {
                 const Icon = NAV_ICONS[label as keyof typeof NAV_ICONS]
                 return (
                   <div
                     key={label}
                     className={cn(
-                      "flex items-center gap-2 rounded-lg px-2.5 py-1.5 font-medium",
-                      i === 0 ? "bg-foreground/[0.06] text-foreground" : "text-muted-foreground",
+                      "flex items-center gap-2 rounded-lg px-2.5 py-1.5 font-medium text-muted-foreground",
                     )}
                   >
                     <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
@@ -150,8 +166,15 @@ export function HeroDashboardPreview() {
               </p>
               {nav.compliance.map((label) => {
                 const Icon = NAV_ICONS[label as keyof typeof NAV_ICONS]
+                const active = label === "Evidence Vault"
                 return (
-                  <div key={label} className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-muted-foreground">
+                  <div
+                    key={label}
+                    className={cn(
+                      "flex items-center gap-2 rounded-lg px-2.5 py-1.5",
+                      active ? "bg-foreground/[0.06] font-medium text-foreground" : "text-muted-foreground",
+                    )}
+                  >
                     <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
                     <span className="truncate">{label}</span>
                   </div>
@@ -200,7 +223,7 @@ export function HeroDashboardPreview() {
             <div className="flex items-center gap-3 border-b border-border/60 px-5 py-3">
               <div>
                 <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
-                  {HERO_MOCK.institution}
+                  Compliance / Evidence Vault
                 </p>
                 <p className="mt-0.5 text-[13px] font-semibold text-foreground">
                   {HERO_MOCK.greeting}, <span className="font-normal text-muted-foreground">{user.displayName}</span>

@@ -14,7 +14,7 @@ const cards = [
 export function HorusIntelligenceSection() {
   const t = useT()
   return (
-    <section id="horus-intelligence" className="relative scroll-mt-28 overflow-hidden px-5 pb-10 pt-14 md:px-8 md:pb-12 md:pt-20">
+    <section id="horus-intelligence" className="relative scroll-mt-28 overflow-hidden px-7 pb-10 pt-14 md:px-8 md:pb-12 md:pt-20">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div

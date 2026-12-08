@@ -49,7 +49,7 @@ export function AynLogo({
           "relative z-10 inline-flex items-center font-semibold leading-none tracking-[-0.045em]",
           sizeClasses[size],
           colorClass,
-          isArabic && "font-arabic tracking-normal",
+          isArabic && "font-arabic ar-wordmark",
           animated && "animate-float",
         )}
         style={{ fontFamily: isArabic ? undefined : "var(--font-display)" }}

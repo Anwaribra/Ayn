@@ -94,7 +94,7 @@ const FEATURES = [
 export function AnalysisEngineFeatures() {
   const t = useT()
   return (
-    <section id="features" className="relative z-10 mx-auto max-w-[1216px] scroll-mt-24 px-5 pb-14 pt-6 md:px-8 md:pb-20 md:pt-8">
+    <section id="features" className="relative z-10 mx-auto max-w-[1216px] scroll-mt-24 px-7 pb-14 pt-6 md:px-8 md:pb-20 md:pt-8">
       {/* Glow Behind the Grid */}
       <div 
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/10 blur-[150px] rounded-full pointer-events-none"

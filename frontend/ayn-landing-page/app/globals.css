@@ -1004,7 +1004,17 @@ html {
 
 /* ─── Typography Utils ─── */
 .font-arabic {
-  font-family: var(--font-noto-arabic), "Noto Sans Arabic", "Arial", sans-serif;
+  font-family: var(--font-arabic), "IBM Plex Sans Arabic", "Noto Sans Arabic", "Arial", sans-serif;
+}
+
+/* Arabic wordmark: the glyphs read smaller and sit lower than the Latin ones at
+   the same size, so it gets its own optical size, breathing room for the
+   descender, and a hair of sidebearing trim. */
+.ar-wordmark {
+  font-size: 1.14em;
+  line-height: 1.28;
+  margin-inline-start: -0.02em;
+  letter-spacing: 0;
 }
 
 /* Arabic headings get a face chosen for Arabic, not a Latin face falling back. */

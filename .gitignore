@@ -74,7 +74,20 @@ frontend/ayn-landing-page/test-results/
 
 # local QA capture scripts (never shipped)
 frontend/ayn-landing-page/*.cjs
-frontend/ayn-landing-page/*.mjs
+frontend/ayn-landing-page/m*.mjs
+frontend/ayn-landing-page/m*.js
+frontend/ayn-landing-page/shoot*.mjs
+frontend/ayn-landing-page/live*.cjs
+frontend/ayn-landing-page/probe*.cjs
+frontend/ayn-landing-page/cap.cjs
+frontend/ayn-landing-page/sec.cjs
+frontend/ayn-landing-page/panel*.cjs
+frontend/ayn-landing-page/lv*.cjs
+frontend/ayn-landing-page/dots.cjs
+frontend/ayn-landing-page/devprobe*.cjs
+frontend/ayn-landing-page/aynmeas.cjs
+frontend/ayn-landing-page/liveverify.cjs
+frontend/ayn-landing-page/livecheck.cjs
 frontend/ayn-landing-page/audit.js
 frontend/ayn-landing-page/check.mjs
 frontend/ayn-landing-page/check390.js

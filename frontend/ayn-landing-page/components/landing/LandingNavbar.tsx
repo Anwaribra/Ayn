@@ -34,13 +34,26 @@ export function LandingNavbar({
   // The bar steps aside while the footer is on screen, then comes back.
   const [footerInView, setFooterInView] = useState(false)
   useEffect(() => {
-    const footer = document.querySelector("footer")
-    if (!footer) return
-    const io = new IntersectionObserver(([entry]) => setFooterInView(entry.isIntersecting), {
-      rootMargin: "0px 0px -12% 0px",
-    })
-    io.observe(footer)
-    return () => io.disconnect()
+    // The footer is dynamically imported, so it may not exist at mount.
+    let io: IntersectionObserver | null = null
+    let tries = 0
+    let timer: ReturnType<typeof setTimeout> | null = null
+    const attach = () => {
+      const footer = document.querySelector("footer")
+      if (!footer) {
+        if (tries++ < 40) timer = setTimeout(attach, 250)
+        return
+      }
+      io = new IntersectionObserver(([entry]) => setFooterInView(entry.isIntersecting), {
+        rootMargin: "0px 0px -12% 0px",
+      })
+      io.observe(footer)
+    }
+    attach()
+    return () => {
+      if (timer) clearTimeout(timer)
+      io?.disconnect()
+    }
   }, [])
   const pathname = usePathname()
   const { user, logout } = useAuth()

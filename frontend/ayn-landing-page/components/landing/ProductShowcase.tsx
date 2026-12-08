@@ -1,18 +1,30 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Search, Bell, CircleAlert, FileCheck2, Scale, Microscope, ArrowUpRight } from "lucide-react"
+import { FileText, CircleAlert, Check, Sparkles } from "lucide-react"
 import { HERO_MOCK } from "./hero-mock-data"
 import { useT } from "@/lib/landing-i18n"
-import { ScreenFrame } from "./screen-frame"
+import { useUiLanguage } from "@/lib/ui-language-context"
 
 const ease = [0.16, 1, 0.3, 1] as const
 
+/**
+ * One surface, not three cards. The product is a single workspace: the
+ * standard on the left, the criterion and its evidence in the middle, the
+ * remediation draft on the right. Two crops are pulled out of it at larger
+ * scale so the small type is readable, which is what the three sibling cards
+ * were trying to do by repeating the whole screen three times.
+ */
 export function ProductShowcase() {
   const t = useT()
+  const { isArabic } = useUiLanguage()
+  const { standards, evidence } = HERO_MOCK
+
+  const gapRow = evidence.find((r) => r.status === "Gap") ?? evidence[2]
+
   return (
-    <section id="product" className="relative scroll-mt-28 px-5 pb-14 pt-6 md:px-8 md:pb-20 md:pt-8">
-      <div className="mx-auto max-w-6xl">
+    <section id="product" className="relative scroll-mt-28 px-5 py-14 md:px-8 md:py-20">
+      <div className="mx-auto max-w-[1300px]">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -28,121 +40,217 @@ export function ProductShowcase() {
           </h2>
         </motion.div>
 
-        {/* Three real surfaces: the middle one is the product, the sides are the
-            screens either side of it. They settle once on scroll and hold. */}
-        <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-[1fr_1.35fr_1fr] md:gap-5">
+        <div dir={isArabic ? "rtl" : "ltr"} aria-hidden className="relative select-none">
+          {/* ── the surface ── */}
           <motion.div
-            initial={{ opacity: 0, y: 30, rotateY: 16, rotateZ: -2.5 }}
-            whileInView={{ opacity: 1, y: 0, rotateY: 12, rotateZ: -1.5 }}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.7, ease }}
-            style={{ transformPerspective: 1200 }}
-            className="order-1 hidden md:block md:mt-12 md:scale-[0.92]"
+            transition={{ duration: 0.6, ease }}
+            className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_30px_80px_-50px_rgba(15,23,42,0.45)]"
           >
-            <ScreenFrame title={t("Gap Analysis")}>
-              <div className="space-y-2.5">
-                {[
-                  { label: "Curriculum mapping", tone: "text-amber-600 bg-amber-50 border-amber-200", sev: "High" },
-                  { label: "Assessment rubric alignment", tone: "text-rose-600 bg-rose-50 border-rose-200", sev: "Critical" },
-                  { label: "Faculty evidence log", tone: "text-slate-600 bg-slate-50 border-slate-200", sev: "Low" },
-                ].map((row) => (
-                  <div key={row.label} className="flex items-center justify-between gap-2 rounded-lg border border-border/70 px-2.5 py-2">
-                    <span className="truncate text-[11px] font-medium text-slate-700">{t(row.label)}</span>
-                    <span className={`shrink-0 rounded-full border px-1.5 py-0.5 text-[9px] font-semibold ${row.tone}`}>
-                      {t(row.sev)}
+            {/* window bar */}
+            <div className="flex items-center gap-3 border-b border-slate-100 px-5 py-2.5">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+                {t("Standards Hub")}
+              </span>
+              <span className="h-3 w-px bg-slate-200" />
+              <span className="text-[11px] font-medium text-slate-700">{t("ISO 21001:2018")}</span>
+              <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold tabular-nums text-slate-500">
+                18 / 26
+              </span>
+              <span className="ms-auto flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/[0.05] px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] text-primary">
+                <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+                {t("Horus draft")}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-[280px_minmax(0,1fr)]">
+              {/* standards column */}
+              <div className="border-b border-slate-100 p-4 md:border-b-0 md:border-e">
+                <p className="mb-2.5 text-[9px] font-bold uppercase tracking-[0.14em] text-slate-400">
+                  {t("Standards coverage")}
+                </p>
+                <div className="space-y-2.5">
+                  {standards.map((s, i) => (
+                    <div key={s.name}>
+                      <div className="mb-1 flex items-baseline justify-between gap-2">
+                        <span
+                          className={
+                            i === 0
+                              ? "truncate text-[11px] font-semibold text-foreground"
+                              : "truncate text-[11px] text-slate-500"
+                          }
+                        >
+                          {s.name}
+                        </span>
+                        <span dir="ltr" className="shrink-0 text-[10px] tabular-nums text-slate-400">
+                          {s.covered}/{s.total}
+                        </span>
+                      </div>
+                      <div className="h-1.5 overflow-hidden rounded-full bg-slate-100">
+                        <div
+                          className={i === 0 ? "h-full rounded-full bg-primary" : "h-full rounded-full bg-slate-300"}
+                          style={{ width: `${s.coverage}%` }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <p className="mt-5 mb-2 text-[9px] font-bold uppercase tracking-[0.14em] text-slate-400">
+                  {t("Criteria")}
+                </p>
+                <div className="space-y-1">
+                  {[
+                    { code: "6.1", state: "Mapped" },
+                    { code: "6.2", state: "Mapped" },
+                    { code: "6.3", state: "Gap" },
+                    { code: "6.4", state: "Review" },
+                  ].map((c) => (
+                    <div
+                      key={c.code}
+                      className={
+                        c.state === "Gap"
+                          ? "flex items-center gap-2 rounded-md bg-amber-50 px-2 py-1"
+                          : "flex items-center gap-2 rounded-md px-2 py-1"
+                      }
+                    >
+                      <span dir="ltr" className="text-[10px] font-medium tabular-nums text-slate-500">
+                        {c.code}
+                      </span>
+                      <span className="min-w-0 flex-1 truncate text-[10px] text-slate-600">
+                        {t(c.state === "Gap" ? "Assessment methods evidenced" : "Learning outcomes defined")}
+                      </span>
+                      <span
+                        className={
+                          c.state === "Gap"
+                            ? "rounded bg-amber-100 px-1 py-0.5 text-[8px] font-bold uppercase tracking-[0.06em] text-amber-800"
+                            : "rounded bg-primary/[0.07] px-1 py-0.5 text-[8px] font-bold uppercase tracking-[0.06em] text-primary"
+                        }
+                      >
+                        {t(c.state)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* evidence + draft */}
+              <div className="p-4">
+                <div className="flex items-baseline justify-between">
+                  <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-slate-400">
+                    {t("Evidence vault")}
+                  </p>
+                  <span className="text-[9px] text-slate-400">124</span>
+                </div>
+
+                <div className="mt-2 grid grid-cols-[minmax(0,1fr)_150px_64px_56px] items-center gap-2 border-b border-slate-100 pb-1.5 text-[8px] font-bold uppercase tracking-[0.08em] text-slate-400">
+                  <span>{t("Document")}</span>
+                  <span>{t("Criterion")}</span>
+                  <span>{t("Owner")}</span>
+                  <span className="text-end">{t("Status")}</span>
+                </div>
+                {evidence.slice(0, 6).map((row) => (
+                  <div
+                    key={row.doc}
+                    className={
+                      row.status === "Gap"
+                        ? "grid grid-cols-[minmax(0,1fr)_150px_64px_56px] items-center gap-2 border-b border-amber-100 bg-amber-50/70 px-0 py-[7px]"
+                        : "grid grid-cols-[minmax(0,1fr)_150px_64px_56px] items-center gap-2 border-b border-slate-100 py-[7px]"
+                    }
+                  >
+                    <span className="flex min-w-0 items-center gap-1.5">
+                      <FileText className="h-3 w-3 shrink-0 text-slate-400" strokeWidth={1.75} />
+                      <span className="min-w-0 truncate text-[10px] text-slate-700">{t(row.doc)}</span>
+                    </span>
+                    <span className="truncate text-[10px] text-slate-500">{t(row.criterion)}</span>
+                    <span className="text-[10px] text-slate-400">{row.owner}</span>
+                    <span
+                      className={
+                        row.tone === "amber"
+                          ? "justify-self-end rounded bg-amber-100 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-[0.06em] text-amber-800"
+                          : "justify-self-end rounded bg-primary/[0.07] px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-[0.06em] text-primary"
+                      }
+                    >
+                      {t(row.status)}
                     </span>
                   </div>
                 ))}
-                <div className="mt-3 rounded-lg border border-primary/20 bg-primary/[0.04] p-2.5">
-                  <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-primary">
-                    <Microscope className="h-3 w-3" /> {t("Horus draft")}
+
+                {/* the draft, inline, where the gap is */}
+                <div className="mt-3 rounded-lg border border-primary/20 bg-primary/[0.03] p-3">
+                  <p className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-primary">
+                    <Sparkles className="h-3 w-3" /> {t("Remediation draft")}
                   </p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-slate-600">
-                    {t("3 gaps flagged against ISO 21001 criterion 6.3. Remediation steps ready.")}
+                  <p className="mt-1.5 text-[11px] leading-relaxed text-slate-600">
+                    {t(
+                      "Attach the CS301 rubric to CLO2 and CLO3, then record the assessment method against each outcome."
+                    )}
                   </p>
+                  <div className="mt-2 flex items-center gap-2">
+                    <span className="rounded bg-white px-1.5 py-0.5 text-[9px] font-medium text-slate-500 ring-1 ring-slate-200">
+                      {t("Owner: Quality Manager")}
+                    </span>
+                    <span dir="ltr" className="rounded bg-white px-1.5 py-0.5 text-[9px] font-medium text-slate-500 ring-1 ring-slate-200">
+                      14 Mar
+                    </span>
+                    <span className="ms-auto text-[9px] font-semibold text-primary">
+                      {t("Prepared for review")}
+                    </span>
+                  </div>
                 </div>
               </div>
-            </ScreenFrame>
+            </div>
           </motion.div>
 
+          {/* ── crop A: the gap row, larger, pulled off the bottom edge ── */}
           <motion.div
-            initial={{ opacity: 0, y: 28, scale: 0.98 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.75, ease }}
-            className="order-2 md:scale-[1.03]"
+            transition={{ duration: 0.6, delay: 0.15, ease }}
+            className="pointer-events-none absolute -bottom-10 start-6 hidden w-[420px] rounded-xl border border-amber-300/80 bg-white p-3.5 shadow-[0_24px_60px_-30px_rgba(15,23,42,0.5)] md:block"
           >
-            <ScreenFrame title={t("Standards coverage")}>
-              <div className="mb-3 flex items-center justify-between">
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                    {HERO_MOCK.institution}
-                  </p>
-                  <p className="text-sm font-semibold text-slate-800">{t("Standards coverage")}</p>
-                </div>
-                <div className="flex items-center gap-1.5 rounded-full border border-border/70 px-2 py-1 text-[10px] text-slate-500">
-                  <Search className="h-3 w-3" /> {t("Search")}
-                  <Bell className="ml-1 h-3 w-3" />
-                </div>
-              </div>
-
-              <div className="space-y-2.5">
-                {HERO_MOCK.standards.map((s) => (
-                  <div key={s.name}>
-                    <div className="mb-1 flex items-center justify-between text-[11px]">
-                      <span className="font-medium text-slate-700">{s.name}</span>
-                      <span className="tabular-nums text-slate-500">{s.coverage}%</span>
-                    </div>
-                    <div className="h-1.5 overflow-hidden rounded-full bg-slate-100">
-                      <div
-                        className="h-full rounded-full bg-primary"
-                        style={{ width: `${s.coverage}%` }}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-4 flex items-center gap-2 rounded-xl border border-border/70 bg-slate-50/70 p-2.5">
-                <FileCheck2 className="h-4 w-4 shrink-0 text-primary" />
-                <p className="text-[11px] leading-snug text-slate-600">
-                  {t("124 evidence items mapped this cycle, 2 awaiting review.")}
-                </p>
-                <ArrowUpRight className="ml-auto h-3.5 w-3.5 shrink-0 text-slate-400" />
-              </div>
-            </ScreenFrame>
+            <div className="flex items-center gap-2">
+              <CircleAlert className="h-4 w-4 shrink-0 text-amber-600" strokeWidth={2.25} />
+              <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[9px] font-semibold text-amber-800">
+                {t(gapRow.criterion)}
+              </span>
+              <span className="min-w-0 flex-1 truncate text-[11px] font-medium text-amber-900">
+                {t("Assessment methods evidenced")}
+              </span>
+            </div>
+            <p className="mt-2 text-[11px] leading-relaxed text-slate-600">
+              {t("No rubric attached to CLO2 or CLO3. The outcomes are stated; the evidence behind them is not.")}
+            </p>
           </motion.div>
 
+          {/* ── crop B: the coverage bar, larger, pulled off the top edge ── */}
           <motion.div
-            initial={{ opacity: 0, y: 30, rotateY: -16, rotateZ: 2.5 }}
-            whileInView={{ opacity: 1, y: 0, rotateY: -12, rotateZ: 1.5 }}
+            initial={{ opacity: 0, y: -10 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.7, ease }}
-            style={{ transformPerspective: 1200 }}
-            className="order-3 hidden md:block md:mt-12 md:scale-[0.92]"
+            transition={{ duration: 0.6, delay: 0.25, ease }}
+            className="pointer-events-none absolute -top-8 end-8 hidden w-[260px] rounded-xl border border-slate-200 bg-white p-3 shadow-[0_20px_50px_-28px_rgba(15,23,42,0.45)] md:block"
           >
-            <ScreenFrame title={t("Evidence Vault")}>
-              <div className="space-y-2">
-                {[
-                  { name: "Programme specification 2026.pdf", tag: "ISO 21001 · 6.3" },
-                  { name: "Assessment rubric — CS301.docx", tag: "NCAAA · 4.2" },
-                  { name: "Faculty CV pack (14).zip", tag: "ABET · Criterion 5" },
-                ].map((row) => (
-                  <div key={row.name} className="rounded-lg border border-border/70 px-2.5 py-2">
-                    <p className="truncate text-[11px] font-medium text-slate-700">{row.name}</p>
-                    <p className="mt-0.5 flex items-center gap-1 text-[9px] font-medium uppercase tracking-wider text-primary">
-                      <Scale className="h-2.5 w-2.5" /> {row.tag}
-                    </p>
-                  </div>
-                ))}
-                <div className="mt-3 flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-2">
-                  <CircleAlert className="h-3.5 w-3.5 shrink-0 text-amber-600" />
-                  <p className="text-[10px] font-medium text-amber-700">{t("2 items need a reviewer")}</p>
-                </div>
-              </div>
-            </ScreenFrame>
+            <div className="flex items-baseline justify-between">
+              <span className="text-[10px] font-semibold text-foreground">ISO 21001:2018</span>
+              <span dir="ltr" className="text-[10px] tabular-nums text-slate-400">18/26</span>
+            </div>
+            <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100">
+              <div className="h-full rounded-full bg-primary" style={{ width: "68%" }} />
+            </div>
+            <div className="mt-2 flex items-center gap-1.5 text-[9px] text-slate-500">
+              <Check className="h-3 w-3 text-primary" strokeWidth={2.5} />
+              {t("8 criteria left this cycle")}
+            </div>
           </motion.div>
         </div>
+
+        <p className="mt-14 text-center text-[11px] font-light tracking-wide text-muted-foreground/80">
+          {t("Illustrative example with sample data")}
+        </p>
       </div>
     </section>
   )

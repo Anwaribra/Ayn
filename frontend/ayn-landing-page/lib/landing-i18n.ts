@@ -112,6 +112,13 @@ export const AR: Record<string, string> = {
   "07 Mar": "7 مارس",
   "06 Mar": "6 مارس",
 
+  "Criteria": "المعايير",
+  "Remediation draft": "مسودة المعالجة",
+  "Attach the CS301 rubric to CLO2 and CLO3, then record the assessment method against each outcome.":
+    "أرفق معيار تصحيح CS301 بـ CLO2 وCLO3، ثم سجّل طريقة التقييم مقابل كل مخرج.",
+  "Owner: Quality Manager": "المسؤول: مدير الجودة",
+  "Prepared for review": "جاهزة للمراجعة",
+  "8 criteria left this cycle": "8 معايير متبقية هذه الدورة",
   // ── Product showcase ──
   "Inside Ayn": "داخل عين",
   "The whole audit trail, on one screen.": "مسار التدقيق كامل في شاشة واحدة.",

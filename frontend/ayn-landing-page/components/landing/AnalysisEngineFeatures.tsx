@@ -9,7 +9,7 @@ const FEATURES = [
   {
     id: "evidence",
     title: "Evidence Vault",
-    description: "Auto-maps uploaded documents to the right compliance criterion using AI. Seamlessly handling thousands of files without manual tagging.",
+    description: "Maps each uploaded document to the compliance criterion it belongs to and tags it. A thousand files arrive organised, not as one folder.",
     icon: Database,
     className: "md:col-span-2 md:row-span-1",
     accentColor: "rgba(99,102,241,0.06)",
@@ -34,7 +34,7 @@ const FEATURES = [
   {
     id: "analysis", 
     title: "Horus Gap Analysis",
-    description: "Detect compliance gaps and risk priorities in real-time, receiving instant actionable insights.",
+    description: "Gaps surface as the evidence lands, ranked by what an auditor would raise first.",
     icon: Brain,
     className: "md:col-span-1 md:row-span-1",
     accentColor: "rgba(59,111,217,0.06)",

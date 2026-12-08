@@ -32,7 +32,7 @@ export function FinalCtaSection({ onOpenDemo }: { onOpenDemo?: (type: "demo" | "
           </h2>
 
           <p className="mt-4 max-w-lg text-base font-light leading-relaxed text-muted-foreground">
-            {t("No manual tagging. No messy spreadsheets. Just configure your frameworks and let Horus AI handle the heavy lifting.")}
+            {t("No manual tagging. No spreadsheets to reconcile. Set your frameworks and Horus does the reading.")}
           </p>
         </div>
 

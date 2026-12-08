@@ -17,12 +17,12 @@ const FAQ_DATA = {
     {
       id: "what-is-ayn",
       q: "What is Ayn?",
-      a: "Ayn (عين) is an AI-powered Quality Assurance & Accreditation platform. It helps universities and schools automate curriculum alignment, gap analysis, and document evidence collection, preparing you for audits in minutes instead of months."
+      a: "Ayn (عين) is a quality assurance and accreditation platform. It maps curriculum evidence to the standards you are audited against, shows the gaps, and prepares the remediation draft for your team to review."
     },
     {
       id: "how-horus-works",
       q: "How does Horus AI work?",
-      a: "Horus is our core AI reasoning engine. It ingests course specifications, reports, and syllabi, automatically mapping learning outcomes against compliance standards (like ISO 21001 or NCAAA) to instantly flag informational gaps."
+      a: "Horus is the engine that reads your evidence. It takes course specifications, reports, and syllabi, maps them against the standards you work to (ISO 21001 or NCAAA), and flags where the evidence does not yet cover a criterion."
     },
     {
       id: "standards-accreditation",
@@ -32,19 +32,19 @@ const FAQ_DATA = {
     {
       id: "free-trial",
       q: "How can I try Ayn?",
-      a: "You can start a free trial immediately! Just click 'Get Started' or 'Register' in the top header. You will configure your workspace via our interactive Onboarding and run your first QA evaluation in minutes."
+      a: "Access is by request while we onboard early-access teams. Use the button in the header and we will set your workspace up with you."
     }
   ],
   ar: [
     {
       id: "what-is-ayn",
       q: "ما هو منصة عين؟",
-      a: "عين هي منصة ذكية مدعومة بالذكاء الاصطناعي لإدارة ضمان الجودة والاعتماد الأكاديمي. تساعد الجامعات والمدارس في أتمتة مطابقة المناهج، تحليل الفجوات، وجمع ملفات الأدلة لتكون جاهزاً للمراجعات والاعتماد في دقائق بدلاً من شهور."
+      a: "عين منصة لضمان الجودة والاعتماد الأكاديمي. تربط أدلة المناهج بالمعايير التي تُدقَّق عليها، وتُظهر الفجوات، وتُعدّ مسودة المعالجة ليراجعها فريقك."
     },
     {
       id: "how-horus-works",
       q: "كيف يعمل حورس AI؟",
-      a: "محرك حورس هو العقل المدبر للمنصة. يقوم بقراءة توصيفات المقررات والبرامج الدراسية والأدلة الورقية، ويطابق مخرجات التعلم لحظياً مع المعايير المطلوبة (مثل ISO 21001 أو NCAAA) لتحديد الثغرات بدقة."
+      a: "حورس هو المحرك الذي يقرأ أدلتك: يأخذ توصيفات المقررات والبرامج والتقارير، ويطابقها مع المعايير التي تعملون بها (مثل ISO 21001 أو NCAAA)، ويرصد المواضع التي لا تغطيها الأدلة بعد."
     },
     {
       id: "standards-accreditation",
@@ -54,14 +54,14 @@ const FAQ_DATA = {
     {
       id: "free-trial",
       q: "كيف يمكنني تجربة عين؟",
-      a: "يمكنك البدء في تجربة المنصة مجاناً فوراً! فقط اضغط على زر 'ابدأ مجاناً' في أعلى الصفحة. ستتمكن من إعداد مساحة عملك عبر نظام التهيئة الذكي والبدء في تقييم جودة ملفاتك الأكاديمية خلال دقائق."
+      a: "الوصول بالطلب خلال تهيئة فرق الوصول المبكر. استخدم الزر في أعلى الصفحة ونضبط مساحة عملك معك."
     }
   ]
 }
 
 const FALLBACK_RESPONSES = {
-  en: "I'm here to help you get started with Ayn! Try clicking one of the suggested questions above, or click 'Get Started' in the header to set up your free trial.",
-  ar: "أنا هنا لمساعدتك في البدء مع منصة عين! جرب الضغط على أحد الأسئلة المقترحة أعلاه، أو اضغط على 'ابدأ مجاناً' في الأعلى لبدء التجربة المجانية."
+  en: "I'm here to help you get started with Ayn. Try one of the suggested questions above, or request access from the header.",
+  ar: "أنا هنا لمساعدتك في البدء مع عين. جرّب أحد الأسئلة المقترحة أعلاه، أو اطلب الوصول من أعلى الصفحة."
 }
 
 export function HorusLandingAssistant() {
@@ -83,8 +83,8 @@ export function HorusLandingAssistant() {
           id: "welcome",
           sender: "horus",
           text: isArabic
-            ? "أهلاً بك! أنا حورس، المساعد الذكي لمنصة عين. كيف يمكنني مساعدتك اليوم في أتمتة جودة مؤسستك التعليمية؟"
-            : "Hello! I am Horus, Ayn's AI assistant. How can I help you automate your institution's Quality Assurance and Compliance today?"
+            ? "أهلاً بك! أنا حورس، مساعد منصة عين. كيف أساعدك في ضمان جودة مؤسستك اليوم؟"
+            : "Hello! I am Horus, Ayn's assistant. How can I help with your institution's quality assurance today?"
         }
       ])
     }
@@ -132,8 +132,8 @@ export function HorusLandingAssistant() {
             : "Ayn offers flexible plans starting for single departments up to university-wide deployments. Click 'Pricing' in the header to review our plans and early-access rates."
         } else if (cleaned.includes("free") || cleaned.includes("trial") || cleaned.includes("تجرب") || cleaned.includes("مجانا")) {
           answer = isArabic
-            ? "نعم! يمكنك تجربة عين بشكل مجاني بالكامل لمدة 14 يومًا. لا يلزم إدخال بطاقة ائتمان. فقط اضغط على زر 'ابدأ مجاناً' لبدء تهيئة حسابك."
-            : "Yes! You can try Ayn completely free for 14 days with no credit card required. Click 'Get Started' to set up your workspace instantly."
+            ? "الوصول بالطلب خلال تهيئة فرق الوصول المبكر. استخدم الزر في أعلى الصفحة لبدء تهيئة حسابك."
+            : "Access is by request while we onboard early-access teams. Use the button in the header and we will set your workspace up with you."
         } else if (cleaned.includes("contact") || cleaned.includes("support") || cleaned.includes("تواصل") || cleaned.includes("دعم")) {
           answer = isArabic
             ? "يسعدنا تواصلك معنا! يمكنك طلب عرض توضيحي مباشر ومخصص لكليتك بالضغط على زر 'طلب عرض توضيحي' بالصفحة، أو إرسال استفسارك لفريق الدعم وسنرد عليك فوراً."

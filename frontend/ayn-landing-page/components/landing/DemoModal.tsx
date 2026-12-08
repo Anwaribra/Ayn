@@ -350,7 +350,7 @@ export function DemoModal({
                       <p className="mt-2 max-w-md text-sm leading-6 text-zinc-400">
                         {formData.type === "pricing"
                           ? "Tell us about your institution — we'll send tailored plan options."
-                          : "See how Horus AI maps evidence to quality standards in minutes."}
+                          : "See how Horus maps evidence to quality standards."}
                       </p>
                     </div>
 

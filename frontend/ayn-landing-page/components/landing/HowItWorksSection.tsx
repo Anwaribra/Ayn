@@ -11,7 +11,7 @@ const STEPS = [
     number: "01",
     title: "Upload evidence",
     description:
-      "Drag in policies, course files, and records. Ayn auto-organises and tags every document to the right compliance criterion.",
+      "Drag in policies, course files, and records. Ayn organises each document and tags it against the compliance criterion it belongs to.",
   },
   {
     number: "02",

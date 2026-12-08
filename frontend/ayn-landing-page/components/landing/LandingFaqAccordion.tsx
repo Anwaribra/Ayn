@@ -12,13 +12,13 @@ const FAQ_ITEMS = [
     icon: HelpCircle,
     question: "How does Ayn reduce accreditation effort?",
     answer:
-      "Ayn centralizes the full cycle in one flow: Evidence Vault auto-tags documents, Horus AI maps them to ISO 21001 and NCAAA criteria, then Gap Analysis prioritizes what is missing. Your team moves from manual collection to audit-ready actions in minutes.",
+      "Ayn centralizes the full cycle in one flow: Evidence Vault tags documents, Horus maps them to ISO 21001 and NCAAA criteria, and Gap Analysis ranks what is missing. Your team moves from collecting files to reviewing actions.",
   },
   {
     icon: ShieldCheck,
     question: "Can we trust the AI output for external audits?",
     answer:
-      "Absolutely. Ayn keeps evidence, standard mapping, detected gaps, and follow-up actions in one traceable workflow. Quality leaders review rationale and close actions with a clear audit trail—eliminating fragmented spreadsheets and email threads.",
+      "That is what the audit trail is for. Ayn keeps evidence, standard mapping, detected gaps, and follow-up actions in one traceable workflow. Quality leaders review the rationale and close actions with a clear record, so nothing rests on the model's word alone.",
   },
   {
     icon: Users,

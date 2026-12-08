@@ -1,5 +1,8 @@
 "use client"
 
+import { createPortal } from "react-dom"
+import { useUiLanguage } from "@/lib/ui-language-context"
+import { arTemplate, arCategory } from "./ar-steps"
 import { X, ArrowRight, CheckCircle2 } from "lucide-react"
 import type { WorkflowTemplate } from "./types"
 
@@ -12,17 +15,19 @@ export function WorkflowTemplatePreviewModal({
   onClose: () => void
   onUseTemplate: (t: WorkflowTemplate) => void
 }) {
-  return (
-    <div className="fixed inset-0 z-[75] flex items-center justify-center p-6">
-      <button type="button" className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} aria-label="Close template preview" />
-      <div className="relative w-full max-w-lg glass-panel glass-border rounded-[28px] p-6 overflow-hidden">
+  const { isArabic } = useUiLanguage()
+  const localized = arTemplate(template, isArabic)
+  return createPortal(
+    <div className="fixed inset-0 z-[120] flex items-start justify-center overflow-y-auto p-4 sm:items-center sm:p-6">
+      <button type="button" className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} aria-label={isArabic ? "إغلاق معاينة القالب" : "Close template preview"} />
+      <div className="relative w-full max-w-lg glass-panel glass-border rounded-[28px] p-6 overflow-hidden max-h-[calc(100dvh-2rem)] overflow-y-auto">
         <div className={`absolute inset-0 bg-gradient-to-br ${template.glow} opacity-40 pointer-events-none`} />
         <div className="relative z-10">
           <div className="flex items-start justify-between gap-4 mb-5">
             <div>
-              <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1">{template.category}</div>
-              <h3 className="text-xl font-bold text-foreground">{template.title}</h3>
-              <p className="text-sm text-muted-foreground mt-1">{template.description}</p>
+              <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1">{arCategory(template.category, isArabic)}</div>
+              <h3 className="text-xl font-bold text-foreground">{localized.title}</h3>
+              <p dir="auto" className="text-sm text-muted-foreground mt-1">{localized.description}</p>
             </div>
             <button type="button" className="p-2 rounded-lg glass-button shrink-0" onClick={onClose}>
               <X className="w-4 h-4 text-muted-foreground" />
@@ -30,8 +35,8 @@ export function WorkflowTemplatePreviewModal({
           </div>
 
           <div className="space-y-2 mb-6">
-            <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-2">Pipeline Steps</div>
-            {template.steps.map((step, i) => (
+            <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-2">{isArabic ? "خطوات المسار" : "Pipeline Steps"}</div>
+            {localized.steps.map((step, i) => (
               <div key={step.label} className="flex items-center gap-3 glass-panel glass-border rounded-xl p-3">
                 <div className="w-7 h-7 rounded-full border border-[var(--glass-border)] bg-primary/10 flex items-center justify-center text-[10px] font-bold text-primary shrink-0">
                   {i + 1}
@@ -55,14 +60,16 @@ export function WorkflowTemplatePreviewModal({
               className="px-4 py-2 rounded-xl bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-widest hover:bg-primary/90 transition-colors"
               onClick={() => onUseTemplate(template)}
             >
-              Use Template
+              {isArabic ? "استخدم القالب" : "Use Template"}
             </button>
             <button type="button" className="px-4 py-2 rounded-xl glass-button text-muted-foreground text-[10px] font-bold uppercase tracking-widest" onClick={onClose}>
-              Close
+              {isArabic ? "إغلاق" : "Close"}
             </button>
           </div>
         </div>
       </div>
     </div>
+  ,
+    document.body,
   )
 }

@@ -35,7 +35,7 @@ export function WorkflowTimeline({ steps: customSteps, className }: WorkflowTime
                     <div key={step.id} className="relative flex flex-col items-center group cursor-pointer z-10">
                         <div
                             className={cn(
-                                "w-10 h-10 rounded-full flex items-center justify-center border-4 transition-all duration-300",
+                                "w-10 h-10 rounded-full flex items-center justify-center border-4 ui-motion duration-300",
                                 step.status === "completed" && "bg-emerald-500 border-white text-white shadow-sm",
                                 step.status === "current" && "bg-white border-blue-600 text-blue-600 shadow-md scale-110",
                                 step.status === "pending" && "bg-slate-100 border-slate-200 text-slate-400"

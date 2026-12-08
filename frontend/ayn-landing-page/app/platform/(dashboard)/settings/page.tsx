@@ -12,6 +12,7 @@ import {
   CreditCard,
   Archive,
   ChevronRight,
+  ChevronDown,
   Shield,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -77,9 +78,10 @@ function SettingsContent() {
         ))}
       </div>
 
-      <details className="premium-surface mt-4 rounded-lg border border-border/60 px-3 py-2.5">
-        <summary className="cursor-pointer select-none text-xs font-semibold tracking-wider text-muted-foreground list-none [&::-webkit-details-marker]:hidden">
-          {isArabic ? "متقدم" : "Advanced"}
+      <details className="group premium-surface mt-4 rounded-lg border border-border/60 px-3 py-2.5">
+        <summary className="flex cursor-pointer select-none items-center justify-between gap-2 text-xs font-semibold tracking-wider text-muted-foreground list-none [&::-webkit-details-marker]:hidden">
+          <span>{isArabic ? "متقدم" : "Advanced"}</span>
+          <ChevronDown className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-open:rotate-180" />
         </summary>
         <div className="mt-3 border-t border-border/20 pt-3">
           <button
@@ -100,15 +102,19 @@ function SettingsContent() {
             <Shield className="h-4 w-4 text-destructive" />
           </div>
           <div className="min-w-0 flex-1">
-            <h3 className="text-sm font-semibold text-destructive">Need to clean up your institution data?</h3>
+            <h3 className="text-sm font-semibold text-destructive">
+              {isArabic ? "محتاج تنضّف بيانات مؤسستك؟" : "Need to clean up your institution data?"}
+            </h3>
             <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-              Data management is self-service in Ayn. Use Archive to permanently remove records you no longer need.
+              {isArabic
+                ? "إدارة البيانات ذاتية في عين. استخدم الأرشيف لحذف السجلات التي لم تعد تحتاجها نهائيًا."
+                : "Data management is self-service in Ayn. Use Archive to permanently remove records you no longer need."}
             </p>
             <Link
               href="/platform/archive"
               className="mt-3 inline-flex items-center rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs font-medium text-destructive transition-colors hover:bg-destructive hover:text-destructive-foreground"
             >
-              Open archive cleanup
+              {isArabic ? "فتح تنظيف الأرشيف" : "Open archive cleanup"}
             </Link>
           </div>
         </div>

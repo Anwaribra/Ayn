@@ -5,20 +5,19 @@ import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
 import { Plus, Minus, Search, X, HelpCircle, Zap, ShieldCheck, Users, Lock, SlidersHorizontal, Clock } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { useT } from "@/lib/landing-i18n"
 
 const FAQ_ITEMS = [
   {
-    icon: HelpCircle,
+    icon: Zap,
     question: "How does Ayn reduce accreditation effort?",
     answer:
-      "Ayn centralizes the full cycle in one flow: Evidence Vault tags documents, Horus maps them to ISO 21001 and NCAAA criteria, and Gap Analysis ranks what is missing. Your team moves from collecting files to reviewing actions.",
+      "Ayn centralizes the full cycle in one flow: Evidence Vault auto-tags documents, Horus AI maps them to ISO 21001 and NCAAA criteria, then Gap Analysis prioritizes what is missing. Your team moves from manual collection to audit-ready actions in minutes.",
   },
   {
     icon: ShieldCheck,
     question: "Can we trust the AI output for external audits?",
     answer:
-      "That is what the audit trail is for. Ayn keeps evidence, standard mapping, detected gaps, and follow-up actions in one traceable workflow. Quality leaders review the rationale and close actions with a clear record, so nothing rests on the model's word alone.",
+      "Absolutely. Ayn keeps evidence, standard mapping, detected gaps, and follow-up actions in one traceable workflow. Quality leaders review rationale and close actions with a clear audit trail—eliminating fragmented spreadsheets and email threads.",
   },
   {
     icon: Users,
@@ -47,7 +46,6 @@ const FAQ_ITEMS = [
 ]
 
 export function LandingFaqAccordion() {
-  const t = useT()
   const [openIndex, setOpenIndex] = useState<number | null>(0)
   const [searchQuery, setSearchQuery] = useState("")
 
@@ -63,19 +61,19 @@ export function LandingFaqAccordion() {
   return (
     <section
       id="landing-faq"
-      className="relative overflow-hidden scroll-mt-28 bg-transparent px-5 py-14 md:px-8 md:py-20"
+      className="relative overflow-hidden px-6 py-16 md:py-20 bg-transparent"
     >
       <div className="relative z-10 mx-auto max-w-4xl flex flex-col items-center">
         
-        <div className="mb-8 text-center">
-          <span className="inline-flex items-center px-3 py-1 rounded-[4px] bg-primary/10 border border-primary/20 text-primary text-xs font-semibold tracking-[0.12em] uppercase mb-4">
-            {t("Questions")}
+        <div className="mb-10 text-center">
+          <span className="inline-flex items-center px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold tracking-[0.12em] uppercase mb-4">
+            Questions
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-foreground mb-4">
-            {t("Everything you need")} <br className="hidden sm:block"/> {t("to know.")}
+            Everything you need <br className="hidden sm:block"/> to know.
           </h2>
           <p className="text-muted-foreground text-sm md:text-base max-w-md mx-auto leading-relaxed">
-            {t("Search our guides or browse common questions about Ayn compliance system.")}
+            Search our guides or browse common questions about Ayn compliance system.
           </p>
         </div>
 
@@ -84,13 +82,13 @@ export function LandingFaqAccordion() {
             <Search className="w-5 h-5 text-muted-foreground absolute left-4 pointer-events-none" />
             <input
               type="text"
-              placeholder={t("Search FAQs (e.g., 'security', 'ISO', 'NCAAA')...")}
+              placeholder="Search FAQs (e.g., 'security', 'ISO', 'NCAAA')..."
               value={searchQuery}
               onChange={(e) => {
                 setSearchQuery(e.target.value)
                 setOpenIndex(null)
               }}
-              className="light-card w-full py-3.5 pl-12 pr-12 text-sm text-foreground outline-none transition-all placeholder:text-muted-foreground/50 focus:border-primary/40 focus:bg-card/80 focus:outline-none border border-border/60 bg-card/50"
+              className="light-card w-full py-3.5 pl-12 pr-12 text-sm text-foreground outline-none ui-motion placeholder:text-muted-foreground/50 focus:border-primary/40 focus:bg-card/80 focus:outline-none border border-border/60 bg-card/50"
             />
             {searchQuery && (
               <button
@@ -109,7 +107,7 @@ export function LandingFaqAccordion() {
             const isOpen = openIndex === index
             return (
               <motion.div
-                key={t(item.question)}
+                key={item.question}
                 layout
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -123,11 +121,20 @@ export function LandingFaqAccordion() {
                   onClick={() => handleAccordionClick(index)}
                   aria-expanded={isOpen}
                 >
+                  <motion.div
+                    layout
+                    className={cn(
+                      "w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-300",
+                      isOpen ? "bg-primary/[0.1] text-primary" : "bg-muted-foreground/[0.06] text-muted-foreground group-hover:text-primary group-hover:bg-primary/[0.06]"
+                    )}
+                  >
+                    <Icon className="w-4 h-4" strokeWidth={1.5} />
+                  </motion.div>
                   <span className={cn(
-                    "flex-1 text-base md:text-lg font-semibold tracking-tight transition-all duration-300",
+                    "flex-1 text-base md:text-lg font-semibold tracking-tight ui-motion duration-300",
                     isOpen ? "text-foreground" : "text-muted-foreground group-hover:text-foreground"
                   )}>
-                    {t(item.question)}
+                    {item.question}
                   </span>
 
                   <motion.div
@@ -156,9 +163,9 @@ export function LandingFaqAccordion() {
                         initial={{ y: -6, opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
                         transition={{ duration: 0.25, delay: 0.08, ease: "easeOut" }}
-                        className="pb-6 pl-4 pr-4 text-[15px] leading-relaxed text-muted-foreground"
+                        className="pb-6 pl-[52px] pr-4 text-[15px] leading-relaxed text-muted-foreground"
                       >
-                        {t(item.answer)}
+                        {item.answer}
                       </motion.p>
                     </motion.div>
                   )}
@@ -180,7 +187,7 @@ export function LandingFaqAccordion() {
               </p>
               <button
                 onClick={() => setSearchQuery("")}
-                className="inline-flex items-center justify-center py-2 px-4 rounded-xl bg-foreground hover:bg-foreground/90 text-background text-xs font-bold transition-all cursor-pointer shadow-sm"
+                className="inline-flex items-center justify-center py-2 px-4 rounded-xl bg-foreground hover:bg-foreground/90 text-background text-xs font-bold ui-motion cursor-pointer shadow-sm"
               >
                 Clear Search Query
               </button>
@@ -188,12 +195,12 @@ export function LandingFaqAccordion() {
           )}
         </div>
 
-        <div className="mt-8 text-center">
+        <div className="mt-12 text-center">
           <Link
             href="/faq/"
             className="inline-flex items-center gap-2 group text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors"
           >
-            {t("Read the full framework guides")}
+            Read the full framework guides
             <span className="group-hover:translate-x-1 transition-transform inline-block">→</span>
           </Link>
         </div>

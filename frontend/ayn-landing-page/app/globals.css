@@ -1,4 +1,3 @@
-@import "./fonts.css";
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -103,17 +102,10 @@
   --popover-foreground: oklch(0.12 0.02 240);
 
   /* Brand Colors */
-  /* Liquid blue: the Thinker UI blue, with the sheen built in so a single
-     token drives every blue surface instead of per-spot hexes. */
-  --brand-blue: #2f6bff;
-  --brand-blue-deep: #1b3fd8;
-  --brand-blue-light: #8fbcff;
-  --brand-sheen: linear-gradient(135deg, #9cc4ff 0%, #2f6bff 46%, #1b3fd8 100%);
-  --brand-sheen-soft: linear-gradient(180deg, #2a63f2 0%, #2559e6 60%, #1c46c9 100%);
   --brand: #3b6fd9;
   --brand-foreground: #ffffff;
   --brand-muted: #5b8fe8;
-  --primary: #2f6bff;
+  --primary: oklch(0.4 0.18 255);
   --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.906 0.008 240);
   --secondary-foreground: oklch(0.25 0.02 240);
@@ -125,7 +117,7 @@
   --destructive-foreground: oklch(0.98 0 0);
   --border: oklch(0.862 0.007 240);
   --input: oklch(0.862 0.007 240);
-  --ring: #2f6bff;
+  --ring: oklch(0.4 0.18 255);
 
   /* Chart Colors */
   --chart-1: oklch(0.4 0.18 255);
@@ -195,7 +187,7 @@ html {
   --brand: #3b6fd9;
   --brand-foreground: #ffffff;
   --brand-muted: #5b8fe8;
-  --primary: #2f6bff;
+  --primary: oklch(0.4 0.18 255);
   --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.18 0.012 260);
   --secondary-foreground: oklch(0.98 0.005 260);
@@ -207,7 +199,7 @@ html {
   --destructive-foreground: oklch(0.98 0 0);
   --border: oklch(0.18 0.012 260);
   --input: oklch(0.18 0.012 260);
-  --ring: #2f6bff;
+  --ring: oklch(0.4 0.18 255);
 
   --chart-1: oklch(0.45 0.18 255);
   --chart-2: oklch(0.6 0.15 150);
@@ -250,26 +242,20 @@ html {
   --accent-foreground: oklch(0.98 0.005 260);
   --border: rgba(255, 255, 255, 0.1);
   --input: oklch(0.18 0.012 260);
-  --ring: #2f6bff;
+  --ring: oklch(0.4 0.18 255);
   color-scheme: dark;
 }
 
 @theme inline {
   --font-sans:
-    var(--font-geist), "Geist", "Inter", "Segoe UI", sans-serif;
+    var(--font-geist), "Inter", "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono), "JetBrains Mono", monospace;
   --font-serif: var(--font-instrument), "Instrument Serif", serif;
   --font-dmsans: var(--font-dmsans), "DM Sans", sans-serif;
-  --font-arabic-display-ui: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Arial", sans-serif;
-  --font-arabic: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Arial", sans-serif;
-  --font-arabic-display: "Amiri", "IBM Plex Sans Arabic", "Noto Naskh Arabic", serif;
-  --font-fraunces: "Fraunces";
-  --font-geist: "Geist";
-  --font-thinker-headline: "Fraunces";
+  --font-arabic: "Noto Sans Arabic", "Arial", sans-serif;
   --font-cairo: "Cairo", var(--font-arabic);
   --font-display:
-    "Bricolage Grotesque", "Outfit", var(--font-geist), "Geist", ui-sans-serif,
-    system-ui, sans-serif;
+    var(--font-outfit), var(--font-geist), "Inter", "Segoe UI", sans-serif;
 
   /* Layer System Exposure */
   --color-layer-0: var(--layer-0);
@@ -383,10 +369,7 @@ html {
 }
 
 .dark-card-base--neural {
-  /* Lifted dark rather than pure black: still a deep surface, but with air in it
-     so it reads as its own plane instead of a hole cut in the page. */
-  background-color: #0b1018;
-  background-image: linear-gradient(180deg, #101827 0%, #0c121c 55%, #0a0f17 100%);
+  background-color: #000000;
 }
 
 .dark-card-base--neural::before {
@@ -1004,27 +987,11 @@ html {
 
 /* ─── Typography Utils ─── */
 .font-arabic {
-  font-family: var(--font-arabic), "IBM Plex Sans Arabic", "Noto Sans Arabic", "Arial", sans-serif;
-}
-
-/* Arabic wordmark: the glyphs read smaller and sit lower than the Latin ones at
-   the same size, so it gets its own optical size, breathing room for the
-   descender, and a hair of sidebearing trim. */
-.ar-wordmark {
-  font-size: 1.14em;
-  line-height: 1.28;
-  margin-inline-start: -0.02em;
-  letter-spacing: 0;
-}
-
-/* Arabic headings get a face chosen for Arabic, not a Latin face falling back. */
-html[data-ui-language="ar"] {
-  --font-display: var(--font-arabic-display-ui);
+  font-family: var(--font-noto-arabic), "Noto Sans Arabic", "Arial", sans-serif;
 }
 
 html[data-ui-language="ar"] body {
   font-family:
-    var(--font-arabic),
     var(--font-noto-arabic),
     var(--font-arabic),
     var(--font-inter),
@@ -1672,80 +1639,4 @@ html[data-ui-language="ar"] body {
   .ui-press:active,
   .ui-press-soft:active { transform: none; }
   .ui-page-enter { animation: none; }
-}
-
-@layer utilities {
-  .sheen-blue {
-    background-image: var(--brand-sheen);
-  }
-  .sheen-blue-soft {
-    background-image: var(--brand-sheen-soft);
-  }
-  .text-sheen-blue {
-    background-image: var(--brand-sheen);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-}
-
-/* Directional icons follow the reading direction: in Arabic the call-to-action
-   arrow points left, not right. */
-[dir="rtl"] .arrow-flip {
-  transform: scaleX(-1);
-}
-
-/* ------------------------------------------------------------------
-   Landing scale
-   The marketing page renders one step smaller than the app: the whole
-   type ramp comes down and corners get tighter, so a 1280 laptop sees a
-   section whole instead of zooming out. Scoped to the landing root only;
-   the dashboard keeps its own scale.
-   ------------------------------------------------------------------ */
-.landing-scale {
-  --text-xs: 0.6875rem;   --text-xs--line-height: 1.45;
-  --text-sm: 0.8125rem;   --text-sm--line-height: 1.5;
-  --text-base: 0.9375rem; --text-base--line-height: 1.6;
-  --text-lg: 1.0625rem;   --text-lg--line-height: 1.55;
-  --text-xl: 1.1875rem;   --text-xl--line-height: 1.4;
-  --text-2xl: 1.375rem;   --text-2xl--line-height: 1.35;
-  --text-3xl: 1.625rem;   --text-3xl--line-height: 1.25;
-  --text-4xl: 1.9375rem;  --text-4xl--line-height: 1.15;
-  --text-5xl: 2.375rem;   --text-5xl--line-height: 1.08;
-  --text-6xl: 2.875rem;   --text-6xl--line-height: 1.04;
-  --text-7xl: 3.375rem;   --text-7xl--line-height: 1.02;
-  --text-8xl: 4rem;       --text-8xl--line-height: 1;
-
-  --radius-scale-sm: 6px;
-  --radius-scale-md: 8px;
-  --radius-scale-lg: 10px;
-  --radius-scale-xl: 12px;
-  --radius-scale-2xl: 12px;
-  --radius-scale-3xl: 14px;
-  --radius: 8px;
-}
-
-/* Chips, badges and icon plates read neutral: hairline ink outline, no fill. */
-.landing-scale .lp-chip {
-  border-radius: 6px;
-  border: 1px solid rgba(15, 23, 42, 0.16);
-  background: transparent;
-  color: #1f2937;
-}
-
-/* One accent, and it is ink: the landing page carries no blue fill, no blue
-   outline and no blue chip. Only the Horus band keeps colour (as white). */
-.landing-scale {
-  --primary: #14161a;
-  --primary-foreground: #ffffff;
-  --ring: #14161a;
-  --brand: #14161a;
-  --brand-blue: #14161a;
-  --brand-blue-deep: #000000;
-  --brand-blue-light: #c7ccd4;
-  --brand-muted: #6b7280;
-  --accent: oklch(0.945 0.004 240);
-  --accent-foreground: #14161a;
-  --shadow-glow: 0 0 20px rgba(20, 22, 26, 0.16);
-  --shadow-glow-hover: 0 0 30px rgba(20, 22, 26, 0.22);
 }

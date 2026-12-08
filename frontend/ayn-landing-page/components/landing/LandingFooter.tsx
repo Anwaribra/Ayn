@@ -2,19 +2,17 @@
 
 import { useState } from "react"
 import Link from "next/link"
+import { motion } from "framer-motion"
 import { Mail, Loader2 } from "lucide-react"
 import { toast } from "sonner"
 import { BuiltByThinker } from "@/components/built-by-thinker"
 import { AynLogo } from "@/components/ayn-logo"
-import { useUiLanguage } from "@/lib/ui-language-context"
-import { LanguagePill } from "@/components/language-pill"
-import { useT, LANDING_AR_READY } from "@/lib/landing-i18n"
 
 const CONTACT_EMAIL = "anwarmousa100@gmail.com"
 
 const links = {
   Product: [
-    { label: "Horus", href: "/#horus-intelligence" },
+    { label: "Horus AI", href: "/#horus-intelligence" },
     { label: "Features", href: "/#features" },
     { label: "How it works", href: "/#how-it-works" },
     { label: "Compare", href: "/#comparison" },
@@ -28,11 +26,11 @@ const links = {
   ],
   Company: [
     { label: "About", href: "/#about" },
-    { label: "Security", href: "/#security" },
+    { label: "Security", href: "/security" },
     { label: "FAQ", href: "/faq" },
     { label: "Contact", href: `mailto:${CONTACT_EMAIL}` },
     { label: "Log in", href: "/login" },
-    { label: "Create account", href: "/signup" },
+    { label: "Sign up", href: "/signup" },
   ],
 }
 
@@ -41,8 +39,6 @@ export function LandingFooter({
 }: {
   onOpenDemo?: (type: "demo" | "pricing") => void
 }) {
-  const t = useT()
-  const { isArabic } = useUiLanguage()
   const [newsletterLoading, setNewsletterLoading] = useState(false)
 
   const handleNewsletter = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -79,110 +75,95 @@ export function LandingFooter({
   }
 
   return (
-    <footer className="bg-[#f6f8fc] px-5 pb-[7rem] pt-2 md:px-8 md:pb-8">
-      <div className="mx-auto w-full max-w-[1180px] rounded-[14px] border border-slate-900/12 bg-white px-6 py-7 md:px-9 md:py-8">
-        {/* Top block: who this is, then the one action worth taking here. */}
-        <div className="grid gap-8 md:grid-cols-[1fr_460px] md:items-start md:gap-12">
-          <div>
-            <Link href="/" className="mb-5 inline-block transition-opacity hover:opacity-80">
-              <AynLogo size="md" isArabic={isArabic} variant="on-light" />
-            </Link>
-            <p className="mb-1 text-[11px] font-extrabold uppercase tracking-[0.16em] text-slate-500">
-              {t("Stay in the loop")}
-            </p>
-            <h3 className="mb-3 max-w-[420px] text-[1.75rem] font-bold leading-[1.15] tracking-[-0.02em] text-slate-900">
-              {t("Product updates and pilot announcements.")}
-            </h3>
-            <p className="max-w-[440px] text-sm font-light leading-relaxed text-slate-600">
-              {t("AI-powered quality assurance and compliance platform for educational institutions. Map evidence, identify gaps, and execute actions with minimal effort.")}
-            </p>
-          </div>
+    <footer className="relative overflow-hidden bg-transparent">
+      <div
+        className="pointer-events-none absolute top-0 left-1/2 h-[400px] w-[800px] -translate-x-1/2 rounded-full bg-primary/10 blur-[120px]"
+        aria-hidden
+      />
 
-          <div className="md:pt-2">
-            <form
-              onSubmit={handleNewsletter}
-              className="flex h-[50px] items-center gap-1 rounded-[10px] border border-slate-900/15 bg-white p-1 transition-colors focus-within:border-slate-900/35"
-            >
-              <Mail className="ms-2.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
-              <input
-                type="email"
-                name="email"
-                required
-                disabled={newsletterLoading}
-                placeholder="you@institution.edu"
-                className="h-full w-full min-w-0 border-none bg-transparent px-1 text-sm text-slate-900 outline-none placeholder:text-slate-400 disabled:opacity-60"
-              />
-              <button
-                type="submit"
-                disabled={newsletterLoading}
-                className="flex h-full shrink-0 items-center justify-center gap-1.5 rounded-[7px] bg-[#14161a] px-4 text-sm font-semibold text-white transition-colors hover:bg-black disabled:opacity-70"
+      <div className="relative z-10 mx-auto max-w-6xl px-6 pb-20 md:pb-10 pt-16 md:px-8">
+        <div className="mb-12 grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-6">
+          <div className="lg:col-span-3">
+            <Link href="/" className="group mb-6 inline-block transition-opacity hover:opacity-90">
+              <AynLogo size="md" variant="on-dark" />
+            </Link>
+
+            <p className="mb-6 max-w-md text-[14px] font-light leading-relaxed text-white/50">
+              AI-powered quality assurance and compliance platform for educational institutions.
+              Map evidence, identify gaps, and execute actions with minimal effort.
+            </p>
+
+            <div className="mb-8 max-w-sm">
+              <h4 className="mb-1 text-[13px] font-medium text-white/90">Stay in the loop</h4>
+              <p className="mb-3 text-xs font-light text-white/40">Product updates and pilot announcements.</p>
+              <form
+                onSubmit={handleNewsletter}
+                className="flex items-center rounded-[1.25rem] border border-white/10 bg-white/[0.03] p-1 ui-motion duration-300 focus-within:border-primary/50 focus-within:bg-white/[0.05]"
               >
-                {newsletterLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : t("Subscribe")}
-              </button>
-            </form>
-            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 px-1">
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  disabled={newsletterLoading}
+                  placeholder="you@institution.edu"
+                  className="w-full border-none bg-transparent px-4 py-2 text-sm text-white outline-none placeholder:text-white/30 disabled:opacity-60"
+                />
+                <button
+                  type="submit"
+                  disabled={newsletterLoading}
+                  className="flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-white px-4 py-2 text-sm font-semibold text-black shadow-[0_0_15px_rgba(255,255,255,0.1)] transition-colors hover:bg-white/90 disabled:opacity-70"
+                >
+                  {newsletterLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Subscribe"}
+                </button>
+              </form>
               <button
                 type="button"
                 onClick={() => onOpenDemo?.("demo")}
-                className="text-xs font-medium text-slate-600 transition-colors hover:text-slate-900"
+                className="mt-3 text-xs font-medium text-white/50 transition-colors hover:text-white"
               >
-                {t("Prefer a walkthrough? Book a demo →")}
+                Prefer a walkthrough? Book a demo →
               </button>
-              <span className="text-xs text-slate-300" aria-hidden>
-                ·
-              </span>
-              <Link
-                href="/signup"
-                className="text-xs font-medium text-slate-600 transition-colors hover:text-slate-900"
-              >
-                {t("Create account")}
-              </Link>
             </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-3">
+            {Object.entries(links).map(([category, items]) => (
+              <div key={category} className="flex flex-col">
+                <h4 className="mb-5 text-[13px] font-semibold tracking-wide text-white/90">{category}</h4>
+                <ul className="flex-1 space-y-4">
+                  {items.map(({ label, href }) => (
+                    <li key={label}>
+                      <Link
+                        href={href}
+                        className="group flex items-center text-sm font-light text-white/50 transition-colors duration-300 hover:text-white"
+                      >
+                        <span className="relative">
+                          {label}
+                          <span className="absolute -bottom-1 left-0 h-px w-0 bg-white/30 ui-motion duration-300 group-hover:w-full" />
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Link columns: three groups, one baseline, nothing stretched. */}
-        <div className="mt-9 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-slate-900/10 pt-7 sm:grid-cols-3 md:max-w-[620px]">
-          {Object.entries(links).map(([category, items]) => (
-            <div key={category} className="flex flex-col">
-              <h4 className="mb-2.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-slate-900">
-                {t(category)}
-              </h4>
-              <ul className="space-y-2">
-                {items.map(({ label, href }) => (
-                  <li key={label}>
-                    <Link
-                      href={href}
-                      className="text-[13.5px] font-light leading-6 text-slate-600 transition-colors hover:text-slate-900"
-                    >
-                      {t(label)}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-x-5 gap-y-3 border-t border-slate-900/10 pt-5">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[12.5px] font-light text-slate-500">
-            <p>
-              © {new Date().getFullYear()} {t("Ayn Platform")}. {t("All rights reserved.")}
-            </p>
-            {LANDING_AR_READY && (
-              <LanguagePill className="border-slate-900/15 bg-white text-slate-700 hover:bg-white hover:text-slate-900" />
-            )}
-            <BuiltByThinker className="text-slate-500" />
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-8 sm:flex-row">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-light text-white/40">
+            <p>© {new Date().getFullYear()} Ayn Platform. All rights reserved.</p>
+            <BuiltByThinker className="text-white" />
           </div>
-          <div className="flex items-center gap-5 text-[12.5px] font-light text-slate-500">
-            <Link href="/privacy" className="transition-colors hover:text-slate-900">
-              {t("Privacy Policy")}
+          <div className="flex items-center gap-6 text-[13px] font-light text-white/40">
+            <Link href="/privacy" className="transition-colors hover:text-white">
+              Privacy Policy
             </Link>
-            <Link href="/terms" className="transition-colors hover:text-slate-900">
-              {t("Terms of Service")}
+            <Link href="/terms" className="transition-colors hover:text-white">
+              Terms of Service
             </Link>
-            <Link href="/security" className="transition-colors hover:text-slate-900">
-              {t("Security")}
+            <Link href="/security" className="transition-colors hover:text-white">
+              Security
             </Link>
           </div>
         </div>

@@ -10,6 +10,8 @@ export interface WorkflowData {
   icon: string
   color: string
   bg: string
+  /** "pipeline" = platform-wide pipeline Ayn runs; "automation" = created by the institution. */
+  kind?: "pipeline" | "automation"
 }
 
 export interface WorkflowTemplate {

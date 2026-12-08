@@ -56,7 +56,7 @@ function SuggestionChip({
       onClick={() => onSelect(suggestion.prompt)}
       className={cn(
         "group inline-flex min-w-max items-center gap-2 rounded-xl border border-border/80 dark:border-white/10 bg-muted/45 dark:bg-[#0d1420]/90",
-        "px-3 py-2 text-left transition-all duration-150",
+        "px-3 py-2 text-left ui-motion duration-150",
         "hover:border-primary/35 hover:bg-muted/80 dark:hover:bg-[#121b2b] hover:shadow-[0_10px_30px_-22px_rgba(37,99,235,0.65)]",
         "active:scale-[0.98]",
       )}
@@ -67,7 +67,7 @@ function SuggestionChip({
       <span className="whitespace-nowrap text-[11px] font-medium leading-none text-foreground/78 transition-colors group-hover:text-foreground sm:text-[11.5px]">
         {suggestion.label}
       </span>
-      <ArrowUpRight className="h-3 w-3 shrink-0 text-muted-foreground/40 opacity-0 transition-all group-hover:opacity-100 group-hover:text-primary/60" />
+      <ArrowUpRight className="h-3 w-3 shrink-0 text-muted-foreground/40 opacity-0 ui-motion group-hover:opacity-100 group-hover:text-primary/60" />
     </motion.button>
   )
 }

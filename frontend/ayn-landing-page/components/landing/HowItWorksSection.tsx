@@ -2,51 +2,15 @@
 
 import { useState } from "react"
 import { motion } from "framer-motion"
+import { Database, Brain } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { useT } from "@/lib/landing-i18n"
-
-const STAGES = [
-  {
-    time: "09:12",
-    label: "UPLOAD · TAG & MAP",
-    meta: "124 files",
-    lines: [
-      { name: "policy-cba-2026.pdf", state: "mapped · 6.3" },
-      { name: "minutes-sep.pdf", state: "unmapped" },
-    ],
-  },
-  {
-    time: "09:12",
-    label: "MAP · GAPS",
-    meta: "18/26 covered",
-    lines: [
-      { name: "ISO 21001", state: "3 gaps" },
-      { name: "NCAAA", state: "1 gap" },
-    ],
-  },
-  {
-    time: "09:14",
-    label: "ACTIONS",
-    meta: "2 open",
-    lines: [
-      { name: "curriculum mapping · P1", state: "Quality team" },
-      { name: "rubric alignment · P2", state: "Faculty" },
-    ],
-  },
-  {
-    time: "09:15",
-    label: "REPORT",
-    meta: "72% readiness",
-    lines: [{ name: "readiness-report.pdf", state: "export · PDF" }],
-  },
-]
 
 const STEPS = [
   {
     number: "01",
     title: "Upload evidence",
     description:
-      "Drag in policies, course files, and records. Ayn organises each document and tags it against the compliance criterion it belongs to.",
+      "Drag in policies, course files, and records. Ayn auto-organises and tags every document to the right compliance criterion.",
   },
   {
     number: "02",
@@ -70,10 +34,9 @@ const STEPS = [
 
 export function HowItWorksSection() {
   const [activeStep, setActiveStep] = useState(0)
-  const t = useT()
 
   return (
-    <section id="how-it-works" className="relative overflow-hidden scroll-mt-24 px-5 py-14 md:px-8 md:py-20">
+    <section id="how-it-works" className="relative overflow-hidden px-6 py-16 md:py-24 scroll-mt-24">
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border/50 to-transparent" />
       </div>
@@ -83,17 +46,17 @@ export function HowItWorksSection() {
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-8 max-w-2xl md:mb-10"
+          className="mb-12 max-w-2xl md:mb-16"
         >
           <span className="mb-4 block text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-            {t("How it works")}
+            How it works
           </span>
           <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
-            {t("From evidence to audit-ready")}{" "}
-            <span className="text-muted-foreground">{t("in four steps.")}</span>
+            From evidence to audit-ready{" "}
+            <span className="text-muted-foreground">in four steps.</span>
           </h2>
           <p className="text-base leading-relaxed text-muted-foreground">
-            {t("Whether it's a single policy or a full institutional review cycle — the same workflow applies.")}
+            Whether it&apos;s a single policy or a full institutional review cycle — the same workflow applies.
           </p>
         </motion.div>
 
@@ -109,7 +72,7 @@ export function HowItWorksSection() {
                   onFocus={() => setActiveStep(idx)}
                   onClick={() => setActiveStep(idx)}
                   className={cn(
-                    "flex w-full gap-5 rounded-2xl border p-5 text-start transition-all duration-300",
+                    "flex w-full gap-5 rounded-2xl border p-5 text-left ui-motion duration-300",
                     isActive
                       ? "border-border/80 bg-card/70 shadow-[0_12px_40px_rgba(0,0,0,0.04)]"
                       : "border-transparent bg-transparent hover:border-border/50 hover:bg-card/40"
@@ -130,7 +93,7 @@ export function HowItWorksSection() {
                         isActive ? "text-foreground" : "text-foreground/75"
                       )}
                     >
-                      {t(step.title)}
+                      {step.title}
                     </h3>
                     <p
                       className={cn(
@@ -138,7 +101,7 @@ export function HowItWorksSection() {
                         isActive ? "text-muted-foreground" : "text-muted-foreground/70"
                       )}
                     >
-                      {t(step.description)}
+                      {step.description}
                     </p>
                   </span>
                 </button>
@@ -151,84 +114,87 @@ export function HowItWorksSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.15 }}
-            className="w-full"
+            className="relative flex min-h-[420px] items-center justify-center lg:min-h-[480px]"
           >
-            {/* One run: evidence in at the top, report out at the bottom, one spine through it. */}
-            <div className="overflow-hidden rounded-2xl border border-border/60 bg-card/70 shadow-[0_12px_40px_rgba(0,0,0,0.03)] backdrop-blur-md">
-              <div className="flex items-center justify-between border-b border-border/60 px-4 py-2.5 md:px-5">
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                  RUN · CBA-2026
+            <div
+              className="pointer-events-none absolute inset-0 opacity-30"
+              style={{
+                backgroundImage: "radial-gradient(rgba(0,0,0,0.08) 1px, transparent 1px)",
+                backgroundSize: "24px 24px",
+                maskImage: "radial-gradient(circle at center, black 30%, transparent 72%)",
+                WebkitMaskImage: "radial-gradient(circle at center, black 30%, transparent 72%)",
+              }}
+            />
+
+            <div className="relative z-10 flex w-full max-w-sm flex-col items-center gap-6">
+              <div
+                className={cn(
+                  "light-card relative w-full rounded-2xl border px-6 py-4 text-center ui-motion duration-500",
+                  activeStep === 0
+                    ? "border-foreground/20 bg-card/80 shadow-lg"
+                    : "border-border/60 bg-card/50"
+                )}
+              >
+                <span className="text-sm font-bold text-foreground">Evidence Vault</span>
+                <span className="mt-0.5 block text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
+                  Upload · Auto-tag
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground/60">
-                  {t("Sample")}
-                </span>
+                <Database
+                  className={cn(
+                    "absolute -right-2 -top-2 h-6 w-6 ui-motion",
+                    activeStep === 0 ? "text-foreground" : "text-muted-foreground/30"
+                  )}
+                />
               </div>
 
-              <ol className="relative">
-                <span aria-hidden className="absolute inset-y-4 start-[27px] w-px bg-border md:start-[31px]" />
-                {STAGES.map((stage, i) => {
-                  const isActive = activeStep === i
-                  return (
-                    <li
-                      key={stage.label}
-                      onMouseEnter={() => setActiveStep(i)}
-                      className={cn(
-                        "relative border-b border-border/40 px-4 py-3 transition-colors last:border-b-0 md:px-5",
-                        isActive && "bg-muted/40"
-                      )}
-                    >
-                      <div className="flex items-baseline gap-3">
-                        <span
-                          className={cn(
-                            "relative z-10 grid h-3 w-3 shrink-0 translate-y-[2px] place-items-center rounded-full border bg-card transition-colors",
-                            isActive ? "border-foreground/60" : "border-border"
-                          )}
-                        >
-                          <span
-                            className={cn(
-                              "h-1 w-1 rounded-full transition-colors",
-                              isActive ? "bg-foreground/70" : "bg-transparent"
-                            )}
-                          />
-                        </span>
-                        <span className="w-8 shrink-0 font-mono text-[10px] text-muted-foreground/70">
-                          {stage.time}
-                        </span>
-                        <span
-                          className={cn(
-                            "font-mono text-[10px] uppercase tracking-[0.12em] transition-colors",
-                            isActive ? "text-foreground" : "text-muted-foreground"
-                          )}
-                        >
-                          {stage.label}
-                        </span>
-                        <span className="ms-auto shrink-0 font-mono text-[10px] text-muted-foreground/70">
-                          {t(stage.meta)}
-                        </span>
-                      </div>
-                      <ul className="mt-1.5 space-y-1 ps-[52px]">
-                        {stage.lines.map((line) => (
-                          <li key={line.name} className="flex items-baseline gap-2">
-                            <span className="truncate font-mono text-[10.5px] text-foreground/70">
-                              {line.name}
-                            </span>
-                            <span className="ms-auto shrink-0 font-mono text-[10px] text-muted-foreground/70">
-                              {t(line.state)}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    </li>
-                  )
-                })}
-              </ol>
+              <div className={cn("h-8 w-px transition-colors", activeStep >= 1 ? "bg-foreground/30" : "bg-border")} />
 
-              <div className="flex items-center justify-between border-t border-border/60 px-4 py-2.5 md:px-5">
-                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-                  {t("Evidence in, report out")}
+              <div
+                className={cn(
+                  "light-card relative w-full rounded-2xl border px-6 py-4 text-center ui-motion duration-500",
+                  activeStep === 1
+                    ? "border-foreground/20 bg-card/80 shadow-lg"
+                    : "border-border/60 bg-card/50"
+                )}
+              >
+                <span className="text-sm font-bold text-foreground">Horus AI</span>
+                <span className="mt-0.5 block text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
+                  Analyze · Map gaps
                 </span>
-                <span className="font-mono text-[10px] text-muted-foreground/70">72%</span>
+                <Brain
+                  className={cn(
+                    "absolute -left-2 top-1/2 h-6 w-6 -translate-y-1/2 ui-motion",
+                    activeStep === 1 ? "text-foreground" : "text-muted-foreground/30"
+                  )}
+                />
               </div>
+
+              <div className={cn("h-8 w-px transition-colors", activeStep >= 2 ? "bg-foreground/30" : "bg-border")} />
+
+              <div className="flex w-[88%] justify-between gap-3">
+                {["Workflows", "Reports"].map((label, i) => (
+                  <div
+                    key={label}
+                    className={cn(
+                      "light-card flex-1 rounded-xl border px-3 py-3 text-center ui-motion duration-500",
+                      activeStep >= 2 + i
+                        ? "border-foreground/20 bg-card/80 shadow-md"
+                        : "border-border/60 bg-card/50"
+                    )}
+                  >
+                    <span className="text-xs font-bold text-foreground">{label}</span>
+                  </div>
+                ))}
+              </div>
+
+              <p
+                className={cn(
+                  "text-center text-[11px] font-mono uppercase tracking-[0.16em] transition-colors",
+                  activeStep === 3 ? "font-semibold text-foreground" : "text-muted-foreground/50"
+                )}
+              >
+                Traceable · Audit-ready
+              </p>
             </div>
           </motion.div>
         </div>

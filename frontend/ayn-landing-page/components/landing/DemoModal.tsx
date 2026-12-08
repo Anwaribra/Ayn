@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect, useCallback } from "react"
 import { createPortal } from "react-dom"
 import { motion, AnimatePresence } from "framer-motion"
-import { X, CheckCircle2, Loader2, ArrowRight, ChevronDown, Check, ShieldCheck, Clock3 } from "lucide-react"
+import { X, Sparkles, CheckCircle2, Loader2, ArrowRight, ChevronDown, Check, ShieldCheck, Clock3 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -30,7 +30,7 @@ const REQUEST_TYPES = [
 ]
 
 const fieldClass =
-  "h-11 w-full rounded-xl border border-zinc-800 bg-transparent px-4 text-sm text-zinc-100 shadow-sm outline-none [color-scheme:dark] transition-all duration-200 placeholder:text-zinc-600 hover:border-zinc-700 hover:bg-zinc-900/50 focus:border-zinc-500 focus:bg-transparent focus:ring-1 focus:ring-zinc-500"
+  "h-11 w-full rounded-xl border border-zinc-800 bg-transparent px-4 text-sm text-zinc-100 shadow-sm outline-none [color-scheme:dark] ui-motion duration-200 placeholder:text-zinc-600 hover:border-zinc-700 hover:bg-zinc-900/50 focus:border-zinc-500 focus:bg-transparent focus:ring-1 focus:ring-zinc-500"
 
 function FieldSelect<T extends string>({
   id,
@@ -292,6 +292,7 @@ export function DemoModal({
               <div className="relative flex h-full flex-col justify-between">
                 <div>
                   <div className="mb-8 flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/25 bg-primary/12 shadow-[0_0_36px_rgba(0,122,255,0.18)]">
+                    <Sparkles className="h-5 w-5 text-primary" />
                   </div>
                   <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary/80">
                     Ayn readiness
@@ -338,6 +339,7 @@ export function DemoModal({
                   >
                     <div className="mb-6 pr-10 sm:mb-8 flex-shrink-0">
                       <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-2xl border border-primary/25 bg-primary/12 sm:hidden">
+                        <Sparkles className="h-5 w-5 text-primary" />
                       </div>
                       <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary/75">
                         {formData.type === "pricing" ? "Institution plan" : "Guided walkthrough"}
@@ -348,7 +350,7 @@ export function DemoModal({
                       <p className="mt-2 max-w-md text-sm leading-6 text-zinc-400">
                         {formData.type === "pricing"
                           ? "Tell us about your institution — we'll send tailored plan options."
-                          : "See how Horus maps evidence to quality standards."}
+                          : "See how Horus AI maps evidence to quality standards in minutes."}
                       </p>
                     </div>
 
@@ -432,7 +434,7 @@ export function DemoModal({
                         <Button
                           type="submit"
                           disabled={isSubmitting}
-                          className="group flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-white text-sm font-semibold text-black shadow-sm transition-all hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-50"
+                          className="group flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-white text-sm font-semibold text-black shadow-sm ui-motion hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           {isSubmitting ? (
                             <>

@@ -53,8 +53,19 @@ export default function UploadEvidencePage() {
   )
 
   // Handle files from the new FileUpload component
+  const fileKey = (f: File) => `${f.name}|${f.size}|${f.lastModified}`
+
   const handleFilesAdded = useCallback((newFiles: File[]) => {
-    setFiles((prev) => [...prev, ...newFiles])
+    setFiles((prev) => {
+      const seen = new Set(prev.map(fileKey))
+      const fresh = newFiles.filter((f) => {
+        const k = fileKey(f)
+        if (seen.has(k)) return false
+        seen.add(k)
+        return true
+      })
+      return [...prev, ...fresh]
+    })
   }, [])
 
   const removeFile = (index: number) => {
@@ -63,7 +74,15 @@ export default function UploadEvidencePage() {
 
   // Parallel upload with concurrency limit
   const handleUpload = async () => {
-    if (files.length === 0) return
+    // Defensive: one selection must never upload the same file twice.
+    const seenKeys = new Set<string>()
+    const queue = files.filter((f) => {
+      const k = fileKey(f)
+      if (seenKeys.has(k)) return false
+      seenKeys.add(k)
+      return true
+    })
+    if (queue.length === 0) return
 
     setUploading(true)
     setError("")
@@ -90,8 +109,8 @@ export default function UploadEvidencePage() {
     }
 
     // Process in batches for parallel upload
-    for (let i = 0; i < files.length; i += CONCURRENCY) {
-      const batch = files.slice(i, i + CONCURRENCY)
+    for (let i = 0; i < queue.length; i += CONCURRENCY) {
+      const batch = queue.slice(i, i + CONCURRENCY)
       await Promise.all(batch.map(uploadFile))
     }
 
@@ -104,8 +123,8 @@ export default function UploadEvidencePage() {
       )
     } else {
       toast.success(isArabic
-        ? `تم رفع ${files.length} ملف بنجاح`
-        : `${files.length} file(s) uploaded successfully`
+        ? `تم رفع ${queue.length} ملف بنجاح`
+        : `${queue.length} file(s) uploaded successfully`
       )
       router.push("/platform/evidence")
     }
@@ -243,7 +262,7 @@ export default function UploadEvidencePage() {
                 </div>
                 <div className="h-2 bg-[var(--surface)] rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-primary rounded-full transition-all duration-300"
+                    className="h-full bg-primary rounded-full ui-motion duration-300"
                     style={{
                       width: `${(uploadedCount / files.length) * 100}%`,
                     }}

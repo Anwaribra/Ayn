@@ -22,6 +22,7 @@ import {
 import { useTheme } from "next-themes";
 import PlatformSidebar from "@/components/platform/sidebar-enhanced";
 import { MobileBottomNav } from "@/components/platform/mobile-bottom-nav";
+import { MobileNavRadial } from "@/components/platform/mobile-nav-radial";
 import { CommandPalette } from "./command-palette";
 import { useAuth } from "@/lib/auth-context";
 import { api } from "@/lib/api";
@@ -152,12 +153,16 @@ export default function PlatformShell({ children }: { children: ReactNode }) {
         <MobileBottomNav />
       )}
 
+      {!focusMode && (
+        <MobileNavRadial />
+      )}
+
         <main className="flex-1 flex flex-col relative min-w-0 overflow-hidden">
           {/* Header — sidebar-inspired glass */}
         {!isHorusAi && (
           <header
             className={cn(
-              "absolute top-0 inset-x-0 z-30 grid grid-cols-[1fr_auto] lg:grid-cols-3 items-center gap-3 px-4 py-2.5 transition-all duration-300 sm:px-5",
+              "absolute top-0 inset-x-0 z-30 grid grid-cols-[1fr_auto] lg:grid-cols-3 items-center gap-3 px-4 py-2.5 ui-motion duration-300 sm:px-5",
               headerScrolled
                 ? "border-b backdrop-blur-lg border-[var(--glass-border)] bg-[var(--glass-bg)] shadow-sm shadow-black/5"
                 : "bg-transparent border-b border-transparent",
@@ -192,7 +197,7 @@ export default function PlatformShell({ children }: { children: ReactNode }) {
                         <button
                           type="button"
                           aria-label={isArabic ? "قائمة الملف الشخصي" : "Profile Menu"}
-                          className="flex h-8 w-8 items-center justify-center rounded-full border border-primary/20 bg-primary/5 text-primary shadow-sm transition-all duration-200 hover:bg-primary/15 hover:shadow hover:scale-[1.03] active:scale-[0.97]"
+                          className="flex h-8 w-8 items-center justify-center rounded-full border border-primary/20 bg-primary/5 text-primary shadow-sm ui-motion duration-200 hover:bg-primary/15 hover:shadow hover:scale-[1.03] active:scale-[0.97]"
                         >
                           <User className="h-[15px] w-[15px]" strokeWidth={2.5} />
                         </button>
@@ -251,7 +256,7 @@ export default function PlatformShell({ children }: { children: ReactNode }) {
                         <button
                           type="button"
                           aria-label={isArabic ? "قائمة الملف الشخصي" : "Profile Menu"}
-                          className="flex h-8 w-8 items-center justify-center rounded-full border border-primary/20 bg-primary/5 text-primary shadow-sm transition-all duration-200 hover:bg-primary/15 hover:shadow hover:scale-[1.03] active:scale-[0.97]"
+                          className="flex h-8 w-8 items-center justify-center rounded-full border border-primary/20 bg-primary/5 text-primary shadow-sm ui-motion duration-200 hover:bg-primary/15 hover:shadow hover:scale-[1.03] active:scale-[0.97]"
                         >
                           <User className="h-[15px] w-[15px]" strokeWidth={2.5} />
                         </button>
@@ -313,12 +318,13 @@ export default function PlatformShell({ children }: { children: ReactNode }) {
             ref={contentScrollAreaRef}
             className={cn(
               "flex-1 custom-scrollbar",
-              isHorusAi ? "h-full overflow-hidden" : "overflow-y-auto px-4 pb-28 lg:pb-8 pt-[60px] sm:px-5 content-scroll-area"
+              isHorusAi ? "h-full overflow-hidden" : "overflow-y-auto px-4 pt-[60px] sm:px-5 content-scroll-area pb-[calc(9.5rem+env(safe-area-inset-bottom))] lg:pb-8"
             )}
           >
           <div
-          className={cn(
-              "mx-auto w-full animate-fade-in platform-page",
+            key={pathname}
+            className={cn(
+              "ui-page-enter mx-auto w-full platform-page",
               isHorusAi && "h-full platform-container-full",
             )}
           >

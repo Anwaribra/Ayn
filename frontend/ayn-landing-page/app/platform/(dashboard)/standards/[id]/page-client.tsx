@@ -34,6 +34,31 @@ function formatValue(value?: string | null, fallback = "Unspecified") {
   return value?.trim() || fallback
 }
 
+const AR_METADATA_VALUES: Record<string, string> = {
+  global: "عالمي",
+  regional: "إقليمي",
+  national: "وطني",
+  international: "دولي",
+  manual: "يدوي",
+  imported: "مستورد",
+  automatic: "تلقائي",
+  "quality management": "إدارة الجودة",
+  accreditation: "الاعتماد",
+  "programme standards": "معايير البرامج",
+}
+
+function localizeMetadata(
+  value: string | null | undefined,
+  isArabic: boolean,
+  fallbackEn: string,
+  fallbackAr: string,
+) {
+  const raw = value?.trim()
+  if (!raw) return isArabic ? fallbackAr : fallbackEn
+  if (!isArabic) return raw
+  return AR_METADATA_VALUES[raw.toLowerCase()] ?? raw
+}
+
 export function StandardDetailPageClient() {
   const { id } = useParams()
   const router = useRouter()
@@ -161,11 +186,11 @@ export function StandardDetailPageClient() {
               <div className="flex items-start gap-4">
                 <div
                   className={cn(
-                    "flex h-16 w-16 shrink-0 items-center justify-center rounded-[22px] bg-gradient-to-br text-white shadow-xl",
+                    "flex h-12 w-12 shrink-0 items-center justify-center rounded-[18px] bg-gradient-to-br text-white shadow-xl sm:h-16 sm:w-16 sm:rounded-[22px]",
                     resolveStandardColorClass(standard.color),
                   )}
                 >
-                  <GraduationCap className="h-8 w-8 text-white" />
+                  <GraduationCap className="h-6 w-6 text-white sm:h-8 sm:w-8" />
                 </div>
                 <div className="min-w-0 space-y-3">
                   <div className="flex flex-wrap items-center gap-2">
@@ -183,10 +208,10 @@ export function StandardDetailPageClient() {
                   </div>
 
                   <div>
-                    <h2 className="text-3xl font-black tracking-tight text-foreground sm:text-4xl">
+                    <h2 className="break-words text-xl font-black leading-snug tracking-tight text-foreground sm:text-2xl lg:text-3xl">
                       {displayTitle}
                     </h2>
-                    <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                    <p dir="auto" className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
                       {extractLocalizedText(standard.description, isArabic) ||
                         (isArabic ? "لا يوجد وصف لهذا الإطار بعد." : "No description available for this framework yet.")}
                     </p>
@@ -236,7 +261,7 @@ export function StandardDetailPageClient() {
                       {isArabic ? "الفئة" : "Category"}
                     </span>
                     <span className="text-sm font-semibold text-foreground">
-                      {formatValue(standard.category)}
+                      {localizeMetadata(standard.category, isArabic, "Unspecified", "غير محددة")}
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--glass-border-subtle)] bg-[var(--glass-bg)] px-3 py-2.5">
@@ -245,7 +270,7 @@ export function StandardDetailPageClient() {
                       {isArabic ? "المنطقة" : "Region"}
                     </span>
                     <span className="text-sm font-semibold text-foreground">
-                      {formatValue(standard.region, "Global")}
+                      {localizeMetadata(standard.region, isArabic, "Global", "عالمي")}
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--glass-border-subtle)] bg-[var(--glass-bg)] px-3 py-2.5">
@@ -254,7 +279,7 @@ export function StandardDetailPageClient() {
                       {isArabic ? "المصدر" : "Source"}
                     </span>
                     <span className="text-sm font-semibold capitalize text-foreground">
-                      {formatValue(standard.source, "Manual")}
+                      {localizeMetadata(standard.source, isArabic, "Manual", "يدوي")}
                     </span>
                   </div>
                 </div>
@@ -292,19 +317,19 @@ export function StandardDetailPageClient() {
               <button
                 onClick={() => setCriteriaView("tree")}
                 className={cn(
-                  "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all",
+                  "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ui-motion",
                   criteriaView === "tree"
                     ? "bg-primary text-primary-foreground shadow-sm"
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 <GitBranch className="h-3.5 w-3.5" />
-                {isArabic ? "شجرة V2" : "Tree (V2)"}
+                {isArabic ? "شجرة" : "Tree"}
               </button>
               <button
                 onClick={() => setCriteriaView("list")}
                 className={cn(
-                  "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all",
+                  "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ui-motion",
                   criteriaView === "list"
                     ? "bg-primary text-primary-foreground shadow-sm"
                     : "text-muted-foreground hover:text-foreground",

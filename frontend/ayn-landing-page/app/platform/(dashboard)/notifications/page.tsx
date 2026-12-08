@@ -78,6 +78,26 @@ export default function NotificationsPage() {
 
   // Group by date logic could be added here
 
+  const localizeNotification = (n: Notification): { title: string; message: string; fileName?: string } => {
+    if (!isArabic) return { title: n.title, message: n.message }
+    const t = (n.title || "").trim()
+    if (/^Evidence Uploaded$/i.test(t)) {
+      const m = (n.message || "").match(/File ['"](.+?)['"]/)
+      return {
+        title: "تم رفع دليل",
+        message: m ? "تم رفع الملف إلى مخزن الأدلة:" : "تم رفع ملف جديد إلى مخزن الأدلة.",
+        fileName: m ? m[1] : undefined,
+      }
+    }
+    if (/^Metric Updated$/i.test(t)) {
+      const m = (n.message || "").match(/([\d.]+)\s*$/)
+      return { title: "تم تحديث مؤشر", message: m ? `درجة التوافق الآن ${m[1]}.` : "تم تحديث أحد مؤشرات الامتثال." }
+    }
+    if (/^Task Assigned$/i.test(t)) return { title: "تم إسناد مهمة", message: n.message }
+    if (/^Gap Detected$/i.test(t)) return { title: "تم رصد فجوة", message: n.message }
+    return { title: n.title, message: n.message }
+  }
+
   const getIcon = (type: string) => {
     switch (type) {
       case 'success': return <CheckCircle className="w-5 h-5 text-[var(--status-success)]" />
@@ -179,7 +199,7 @@ export default function NotificationsPage() {
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-start justify-between gap-3">
-                  <h4 className={cn("text-sm font-semibold", !n.isRead ? "text-foreground" : "text-muted-foreground")}>{n.title}</h4>
+                  <h4 className={cn("text-sm font-semibold", !n.isRead ? "text-foreground" : "text-muted-foreground")} dir="auto">{localizeNotification(n).title}</h4>
                   <span className="shrink-0 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     {formatDistanceToNow(new Date(n.createdAt), {
                       addSuffix: true,
@@ -187,9 +207,14 @@ export default function NotificationsPage() {
                     })}
                   </span>
                 </div>
-                <p className={cn("mt-1 text-sm leading-relaxed", !n.isRead ? "text-foreground/80" : "text-muted-foreground")}>
-                  {n.message}
+                <p dir="auto" className={cn("mt-1 text-sm leading-relaxed", !n.isRead ? "text-foreground/80" : "text-muted-foreground")}>
+                  {localizeNotification(n).message}
                 </p>
+                {localizeNotification(n).fileName && (
+                  <p dir="ltr" className="mt-1 max-w-full truncate text-start font-mono text-xs text-muted-foreground">
+                    {localizeNotification(n).fileName}
+                  </p>
+                )}
               </div>
               {!n.isRead && (
                 <div className="mt-4 h-2 w-2 self-start rounded-full bg-primary" />

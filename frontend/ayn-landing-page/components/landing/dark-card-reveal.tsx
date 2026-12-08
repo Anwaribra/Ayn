@@ -13,7 +13,7 @@ const OPACITY_RANGE = 1 - OPACITY_MIN
  * Openship-style scroll reveal: dark card scales 0.88→1 while entering the viewport.
  * Outer: opacity + translateY + margin compensation. Inner: scale + rounded shell.
  */
-export function DarkCardReveal({ children, flat = false }: { children: ReactNode; flat?: boolean }) {
+export function DarkCardReveal({ children }: { children: ReactNode }) {
   const outerRef = useRef<HTMLDivElement>(null)
   const innerRef = useRef<HTMLDivElement>(null)
   const heightRef = useRef(0)
@@ -22,8 +22,6 @@ export function DarkCardReveal({ children, flat = false }: { children: ReactNode
     const outer = outerRef.current
     const inner = innerRef.current
     if (!outer || !inner) return
-    // A flat band is full-bleed; scaling it would pull the page edges inward.
-    if (flat) return
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const mobile = window.matchMedia("(max-width: 768px)").matches
@@ -117,11 +115,11 @@ export function DarkCardReveal({ children, flat = false }: { children: ReactNode
       window.removeEventListener("resize", onScroll)
       resetStyles()
     }
-  }, [flat])
+  }, [])
 
   return (
     <div ref={outerRef} className="dark-section-outer relative z-20">
-      <div ref={innerRef} className={`dark-card-base dark-card-base--neural${flat ? " dark-card-base--flat" : ""}`}>
+      <div ref={innerRef} className="dark-card-base dark-card-base--neural">
         <DarkCardNeuralBg />
         <div className="dark-card-edge-glow" aria-hidden="true" />
         {children}

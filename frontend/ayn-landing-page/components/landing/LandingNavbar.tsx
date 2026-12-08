@@ -4,7 +4,6 @@ import { useRef, useState, useEffect } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { AynLogo } from "@/components/ayn-logo"
-import { useUiLanguage } from "@/lib/ui-language-context"
 import { motion, AnimatePresence } from "framer-motion"
 
 import { Menu, X, LogOut, LogIn, LayoutDashboard, ChevronDown, ArrowRight, Home, Sparkles, Calendar, Brain, HelpCircle, Layers, CalendarDays, CreditCard, Workflow, FileCheck, Microscope, Scale, Shield } from "lucide-react"
@@ -19,7 +18,6 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { useAuth } from "@/lib/auth-context"
 import { cn } from "@/lib/utils"
-import { useT } from "@/lib/landing-i18n"
 
 function getInitials(name: string): string {
   return name.trim().split(/\s+/).map((n) => n[0]).join("").slice(0, 2).toUpperCase()
@@ -30,46 +28,28 @@ export function LandingNavbar({
 }: {
   onOpenDemo?: (type: "demo" | "pricing") => void
 }) {
-  const { isArabic } = useUiLanguage()
-  // The bar steps aside while the footer is on screen, then comes back.
-  const [footerInView, setFooterInView] = useState(false)
-  useEffect(() => {
-    const onScroll = () => {
-      const doc = document.documentElement
-      const remaining = doc.scrollHeight - (window.scrollY + window.innerHeight)
-      setFooterInView(remaining < window.innerHeight * 0.75)
-    }
-    onScroll()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    window.addEventListener("resize", onScroll, { passive: true })
-    return () => {
-      window.removeEventListener("scroll", onScroll)
-      window.removeEventListener("resize", onScroll)
-    }
-  }, [])
   const pathname = usePathname()
   const { user, logout } = useAuth()
   const [isOverDark, setIsOverDark] = useState(false)
+  const [isCompact, setIsCompact] = useState(false)
   const [activeSection, setActiveSection] = useState<string>("home")
   const isScrollingRef = useRef(false)
 
   useEffect(() => {
     const onScroll = () => {
-      const darkSections = Array.from(document.querySelectorAll('[data-section-theme="dark"]'))
+      let overDark = false
+      setIsCompact(window.scrollY > 72)
+      const headerCenterY = 32
+      const darkSections = document.querySelectorAll('[data-section-theme="dark"]')
 
-      // Sample the navbar's whole height, not one line through the middle. The
-      // navbar is 20px down and about 56px tall, so a single sample at 32px said
-      // "light" while the lower half was already over a dark section, and the
-      // labels went dark-on-dark across the transition.
-      const sampleYs = [26, 44, 62, 78]
-      let darkHits = 0
-      sampleYs.forEach((y) => {
-        if (darkSections.some((s) => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom >= y })) {
-          darkHits += 1
+      darkSections.forEach((section) => {
+        const rect = section.getBoundingClientRect()
+        if (rect.top <= headerCenterY && rect.bottom >= headerCenterY) {
+          overDark = true
         }
       })
 
-      setIsOverDark(darkHits * 2 > sampleYs.length)
+      setIsOverDark(overDark)
     }
 
     onScroll()
@@ -156,10 +136,10 @@ export function LandingNavbar({
 
   const demoBtnClass = (overDark: boolean) =>
     cn(
-      "inline-flex h-9 items-center justify-center gap-1.5 rounded-[8px] border px-4 text-[13px] font-medium transition-colors duration-200",
+      "inline-flex items-center justify-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold ui-motion duration-300 hover:scale-[1.02]",
       overDark
-        ? "border-white bg-white text-[#2f6bff] hover:bg-white/90"
-        : "border-[#2f6bff] bg-[#2f6bff] text-white hover:bg-[#2458d8]",
+        ? "border-white bg-white text-black hover:bg-white/90 shadow-[0_0_20px_rgba(255,255,255,0.15)]"
+        : "border-black bg-black text-white hover:bg-[#0A0A0A] shadow-[0_4px_20px_rgba(0,0,0,0.14)]",
     )
 
   const faqNavHref = pathname === "/" ? "/#landing-faq" : "/faq/"
@@ -170,23 +150,21 @@ export function LandingNavbar({
     key: string
   }
 
-  const t = useT()
-
   const mainNavItems: NavLinkItem[] = [
-    { label: t("Home"), href: "/#main-content", key: "home" },
-    { label: t("Horus"), href: "/#horus-intelligence", key: "horus" },
-    { label: t("Pricing"), href: "/pricing", key: "pricing" },
-    { label: t("About"), href: "/#about", key: "about" },
-    { label: t("FAQ"), href: faqNavHref, key: "faq" },
+    { label: "Home", href: "/#main-content", key: "home" },
+    { label: "Horus", href: "/#horus-intelligence", key: "horus" },
+    { label: "Pricing", href: "/pricing", key: "pricing" },
+    { label: "About", href: "/#about", key: "about" },
+    { label: "FAQ", href: faqNavHref, key: "faq" },
   ]
 
   const productNavItems: NavLinkItem[] = [
-    { label: t("Features"), href: "/#features", key: "features" },
-    { label: t("How it works"), href: "/#how-it-works", key: "how" },
-    { label: t("Evidence Vault"), href: "/#evidence-vault", key: "vault" },
-    { label: t("Gap Analysis"), href: "/#gap-analysis", key: "analysis" },
-    { label: t("Standards Hub"), href: "/#standards", key: "standards" },
-    { label: t("Security"), href: "/#security", key: "security" },
+    { label: "Features", href: "/#features", key: "features" },
+    { label: "How it works", href: "/#how-it-works", key: "how" },
+    { label: "Evidence Vault", href: "/#evidence-vault", key: "vault" },
+    { label: "Gap Analysis", href: "/#gap-analysis", key: "analysis" },
+    { label: "Standards Hub", href: "/#standards", key: "standards" },
+    { label: "Security", href: "/#security", key: "security" },
   ]
 
   const productNavIcons: Record<string, typeof Layers> = {
@@ -228,10 +206,14 @@ export function LandingNavbar({
 
   const navLinkClass = (active: boolean) =>
     cn(
-      "inline-flex h-9 shrink-0 items-center whitespace-nowrap border-s border-[color:var(--border)] px-4 text-[13px] font-normal transition-colors duration-200 first:border-s-0 first:ps-0",
+      "shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[12px] md:text-[13px] font-medium transition-colors duration-300 xl:px-3",
       active
-        ? "text-foreground"
-        : "text-muted-foreground hover:text-foreground",
+        ? isOverDark
+          ? "bg-white/15 text-white shadow-sm ring-1 ring-white/10"
+          : "bg-primary/10 text-primary ring-1 ring-primary/20"
+        : isOverDark
+          ? "text-white/75 hover:bg-white/10 hover:text-white"
+          : "text-black/75 hover:bg-black/5 hover:text-black",
     )
 
   const rightSide = !user ? (
@@ -239,18 +221,18 @@ export function LandingNavbar({
       <Link
         href="/login"
         className={cn(
-          "inline-flex h-9 items-center px-3 text-[13px] font-normal transition-colors duration-200 hover:text-foreground",
+          "px-3 py-1.5 text-sm font-medium transition-colors duration-200 rounded-full hover:bg-black/5 dark:hover:bg-white/10",
           isOverDark ? "text-white/70 hover:text-white" : "text-black/70 hover:text-black"
         )}
       >
-        {t("Log in")}
+        Log in
       </Link>
       <button
         type="button"
         onClick={() => (onOpenDemo ? onOpenDemo("demo") : (window.location.href = "/"))}
         className={cn(demoBtnClass(isOverDark), "hidden md:inline-flex text-sm")}
       >
-        {t("Book a Demo")}
+        Book Demo
       </button>
     </div>
   ) : (
@@ -285,10 +267,10 @@ export function LandingNavbar({
       <Link
         href="/platform/dashboard"
         className={cn(
-          "hidden md:inline-flex h-9 items-center rounded-[10px] px-4 text-[13px] font-semibold transition-colors duration-300",
+          "hidden md:inline-flex items-center rounded-full px-4 py-2 text-sm font-semibold ui-motion duration-300 hover:scale-[1.02]",
           isOverDark
             ? "bg-white text-black hover:bg-white/90 shadow-[0_0_20px_rgba(255,255,255,0.15)]"
-            : "bg-[#2f6bff] text-white hover:bg-[#2458d8] shadow-[0_4px_20px_rgba(47,107,255,0.22)]"
+            : "bg-[#0A0A0A] text-white hover:bg-black shadow-[0_4px_20px_rgba(0,0,0,0.1)]"
         )}
       >
         Dashboard
@@ -300,7 +282,7 @@ export function LandingNavbar({
     home: "Home",
     features: "Features",
     demo: "Book Demo",
-    horus: "Horus",
+    horus: "Horus AI",
     how: "How",
   }
 
@@ -308,23 +290,27 @@ export function LandingNavbar({
     <>
       <motion.header
         initial={{ opacity: 0, y: -20 }}
-        animate={footerInView ? { opacity: 0, y: -28, scale: 0.985 } : { opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-50 px-5 pt-3.5 md:px-8"
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3, ease: "easeInOut" }}
+        className="fixed top-5 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none"
       >
         <motion.div
           layout
           className={cn(
-            "pointer-events-auto relative mx-auto flex h-[66px] w-full max-w-[920px] items-center justify-between gap-4 rounded-[12px] border px-3.5 ps-[22px]",
+            "pointer-events-auto relative grid w-full items-center ui-motion duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
+            "grid-cols-[auto_minmax(0,1fr)_auto] gap-3 lg:gap-5",
+            isCompact
+              ? "max-w-[900px] p-1.5 pl-5 pr-1.5 rounded-full"
+              : "max-w-5xl p-2 pl-6 pr-2 rounded-[2rem]",
             isOverDark
-              ? "border-white/15 bg-white/[0.06]"
-              : "border-[color:var(--border)] bg-white"
+              ? "bg-white/[0.04] border border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.25)] backdrop-blur-xl"
+              : "bg-black/[0.03] border border-black/[0.06] shadow-[0_4px_24px_rgba(0,0,0,0.06)] backdrop-blur-xl"
           )}
         >
           {/* ── Logo (Left) ── */}
           <div className="flex shrink-0 min-w-[3.25rem]">
             <Link href="/" aria-label="Ayn home" className="group block py-0.5">
-              <AynLogo size="nav" isArabic={isArabic} variant={isOverDark ? "on-dark" : "on-light"} />
+              <AynLogo size="nav" variant={isOverDark ? "on-dark" : "on-light"} />
             </Link>
           </div>
 
@@ -332,7 +318,10 @@ export function LandingNavbar({
           <div className="hidden lg:flex min-w-0 justify-center px-1">
             <nav
               className={cn(
-                "flex h-full max-w-full items-center overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                "flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full px-1.5 py-1 ui-motion duration-500 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+                isOverDark
+                  ? "bg-white/[0.06] border border-white/[0.08]"
+                  : "bg-black/[0.04] border border-black/[0.06]"
               )}
             >
               {mainNavItems.slice(0, 2).map(({ label, href, key }) => {
@@ -363,7 +352,7 @@ export function LandingNavbar({
                     "group inline-flex items-center gap-0.5 outline-none cursor-pointer data-[state=open]:bg-black/5 dark:data-[state=open]:bg-white/10",
                   )}
                 >
-                  {t("Product")}
+                  Product
                   <ChevronDown className="h-3.5 w-3.5 shrink-0 opacity-70 transition-transform duration-200 group-data-[state=open]:rotate-180" />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
@@ -436,9 +425,8 @@ export function LandingNavbar({
 
       {/* Floating bottom navigation dock for mobile */}
       <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] md:hidden flex items-center pointer-events-auto select-none">
-        <div className="relative flex items-center gap-2 rounded-full border border-white/60 bg-white/70 px-3 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-1px_0_rgba(15,23,42,0.06),0_18px_44px_-18px_rgba(15,23,42,0.35)] backdrop-blur-2xl">
-          <div className="pointer-events-none absolute inset-x-3 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent" aria-hidden />
-          <div className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-b from-white/60 to-white/0" aria-hidden />
+        <div className="px-3 py-2 flex items-center gap-2 shadow-[0_16px_32px_rgba(0,0,0,0.5)] border border-white/[0.08] bg-[#050505]/75 backdrop-blur-2xl rounded-full relative">
+          <div className="absolute inset-0 bg-gradient-to-t from-white/5 to-transparent pointer-events-none rounded-full" />
           <BottomTab
             icon={Home}
             label={labels.home}
@@ -463,7 +451,7 @@ export function LandingNavbar({
             active={activeSection === "how"}
             onClick={() => scrollToSection("how-it-works", "how")}
           />
-          <div className="z-10 mx-1 h-8 w-px bg-slate-900/10" aria-hidden />
+          <div className="w-px h-8 bg-white/[0.08] mx-1 z-10" aria-hidden />
           <DemoButton
             label={labels.demo}
             onClick={() => openDemo()}
@@ -499,10 +487,10 @@ const BottomTab = ({
         onClick={onClick}
         type="button"
         className={cn(
-          "transition-all duration-300 flex items-center justify-center relative cursor-pointer outline-none select-none shrink-0 z-10 rounded-full",
+          "ui-motion duration-300 flex items-center justify-center relative cursor-pointer outline-none select-none shrink-0 z-10 rounded-full",
           active
-            ? "w-10 h-10 scale-110 bg-primary/12 text-primary ring-1 ring-primary/20 shadow-[0_2px_10px_-4px_rgba(0,122,255,0.55)]"
-            : "w-10 h-10 text-slate-500 hover:bg-slate-900/5 hover:text-slate-900 active:scale-90"
+            ? "w-10 h-10 text-primary scale-110 drop-shadow-[0_0_8px_rgba(0,122,255,0.4)]"
+            : "w-10 h-10 text-white/50 hover:text-white active:scale-90"
         )}
         style={{ WebkitTapHighlightColor: "transparent", borderRadius: "9999px" }}
       >
@@ -546,7 +534,7 @@ const DemoButton = ({ label, onClick }: { label: string; onClick: () => void }) 
       <button
         onClick={onClick}
         type="button"
-        className="w-10 h-10 flex items-center justify-center bg-primary/10 text-primary shadow-[inset_0_1px_4px_rgba(255,255,255,0.05)] border border-primary/20 active:scale-95 hover:bg-primary/20 transition-all duration-300 cursor-pointer outline-none select-none shrink-0"
+        className="w-10 h-10 flex items-center justify-center bg-primary/10 text-primary shadow-[inset_0_1px_4px_rgba(255,255,255,0.05)] border border-primary/20 active:scale-95 hover:bg-primary/20 ui-motion duration-300 cursor-pointer outline-none select-none shrink-0"
         style={{ WebkitTapHighlightColor: "transparent", borderRadius: "9999px" }}
       >
         <CalendarDays className="w-5 h-5 drop-shadow-[0_0_8px_rgba(0,122,255,0.4)]" />

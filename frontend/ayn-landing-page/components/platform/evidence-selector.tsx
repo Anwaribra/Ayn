@@ -59,7 +59,7 @@ export function EvidenceSelector({ open, onOpenChange, onSelect }: EvidenceSelec
                     <div className="relative">
                         <Search className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                         <input
-                            className="w-full bg-[var(--surface)] border border-[var(--border-subtle)] rounded-xl py-2 ps-9 pe-4 text-sm focus:outline-none focus:ring-1 focus:ring-ring transition-all placeholder:text-muted-foreground"
+                            className="w-full bg-[var(--surface)] border border-[var(--border-subtle)] rounded-xl py-2 ps-9 pe-4 text-sm focus:outline-none focus:ring-1 focus:ring-ring ui-motion placeholder:text-muted-foreground"
                             placeholder="Search evidence..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
@@ -91,7 +91,7 @@ export function EvidenceSelector({ open, onOpenChange, onSelect }: EvidenceSelec
                                         }}
                                         className="w-full text-left p-3 rounded-xl hover:bg-accent transition-colors flex items-start gap-4 group border border-transparent hover:border-border"
                                     >
-                                        <div className="w-10 h-10 rounded-lg bg-[var(--surface)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0 group-hover:bg-accent group-hover:border-border transition-all">
+                                        <div className="w-10 h-10 rounded-lg bg-[var(--surface)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0 group-hover:bg-accent group-hover:border-border ui-motion">
                                             <Icon className="w-5 h-5 text-muted-foreground group-hover:text-primary" />
                                         </div>
                                         <div className="flex-1 min-w-0">

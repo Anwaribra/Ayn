@@ -1,15 +1,12 @@
 "use client"
 
-import { useT } from "@/lib/landing-i18n"
-
 import { motion } from "framer-motion"
 import { ArrowRight } from "lucide-react"
 import Link from "next/link"
 
 export function FinalCtaSection({ onOpenDemo }: { onOpenDemo?: (type: "demo" | "pricing") => void }) {
-  const t = useT()
   return (
-    <section className="relative px-5 py-10 md:px-8 md:py-12">
+    <section className="relative border-y border-border/50 px-6 py-16 md:py-20">
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border/60 to-transparent" />
       </div>
@@ -23,16 +20,16 @@ export function FinalCtaSection({ onOpenDemo }: { onOpenDemo?: (type: "demo" | "
       >
         <div className="max-w-xl">
           <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-            {t("Ready to operate")}
+            Ready to operate
           </span>
 
           <h2 className="text-3xl font-bold leading-[1.12] tracking-tight text-foreground sm:text-4xl md:text-[2.5rem]">
-            {t("Deploy your compliance")}{" "}
-            <span className="text-muted-foreground">{t("infrastructure today.")}</span>
+            Deploy your compliance{" "}
+            <span className="text-muted-foreground">infrastructure today.</span>
           </h2>
 
           <p className="mt-4 max-w-lg text-base font-light leading-relaxed text-muted-foreground">
-            {t("No manual tagging. No spreadsheets to reconcile. Set your frameworks and Horus does the reading.")}
+            No manual tagging. No messy spreadsheets. Just configure your frameworks and let Horus AI handle the heavy lifting.
           </p>
         </div>
 
@@ -40,16 +37,16 @@ export function FinalCtaSection({ onOpenDemo }: { onOpenDemo?: (type: "demo" | "
           <button
             type="button"
             onClick={() => onOpenDemo?.("demo")}
-            className="bg-foreground inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-primary-foreground shadow-[0_6px_24px_-10px_rgba(0,122,255,0.7)] transition-all hover:scale-[1.02] hover:brightness-110"
+            className="inline-flex items-center gap-2 rounded-full bg-[#0A0A0A] px-6 py-3 text-sm font-semibold text-white shadow-[0_4px_20px_rgba(0,0,0,0.1)] ui-motion hover:scale-[1.02] hover:bg-black"
           >
-            {t("Book a Demo")}
-            <ArrowRight className="arrow-flip h-4 w-4" />
+            Book a Demo
+            <ArrowRight className="h-4 w-4" />
           </button>
 
           <p className="text-sm text-muted-foreground/70 md:text-right">
-            {t("Prefer self-serve?")}{" "}
+            Prefer self-serve?{" "}
             <Link href="/signup" className="font-medium text-foreground/80 underline-offset-4 hover:underline">
-              {t("Create account")}
+              Create account
             </Link>
           </p>
         </div>

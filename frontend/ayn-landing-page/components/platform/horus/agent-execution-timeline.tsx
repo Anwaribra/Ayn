@@ -140,7 +140,7 @@ export function AgentExecutionTimeline({
             <div key={label} className="flex flex-1 items-center min-w-0">
               <div
                 className={cn(
-                  "h-1 flex-1 min-w-[12px] rounded-full transition-all duration-300",
+                  "h-1 flex-1 min-w-[12px] rounded-full ui-motion duration-300",
                   isDone && "bg-emerald-400/60",
                   isActive && "bg-primary/55 horus-step-pulse",
                   isPending && "bg-white/8"
@@ -374,7 +374,7 @@ export function AgentExecutionTimeline({
                 >
                 <div
                   className={cn(
-                    "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-all",
+                    "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ui-motion",
                     step.status === "done"
                       ? "border-emerald-500/40 bg-emerald-500/10"
                       : step.status === "active"

@@ -293,7 +293,7 @@ export function HeroDashboardPreview() {
             <Panel className="flex flex-col justify-between p-3.5 lg:col-span-5">
               <div>
                 <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
-                  Standard that just moved
+                  Standard impacted
                 </p>
                 <p className="mt-1 text-[12px] font-semibold text-foreground">ISO 21001:2018</p>
               </div>

@@ -82,14 +82,14 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
           animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
           transition={{ delay: 0.42, duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
           style={{ transformPerspective: 1400, transformOrigin: "50% 0%" }}
-          className="relative mt-6 w-full md:mt-8"
+          className="relative -mx-5 mt-6 md:-mx-8 md:mt-8"
         >
           <div
             aria-hidden
             className="pointer-events-none absolute inset-x-10 top-12 h-[65%] rounded-[40px] bg-[radial-gradient(closest-side,rgba(37,99,235,0.12),rgba(37,99,235,0))]"
           />
           <HeroDashboardPreview />
-          <p className="mt-3 text-center text-[11px] font-light tracking-wide text-muted-foreground/80">
+          <p className="mt-3 px-5 text-center text-[11px] font-light tracking-wide text-muted-foreground/80 md:px-8">
             {t("Illustrative example with sample data")}
           </p>
         </motion.div>

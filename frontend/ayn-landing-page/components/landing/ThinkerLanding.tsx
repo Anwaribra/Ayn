@@ -311,7 +311,7 @@ export default function ThinkerLanding() {
             </Link>
             <button
               type="button"
-              className={`${s.btn} ${s.btnPrimary} ${s.btnQuiet}`}
+              className={`${s.btn} ${s.btnPrimary} ${s.btnQuiet} ${s.headerCta}`}
               onClick={() => go("/signup")}
             >
               {c.demo}

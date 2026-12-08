@@ -64,7 +64,7 @@ export default function Home() {
       </div>
 
       {/* ── Dark: Horus + Features ── */}
-      <div className="px-3 sm:px-5">
+      <div className="px-5 md:px-8">
         <DarkCardReveal flat>
           <div className="dark-features-card group" data-section-theme="dark">
             <HorusIntelligenceSection />
@@ -79,17 +79,17 @@ export default function Home() {
       </div>
 
       {/* ── How It Works ── */}
-      <div style={{ backgroundColor: PAGE_BG }} className="text-foreground py-4 md:py-8">
+      <div style={{ backgroundColor: PAGE_BG }} className="text-foreground">
         <HowItWorksSection />
       </div>
 
       {/* ── Comparison Table ── */}
-      <div style={{ backgroundColor: PAGE_BG }} className="text-foreground py-4 md:py-8">
+      <div style={{ backgroundColor: PAGE_BG }} className="text-foreground">
         <ComparisonTable />
       </div>
 
       {/* ── About ── */}
-      <div style={{ backgroundColor: PAGE_BG }} className="text-foreground py-4 md:py-8">
+      <div style={{ backgroundColor: PAGE_BG }} className="text-foreground">
         <AboutSection />
       </div>
 
@@ -99,7 +99,7 @@ export default function Home() {
       </div>
 
       {/* ── Early Access / Demo ── */}
-      <div className="px-3 sm:px-6 md:px-8 py-2 md:py-6">
+      <div className="px-5 md:px-8">
         <DarkCardReveal>
           <div data-section-theme="dark" className="transition-transform duration-500 hover:shadow-[0_20px_80px_rgba(0,0,0,0.4)]">
             <PricingSection onOpenDemo={triggerDemo} />
@@ -108,7 +108,7 @@ export default function Home() {
       </div>
 
       {/* ── FAQ ── */}
-      <div style={{ backgroundColor: PAGE_BG }} className="text-foreground py-4 md:py-8">
+      <div style={{ backgroundColor: PAGE_BG }} className="text-foreground">
         <LandingFaqAccordion />
       </div>
 
@@ -118,7 +118,7 @@ export default function Home() {
       </div>
 
       {/* ── Footer ── */}
-      <div className="px-3 sm:px-6 md:px-8 pb-6 md:pb-8">
+      <div className="px-5 md:px-8 pb-6 md:pb-8">
         <DarkCardReveal>
           <div data-section-theme="dark">
             <LandingFooter onOpenDemo={triggerDemo} />

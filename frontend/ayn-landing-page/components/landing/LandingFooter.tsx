@@ -86,7 +86,7 @@ export function LandingFooter({
         aria-hidden
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl overflow-hidden rounded-[22px] border border-white/70 bg-white/75 px-5 pb-28 pt-8 md:pb-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-1px_0_rgba(15,23,42,0.05),0_18px_44px_-26px_rgba(15,23,42,0.3)] backdrop-blur-2xl md:rounded-[26px] md:px-8 md:pb-7 md:pt-9">
+      <div className="relative z-10 mx-auto max-w-6xl overflow-hidden rounded-[22px] border border-white/70 bg-white/75 px-5 pb-[15rem] pt-8 md:pb-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-1px_0_rgba(15,23,42,0.05),0_18px_44px_-26px_rgba(15,23,42,0.3)] backdrop-blur-2xl md:rounded-[26px] md:px-8 md:pb-7 md:pt-9">
         <div className="mb-7 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <Link href="/" className="group mb-6 inline-block transition-opacity hover:opacity-90">
@@ -157,7 +157,7 @@ export function LandingFooter({
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-slate-900/10 pt-8 sm:flex-row">
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-slate-900/10 pt-5 sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-light text-slate-500">
             <p>© {new Date().getFullYear()} {t("Ayn Platform")}. {t("All rights reserved.")}</p>
             {LANDING_AR_READY && <LanguagePill className="border-slate-900/10 bg-white/70 text-slate-700 hover:bg-white hover:text-slate-900" />}

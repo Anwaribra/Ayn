@@ -53,14 +53,7 @@ export default function Home() {
       <LandingNavbar onOpenDemo={triggerDemo} />
 
       {/* ── Hero ── */}
-      <div id="main-content" className="relative scroll-mt-28 pt-24 md:pt-28 text-foreground overflow-hidden">
-        {/* One static wash for the whole hero block. It starts at the very top of
-            the page so there is no edge where it begins, and fades to nothing
-            before the block ends so there is no edge where it stops. */}
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[860px] overflow-hidden">
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(30,41,59,0.055)_0%,rgba(30,41,59,0.025)_45%,rgba(30,41,59,0)_100%)]" />
-          <div className="absolute left-1/2 top-[-28%] h-[720px] w-[1180px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(30,41,59,0.06),rgba(30,41,59,0))]" />
-        </div>
+      <div id="main-content" className="aynh-page relative scroll-mt-28 overflow-hidden pt-20 text-foreground md:pt-24">
         <Hero onOpenDemo={triggerDemo} />
       </div>
 

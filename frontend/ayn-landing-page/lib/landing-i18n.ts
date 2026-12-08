@@ -33,6 +33,10 @@ export const AR: Record<string, string> = {
   "audit-ready.": "جاهزية التدقيق.",
   "Map evidence to ISO, NCAAA, and global frameworks — then run guided compliance actions from the same AI workflow.":
     "اربط الأدلة بمعايير ISO وNCAAA والأطر العالمية — ثم نفّذ إجراءات الامتثال الموجّهة من سير عمل واحد بالذكاء الاصطناعي.",
+  "Ayn · quality & compliance for institutions": "عين · الجودة والامتثال للمؤسسات التعليمية",
+  "Frameworks": "الأطر",
+  "Policies · course files · minutes": "السياسات · ملفات المقررات · المحاضر",
+  "Fig. 1 — Evidence mapped to criterion 4.2": "شكل 1 — الأدلة مربوطة بالبند 4.2",
 
   // ── Evidence flow ──
   "Evidence flow": "مسار الأدلة",

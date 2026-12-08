@@ -160,8 +160,8 @@ export function LandingNavbar({
     cn(
       "inline-flex h-9 items-center justify-center gap-1.5 rounded-[10px] border px-4 text-[13px] font-semibold transition-colors duration-300",
       overDark
-        ? "border-white bg-white text-[#14161a] hover:bg-white/90"
-        : "border-[#14161a] bg-[#14161a] text-white hover:bg-black",
+        ? "border-white bg-white text-[#2a211b] hover:bg-white/90"
+        : "border-[#2a211b] bg-[#2a211b] text-white hover:bg-[#3a2f27]",
     )
 
   const faqNavHref = pathname === "/" ? "/#landing-faq" : "/faq/"
@@ -294,7 +294,7 @@ export function LandingNavbar({
           "hidden md:inline-flex h-9 items-center rounded-[10px] px-4 text-[13px] font-semibold transition-colors duration-300",
           isOverDark
             ? "bg-white text-black hover:bg-white/90 shadow-[0_0_20px_rgba(255,255,255,0.15)]"
-            : "bg-[#0A0A0A] text-white hover:bg-black shadow-[0_4px_20px_rgba(0,0,0,0.1)]"
+            : "bg-[#2a211b] text-white hover:bg-[#3a2f27] shadow-[0_4px_20px_rgba(42,33,27,0.12)]"
         )}
       >
         Dashboard
@@ -326,10 +326,10 @@ export function LandingNavbar({
             isCompact
               ? "max-w-[900px] p-2 ps-5 pe-2 rounded-[14px]"
               : "max-w-[1180px] p-2 ps-6 pe-2 rounded-[14px]",
-            "before:pointer-events-none before:absolute before:inset-x-8 before:top-0 before:h-px before:rounded-full before:bg-gradient-to-r before:from-transparent before:via-white/90 before:to-transparent",
+            "before:pointer-events-none before:absolute before:inset-x-8 before:top-0 before:h-px before:rounded-full before:bg-gradient-to-r before:from-transparent before:via-[#2a211b]/12 before:to-transparent",
             isOverDark
               ? "border border-white/15 bg-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-1px_0_rgba(0,0,0,0.35),0_20px_48px_-20px_rgba(0,0,0,0.7)] backdrop-blur-2xl"
-              : "border border-white/60 bg-white/65 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-1px_0_rgba(15,23,42,0.06),0_20px_48px_-20px_rgba(15,23,42,0.35)] backdrop-blur-2xl"
+              : "border border-[#2a211b]/15 bg-[#f7f2e8]/85 shadow-[0_10px_24px_-22px_rgba(42,33,27,0.55)] backdrop-blur-md"
           )}
         >
           {/* ── Logo (Left) ── */}

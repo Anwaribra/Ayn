@@ -135,9 +135,9 @@ export function LandingFooter({
 
           <div className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 lg:col-span-4">
             {Object.entries(links).map(([category, items]) => (
-              <div key={t(category)} className="flex flex-col">
+              <div key={t(category)} className={`flex flex-col${category === "Company" ? " col-span-2 sm:col-span-1" : ""}`}>
                 <h4 className="mb-3 text-[13px] font-semibold tracking-wide text-slate-900 lg:mb-4">{t(category)}</h4>
-                <ul className="flex-1 space-y-2.5">
+                <ul className={category === "Company" ? "grid flex-1 grid-cols-2 gap-x-6 gap-y-2.5 sm:block sm:space-y-2.5" : "flex-1 space-y-2.5"}>
                   {items.map(({ label, href }) => (
                     <li key={label}>
                       <Link

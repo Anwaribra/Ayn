@@ -30,7 +30,7 @@ export const AR: Record<string, string> = {
 
   // ── Hero ──
   "From evidence chaos to": "من فوضى الأدلة إلى",
-  "audit-ready.": "جاهزية للتدقيق.",
+  "audit-ready.": "جاهزية التدقيق.",
   "Map evidence to ISO, NCAAA, and global frameworks — then run guided compliance actions from the same AI workflow.":
     "اربط الأدلة بمعايير ISO وNCAAA والأطر العالمية — ثم نفّذ إجراءات الامتثال الموجّهة من سير عمل واحد بالذكاء الاصطناعي.",
 

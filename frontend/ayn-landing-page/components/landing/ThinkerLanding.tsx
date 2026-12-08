@@ -870,7 +870,7 @@ export default function ThinkerLanding() {
         </footer>
       </main>
 
-      <div className={s.dockWrap}>
+      <div className={s.dockWrap} data-show={scrolled ? "true" : "false"}>
         <div className={s.dock} role="toolbar" aria-label={c.dockLabel}>
           {[
             { id: "readiness", label: c.dock.readiness, icon: <ShieldCheck size={16} aria-hidden="true" /> },

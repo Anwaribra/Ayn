@@ -1186,7 +1186,7 @@
 
 .stepPoints li {
   position: relative;
-  padding: 9px 0 9px 18px;
+  padding: 9px 0;
   border-bottom: 1px solid var(--line-soft);
   font-size: 12.5px;
   line-height: 1.5;
@@ -1194,19 +1194,10 @@
 }
 
 .shellAr .stepPoints li {
-  padding: 9px 18px 9px 0;
+  padding: 9px 0;
 }
 
-.stepPoints li::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 2px;
-  top: 16px;
-  width: 5px;
-  height: 5px;
-  border-radius: 1px;
-  background: var(--blue);
-}
+
 
 /* ---------- artifacts (the product, drawn) ------------------------------- */
 
@@ -1720,12 +1711,19 @@
 /* ---------- dock --------------------------------------------------------- */
 
 .dockWrap {
+  transition: opacity var(--fast) var(--ease), transform var(--fast) var(--ease);
   position: fixed;
   inset-inline: 0;
   bottom: 22px;
   display: flex;
   justify-content: center;
   z-index: 30;
+  pointer-events: none;
+}
+
+.dockWrap[data-show="false"] {
+  opacity: 0;
+  transform: translateY(10px);
   pointer-events: none;
 }
 

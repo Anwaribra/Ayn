@@ -860,20 +860,20 @@ function GapAnalysisContent() {
 
         {/* Tab switcher */}
         <div className="px-4 mb-6">
-          <div className="inline-flex p-1 rounded-xl border border-white/10 bg-white/[0.02] ">
+          <div className="inline-flex gap-1 rounded-xl border border-border bg-card p-1">
             <button
               onClick={() => setActiveTab("workspace")}
               className={cn(
-                "relative px-4 py-2 text-xs font-bold tracking-wider transition-colors duration-300 rounded-lg cursor-pointer flex items-center gap-2",
+                "flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors",
                 activeTab === "workspace"
-                  ? "bg-primary text-primary-foreground "
-                  : "text-muted-foreground hover:text-foreground"
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:text-foreground",
               )}
             >
-              <Play className="h-3 w-3" />
-              <span className="flex flex-col items-start gap-0">
+              <Play className="h-3.5 w-3.5 shrink-0" />
+              <span className="flex flex-col items-start text-start">
                 <span>{copy.workspaceTab}</span>
-                <span className="text-xs font-normal text-muted-foreground/70">
+                <span className={cn("text-xs font-normal", activeTab === "workspace" ? "text-primary-foreground/70" : "text-muted-foreground")}>
                   {isArabic ? "تشغيل تحليل جديد" : "Run a new analysis"}
                 </span>
               </span>
@@ -881,29 +881,21 @@ function GapAnalysisContent() {
             <button
               onClick={() => setActiveTab("actions")}
               className={cn(
-                "relative px-4 py-2 text-xs font-bold tracking-wider transition-colors duration-300 rounded-lg cursor-pointer flex items-center gap-2",
+                "flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors",
                 activeTab === "actions"
-                  ? "bg-primary text-primary-foreground "
-                  : "text-muted-foreground hover:text-foreground"
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:text-foreground",
               )}
             >
-              <ListTodo className="h-3 w-3" />
-              <span className="flex flex-col items-start gap-0">
+              <ListTodo className="h-3.5 w-3.5 shrink-0" />
+              <span className="flex flex-col items-start text-start">
                 <span>{copy.actionsTab}</span>
-                <span className="text-xs font-normal text-muted-foreground/70">
+                <span className={cn("text-xs font-normal", activeTab === "actions" ? "text-primary-foreground/70" : "text-muted-foreground")}>
                   {isArabic ? "عرض النتائج والمهام" : "View results & tasks"}
                 </span>
               </span>
-                  </button>
-                  {generating && (
-                    <div className="mt-3 h-1 w-full max-w-[300px] overflow-hidden rounded-full bg-white/[0.06]">
-                      <div
-                        className="h-full rounded-full bg-foreground ui-motion duration-300 ease-out"
-                        style={{ width: `${progress}%` }}
-                      />
-                    </div>
-                  )}
-                </div>
+            </button>
+          </div>
         </div>
 
         {activeTab === "workspace" ? (
@@ -1061,6 +1053,14 @@ function GapAnalysisContent() {
                       </>
                     )}
                   </button>
+                  {generating && (
+                    <div className="mt-3 h-1 w-full max-w-[300px] overflow-hidden rounded-full bg-muted">
+                      <div
+                        className="h-full rounded-full bg-primary ui-motion duration-300 ease-out"
+                        style={{ width: `${progress}%` }}
+                      />
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

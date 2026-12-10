@@ -39,7 +39,7 @@ export function WorkflowBuilderDialog({
   return createPortal(
     <div className="fixed inset-0 z-[120] flex items-start justify-center overflow-y-auto p-4 sm:items-center sm:p-6">
       <button type="button" className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} aria-label={isArabic ? "إغلاق منشئ الأتمتة" : "Close workflow builder"} />
-      <div className="relative glass-panel glass-border w-full max-w-2xl rounded-[28px] overflow-hidden max-h-[calc(100dvh-2rem)] overflow-y-auto">
+      <div className="relative border border-border bg-card w-full max-w-2xl rounded-[28px] overflow-hidden max-h-[calc(100dvh-2rem)] overflow-y-auto">
         <div className="flex items-center justify-between gap-4 p-6 border-b border-[var(--border-subtle)]">
           <div>
             <h3 className="text-lg font-bold text-foreground">
@@ -47,7 +47,7 @@ export function WorkflowBuilderDialog({
             </h3>
             <p className="text-sm text-muted-foreground mt-0.5">{isArabic ? "حدّد ما يعمل ومتى يبدأ." : "Define what runs and when it triggers."}</p>
           </div>
-          <button type="button" className="p-2 rounded-lg glass-button shrink-0" onClick={onClose}>
+          <button type="button" className="p-2 rounded-lg border border-border bg-card shrink-0" onClick={onClose}>
             <X className="w-4 h-4 text-muted-foreground" />
           </button>
         </div>
@@ -55,30 +55,30 @@ export function WorkflowBuilderDialog({
         <div className="grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-subtle)]">
           <div className="p-6 space-y-4">
             <div className="space-y-1.5">
-              <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{isArabic ? "الاسم" : "Name"}</label>
+              <label className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{isArabic ? "الاسم" : "Name"}</label>
               <input
                 value={builderName}
                 onChange={(e) => onBuilderNameChange(e.target.value)}
                 placeholder={isArabic ? "مثال: مسار استقبال الأدلة" : "e.g. Evidence intake pipeline"}
-                className="w-full h-10 glass-input rounded-xl px-3 text-sm text-foreground"
+                className="w-full h-10 border border-border bg-card rounded-xl px-3 text-sm text-foreground"
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{isArabic ? "الوصف" : "Description"}</label>
+              <label className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{isArabic ? "الوصف" : "Description"}</label>
               <textarea
                 value={builderDescription}
                 onChange={(e) => onBuilderDescriptionChange(e.target.value)}
                 placeholder={isArabic ? "ماذا تفعل هذه الأتمتة؟" : "What does this automation do?"}
                 rows={3}
-                className="w-full glass-input rounded-xl px-3 py-2 text-sm text-foreground resize-none"
+                className="w-full border border-border bg-card rounded-xl px-3 py-2 text-sm text-foreground resize-none"
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{isArabic ? "المُشغِّل" : "Trigger"}</label>
+              <label className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{isArabic ? "المُشغِّل" : "Trigger"}</label>
               <select
                 value={builderTrigger}
                 onChange={(e) => onBuilderTriggerChange(e.target.value)}
-                className="w-full h-10 glass-input rounded-xl px-3 text-sm text-foreground"
+                className="w-full h-10 border border-border bg-card rounded-xl px-3 text-sm text-foreground"
               >
                 {["On Upload", "On Evidence Update", "On Analysis Request"].map((t) => (
                   <option key={t} value={t}>
@@ -90,13 +90,13 @@ export function WorkflowBuilderDialog({
           </div>
 
           <div className="p-6">
-            <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-3">{isArabic ? "خطوات المسار الافتراضية" : "Default Pipeline Steps"}</div>
+            <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground mb-3">{isArabic ? "خطوات المسار الافتراضية" : "Default Pipeline Steps"}</div>
             <div className="space-y-2">
               {builderSteps.map((rawStep, i) => {
                 const step = arStep(rawStep, isArabic)
                 return (
                 <div key={step.label} className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full border border-[var(--glass-border)] bg-primary/10 flex items-center justify-center text-[10px] font-bold text-primary shrink-0 mt-0.5">
+                  <div className="w-6 h-6 rounded-full border border-[var(--border-border)] bg-primary/10 flex items-center justify-center text-[10px] font-bold text-primary shrink-0 mt-0.5">
                     {i + 1}
                   </div>
                   <div>
@@ -116,14 +116,14 @@ export function WorkflowBuilderDialog({
         <div className="flex items-center justify-end gap-3 p-5 border-t border-[var(--border-subtle)]">
           <button
             type="button"
-            className="px-4 py-2 rounded-xl glass-button text-muted-foreground text-[10px] font-bold uppercase tracking-widest hover:text-foreground"
+            className="px-4 py-2 rounded-xl border border-border bg-card text-muted-foreground text-[10px] font-semibold uppercase tracking-[0.14em] hover:text-foreground"
             onClick={onClose}
           >
             {isArabic ? "إلغاء" : "Cancel"}
           </button>
           <button
             type="button"
-            className="px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-widest hover:bg-primary/90 transition-colors"
+            className="px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-[10px] font-semibold uppercase tracking-[0.14em] hover:bg-primary/90 transition-colors"
             onClick={onSave}
           >
             {isArabic ? (builderWorkflowId ? "حفظ التغييرات" : "حفظ الأتمتة") : builderWorkflowId ? "Save Changes" : "Save automation"}

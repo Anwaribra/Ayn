@@ -780,7 +780,7 @@ function ActionCenterContent() {
       labelEn: "My Open Tasks",
       labelAr: "مهامي المفتوحة",
       count: summary.open_tasks,
-      accentClass: "bg-blue-500/10 border-blue-500/30 text-blue-400",
+      accentClass: "bg-primary/10 border-primary/20 text-primary",
       filter: "my_tasks" as FilterTab,
     },
     {
@@ -788,7 +788,7 @@ function ActionCenterContent() {
       labelEn: "Open Risks",
       labelAr: "مخاطر مفتوحة",
       count: summary.open_risks,
-      accentClass: "bg-amber-500/10 border-amber-500/30 text-amber-400",
+      accentClass: "bg-primary/10 border-primary/20 text-primary",
       filter: "open_risks" as FilterTab,
     },
     {
@@ -796,7 +796,7 @@ function ActionCenterContent() {
       labelEn: "Missing Evidence",
       labelAr: "أدلة مفقودة",
       count: summary.missing_evidence,
-      accentClass: "bg-red-500/10 border-red-500/30 text-red-400",
+      accentClass: "bg-primary/10 border-primary/20 text-primary",
       filter: "missing_evidence" as FilterTab,
     },
     {
@@ -804,7 +804,7 @@ function ActionCenterContent() {
       labelEn: "Needs Review",
       labelAr: "يحتاج مراجعة",
       count: summary.needs_review,
-      accentClass: "bg-indigo-500/10 border-indigo-500/30 text-indigo-400",
+      accentClass: "bg-primary/10 border-primary/20 text-primary",
       filter: "needs_review" as FilterTab,
     },
     {
@@ -812,7 +812,7 @@ function ActionCenterContent() {
       labelEn: "Expiring Soon",
       labelAr: "ينتهي قريباً",
       count: summary.expiring_soon,
-      accentClass: "bg-orange-500/10 border-orange-500/30 text-orange-400",
+      accentClass: "bg-primary/10 border-primary/20 text-primary",
       filter: "all" as FilterTab,
     },
   ]
@@ -883,24 +883,16 @@ function ActionCenterContent() {
       {/* ── Readiness meter ───────────────────────────────────────────── */}
       <div className="rounded-xl border border-border bg-card p-4 sm:p-5">
         <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
-          <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
             {isArabic ? "مؤشر الجاهزية الكلي" : "Overall Readiness"}
           </span>
-          <span className={cn(
-            "text-sm font-semibold tabular-nums",
-            summary.overall_readiness >= 80 ? "text-emerald-400" :
-            summary.overall_readiness >= 60 ? "text-amber-400" : "text-red-400"
-          )}>
+          <span className="text-sm font-semibold tabular-nums text-primary">
             {Math.round(Number(summary.overall_readiness) || 0)}%
           </span>
         </div>
         <div className="h-2 rounded-full bg-white/[0.06] overflow-hidden">
           <motion.div
-            className={cn(
-              "h-full rounded-full",
-              summary.overall_readiness >= 80 ? "bg-emerald-500" :
-              summary.overall_readiness >= 60 ? "bg-amber-500" : "bg-red-500"
-            )}
+            className="h-full rounded-full bg-primary"
             initial={{ width: 0 }}
             animate={{ width: `${Math.min(100, summary.overall_readiness)}%` }}
             transition={{ duration: 1, ease: [0.23, 1, 0.32, 1], delay: 0.3 }}
@@ -938,16 +930,16 @@ function ActionCenterContent() {
       <div className="overflow-hidden rounded-xl border border-border bg-card p-0">
         {/* Table header */}
         <div className="px-4 py-3 border-b border-[var(--border-subtle)] flex items-center gap-3">
-          <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground flex-1">
+          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground flex-1">
             {isArabic ? "العنوان" : "Title"}
           </span>
-          <span className="hidden sm:block text-xs font-bold uppercase tracking-widest text-muted-foreground w-20 text-center">
+          <span className="hidden sm:block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground w-20 text-center">
             {isArabic ? "الأولوية" : "Priority"}
           </span>
-          <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground w-24 text-center">
+          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground w-24 text-center">
             {isArabic ? "الحالة" : "Status"}
           </span>
-          <span className="hidden md:block text-xs font-bold uppercase tracking-widest text-muted-foreground w-24 text-end">
+          <span className="hidden md:block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground w-24 text-end">
             {isArabic ? "الاستحقاق" : "Due Date"}
           </span>
         </div>

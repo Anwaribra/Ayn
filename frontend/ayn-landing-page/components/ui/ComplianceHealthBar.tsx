@@ -31,16 +31,8 @@ export function ComplianceHealthBar({ covered, partial, missing, total, classNam
       ref={ref}
       className={cn("platform-surface premium-surface border-border/50 p-3.5 sm:p-4", className)}
     >
-      <div className="mb-3 flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h3 className="text-sm font-bold text-foreground">
-            {isArabic ? "صحة الامتثال" : "Compliance health"}
-          </h3>
-          <p className="mt-0.5 text-[11px] text-muted-foreground">
-            {isArabic ? "تغطية المتطلبات النشطة" : "Active criteria coverage"}
-          </p>
-        </div>
-        <span className="shrink-0 rounded-full border border-primary/20 bg-primary/10 px-2.5 py-1 text-xs font-bold tabular-nums text-primary">
+      <div className="mb-3 flex items-start justify-end gap-3">
+        <span className="shrink-0 rounded-full border border-primary/20 bg-primary/10 px-2.5 py-1 text-xs font-semibold tabular-nums text-primary">
           {pct}% {isArabic ? "مطابق" : "met"}
         </span>
       </div>

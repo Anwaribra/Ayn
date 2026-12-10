@@ -294,7 +294,7 @@ function DashboardContent() {
             const covered = v2Summary.covered_requirements_count ?? 0
             const total = covered + (v2Summary.partial_requirements_count ?? 0) + (v2Summary.missing_requirements_count ?? 0)
             return (
-              <span className="text-xs text-muted-foreground">
+              <span className="text-xs text-muted-foreground tabular-nums">
                 {total > 0
                   ? `${covered}/${total} ${isArabic ? "متطلب" : "requirements"}`
                   : (isArabic ? "لا توجد متطلبات متتبَّعة بعد" : "No requirements tracked yet")}
@@ -303,6 +303,7 @@ function DashboardContent() {
           })()}
         </div>
         <ComplianceHealthBar
+          className="border-0 bg-transparent p-0"
           covered={v2Summary?.covered_requirements_count ?? 0}
           partial={v2Summary?.partial_requirements_count ?? 0}
           missing={v2Summary?.missing_requirements_count ?? 0}

@@ -54,8 +54,8 @@ function HorusExplainSheet({
 }) {
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="right" className="inset-y-4 right-4 h-auto w-[min(520px,calc(100vw-32px))] overflow-y-auto rounded-3xl border border-[var(--glass-border)] bg-background/96 p-0 text-foreground shadow-2xl backdrop-blur-xl">
-        <SheetHeader className="border-b border-[var(--glass-border)] p-6">
+      <SheetContent side="right" className="inset-y-4 right-4 h-auto w-[min(520px,calc(100vw-32px))] overflow-y-auto rounded-xl border border-border bg-background/96 p-0 text-foreground">
+        <SheetHeader className="border-b border-border p-6">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10">
               <Brain className="h-5 w-5 text-primary" />
@@ -69,7 +69,7 @@ function HorusExplainSheet({
 
         <div className="space-y-6 p-6">
           {isLoading ? (
-            <div className="flex items-center gap-3 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-soft-bg)] p-4 text-sm text-muted-foreground">
+            <div className="flex items-center gap-3 rounded-2xl border border-border bg-card p-4 text-sm text-muted-foreground">
               <Loader2 className="h-4 w-4 animate-spin text-primary" />
               Horus is explaining the current analytics state...
             </div>
@@ -79,7 +79,7 @@ function HorusExplainSheet({
                 <h3 className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-primary">Summary</h3>
                 <div className="space-y-2">
                   {explanation.summary.map((line) => (
-                    <p key={line} className="rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-soft-bg)] px-4 py-3 text-sm leading-relaxed text-muted-foreground">
+                    <p key={line} className="rounded-2xl border border-border bg-card px-4 py-3 text-sm leading-relaxed text-muted-foreground">
                       {line}
                     </p>
                   ))}
@@ -100,7 +100,7 @@ function HorusExplainSheet({
 
               <section>
                 <h3 className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-primary">Impact</h3>
-                <p className="rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-soft-bg)] px-4 py-3 text-sm leading-relaxed text-muted-foreground">
+                <p className="rounded-2xl border border-border bg-card px-4 py-3 text-sm leading-relaxed text-muted-foreground">
                   {explanation.impact}
                 </p>
               </section>
@@ -120,7 +120,7 @@ function HorusExplainSheet({
               <section>
                 <div className="mb-3 flex items-center justify-between gap-3">
                   <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Go Fix This</h3>
-                  <span className="rounded-full border border-[var(--glass-border)] bg-[var(--glass-soft-bg)] px-2 py-1 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                  <span className="rounded-full border border-border bg-card px-2 py-1 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
                     {explanation.confidence} confidence
                   </span>
                 </div>
@@ -133,7 +133,7 @@ function HorusExplainSheet({
                         onNavigate(link.href)
                         onOpenChange(false)
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--glass-border)] bg-[var(--glass-soft-bg)] px-3 py-2 text-xs font-bold uppercase tracking-[0.14em] text-foreground transition-colors hover:bg-[var(--glass-strong-bg)]"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-2 text-xs font-bold uppercase tracking-[0.14em] text-foreground transition-colors hover:bg-muted/40"
                     >
                       {link.label}
                       <ArrowRight className="h-3 w-3" />
@@ -143,7 +143,7 @@ function HorusExplainSheet({
               </section>
             </>
           ) : (
-            <p className="rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-soft-bg)] p-4 text-sm text-muted-foreground">
+            <p className="rounded-2xl border border-border bg-card p-4 text-sm text-muted-foreground">
               Click “Explain this page” to generate a read-only analytics explanation.
             </p>
           )}
@@ -560,7 +560,7 @@ function AnalyticsContent() {
               )}
             >
               <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2 sm:flex-1 sm:gap-2">
-                <div className="flex max-w-full flex-wrap items-stretch gap-1 rounded-2xl border border-[var(--glass-border-subtle)] bg-[var(--glass-soft-bg)] p-1">
+                <div className="flex max-w-full flex-wrap items-stretch gap-1 rounded-2xl border border-border bg-card p-1">
                   {PERIOD_OPTIONS.map((option) => (
                     <button
                       key={option.key}
@@ -570,7 +570,7 @@ function AnalyticsContent() {
                         "shrink-0 rounded-xl px-3.5 py-2 text-xs font-semibold uppercase tracking-wide transition-colors",
                         "h-10 min-h-[40px] inline-flex items-center justify-center",
                         period === option.key
-                          ? "bg-primary text-primary-foreground shadow-md shadow-primary/25"
+                          ? "bg-primary text-primary-foreground "
                           : "text-foreground/85 bg-white/[0.04] hover:bg-white/12 hover:text-foreground",
                       )}
                     >
@@ -579,14 +579,14 @@ function AnalyticsContent() {
                   ))}
                 </div>
 
-                <div className="hidden h-8 w-px shrink-0 bg-[var(--glass-border-subtle)] sm:block" aria-hidden />
+                <div className="hidden h-8 w-px shrink-0 bg-border sm:block" aria-hidden />
 
                 <div className="flex items-center gap-2.5">
                   <button
                     type="button"
                     onClick={refreshAnalytics}
                     className={cn(
-                      "group inline-flex h-10 min-h-[40px] shrink-0 items-center justify-center gap-2 rounded-2xl border border-[var(--glass-border-subtle)] bg-[var(--glass-soft-bg)] px-3.5",
+                      "group inline-flex h-10 min-h-[40px] shrink-0 items-center justify-center gap-2 rounded-2xl border border-border bg-card px-3.5",
                       "text-xs font-semibold uppercase tracking-wide text-foreground/90 transition-colors hover:bg-white/12 hover:text-foreground",
                     )}
                   >
@@ -631,7 +631,7 @@ function AnalyticsContent() {
                   disabled={!analytics || (analytics.totalReports ?? 0) === 0}
                   className={cn(
                     "inline-flex h-10 min-h-[40px] items-center justify-center gap-2 rounded-xl bg-primary px-4",
-                    "text-xs font-semibold uppercase tracking-wide text-primary-foreground shadow-md shadow-primary/30",
+                    "text-xs font-semibold uppercase tracking-wide text-primary-foreground ",
                     "transition-colors hover:bg-primary/90 disabled:pointer-events-none disabled:opacity-40",
                   )}
                 >
@@ -652,15 +652,15 @@ function AnalyticsContent() {
             {executiveNotes.map((note, idx) => (
               <div 
                 key={note.label} 
-                className="group relative overflow-hidden rounded-[20px] border border-[var(--glass-border)] bg-[var(--glass-soft-bg)] p-4 transition-colors hover:bg-[var(--glass-strong-bg)] sm:p-5"
+                className="group relative overflow-hidden rounded-xl border border-border bg-card p-4 transition-colors hover:bg-muted/40 sm:p-5"
               >
                 {/* Subtle background gradient based on index */}
                 <div className={cn(
                   "absolute inset-0 opacity-[0.03] pointer-events-none transition-opacity group-hover:opacity-[0.06]",
-                  idx === 0 && "bg-gradient-to-br from-blue-500 to-transparent",
-                  idx === 1 && "bg-gradient-to-br from-amber-500 to-transparent",
-                  idx === 2 && "bg-gradient-to-br from-emerald-500 to-transparent",
-                  idx === 3 && "bg-gradient-to-br from-indigo-500 to-transparent"
+                  idx === 0 && "",
+                  idx === 1 && "",
+                  idx === 2 && "",
+                  idx === 3 && ""
                 )} />
                 
                 <div className="relative z-10 flex min-h-[7.5rem] flex-col justify-between">
@@ -668,7 +668,7 @@ function AnalyticsContent() {
                     <p className="text-xs font-bold uppercase tracking-[0.14em] text-foreground/55">
                       {note.label}
                     </p>
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--glass-border)] bg-background/50 group-hover:border-primary/30 group-hover:bg-primary/5 transition-colors">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border bg-background/50 group-hover:border-primary/30 group-hover:bg-primary/5 transition-colors">
                       <note.icon className="h-4 w-4 text-primary group-hover:text-primary transition-colors" />
                     </div>
                   </div>
@@ -700,7 +700,7 @@ function AnalyticsContent() {
         <div className="px-4 space-y-6">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className="glass-panel rounded-[20px] p-5 glass-border animate-pulse">
+              <div key={i} className="rounded-xl border border-border bg-card p-5 animate-pulse">
                 <div className="h-9 w-9 bg-[var(--surface)]/60 rounded-xl mb-3" />
                 <div className="h-8 w-16 bg-[var(--surface)]/60 rounded mb-2" />
                 <div className="h-3 w-24 bg-[var(--surface)]/50 rounded" />
@@ -709,13 +709,13 @@ function AnalyticsContent() {
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {Array.from({ length: 3 }).map((_, i) => (
-              <div key={i} className="glass-panel glass-border h-80 rounded-[20px] p-8 animate-pulse" />
+              <div key={i} className="border border-border bg-card h-80 rounded-xl p-8 animate-pulse" />
             ))}
           </div>
         </div>
       ) : error ? (
         <div className="mt-10 px-4">
-          <div className="flex flex-col items-center justify-center py-16 rounded-2xl glass-panel glass-border">
+          <div className="flex flex-col items-center justify-center py-16 rounded-2xl border border-border bg-card">
             <AlertTriangle className="w-10 h-10 text-muted-foreground mb-4" />
             <p className="text-muted-foreground text-center mb-4">{copy.failedLoad}</p>
             <button type="button" onClick={refreshAnalytics} className="px-4 py-2 rounded-xl bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors">{copy.retry}</button>
@@ -731,7 +731,7 @@ function AnalyticsContent() {
           {(weakestStandard || strongestStandard) && (
             <section className="grid grid-cols-1 xl:grid-cols-2 gap-4">
               {strongestStandard && (
-                <div className="glass-panel glass-border rounded-[26px] p-5 sm:p-6 relative overflow-hidden">
+                <div className="border border-border bg-card rounded-xl p-5 sm:p-6 relative overflow-hidden">
                   <div className="absolute inset-y-0 right-0 w-32 bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.12),transparent_70%)] pointer-events-none" />
                   <div className="relative z-10 flex items-start justify-between gap-4">
                     <div>
@@ -749,7 +749,7 @@ function AnalyticsContent() {
               )}
 
               {weakestStandard && (
-                <div className="glass-panel glass-border rounded-[26px] p-5 sm:p-6 relative overflow-hidden">
+                <div className="border border-border bg-card rounded-xl p-5 sm:p-6 relative overflow-hidden">
                   <div className="absolute inset-y-0 right-0 w-32 bg-[radial-gradient(circle_at_center,rgba(201,66,74,0.12),transparent_70%)] pointer-events-none" />
                   <div className="relative z-10 flex items-start justify-between gap-4">
                     <div>
@@ -766,7 +766,7 @@ function AnalyticsContent() {
                           ? `/platform/gap-analysis?standardId=${weakestStandard.standardId}`
                           : "/platform/gap-analysis"
                       )}
-                      className="inline-flex items-center gap-2 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-soft-bg)] px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-foreground transition-colors hover:bg-[var(--glass-strong-bg)]"
+                      className="inline-flex items-center gap-2 rounded-2xl border border-border bg-card px-4 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-foreground transition-colors hover:bg-muted/40"
                     >
                       {copy.runAnalysis}
                       <ArrowUpRight className="w-4 h-4" />
@@ -796,11 +796,11 @@ function AnalyticsContent() {
 
           {/* ─── Anomalies Section ─── */}
           {analytics.anomalies && analytics.anomalies.length > 0 && (
-            <section className="glass-panel glass-border relative overflow-hidden rounded-[28px] p-5 sm:p-6 lg:p-7">
+            <section className="border border-border bg-card relative overflow-hidden rounded-xl p-5 sm:p-6 lg:p-7">
               <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(180,83,9,0.85),transparent)] opacity-70" />
               <div className="absolute top-0 right-0 h-32 w-32 rounded-full bg-amber-500/10 blur-3xl pointer-events-none" />
               <div className="relative z-10 flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-2xl status-warning border flex items-center justify-center shadow-[0_18px_40px_-28px_rgba(180,83,9,0.45)]">
+                <div className="w-10 h-10 rounded-2xl status-warning border flex items-center justify-center ">
                   <AlertTriangle className="w-4 h-4" />
                 </div>
                 <div>
@@ -810,8 +810,8 @@ function AnalyticsContent() {
               </div>
               <div className="relative z-10 space-y-3">
                 {analytics.anomalies.map((anomaly: any) => (
-                  <div key={anomaly.reportId} className="glass-button flex items-center gap-4 rounded-[18px] border border-[var(--glass-border)] bg-[var(--glass-soft-bg)] p-4 transition-colors hover:bg-[var(--glass-strong-bg)]">
-                    <div className="w-11 h-11 rounded-2xl status-warning border flex items-center justify-center shrink-0 shadow-[0_18px_34px_-28px_rgba(180,83,9,0.45)]">
+                  <div key={anomaly.reportId} className=" flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition-colors hover:bg-muted/40">
+                    <div className="w-11 h-11 rounded-2xl status-warning border flex items-center justify-center shrink-0 ">
                       <span className="mono text-xs font-bold">{Math.round(anomaly.score)}</span>
                     </div>
                     <div className="flex-1">

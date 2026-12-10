@@ -541,11 +541,9 @@ function AnalyticsContent() {
       {/* ─── Header ─── */}
       <header className="mb-7 pt-2">
         <div className="premium-surface relative overflow-hidden p-5 sm:p-6 lg:p-7">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(37,99,235,0.14),transparent_35%),radial-gradient(circle_at_78%_18%,rgba(16,185,129,0.10),transparent_26%)] pointer-events-none" />
-          <div className="absolute -right-14 top-0 h-40 w-40 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
           <div className="relative z-10 flex flex-col gap-4 lg:gap-5">
             <div className={cn("min-w-0 max-w-3xl space-y-2", isArabic && "text-right")}>
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground leading-snug">
+              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground leading-snug">
                 {copy.title}
               </h1>
               <p className="max-w-2xl text-sm sm:text-base text-foreground/78 leading-relaxed">
@@ -650,19 +648,10 @@ function AnalyticsContent() {
 
           <div className="relative z-10 mt-6 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
             {executiveNotes.map((note, idx) => (
-              <div 
-                key={note.label} 
-                className="group relative overflow-hidden rounded-xl border border-border bg-card p-4 transition-colors hover:bg-muted/40 sm:p-5"
+              <div
+                key={note.label}
+                className="group relative border-s border-border ps-4 first:border-s-0 first:ps-0 sm:first:ps-0"
               >
-                {/* Subtle background gradient based on index */}
-                <div className={cn(
-                  "absolute inset-0 opacity-[0.03] pointer-events-none transition-opacity group-hover:opacity-[0.06]",
-                  idx === 0 && "",
-                  idx === 1 && "",
-                  idx === 2 && "",
-                  idx === 3 && ""
-                )} />
-                
                 <div className="relative z-10 flex min-h-[7.5rem] flex-col justify-between">
                   <div className="mb-3 flex items-start justify-between gap-3">
                     <p className="text-xs font-bold uppercase tracking-[0.14em] text-foreground/55">

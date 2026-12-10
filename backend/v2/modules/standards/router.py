@@ -1,3 +1,5 @@
+import asyncio
+import time
 import uuid
 import logging
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -275,15 +277,52 @@ async def list_standards(
         raise
 
 
+_standards_sync_task: asyncio.Task | None = None
+_standards_sync_started_at: float = 0.0
+STANDARDS_SYNC_TTL_SECONDS = 900
+
+
+async def _run_standards_sync() -> None:
+    from v2.core.database import async_session_maker
+    try:
+        async with async_session_maker() as sync_db:
+            await ensure_all_standards_synced_v2(sync_db)
+    except Exception as exc:  # noqa: BLE001 - a failed refresh must not affect reads
+        logger.warning("v2 standards refresh failed: %s", exc)
+
+
+def _schedule_standards_sync() -> None:
+    """Refresh the V1 -> V2 standards mirror off the request path.
+
+    The sync used to run inside every standards read and cost 20-40 seconds, so
+    the dashboard's own call never came back and its count sat at zero. It now
+    runs at most once per TTL in the background; a read always answers from what
+    is already mirrored.
+    """
+    global _standards_sync_task, _standards_sync_started_at
+    now = time.monotonic()
+    if _standards_sync_task is not None and not _standards_sync_task.done():
+        return
+    if now - _standards_sync_started_at < STANDARDS_SYNC_TTL_SECONDS:
+        return
+    _standards_sync_started_at = now
+    _standards_sync_task = asyncio.create_task(_run_standards_sync())
+
+
 async def _list_standards(campus_id, db: AsyncSession, current_user: dict):
     from v2.core.database import v2_schema_ready
     if not await v2_schema_ready(db):
         logger.warning("v2 schema not provisioned; returning an empty standards list")
         return []
     active_campus = await get_active_campus_id(db, current_user["id"], campus_id)
-    
-    # Sync all standards from V1 if needed
-    await ensure_all_standards_synced_v2(db)
+
+    # Mirror V1 standards only when the mirror is empty; otherwise refresh it in
+    # the background so this read stays fast.
+    mirrored = (await db.execute(select(Standard.id).limit(1))).scalar_one_or_none()
+    if mirrored is None:
+        await ensure_all_standards_synced_v2(db)
+    else:
+        _schedule_standards_sync()
     
     # Select all standards and their readiness scores for the active campus
     stmt = select(Standard, CampusStandard.readiness_score).outerjoin(

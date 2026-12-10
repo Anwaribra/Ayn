@@ -64,7 +64,7 @@ function SettingsContent() {
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {items.map((item, i) => (
           <Link key={i} href={item.href}>
-            <div className="premium-surface group flex cursor-pointer items-center gap-3 rounded-lg border border-border/60 p-3 transition-colors hover:border-primary/20">
+            <div className="group flex cursor-pointer items-center gap-3 rounded-lg border border-border p-3 transition-colors hover:border-primary/20">
               <div className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-[var(--layer-3)]", item.color)}>
                 <item.icon className="h-4 w-4" />
               </div>
@@ -78,7 +78,7 @@ function SettingsContent() {
         ))}
       </div>
 
-      <details className="group premium-surface mt-4 rounded-lg border border-border/60 px-3 py-2.5">
+      <details className="group mt-4 rounded-lg border border-border px-3 py-2.5">
         <summary className="flex cursor-pointer select-none items-center justify-between gap-2 text-xs font-semibold tracking-wider text-muted-foreground list-none [&::-webkit-details-marker]:hidden">
           <span>{isArabic ? "متقدم" : "Advanced"}</span>
           <ChevronDown className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-open:rotate-180" />
@@ -96,7 +96,7 @@ function SettingsContent() {
 
       <AiProviderPickerDialog open={aiRoutingOpen} onOpenChange={setAiRoutingOpen} />
 
-      <div className="mt-6 rounded-[18px] border border-destructive/25 bg-destructive/5 p-4 sm:p-5">
+      <div className="mt-6 rounded-xl border border-destructive/25 bg-destructive/5 p-4 sm:p-5">
         <div className="flex items-start gap-3">
           <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-destructive/10">
             <Shield className="h-4 w-4 text-destructive" />

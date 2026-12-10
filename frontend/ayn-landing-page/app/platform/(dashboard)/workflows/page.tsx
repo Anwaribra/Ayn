@@ -263,16 +263,14 @@ export default function WorkflowsPage() {
       <div dir={isArabic ? "rtl" : "ltr"} className={cn("mx-auto platform-container-wide animate-fade-in-up pb-24", isArabic && "font-arabic")}>
         <div className="px-4 pb-4 pt-6 md:px-6">
           <div className="border border-border bg-card rounded-xl p-6 md:p-8 relative overflow-hidden">
-            <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-primary/15 blur-[120px] pointer-events-none" />
-            <div className="absolute -bottom-28 -left-16 w-72 h-72 rounded-full bg-emerald-500/10 blur-[140px] pointer-events-none" />
             <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold uppercase tracking-[0.14em] text-destructive bg-destructive/15 border border-destructive/40">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground border border-border">
                     {isArabic ? "بيتا" : "Beta"}
                   </span>
                 </div>
-                <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground">{isArabic ? "الأتمتة" : "Automation"}</h1>
+                <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">{isArabic ? "الأتمتة" : "Automation"}</h1>
                 <p className="text-sm text-muted-foreground max-w-xl leading-relaxed">
                   {isArabic
                     ? "المشغلات، القوالب، وسجل التشغيل المدعوم من مساحة عملك—ابدأ تشغيلاً يدوياً أو احفظ أتمتة مخصصة (بيتا)."

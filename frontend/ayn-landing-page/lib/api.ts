@@ -1245,7 +1245,7 @@ class ApiClient {
       needs_review: number
       expiring_soon: number
       overall_readiness: number
-    }>("/v2/validation/action-center")
+    }>("/v2/action-center/summary")
   }
 
   async v2GetRisks(params?: { status?: string; severity?: string; limit?: number }) {

@@ -19,7 +19,24 @@ v2_router.include_router(admin_router)
 
 @v2_router.get("/health")
 async def health_check():
-    return {"status": "ok", "message": "V2 Backend is running"}
+    """Liveness plus a real database probe, so a broken v2 data layer is visible
+    from the outside instead of surfacing as a 500 on every v2 route."""
+    import re
+    from sqlalchemy import text
+    from v2.core.database import engine
+
+    def scrub(message: str) -> str:
+        return re.sub(r"://[^@\s]+@", "://<redacted>@", message)[:220]
+
+    db = {"ok": False}
+    try:
+        async with engine.connect() as conn:
+            await conn.execute(text("SELECT 1"))
+        db = {"ok": True}
+    except Exception as exc:
+        db = {"ok": False, "error": type(exc).__name__, "detail": scrub(str(exc))}
+
+    return {"status": "ok", "message": "V2 Backend is running", "db": db}
 
 def create_v2_app() -> FastAPI:
     app = FastAPI(title="Ayn V2 Architecture", version="2.0.0")

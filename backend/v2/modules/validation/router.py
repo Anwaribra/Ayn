@@ -81,7 +81,26 @@ async def get_action_center_summary(
     )
     partial_count = (await db.execute(partial_stmt)).scalar() or 0
     
+    # Overdue work and critical risks: a fresh campus has none, and that is a zero, not an error.
+    overdue_stmt = select(func.count(Task.id)).where(
+        (Task.campus_id == active_campus) &
+        (Task.status.in_([TaskStatus.OPEN, TaskStatus.IN_PROGRESS])) &
+        (Task.due_date < now)
+    )
+    overdue_count = (await db.execute(overdue_stmt)).scalar() or 0
+
+    critical_stmt = select(func.count(Risk.id)).where(
+        (Risk.campus_id == active_campus) &
+        (Risk.status == RiskStatus.OPEN) &
+        (Risk.severity == RiskSeverity.CRITICAL)
+    )
+    critical_count = (await db.execute(critical_stmt)).scalar() or 0
+
+    tracked = covered_count + partial_count + missing_count
+    overall_readiness = round((covered_count / tracked) * 100, 1) if tracked else 0.0
+
     return {
+        # Canonical summary keys.
         "tasks_count": tasks_count,
         "risks_count": risks_count,
         "missing_evidence_count": missing_count,
@@ -89,7 +108,16 @@ async def get_action_center_summary(
         "expiring_documents_count": expiring_count,
         "covered_requirements_count": covered_count,
         "partial_requirements_count": partial_count,
-        "missing_requirements_count": missing_count # Same as NOT_ASSESSED count
+        "missing_requirements_count": missing_count,  # Same as NOT_ASSESSED count
+        # The names the workspace reads, so the same payload serves both.
+        "open_tasks": tasks_count,
+        "overdue_tasks": overdue_count,
+        "open_risks": risks_count,
+        "critical_risks": critical_count,
+        "missing_evidence": missing_count,
+        "needs_review": needs_review_count,
+        "expiring_soon": expiring_count,
+        "overall_readiness": overall_readiness,
     }
 
 

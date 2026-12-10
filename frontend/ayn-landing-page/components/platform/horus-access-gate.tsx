@@ -124,36 +124,32 @@ function HorusLockedUI({
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="glass-surface-strong relative max-w-md w-full overflow-hidden rounded-3xl border border-[var(--glass-border)] p-8 shadow-[0_22px_64px_-38px_rgba(15,23,42,0.42)] bg-card"
+        className="relative w-full max-w-md overflow-hidden rounded-xl border border-border bg-card p-8"
       >
-        {/* Decorative gradient */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(59,111,217,0.45),transparent)]" />
-        <div className="pointer-events-none absolute right-0 top-0 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(59,111,217,0.14),transparent_70%)] blur-2xl" />
-
         <div className="relative z-10 flex flex-col items-center text-center">
           {/* Icon with premium pulsing circle/sparkles */}
-          <div className="relative mb-6 flex h-20 w-20 items-center justify-center rounded-3xl border border-primary/20 bg-gradient-to-b from-primary/10 to-primary/5 shadow-[0_16px_34px_-22px_rgba(59,130,246,0.4)]">
+          <div className="relative mb-6 flex h-20 w-20 items-center justify-center rounded-xl border border-primary/20 bg-primary/10">
             {status === "none" && <Sparkles className="h-8 w-8 text-primary animate-pulse" />}
             {status === "PENDING" && <Clock className="h-8 w-8 text-amber-400 animate-[spin_4s_linear_infinite]" />}
             {status === "REJECTED" && <XCircle className="h-8 w-8 text-rose-400" />}
             
             {/* Premium Badge */}
             {status === "none" && (
-              <span className="absolute -top-2.5 -right-2 rounded-full bg-primary px-2 py-0.5 text-[9px] font-bold text-primary-foreground shadow-sm ring-1 ring-inset ring-white/25">
+              <span className="absolute -top-2.5 -right-2 rounded-full bg-primary px-2 py-0.5 text-[9px] font-semibold text-primary-foreground">
                 PRO
               </span>
             )}
           </div>
 
           {/* Title */}
-          <h2 className="glass-text-primary mb-2 text-2xl font-bold tracking-tight text-foreground">
+          <h2 className="mb-2 text-xl font-semibold tracking-tight text-foreground">
             {status === "none" && copy.upgradeRequiredTitle}
             {status === "PENDING" && copy.pendingTitle}
             {status === "REJECTED" && copy.rejectedTitle}
           </h2>
 
           {/* Description */}
-          <p className="glass-text-secondary mb-6 text-sm leading-relaxed text-muted-foreground">
+          <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
             {status === "none" && copy.upgradeRequiredDesc}
             {status === "PENDING" && copy.pendingDesc}
             {status === "REJECTED" && (
@@ -173,10 +169,10 @@ function HorusLockedUI({
             {copy.features.map((feature) => (
               <div
                 key={feature.label}
-                className="glass-panel flex items-center gap-3 rounded-2xl px-4 py-3 border border-border/40 bg-muted/20"
+                className="flex items-center gap-3 rounded-lg border border-border px-4 py-3"
               >
                 <feature.icon className="h-4 w-4 text-primary/70" />
-                <span className="glass-text-secondary text-sm text-foreground/80">{feature.label}</span>
+                <span className="text-sm text-foreground/80">{feature.label}</span>
               </div>
             ))}
           </div>
@@ -186,7 +182,7 @@ function HorusLockedUI({
             <Button
               onClick={handleRequestAccess}
               disabled={isSubmitting}
-              className="w-full rounded-2xl bg-primary py-6 text-base font-semibold text-primary-foreground shadow-lg shadow-primary/25 ring-1 ring-inset ring-white/15 ui-motion hover:bg-primary/95 active:scale-[0.98]"
+              className="w-full rounded-lg bg-primary py-6 text-base font-semibold text-primary-foreground ui-motion hover:bg-primary/95 active:scale-[0.98]"
             >
               {isSubmitting ? (
                 <div className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
@@ -200,7 +196,7 @@ function HorusLockedUI({
           )}
 
           {status === "PENDING" && (
-            <div className="flex w-full items-center justify-center gap-2.5 rounded-2xl border border-amber-500/20 bg-amber-500/5 px-4 py-4 shadow-sm">
+            <div className="flex w-full items-center justify-center gap-2.5 rounded-lg border border-amber-500/20 bg-amber-500/5 px-4 py-4">
               <div className="h-2 w-2 animate-ping rounded-full bg-amber-400" />
               <span className="text-amber-300 text-sm font-semibold">{copy.pendingBtn}</span>
             </div>

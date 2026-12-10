@@ -34,6 +34,7 @@ from app.horus.router import router as horus_router
 from app.institutions.router import router as institutions_router
 from app.standards.router import router as standards_router
 from app.deepagents.router import router as deepagents_router
+from app.calendar.router import router as calendar_router
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
@@ -108,6 +109,7 @@ app.include_router(access_request_router, prefix="/api", tags=["Access Requests"
 app.include_router(horus_router, prefix="/api", tags=["Horus"])
 app.include_router(analytics_router, prefix="/api/analytics", tags=["Analytics"])
 app.include_router(deepagents_router, prefix="/api", tags=["DeepAgents"])
+app.include_router(calendar_router, prefix="/api/calendar", tags=["Calendar"])
 
 from v2.main import v2_router
 app.include_router(v2_router, prefix="/api")

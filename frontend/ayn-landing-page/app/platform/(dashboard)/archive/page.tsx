@@ -168,10 +168,10 @@ function ArchiveContent() {
       <header className="mb-6 pt-6 px-4">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="space-y-2">
-            <span className="glass-pill inline-flex items-center px-3 py-1 text-xs font-bold uppercase tracking-widest text-primary">
+            <span className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
               {isArabic ? "الأرشيف" : "Archive"}
             </span>
-            <h1 className="text-3xl font-bold tracking-tight text-foreground">{isArabic ? "العناصر المحذوفة" : "Deleted items"}</h1>
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground">{isArabic ? "العناصر المحذوفة" : "Deleted items"}</h1>
             <p className="text-sm text-muted-foreground">
               {isArabic ? "تصفح الأدلة المحذوفة والمعالم وتحليلات الفجوات المؤرشفة." : "Browse deleted evidence, milestones, and archived gap analyses."}
             </p>
@@ -183,7 +183,7 @@ function ArchiveContent() {
               placeholder={isArabic ? "ابحث في الأرشيف..." : "Search archive..."}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="glass-input rounded-xl ps-9 pe-4 py-2 text-xs ui-motion w-72 max-w-full"
+              className="rounded-lg border border-border bg-card ps-9 pe-4 py-2 text-xs ui-motion w-72 max-w-full"
             />
           </div>
         </div>
@@ -195,10 +195,10 @@ function ArchiveContent() {
             key={type}
             onClick={() => setFilterType(type)}
             className={cn(
-              "px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-widest ui-motion border",
+              "px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-[0.14em] ui-motion border",
               filterType === type
-                ? "bg-primary text-primary-foreground border-primary shadow-lg"
-                : "glass-button text-muted-foreground"
+                ? "bg-primary text-primary-foreground border-primary"
+                : "border border-border bg-card text-muted-foreground"
             )}
           >
             {type === "all"
@@ -223,23 +223,23 @@ function ArchiveContent() {
         )}
 
         {isLoading || isLoadingEvidence || isLoadingMilestones ? (
-          <div className="glass-panel rounded-2xl border-glass-border p-10 text-center">
+          <div className="border border-border bg-card rounded-xl p-10 text-center">
             <Archive className="mx-auto mb-3 h-10 w-10 animate-pulse text-muted-foreground/40" />
             <p className="text-sm text-muted-foreground">{isArabic ? "جاري تحميل العناصر المؤرشفة..." : "Loading archived items..."}</p>
           </div>
         ) : filteredItems.length === 0 ? (
-          <div className="glass-panel rounded-2xl border-glass-border p-10 text-center">
+          <div className="border border-border bg-card rounded-xl p-10 text-center">
             <Sparkles className="mx-auto mb-3 h-8 w-8 text-muted-foreground/40" />
             <p className="text-sm text-muted-foreground">{isArabic ? "لم يتم العثور على عناصر مؤرشفة." : "No archived items found."}</p>
           </div>
         ) : (
           <div className="space-y-3">
             {filteredItems.map((item) => (
-              <div key={`${item.type}-${item.id}`} className="glass-panel glass-border rounded-2xl p-4">
+              <div key={`${item.type}-${item.id}`} className="border border-border bg-card rounded-xl p-4">
                 <div className="flex items-start justify-between gap-4">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg glass-input">
+                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-card">
                         {getTypeIcon(item.type)}
                       </span>
                       <p className="truncate text-sm font-semibold text-foreground">{item.title}</p>
@@ -281,31 +281,31 @@ function ArchiveContent() {
       </div>
 
       {isPurging && (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md" onClick={() => setIsPurging(false)}>
+        <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/50" onClick={() => setIsPurging(false)}>
           <div
             ref={modalRef as React.RefObject<HTMLDivElement>}
             role="dialog"
             aria-modal="true"
-            className="glass-panel rounded-3xl p-8 max-w-md w-full border border-destructive/20 shadow-2xl relative"
+            className="rounded-xl border border-destructive/20 bg-card p-8 max-w-md w-full relative"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="w-16 h-16 rounded-2xl bg-destructive/10 flex items-center justify-center mb-6 border border-destructive/20">
+            <div className="w-16 h-16 rounded-xl bg-destructive/10 flex items-center justify-center mb-6 border border-destructive/20">
               <Trash2 className="w-8 h-8 text-destructive" />
             </div>
-            <h3 className="text-xl font-bold text-foreground mb-2 tracking-tight">{isArabic ? "حذف التقرير نهائياً؟" : "Permanently delete report?"}</h3>
+            <h3 className="text-xl font-semibold text-foreground mb-2 tracking-tight">{isArabic ? "حذف التقرير نهائياً؟" : "Permanently delete report?"}</h3>
             <p className="text-muted-foreground text-sm mb-8 leading-relaxed">
               {isArabic ? "سيؤدي هذا إلى إزالة تحليل الفجوات المؤرشف بشكل دائم ولا يمكن التراجع عنه." : "This will permanently remove this archived gap analysis and cannot be undone."}
             </p>
             <div className="flex gap-3">
               <button
                 onClick={() => setIsPurging(false)}
-                className="flex-1 py-3 rounded-xl glass-button text-muted-foreground text-xs font-bold uppercase tracking-widest ui-motion"
+                className="flex-1 py-3 rounded-xl border border-border bg-card text-muted-foreground text-xs font-semibold uppercase tracking-[0.14em] ui-motion"
               >
                 {isArabic ? "إلغاء" : "Cancel"}
               </button>
               <button
                 onClick={confirmPurge}
-                className="flex-1 py-3 rounded-xl bg-destructive text-destructive-foreground text-xs font-bold uppercase tracking-widest hover:bg-destructive/90 ui-motion shadow-lg"
+                className="flex-1 py-3 rounded-xl bg-destructive text-destructive-foreground text-xs font-semibold uppercase tracking-[0.14em] hover:bg-destructive/90 ui-motion"
               >
                 {isArabic ? "حذف نهائي" : "Delete forever"}
               </button>

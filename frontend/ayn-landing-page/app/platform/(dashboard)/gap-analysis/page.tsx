@@ -37,7 +37,6 @@ import type { GapAnalysis, GapItem, Standard, Evidence, GapAnalysisListItem } fr
 import { EvidenceSelector } from "@/components/platform/evidence-selector"
 import { DocumentEditor } from "@/components/platform/document-editor"
 import { EmptyState } from "@/components/platform/empty-state"
-import { GlassCard } from "@/components/ui/glass-card"
 import { cn } from "@/lib/utils"
 import { useUiLanguage } from "@/lib/ui-language-context"
 
@@ -861,13 +860,13 @@ function GapAnalysisContent() {
 
         {/* Tab switcher */}
         <div className="px-4 mb-6">
-          <div className="inline-flex p-1 rounded-xl border border-white/8 bg-white/[0.02] backdrop-blur-sm shadow-inner">
+          <div className="inline-flex p-1 rounded-xl border border-white/10 bg-white/[0.02] ">
             <button
               onClick={() => setActiveTab("workspace")}
               className={cn(
                 "relative px-4 py-2 text-xs font-bold tracking-wider transition-colors duration-300 rounded-lg cursor-pointer flex items-center gap-2",
                 activeTab === "workspace"
-                  ? "bg-primary text-primary-foreground shadow-[0_2px_8px_rgba(59,130,246,0.35)]"
+                  ? "bg-primary text-primary-foreground "
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
@@ -884,7 +883,7 @@ function GapAnalysisContent() {
               className={cn(
                 "relative px-4 py-2 text-xs font-bold tracking-wider transition-colors duration-300 rounded-lg cursor-pointer flex items-center gap-2",
                 activeTab === "actions"
-                  ? "bg-primary text-primary-foreground shadow-[0_2px_8px_rgba(59,130,246,0.35)]"
+                  ? "bg-primary text-primary-foreground "
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
@@ -911,19 +910,19 @@ function GapAnalysisContent() {
           <>
             {/* ── Tab 1: Workspace Run Form & Report ── */}
             <div className="px-4 mb-8">
-              <div className="glass-panel glass-border rounded-[28px] p-5 sm:p-6 space-y-5 relative overflow-hidden">
+              <div className="border border-border bg-card rounded-xl p-5 sm:p-6 space-y-5 relative overflow-hidden">
                 <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(37,99,235,0.8),transparent)] opacity-60" />
 
                 {/* Standard picker */}
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
+                  <label className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
                     {copy.standard}
                   </label>
                   <select
                     value={selectedStandard}
                     onChange={(e) => setSelectedStandard(e.target.value)}
                     disabled={!standards || standards.length === 0 || generating}
-                    className="w-full h-11 glass-input text-foreground rounded-xl px-4 text-sm focus:outline-none focus:ring-1 focus:ring-ring"
+                    className="w-full h-11 border border-border bg-card text-foreground rounded-xl px-4 text-sm focus:outline-none focus:ring-1 focus:ring-ring"
                   >
                     <option value="" className="bg-[var(--surface-modal)]">
                       {!standards
@@ -949,7 +948,7 @@ function GapAnalysisContent() {
 
                 {/* Evidence scope */}
                 <div className="space-y-3">
-                  <label className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
+                  <label className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
                     {copy.evidence}
                   </label>
                   <div className="grid gap-2.5 sm:grid-cols-3">
@@ -961,8 +960,8 @@ function GapAnalysisContent() {
                         className={cn(
                           "rounded-2xl border px-4 py-3.5 text-start ui-motion",
                           analysisScope === scope.id
-                            ? "border-primary bg-primary/10 shadow-sm shadow-primary/10"
-                            : "border-[var(--glass-border)] bg-[var(--glass-soft-bg)] hover:border-primary/40 hover:bg-primary/5",
+                            ? "border-primary bg-primary/10"
+                            : "border-border bg-card hover:border-primary/40 hover:bg-primary/5",
                         )}
                       >
                         <p className="text-sm font-semibold text-foreground">{scope.label}</p>
@@ -983,7 +982,7 @@ function GapAnalysisContent() {
                               ? copy.filterRecent
                               : copy.searchEvidence
                           }
-                          className="flex-1 h-10 glass-input rounded-xl px-4 text-sm focus:outline-none focus:ring-1 focus:ring-ring"
+                          className="flex-1 h-10 border border-border bg-card rounded-xl px-4 text-sm focus:outline-none focus:ring-1 focus:ring-ring"
                         />
                         {selectedEvidenceIds.length > 0 && (
                           <span className="shrink-0 rounded-full border border-primary/20 bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">
@@ -993,7 +992,7 @@ function GapAnalysisContent() {
                       </div>
                       <div className="max-h-64 space-y-1.5 overflow-y-auto pe-1">
                         {evidenceOptions.length === 0 ? (
-                          <div className="rounded-2xl border border-dashed border-[var(--glass-border)] px-4 py-8 text-center text-sm text-muted-foreground">
+                          <div className="rounded-2xl border border-dashed border-border px-4 py-8 text-center text-sm text-muted-foreground">
                             {analysisScope === "recent"
                               ? copy.noRecentMatch
                               : copy.noEvidenceMatch}
@@ -1010,7 +1009,7 @@ function GapAnalysisContent() {
                                   "w-full rounded-2xl border px-4 py-3 text-start ui-motion",
                                   checked
                                     ? "border-primary bg-primary/10"
-                                    : "border-[var(--glass-border)] bg-background/30 hover:border-primary/40 hover:bg-primary/5",
+                                    : "border-border bg-background/30 hover:border-primary/40 hover:bg-primary/5",
                                 )}
                               >
                                 <div className="flex items-center gap-3">
@@ -1019,7 +1018,7 @@ function GapAnalysisContent() {
                                       "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border",
                                       checked
                                         ? "border-primary bg-primary text-primary-foreground"
-                                        : "border-[var(--glass-border)] text-transparent",
+                                        : "border-border text-transparent",
                                     )}
                                   >
                                     <Check className="h-3.5 w-3.5" />
@@ -1044,11 +1043,11 @@ function GapAnalysisContent() {
                 </div>
 
                 {/* Run button */}
-                <div className="border-t border-[var(--glass-border)] pt-4">
+                <div className="border-t border-border pt-4">
                   <button
                     onClick={handleGenerate}
                     disabled={generating || !selectedStandard || !standards || standards.length === 0}
-                    className="flex w-full sm:w-auto items-center justify-center gap-2 px-8 py-3 bg-foreground text-background rounded-xl font-bold text-sm hover:opacity-90 active:scale-95 ui-motion shadow-lg disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100"
+                    className="flex w-full sm:w-auto items-center justify-center gap-2 px-8 py-3 bg-foreground text-background rounded-xl font-bold text-sm hover:opacity-90 active:scale-95 ui-motion  disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100"
                   >
                     {generating ? (
                       <>
@@ -1068,7 +1067,7 @@ function GapAnalysisContent() {
 
             {/* Reports results display */}
             {reportsError ? (
-              <div className="mx-4 flex flex-col items-center gap-4 rounded-2xl glass-panel glass-border py-12 px-4 text-center">
+              <div className="mx-4 flex flex-col items-center gap-4 rounded-2xl border border-border bg-card py-12 px-4 text-center">
                 <p className="text-sm text-muted-foreground">{copy.analysesFailedLoad}</p>
                 <button
                   type="button"
@@ -1080,14 +1079,14 @@ function GapAnalysisContent() {
               </div>
             ) : showReportsLoadingState ? (
               <div className="px-4">
-                <div className="glass-panel glass-border rounded-[28px] p-6">
-                  <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--glass-border)] bg-[var(--glass-soft-bg)] px-3 py-1.5 text-xs text-muted-foreground">
+                <div className="border border-border bg-card rounded-xl p-6">
+                  <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground">
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
                     Loading analyses…
                   </div>
                   <div className="space-y-3">
                     {Array.from({ length: 3 }).map((_, i) => (
-                      <div key={i} className="glass-panel glass-border animate-pulse rounded-[20px] p-5">
+                      <div key={i} className="border border-border bg-card animate-pulse rounded-lg p-5">
                         <div className="mb-3 h-4 w-36 rounded bg-[var(--surface)]/60" />
                         <div className="h-3 w-3/4 rounded bg-[var(--surface)]/50" />
                       </div>
@@ -1104,7 +1103,7 @@ function GapAnalysisContent() {
                 {/* Active report header and metadata */}
                 {activeReport && (
                   <div className="mb-8 px-4">
-                    <div className="glass-panel glass-border rounded-[28px] p-5 sm:p-6 space-y-4">
+                    <div className="border border-border bg-card rounded-xl p-5 sm:p-6 space-y-4">
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                         <div className="space-y-1.5">
                           <h2 className="text-xl font-bold text-foreground">
@@ -1140,7 +1139,7 @@ function GapAnalysisContent() {
                         <div className="flex items-center gap-4 sm:text-end">
                           {overallScore !== null && (
                             <div>
-                              <p className="text-3xl font-black text-primary tabular-nums">
+                              <p className="text-xl font-semibold text-primary tabular-nums">
                                 {Math.round(overallScore)}%
                               </p>
                               <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
@@ -1150,7 +1149,7 @@ function GapAnalysisContent() {
                           )}
                           {highGapCount > 0 && (
                             <div>
-                              <p className="text-3xl font-black text-[var(--status-critical)] tabular-nums">
+                              <p className="text-xl font-semibold text-[var(--status-critical)] tabular-nums">
                                 {highGapCount}
                               </p>
                               <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
@@ -1162,12 +1161,12 @@ function GapAnalysisContent() {
                       </div>
 
                       {activeReport.summary && (
-                        <p className="text-sm leading-relaxed text-muted-foreground border-t border-[var(--glass-border)] pt-4">
+                        <p className="text-sm leading-relaxed text-muted-foreground border-t border-border pt-4">
                           {activeReport.summary}
                         </p>
                       )}
 
-                      <div className="flex flex-wrap gap-2.5 border-t border-[var(--glass-border)] pt-4">
+                      <div className="flex flex-wrap gap-2.5 border-t border-border pt-4">
                         <button
                           onClick={() => handleExportSnapshot(activeReport.id)}
                           data-html2canvas-ignore="true"
@@ -1177,7 +1176,7 @@ function GapAnalysisContent() {
                         </button>
                         <button
                           onClick={() => setActiveReport(null)}
-                          className="inline-flex items-center gap-2 rounded-xl border border-[var(--glass-border)] bg-[var(--glass-soft-bg)] px-4 py-2.5 text-sm font-medium text-muted-foreground transition hover:text-foreground"
+                          className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-medium text-muted-foreground transition hover:text-foreground"
                         >
                           {copy.close}
                         </button>
@@ -1199,9 +1198,9 @@ function GapAnalysisContent() {
                         </div>
                       </div>
                       {Array(3).fill(0).map((_, i) => (
-                        <div key={i} className="glass-panel glass-border animate-pulse rounded-[28px] p-6">
+                        <div key={i} className="border border-border bg-card animate-pulse rounded-xl p-6">
                           <div className="flex gap-6">
-                            <div className="h-12 w-12 rounded-2xl glass-input" />
+                            <div className="h-12 w-12 rounded-2xl border border-border bg-card" />
                             <div className="flex-1 space-y-3">
                               <div className="h-4 w-1/2 rounded-lg bg-[var(--surface)]" />
                               <div className="h-3 w-3/4 rounded-lg bg-[var(--surface)]" />
@@ -1211,7 +1210,7 @@ function GapAnalysisContent() {
                       ))}
                     </div>
                   ) : isFallbackReport ? (
-                    <div className="rounded-[20px] border border-amber-500/20 bg-amber-500/10 px-5 py-5">
+                    <div className="rounded-lg border border-amber-500/20 bg-amber-500/10 px-5 py-5">
                       <div className="flex items-start gap-3">
                         <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
                         <div className="space-y-1.5">
@@ -1232,7 +1231,7 @@ function GapAnalysisContent() {
                       {displayedGaps.map((gap, i) => (
                         <div
                           key={i}
-                          className="glass-panel glass-border rounded-[24px] p-5 sm:p-6 flex flex-col sm:flex-row items-start gap-5 group hover:bg-[var(--surface)] ui-motion animate-fade-in-up opacity-0 relative overflow-hidden"
+                          className="border border-border bg-card rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row items-start gap-5 group hover:bg-[var(--surface)] ui-motion animate-fade-in-up opacity-0 relative overflow-hidden"
                           style={{ animationDelay: `${(i + 4) * 60}ms`, animationFillMode: "forwards" }}
                         >
                           <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(37,99,235,0.7),transparent)] opacity-0 transition-opacity group-hover:opacity-60" />
@@ -1254,14 +1253,14 @@ function GapAnalysisContent() {
                             <div className="flex flex-wrap items-center gap-2 mb-1.5">
                               <h3 className="text-base font-bold text-foreground">{gap.title}</h3>
                               <span className={cn(
-                                "text-xs font-bold uppercase tracking-[0.18em] px-2 py-0.5 rounded-full border",
+                                "text-xs font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded-full border",
                                 gap.severity === (isArabic ? "عالي" : "High") ? "status-critical" :
                                 gap.severity === (isArabic ? "متوسط" : "Medium") ? "status-warning" : "status-success",
                               )}>
                                 {gap.severity}
                               </span>
                               <span className={cn(
-                                "text-xs font-bold uppercase tracking-[0.18em] px-2 py-0.5 rounded-full border",
+                                "text-xs font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded-full border",
                                 gap.alignment === (isArabic ? "غير متوافق" : "Not Aligned") ? "status-critical" :
                                 gap.alignment === (isArabic ? "متوافق جزئيًا" : "Partially Aligned") ? "status-warning" : "status-success",
                               )}>
@@ -1287,7 +1286,7 @@ function GapAnalysisContent() {
                               </button>
                               <button
                                 onClick={() => handleRemediateClick(gap.original)}
-                                className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-primary-foreground ui-motion hover:opacity-90 cursor-pointer shadow-md whitespace-nowrap"
+                                className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-primary-foreground ui-motion hover:opacity-90 cursor-pointer  whitespace-nowrap"
                               >
                                 <Play className="w-3 h-3 fill-current" />
                                 <span>{isArabic ? "ربط الدليل" : "Link Evidence"}</span>
@@ -1299,7 +1298,7 @@ function GapAnalysisContent() {
                       ))}
 
                       {remainingGapCount > 0 && (
-                        <p className="rounded-2xl border border-dashed border-[var(--glass-border)] px-4 py-4 text-center text-sm text-muted-foreground">
+                        <p className="rounded-2xl border border-dashed border-border px-4 py-4 text-center text-sm text-muted-foreground">
                           {copy.moreGaps(remainingGapCount)}
                         </p>
                       )}
@@ -1310,11 +1309,11 @@ function GapAnalysisContent() {
                 {/* Previous reports */}
                 {reports && reports.length > 0 && (
                   <section className="mt-12 px-4">
-                    <details className="glass-panel glass-border rounded-[24px] p-5">
+                    <details className="border border-border bg-card rounded-xl p-5">
                       <summary className="cursor-pointer list-none select-none">
                         <div className="flex items-center justify-between gap-4">
                           <h2 className="text-base font-semibold text-foreground">{copy.previousRuns}</h2>
-                          <span className="rounded-full border border-[var(--glass-border)] bg-[var(--glass-soft-bg)] px-2.5 py-1 text-xs font-semibold text-muted-foreground">
+                          <span className="rounded-full border border-border bg-card px-2.5 py-1 text-xs font-semibold text-muted-foreground">
                             {reports.length}
                           </span>
                         </div>
@@ -1334,13 +1333,10 @@ function GapAnalysisContent() {
                             const isFailed = report.status === "failed"
 
                             return (
-                              <GlassCard
+                              <div
                                 key={report.id}
-                                variant={2}
-                                hoverEffect={!isQueued}
-                                shine={!isQueued}
                                 className={cn(
-                                  "group flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-[20px]",
+                                  "group flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-lg border border-border bg-card",
                                   isQueued
                                     ? "opacity-60 cursor-wait"
                                     : isFailed
@@ -1350,7 +1346,7 @@ function GapAnalysisContent() {
                                 onClick={isQueued || isFailed ? undefined : () => handleViewReport(report.id)}
                               >
                                 <div className="flex items-center gap-4">
-                                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl glass-input">
+                                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-card">
                                     {isQueued ? (
                                       <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
                                     ) : isFailed ? (
@@ -1412,7 +1408,7 @@ function GapAnalysisContent() {
                                   </button>
                                   <Play className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
                                 </div>
-                              </GlassCard>
+                              </div>
                             )
                           })}
                       </div>
@@ -1430,19 +1426,19 @@ function GapAnalysisContent() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div className="premium-card p-4 flex flex-col justify-between">
                 <span className="text-xs text-muted-foreground uppercase font-bold tracking-wider">{isArabic ? "مجموع الفجوات" : "Open Gaps"}</span>
-                <span className="text-2xl font-black text-amber-400 mt-2">{openGapsList.length || summaryData?.open_risks || 0}</span>
+                <span className="text-xl font-semibold text-amber-400 mt-2">{openGapsList.length || summaryData?.open_risks || 0}</span>
               </div>
               <div className="premium-card p-4 flex flex-col justify-between">
                 <span className="text-xs text-muted-foreground uppercase font-bold tracking-wider">{isArabic ? "أدلة مفقودة" : "Missing Evidence"}</span>
-                <span className="text-2xl font-black text-red-400 mt-2">{missingEvidenceList.length || summaryData?.missing_evidence || 0}</span>
+                <span className="text-xl font-semibold text-red-400 mt-2">{missingEvidenceList.length || summaryData?.missing_evidence || 0}</span>
               </div>
               <div className="premium-card p-4 flex flex-col justify-between">
                 <span className="text-xs text-muted-foreground uppercase font-bold tracking-wider">{isArabic ? "المهام المعلقة" : "Pending Tasks"}</span>
-                <span className="text-2xl font-black text-blue-400 mt-2">{allTasks.filter(t => t.status !== "done").length}</span>
+                <span className="text-xl font-semibold text-blue-400 mt-2">{allTasks.filter(t => t.status !== "done").length}</span>
               </div>
               <div className="premium-card p-4 flex flex-col justify-between">
                 <span className="text-xs text-muted-foreground uppercase font-bold tracking-wider">{isArabic ? "المهام المكتملة" : "Completed Tasks"}</span>
-                <span className="text-2xl font-black text-emerald-400 mt-2">{allTasks.filter(t => t.status === "done").length}</span>
+                <span className="text-xl font-semibold text-emerald-400 mt-2">{allTasks.filter(t => t.status === "done").length}</span>
               </div>
             </div>
 
@@ -1450,7 +1446,7 @@ function GapAnalysisContent() {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
               {/* Section A: Open Gaps */}
-              <GlassCard className="p-5 flex flex-col gap-4" hoverEffect>
+              <div className="rounded-xl border border-border bg-card p-5 flex flex-col gap-4">
                 <div className="flex items-center gap-2">
                   <ShieldAlert className="w-5 h-5 text-amber-400" />
                   <h3 className="text-sm font-bold text-foreground tracking-wider">{copy.openGapsLabel}</h3>
@@ -1486,10 +1482,10 @@ function GapAnalysisContent() {
                     ))
                   )}
                 </div>
-              </GlassCard>
+              </div>
 
               {/* Section B: Missing Evidence */}
-              <GlassCard className="p-5 flex flex-col gap-4" hoverEffect>
+              <div className="rounded-xl border border-border bg-card p-5 flex flex-col gap-4">
                 <div className="flex items-center gap-2">
                   <FileX className="w-5 h-5 text-red-400" />
                   <h3 className="text-sm font-bold text-foreground tracking-wider">{copy.missingEvidenceLabel}</h3>
@@ -1527,10 +1523,10 @@ function GapAnalysisContent() {
                     ))
                   )}
                 </div>
-              </GlassCard>
+              </div>
 
               {/* Section C: Recommended Actions */}
-              <GlassCard className="p-5 flex flex-col gap-4" hoverEffect>
+              <div className="rounded-xl border border-border bg-card p-5 flex flex-col gap-4">
                 <div className="flex items-center gap-2">
                   <CheckSquare className="w-5 h-5 text-primary" />
                   <h3 className="text-sm font-bold text-foreground tracking-wider">{copy.recommendedActionsLabel}</h3>
@@ -1563,7 +1559,7 @@ function GapAnalysisContent() {
                     ))
                   )}
                 </div>
-              </GlassCard>
+              </div>
 
             </div>
 
@@ -1578,7 +1574,7 @@ function GapAnalysisContent() {
                 <button
                   type="button"
                   onClick={() => setDialogOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 ui-motion shadow-[0_4px_12px_rgba(59,130,246,0.3)] self-start sm:self-auto cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 ui-motion  self-start sm:self-auto cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   <span>{copy.createTaskBtn}</span>
@@ -1610,7 +1606,7 @@ function GapAnalysisContent() {
                       "px-3 py-1.5 rounded-2xl text-xs font-bold ui-motion border cursor-pointer",
                       taskFilter === tab.id
                         ? "border-primary/30 bg-primary/10 text-primary"
-                        : "border-[var(--glass-border-subtle)] bg-[var(--glass-soft-bg)] text-muted-foreground hover:text-foreground"
+                        : "border-[var(--border-border-subtle)] bg-card text-muted-foreground hover:text-foreground"
                     )}
                   >
                     {tab.label}
@@ -1677,14 +1673,14 @@ function GapAnalysisContent() {
       {/* ── dialog confirmation (Delete) ── */}
       {deleteConfirm && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/50 p-4"
           onClick={() => setDeleteConfirm(null)}
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-label={copy.deletePrompt}
-            className="glass-panel glass-border rounded-2xl p-7 max-w-sm w-full shadow-2xl"
+            className="border border-border bg-card rounded-2xl p-7 max-w-sm w-full "
             onClick={(e) => e.stopPropagation()}
           >
             <h3 className="text-base font-bold text-foreground mb-1">{copy.deletePrompt}</h3>
@@ -1692,7 +1688,7 @@ function GapAnalysisContent() {
             <div className="flex gap-3">
               <button
                 onClick={() => setDeleteConfirm(null)}
-                className="flex-1 rounded-xl border border-[var(--glass-border)] py-2.5 text-sm font-medium text-muted-foreground transition hover:text-foreground"
+                className="flex-1 rounded-xl border border-border py-2.5 text-sm font-medium text-muted-foreground transition hover:text-foreground"
               >
                 {copy.cancel}
               </button>
@@ -1795,7 +1791,7 @@ function StatusDropdown({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -4 }}
             transition={{ duration: 0.12 }}
-            className="absolute z-50 top-full mt-1 end-0 min-w-[140px] rounded-xl border border-[var(--glass-border)] bg-[var(--surface-modal)] shadow-2xl overflow-hidden backdrop-blur-xl"
+            className="absolute z-50 top-full mt-1 end-0 min-w-[140px] rounded-xl border border-border bg-[var(--surface-modal)]  overflow-hidden"
           >
             {statuses.map((s) => (
               <button
@@ -1893,7 +1889,7 @@ function CreateTaskDialog({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
-            className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 z-40 bg-black/50"
             onClick={onClose}
           />
 
@@ -1906,7 +1902,7 @@ function CreateTaskDialog({
             className="fixed inset-0 z-50 flex items-center justify-center p-4"
           >
             <div
-              className="w-full max-w-lg rounded-[24px] border border-[var(--glass-border)] bg-[var(--surface-modal)] shadow-2xl backdrop-blur-2xl overflow-hidden"
+              className="w-full max-w-lg rounded-xl border border-border bg-[var(--surface-modal)]  overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border-subtle)]">

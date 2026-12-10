@@ -12,6 +12,7 @@ from app.auth.models import (
 )
 from app.auth.google_utils import verify_google_id_token
 from app.core.config import settings
+from v2.modules.organizations.provisioning import ensure_v2_tenancy_quietly
 from supabase import create_client, Client
 import logging
 
@@ -72,6 +73,7 @@ class AuthService:
             )
             
             # Auto-create default institution if none was provided
+            institution_name = None
             if not body.institutionId:
                 default_institution = await db.institution.create(
                     data={
@@ -82,6 +84,20 @@ class AuthService:
                     where={"id": user.id},
                     data={"institutionId": default_institution.id}
                 )
+                institution_name = default_institution.name
+            elif institution is not None:
+                institution_name = institution.name
+
+            # Give the account its v2 organization, campus and campus role
+            # before any v2 surface can read. Idempotent, so a repeat signup or
+            # sign-in never creates a second one.
+            await ensure_v2_tenancy_quietly(
+                institution_id=user.institutionId,
+                user_id=user.id,
+                user_email=user.email,
+                institution_name=institution_name,
+                hashed_password=hashed_password,
+            )
             
             # Create access token
             access_token = create_access_token(data={"sub": user.id, "role": user.role})
@@ -111,6 +127,15 @@ class AuthService:
                 headers={"WWW-Authenticate": "Bearer"},
             )
         
+        # Heal any account that predates v2 tenancy provisioning, and keep it
+        # idempotent for accounts that already have their organization.
+        await ensure_v2_tenancy_quietly(
+            institution_id=user.institutionId,
+            user_id=user.id,
+            user_email=user.email,
+            hashed_password=user.password,
+        )
+
         access_token = create_access_token(data={"sub": user.id, "role": user.role})
         
         return AuthResponse(
@@ -227,6 +252,13 @@ class AuthService:
                     detail="Failed to create user from Google account.",
                 )
 
+        await ensure_v2_tenancy_quietly(
+            institution_id=user.institutionId,
+            user_id=user.id,
+            user_email=user.email,
+            hashed_password=getattr(user, "password", None),
+        )
+
         access_token = create_access_token(data={"sub": user.id, "role": user.role})
         return AuthResponse(
             user=UserResponse.model_validate(user),
@@ -297,6 +329,13 @@ class AuthService:
                     status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
                     detail="Failed to create user from Supabase account.",
                 )
+
+        await ensure_v2_tenancy_quietly(
+            institution_id=user.institutionId,
+            user_id=user.id,
+            user_email=user.email,
+            hashed_password=getattr(user, "password", None),
+        )
 
         local_access_token = create_access_token(data={"sub": user.id, "role": user.role})
         

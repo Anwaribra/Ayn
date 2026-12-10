@@ -205,23 +205,54 @@ async def ensure_all_standards_synced_v2(db: AsyncSession):
 router = APIRouter(prefix="/standards", tags=["standards"])
 
 async def get_active_campus_id(db: AsyncSession, user_id: str, campus_query: str | None = None) -> uuid.UUID:
+    """Resolve the campus this caller works on.
+
+    A campus_query is honoured only when it names a campus the caller may use.
+    The app sends the V1 institution id wherever it means "my campus", and that
+    id is not a campus, so it is ignored rather than used as one: using it made
+    the dashboard count zero standards while the Standards Hub listed six.
+    """
+    from v2.modules.organizations.models import UserCampusRole, Campus
+
+    user_uuid = uuid.UUID(str(user_id))
+    role_campus = (
+        await db.execute(
+            select(UserCampusRole.campus_id).where(UserCampusRole.user_id == user_uuid).limit(1)
+        )
+    ).scalar_one_or_none()
+
     if campus_query:
         try:
-            return uuid.UUID(campus_query)
-        except ValueError:
-            pass
-            
-    from v2.modules.organizations.models import UserCampusRole, Campus
-    stmt = select(UserCampusRole.campus_id).where(UserCampusRole.user_id == uuid.UUID(user_id)).limit(1)
-    res = (await db.execute(stmt)).scalar_one_or_none()
-    if res:
-        return res
-        
-    stmt_fallback = select(Campus.id).limit(1)
+            candidate = uuid.UUID(str(campus_query))
+        except (ValueError, TypeError):
+            candidate = None
+        if candidate is not None:
+            candidate_org = (
+                await db.execute(
+                    select(Campus.organization_id).where(
+                        Campus.id == candidate, Campus.deleted_at.is_(None)
+                    )
+                )
+            ).scalar_one_or_none()
+            if candidate_org is not None:
+                if role_campus is None:
+                    return candidate
+                role_org = (
+                    await db.execute(
+                        select(Campus.organization_id).where(Campus.id == role_campus)
+                    )
+                ).scalar_one_or_none()
+                if role_org is None or role_org == candidate_org:
+                    return candidate
+
+    if role_campus:
+        return role_campus
+
+    stmt_fallback = select(Campus.id).where(Campus.deleted_at.is_(None)).limit(1)
     res_fallback = (await db.execute(stmt_fallback)).scalar_one_or_none()
     if res_fallback:
         return res_fallback
-        
+
     raise HTTPException(status_code=404, detail="No active campus found for the institution.")
 
 

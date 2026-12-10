@@ -29,10 +29,22 @@ async def health_check():
         return re.sub(r"://[^@\s]+@", "://<redacted>@", message)[:220]
 
     db = {"ok": False}
+    expected = [
+        "v2_standards", "v2_criteria", "v2_requirements", "v2_campus_standards",
+        "v2_campus_requirements", "v2_evidence", "v2_evidence_validations",
+        "v2_tasks", "v2_risks", "v2_horus_briefings", "v2_horus_action_logs",
+        "v2_organizations", "v2_campuses", "v2_user_campus_roles",
+    ]
     try:
         async with engine.connect() as conn:
             await conn.execute(text("SELECT 1"))
-        db = {"ok": True}
+            present = set(
+                (await conn.execute(text(
+                    "SELECT table_name FROM information_schema.tables WHERE table_schema = current_schema()"
+                ))).scalars().all()
+            )
+        db = {"ok": True, "missing_tables": [t for t in expected if t not in present],
+              "table_count": len(present)}
     except Exception as exc:
         db = {"ok": False, "error": type(exc).__name__, "detail": scrub(str(exc))}
 

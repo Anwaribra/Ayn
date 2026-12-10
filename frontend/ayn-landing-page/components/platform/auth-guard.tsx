@@ -1,11 +1,15 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useRouter, usePathname } from "next/navigation"
 import { useAuth } from "@/lib/auth-context"
 import { api } from "@/lib/api"
 
 export function AuthGuard({ children }: { children: React.ReactNode }) {
+  // The auth snapshot is read from localStorage during the first render, so a
+  // signed-in visitor renders the app while the server rendered nothing. Hold the
+  // first client render to the server's output, then let the guard take over.
+  const [mounted, setMounted] = useState(false)
   const { isAuthenticated, isLoading } = useAuth()
   const router = useRouter()
   const pathname = usePathname()
@@ -41,6 +45,12 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
     }
     setupInstitution()
   }, [isAuthenticated, isLoading])
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  if (!mounted) return null
 
   if (isLoading) return null
 

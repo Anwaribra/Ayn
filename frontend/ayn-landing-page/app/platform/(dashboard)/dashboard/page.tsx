@@ -235,13 +235,12 @@ function DashboardContent() {
       {/* Top Row: Welcome Card + System Health + Reports */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
         {/* Card 1: Welcome Card */}
-        <div className="md:col-span-6 rounded-2xl border border-border bg-[var(--layer-3)] p-5 flex flex-col justify-between min-h-[120px] shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.2)]">
+        <div className="md:col-span-6 rounded-xl border border-border bg-card p-5 flex flex-col justify-between min-h-[120px]">
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium uppercase tracking-[0.14em] bg-primary/10 text-primary border border-primary/20">
               {isArabic ? "نشط" : "HORUS ACTIVE"}
             </span>
-            <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
+            <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
               {institution?.name || (isArabic ? "المؤسسة التعليمية" : "YOUR INSTITUTION")}
             </span>
           </div>
@@ -252,11 +251,11 @@ function DashboardContent() {
             <p className="text-sm text-muted-foreground/85 mt-1 leading-relaxed">
               {isArabic ? (
                 <>
-                  نسبة الجاهزية <span className="font-semibold text-emerald-600 dark:text-emerald-400">{readinessPercentage}%</span> عبر <span className="font-semibold text-foreground">{standardsCount}</span> معايير تم تتبعها في هذه الدورة.
+                  نسبة الجاهزية <span className="font-semibold text-primary">{readinessPercentage}%</span> عبر <span className="font-semibold text-foreground">{standardsCount}</span> معايير تم تتبعها في هذه الدورة.
                 </>
               ) : (
                 <>
-                  Readiness score <span className="font-semibold text-emerald-600 dark:text-emerald-400">{readinessPercentage}%</span> across <span className="font-semibold text-foreground">{standardsCount}</span> tracked standards this cycle.
+                  Readiness score <span className="font-semibold text-primary">{readinessPercentage}%</span> across <span className="font-semibold text-foreground">{standardsCount}</span> tracked standards this cycle.
                 </>
               )}
             </p>
@@ -264,25 +263,25 @@ function DashboardContent() {
         </div>
 
         {/* Card 2: System Health */}
-        <div className="md:col-span-3 rounded-2xl border border-border bg-[var(--layer-3)] p-5 flex flex-col justify-between shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.2)]">
+        <div className="md:col-span-3 rounded-xl border border-border bg-card p-5 flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <div className="h-7 w-7 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+            <div className="h-7 w-7 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
               <Cpu className="w-4 h-4" />
             </div>
-            <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">{isArabic ? "صحة النظام" : "SYSTEM HEALTH"}</span>
+            <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">{isArabic ? "صحة النظام" : "SYSTEM HEALTH"}</span>
           </div>
           <div className="mt-4">
             <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">{isArabic ? "الحالة" : "Status"}</p>
-            <p className="text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">{isArabic ? "مثالي" : "Optimal"}</p>
+            <p className="text-sm font-bold text-primary mt-0.5">{isArabic ? "مثالي" : "Optimal"}</p>
           </div>
         </div>
 
         {/* Card 3: Reports */}
-        <div className="md:col-span-3 rounded-2xl border border-border bg-[var(--layer-3)] p-5 flex justify-between shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.2)]">
+        <div className="md:col-span-3 rounded-xl border border-border bg-card p-5 flex justify-between">
           <div className="flex flex-col justify-between h-full">
-            <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">{isArabic ? "التقارير" : "REPORTS"}</span>
+            <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">{isArabic ? "التقارير" : "REPORTS"}</span>
             <div className="mt-4">
-              <p className="text-2xl font-bold text-foreground font-sans tracking-tight leading-none">{reportsCount}</p>
+              <p className="text-[28px] font-semibold text-foreground tabular-nums tracking-tight leading-none">{reportsCount}</p>
               <p className="text-xs text-muted-foreground mt-1">{isArabic ? `${reportsTotal} إجمالي` : `${reportsTotal} total`}</p>
             </div>
           </div>
@@ -297,69 +296,69 @@ function DashboardContent() {
         {/* Card 1: Evidence Items */}
         <Link
           href="/platform/evidence"
-          className="rounded-2xl border border-border bg-[var(--layer-3)] p-5 flex flex-col justify-between shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.2)] ui-motion duration-200 hover:border-primary/30 hover:bg-primary/[0.01] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus:outline-none"
+          className="rounded-xl border border-border bg-card p-5 flex flex-col justify-between ui-motion duration-200 hover:border-primary/30 hover:bg-primary/[0.01] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus:outline-none"
         >
           <div className={cn("flex items-start justify-between", isArabic && "flex-row-reverse")}>
             <div className={isArabic ? "text-right" : ""}>
-              <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">{isArabic ? "على المسار" : "ON TRACK"}</p>
+              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">{isArabic ? "على المسار" : "ON TRACK"}</p>
               <p className="text-xs font-semibold text-muted-foreground mt-0.5">{isArabic ? "عناصر الأدلة" : "Evidence items"}</p>
             </div>
-            <div className="h-7 w-7 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-500">
+            <div className="h-7 w-7 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
               <FileText className="w-3.5 h-3.5" />
             </div>
           </div>
-          <p className="text-2xl font-bold text-foreground mt-4 font-sans tracking-tight">{evidenceCount}</p>
+          <p className="text-[28px] font-semibold text-foreground mt-4 tabular-nums tracking-tight">{evidenceCount}</p>
         </Link>
 
         {/* Card 2: Open Alerts */}
         <Link
           href="/platform/gap-analysis"
-          className="rounded-2xl border border-border bg-[var(--layer-3)] p-5 flex flex-col justify-between shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.2)] ui-motion duration-200 hover:border-primary/30 hover:bg-primary/[0.01] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus:outline-none"
+          className="rounded-xl border border-border bg-card p-5 flex flex-col justify-between ui-motion duration-200 hover:border-primary/30 hover:bg-primary/[0.01] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus:outline-none"
         >
           <div className={cn("flex items-start justify-between", isArabic && "flex-row-reverse")}>
             <div className={isArabic ? "text-right" : ""}>
-              <p className="text-xs font-bold text-amber-500 uppercase tracking-wider">{isArabic ? "مراجعة" : "REVIEW"}</p>
+              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">{isArabic ? "مراجعة" : "REVIEW"}</p>
               <p className="text-xs font-semibold text-muted-foreground mt-0.5">{isArabic ? "تنبيهات مفتوحة" : "Open alerts"}</p>
             </div>
-            <div className="h-7 w-7 rounded-full bg-amber-500/10 flex items-center justify-center text-amber-500">
+            <div className="h-7 w-7 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
               <AlertCircle className="w-3.5 h-3.5" />
             </div>
           </div>
-          <p className="text-2xl font-bold text-foreground mt-4 font-sans tracking-tight">{openAlerts}</p>
+          <p className="text-[28px] font-semibold text-foreground mt-4 tabular-nums tracking-tight">{openAlerts}</p>
         </Link>
 
         {/* Card 3: Compliance Score */}
         <Link
           href="/platform/standards"
-          className="rounded-2xl border border-border bg-[var(--layer-3)] p-5 flex flex-col justify-between shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.2)] ui-motion duration-200 hover:border-primary/30 hover:bg-primary/[0.01] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus:outline-none"
+          className="rounded-xl border border-border bg-card p-5 flex flex-col justify-between ui-motion duration-200 hover:border-primary/30 hover:bg-primary/[0.01] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus:outline-none"
         >
           <div className={cn("flex items-start justify-between", isArabic && "flex-row-reverse")}>
             <div className={isArabic ? "text-right" : ""}>
-              <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">{isArabic ? "يتحسن" : "IMPROVING"}</p>
+              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">{isArabic ? "يتحسن" : "IMPROVING"}</p>
               <p className="text-xs font-semibold text-muted-foreground mt-0.5">{isArabic ? "صحة الامتثال" : "Compliance score"}</p>
             </div>
             <div className="flex items-center justify-center">
               <ComplianceGauge value={readinessPercentage} />
             </div>
           </div>
-          <p className="text-2xl font-bold text-foreground mt-4 font-sans tracking-tight">{readinessPercentage}%</p>
+          <p className="text-[28px] font-semibold text-foreground mt-4 tabular-nums tracking-tight">{readinessPercentage}%</p>
         </Link>
 
         {/* Card 4: Gap Analyses */}
         <Link
           href="/platform/gap-analysis"
-          className="rounded-2xl border border-border bg-[var(--layer-3)] p-5 flex flex-col justify-between shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.2)] ui-motion duration-200 hover:border-primary/30 hover:bg-primary/[0.01] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus:outline-none"
+          className="rounded-xl border border-border bg-card p-5 flex flex-col justify-between ui-motion duration-200 hover:border-primary/30 hover:bg-primary/[0.01] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus:outline-none"
         >
           <div className={cn("flex items-start justify-between", isArabic && "flex-row-reverse")}>
             <div className={isArabic ? "text-right" : ""}>
-              <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">{isArabic ? "الدورة الحالية" : "THIS CYCLE"}</p>
+              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">{isArabic ? "الدورة الحالية" : "THIS CYCLE"}</p>
               <p className="text-xs font-semibold text-muted-foreground mt-0.5">{isArabic ? "تحليلات الفجوات" : "Gap analyses"}</p>
             </div>
-            <div className="h-7 w-7 rounded-full bg-slate-500/10 flex items-center justify-center text-slate-500">
+            <div className="h-7 w-7 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
               <Search className="w-3.5 h-3.5" />
             </div>
           </div>
-          <p className="text-2xl font-bold text-foreground mt-4 font-sans tracking-tight">{gapAnalyses}</p>
+          <p className="text-[28px] font-semibold text-foreground mt-4 tabular-nums tracking-tight">{gapAnalyses}</p>
         </Link>
       </div>
 

@@ -55,7 +55,7 @@ export function ComparisonTable() {
       {/* Header */}
       <div className="flex flex-col gap-2 text-center mb-8 max-w-2xl mx-auto">
         <span className="text-xs font-semibold text-primary uppercase tracking-[0.2em]">Comparison</span>
-        <h2 className="text-3xl md:text-4xl font-semibold text-foreground tracking-[-0.03em] leading-tight">
+        <h2 className="text-balance text-3xl md:text-4xl font-semibold text-foreground tracking-[-0.03em] leading-tight">
           Traditional Compliance vs Ayn
         </h2>
         <p className="text-sm text-muted-foreground leading-relaxed mt-1">

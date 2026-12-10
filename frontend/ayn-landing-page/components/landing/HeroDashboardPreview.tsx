@@ -3,27 +3,20 @@
 import { HERO_MOCK } from "./hero-mock-data"
 
 /**
- * Hero product glimpse: one glass card, three large numbers and a single line.
- * It sits under the headline and has to read at a glance, so it carries no
- * navigation, no search field and no card grid.
+ * Hero product glimpse: one glass card. Readiness is the primary metric and
+ * carries a thin bar; evidence items and open alerts are secondary and share a
+ * single, quieter treatment. One line of context closes the card.
  */
 export function HeroDashboardPreview() {
-  const readiness = `${HERO_MOCK.readinessScore}%`
-  const evidence = HERO_MOCK.stats[0].value
-  const alerts = HERO_MOCK.stats[1].value
-  const gapAnalyses = HERO_MOCK.reports.gapAnalyses
-  const standards = HERO_MOCK.trackedStandards
-
-  const figures = [
-    { label: "Readiness", value: readiness, accent: true },
-    { label: "Evidence items", value: evidence, accent: false },
-    { label: "Open alerts", value: alerts, accent: false },
+  const readiness = HERO_MOCK.readinessScore
+  const secondary = [
+    { label: "Evidence items", value: HERO_MOCK.stats[0].value },
+    { label: "Open alerts", value: HERO_MOCK.stats[1].value },
   ]
 
   return (
     <div aria-hidden className="pointer-events-none mx-auto w-full max-w-3xl select-none">
       <div className="relative overflow-hidden rounded-[22px] border border-white/70 bg-white/65 px-6 py-7 text-left shadow-[0_30px_70px_-40px_rgba(15,23,42,0.45),inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-2xl sm:px-9 sm:py-8">
-        {/* one soft blue haze, the only decoration */}
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_160%_at_10%_-30%,rgba(59,111,217,0.14),transparent_60%)]" />
 
         <div className="relative flex items-center justify-between gap-3">
@@ -36,27 +29,40 @@ export function HeroDashboardPreview() {
           </span>
         </div>
 
-        <div className="relative mt-7 grid grid-cols-3 gap-4 sm:gap-8">
-          {figures.map((figure) => (
-            <div key={figure.label}>
-              <p
-                className={
-                  figure.accent
-                    ? "text-[clamp(2.25rem,6vw,3.5rem)] font-bold leading-none tracking-[-0.04em] text-primary"
-                    : "text-[clamp(2.25rem,6vw,3.5rem)] font-bold leading-none tracking-[-0.04em] text-foreground"
-                }
-              >
-                {figure.value}
-              </p>
-              <p className="mt-2 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground sm:text-[12px]">
-                {figure.label}
-              </p>
+        <div className="relative mt-7 flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
+          {/* Primary metric */}
+          <div className="min-w-0">
+            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+              Readiness
+            </p>
+            <p className="mt-1 text-[clamp(2.75rem,7vw,4rem)] font-bold leading-none tracking-[-0.045em] text-primary">
+              {readiness}%
+            </p>
+            <div className="mt-3 h-1.5 w-full max-w-[220px] overflow-hidden rounded-full bg-primary/12">
+              <div
+                className="h-full rounded-full bg-primary"
+                style={{ width: `${readiness}%` }}
+              />
             </div>
-          ))}
+          </div>
+
+          {/* Secondary metrics, one treatment */}
+          <div className="flex items-end gap-8 sm:gap-10">
+            {secondary.map((metric) => (
+              <div key={metric.label}>
+                <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                  {metric.label}
+                </p>
+                <p className="mt-1 text-[clamp(1.5rem,3.4vw,2rem)] font-semibold leading-none tracking-[-0.03em] text-foreground">
+                  {metric.value}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
 
         <p className="relative mt-7 border-t border-border/50 pt-4 text-[13px] leading-relaxed text-muted-foreground sm:text-sm">
-          {gapAnalyses} gap analyses across {standards} tracked standards this cycle.
+          {HERO_MOCK.reports.gapAnalyses} gap analyses across {HERO_MOCK.trackedStandards} tracked standards this cycle.
         </p>
       </div>
     </div>

@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
-import { Plus, Minus, Search, X, HelpCircle, Zap, ShieldCheck, Users, Lock, SlidersHorizontal, Clock } from "lucide-react"
+import { Plus, Minus, Zap, ShieldCheck, Users, Lock, SlidersHorizontal, Clock } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const FAQ_ITEMS = [
@@ -11,98 +11,60 @@ const FAQ_ITEMS = [
     icon: Zap,
     question: "How does Ayn reduce accreditation effort?",
     answer:
-      "Ayn centralizes the full cycle in one flow: Evidence Vault auto-tags documents, Horus AI maps them to ISO 21001 and NCAAA criteria, then Gap Analysis prioritizes what is missing. Your team moves from manual collection to audit-ready actions in minutes.",
+      "Ayn keeps the full cycle in one flow: Evidence Vault auto-tags documents, Horus AI maps them to ISO 21001 and NCAAA criteria, then Gap Analysis ranks what is missing. The team moves from manual collection to audit-ready actions in minutes.",
   },
   {
     icon: ShieldCheck,
     question: "Can we trust the AI output for external audits?",
     answer:
-      "Absolutely. Ayn keeps evidence, standard mapping, detected gaps, and follow-up actions in one traceable workflow. Quality leaders review rationale and close actions with a clear audit trail—eliminating fragmented spreadsheets and email threads.",
+      "Ayn keeps evidence, standard mapping, detected gaps and follow-up actions in one traceable workflow. Quality leaders review the rationale and close actions with a clear audit trail, instead of fragmented spreadsheets and email threads.",
   },
   {
     icon: Users,
     question: "Does it support cross-campus collaboration?",
     answer:
-      "Yes, Ayn is built for enterprise scale. Faculty and departments contribute evidence directly, while Quality Managers monitor a unified readiness dashboard. This aligns stakeholders and tracks execution velocity long before formal visits.",
+      "Yes. Faculty and departments contribute evidence directly, while quality managers monitor a single readiness dashboard, so execution is visible long before formal visits.",
   },
   {
     icon: Lock,
     question: "What security standards do you comply with?",
     answer:
-      "Security is a first-class citizen. Ayn implements localized hosting options, end-to-end data encryption (AES-256 in transit and at rest), role-based access control, and complete compliance with local data protection regulations for educational institutions.",
+      "Ayn offers localized hosting, end-to-end encryption (AES-256 in transit and at rest), role-based access control, and compliance with local data protection regulations for educational institutions.",
   },
   {
     icon: SlidersHorizontal,
     question: "Can we customize compliance frameworks or use local rubrics?",
     answer:
-      "Yes. While we provide built-in mappings for popular standards like ISO 21001, NCAAA, and ABET, you can define custom templates and criteria checklists directly to map your specific internal frameworks.",
+      "Yes. Built-in mappings cover standards such as ISO 21001, NCAAA and ABET, and you can define custom templates and criteria checklists for your own internal frameworks.",
   },
   {
     icon: Clock,
     question: "How long does onboarding typically take for a university?",
     answer:
-      "We provide guided onboarding. Setting up the platform takes less than a day. Typically, university teams are fully trained and importing active evidence workloads within 1 to 2 weeks, supported by our integration engineers.",
-  }
+      "Setup takes less than a day. Most teams are trained and importing active evidence within one to two weeks, supported by our integration engineers.",
+  },
 ]
 
 export function LandingFaqAccordion() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
-  const [searchQuery, setSearchQuery] = useState("")
-
-  const filteredFaqs = FAQ_ITEMS.filter((item) =>
-    item.question.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    item.answer.toLowerCase().includes(searchQuery.toLowerCase())
-  )
-
-  const handleAccordionClick = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index)
-  }
 
   return (
-    <section
-      id="landing-faq"
-      className="relative overflow-hidden px-6 py-16 md:py-20 bg-transparent"
-    >
-      <div className="relative z-10 mx-auto max-w-4xl flex flex-col items-center">
-        
+    <section id="landing-faq" className="relative overflow-hidden bg-transparent px-6 py-16 md:py-20">
+      <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center">
         <div className="mb-10 text-center">
-          <span className="inline-flex items-center px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold tracking-[0.12em] uppercase mb-4">
+          <span className="mb-4 inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-primary">
             Questions
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-foreground mb-4">
-            Everything you need <br className="hidden sm:block"/> to know.
+          <h2 className="text-balance mb-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl lg:text-5xl">
+            Everything you need <br className="hidden sm:block" /> to know.
           </h2>
-          <p className="text-muted-foreground text-sm md:text-base max-w-md mx-auto leading-relaxed">
-            Search our guides or browse common questions about Ayn compliance system.
+          <p className="mx-auto max-w-md text-sm leading-relaxed text-muted-foreground md:text-base">
+            The questions quality teams ask before they start.
           </p>
         </div>
 
-        <div className="w-full max-w-xl mb-10 relative">
-          <div className="relative flex items-center">
-            <Search className="w-5 h-5 text-muted-foreground absolute left-4 pointer-events-none" />
-            <input
-              type="text"
-              placeholder="Search FAQs (e.g., 'security', 'ISO', 'NCAAA')..."
-              value={searchQuery}
-              onChange={(e) => {
-                setSearchQuery(e.target.value)
-                setOpenIndex(null)
-              }}
-              className="light-card w-full py-3.5 pl-12 pr-12 text-sm text-foreground outline-none transition-all placeholder:text-muted-foreground/50 focus:border-primary/40 focus:bg-card/80 focus:outline-none border border-border/60 bg-card/50"
-            />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery("")}
-                className="absolute right-4 text-muted-foreground hover:text-foreground cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
-          </div>
-        </div>
-
-        <div className="w-full min-h-[250px]">
-          {filteredFaqs.map((item, index) => {
+        <div className="w-full">
+          {FAQ_ITEMS.map((item, index) => {
             const Icon = item.icon
             const isOpen = openIndex === index
             return (
@@ -117,37 +79,42 @@ export function LandingFaqAccordion() {
               >
                 <button
                   type="button"
-                  className="flex w-full items-center gap-4 py-5 text-left focus:outline-none group cursor-pointer"
-                  onClick={() => handleAccordionClick(index)}
+                  className="group flex w-full cursor-pointer items-center gap-4 py-5 text-left focus:outline-none"
+                  onClick={() => setOpenIndex(isOpen ? null : index)}
                   aria-expanded={isOpen}
                 >
-                  <motion.div
-                    layout
+                  <span
                     className={cn(
-                      "w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-300",
-                      isOpen ? "bg-primary/[0.1] text-primary" : "bg-muted-foreground/[0.06] text-muted-foreground group-hover:text-primary group-hover:bg-primary/[0.06]"
+                      "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors duration-300",
+                      isOpen
+                        ? "bg-primary/[0.12] text-primary"
+                        : "bg-muted-foreground/[0.08] text-foreground/70 group-hover:bg-primary/[0.08] group-hover:text-primary"
                     )}
                   >
-                    <Icon className="w-4 h-4" strokeWidth={1.5} />
-                  </motion.div>
-                  <span className={cn(
-                    "flex-1 text-base md:text-lg font-semibold tracking-tight transition-all duration-300",
-                    isOpen ? "text-foreground" : "text-muted-foreground group-hover:text-foreground"
-                  )}>
+                    <Icon className="h-4 w-4" strokeWidth={1.6} />
+                  </span>
+                  <span
+                    className={cn(
+                      "flex-1 text-base font-semibold tracking-tight transition-colors duration-300 md:text-lg",
+                      isOpen ? "text-foreground" : "text-foreground/80 group-hover:text-foreground"
+                    )}
+                  >
                     {item.question}
                   </span>
-
-                  <motion.div
-                    layout
-                    animate={{ rotate: isOpen ? 180 : 0 }}
-                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                  <span
                     className={cn(
-                      "w-8 h-8 rounded-full flex items-center justify-center shrink-0 border transition-colors duration-300",
-                      isOpen ? "bg-primary/10 border-primary/20 text-primary" : "border-border/60 text-muted-foreground group-hover:border-primary/30"
+                      "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors duration-300",
+                      isOpen
+                        ? "border-primary/35 bg-primary/10 text-primary"
+                        : "border-foreground/25 bg-card/70 text-foreground group-hover:border-primary/40 group-hover:text-primary"
                     )}
                   >
-                    {isOpen ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
-                  </motion.div>
+                    {isOpen ? (
+                      <Minus className="h-4 w-4" strokeWidth={2.4} />
+                    ) : (
+                      <Plus className="h-4 w-4" strokeWidth={2.4} />
+                    )}
+                  </span>
                 </button>
 
                 <AnimatePresence initial={false}>
@@ -173,38 +140,17 @@ export function LandingFaqAccordion() {
               </motion.div>
             )
           })}
-
-          {filteredFaqs.length === 0 && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="light-panel mx-auto max-w-md border border-dashed border-border/40 bg-card/30 px-6 py-16 text-center"
-            >
-              <HelpCircle className="w-12 h-12 text-muted-foreground/40 mx-auto mb-4" />
-              <h4 className="text-base font-bold text-foreground mb-1">No matching questions</h4>
-              <p className="text-xs text-muted-foreground leading-relaxed mb-6">
-                We couldn&apos;t find any FAQs matching &quot;{searchQuery}&quot;. Try searching for general terms like &quot;NCAAA&quot;, &quot;security&quot;, or &quot;onboarding&quot;.
-              </p>
-              <button
-                onClick={() => setSearchQuery("")}
-                className="inline-flex items-center justify-center py-2 px-4 rounded-xl bg-foreground hover:bg-foreground/90 text-background text-xs font-bold transition-all cursor-pointer shadow-sm"
-              >
-                Clear Search Query
-              </button>
-            </motion.div>
-          )}
         </div>
 
         <div className="mt-12 text-center">
           <Link
             href="/faq/"
-            className="inline-flex items-center gap-2 group text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors"
+            className="group inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
           >
             Read the full framework guides
-            <span className="group-hover:translate-x-1 transition-transform inline-block">→</span>
+            <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
           </Link>
         </div>
-
       </div>
     </section>
   )

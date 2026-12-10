@@ -174,7 +174,7 @@ export default function PricingPage() {
           className="mt-32 max-w-5xl mx-auto rounded-3xl bg-white p-8 shadow-sm ring-1 ring-black/5"
         >
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-foreground">Compare features in detail</h2>
+            <h2 className="text-balance text-3xl font-bold text-foreground">Compare features in detail</h2>
             <p className="mt-4 text-muted-foreground">Find out exactly what you get with each plan.</p>
           </div>
 

@@ -253,7 +253,7 @@ export default function FAQPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-4">
+              <h1 className="text-balance text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-4">
                 {isArabic ? "كيف يمكننا مساعدتك؟" : "How can we help?"}
               </h1>
               <p className="text-muted-foreground text-lg">{content.subtitle}</p>
@@ -331,7 +331,7 @@ export default function FAQPage() {
                         <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
                           <category.icon className="h-4.5 w-4.5" />
                         </div>
-                        <h2 className="text-lg font-bold text-foreground">
+                        <h2 className="text-balance text-lg font-bold text-foreground">
                           {category.name}
                         </h2>
                       </div>

@@ -4,6 +4,7 @@ import { useState, useEffect } from "react"
 import dynamic from "next/dynamic"
 import { LandingNavbar }           from "@/components/landing/LandingNavbar"
 import { Hero }                    from "@/components/landing/Hero"
+import { SocialProofStrip }         from "@/components/landing/SocialProofStrip"
 import { DarkCardReveal }          from "@/components/landing/dark-card-reveal"
 import { SectionSkeleton } from "@/components/landing/landing-utils"
 
@@ -44,11 +45,11 @@ export default function Home() {
   }
 
   return (
-    <div dir="ltr" style={{ backgroundColor: PAGE_BG, minHeight: "100vh" }}>
+    <div dir="ltr" style={{ backgroundColor: PAGE_BG, minHeight: "100vh" }} className="pb-24 md:pb-0">
       {/* Skip-nav */}
       <a
         href="#main-content"
-        className="fixed left-4 top-4 z-[100] -translate-y-[200%] rounded-md border border-border bg-background px-4 py-2 text-sm font-medium text-foreground shadow-lg outline-none focus:translate-y-0 focus:ring-2 focus:ring-primary transition-transform"
+        className="sr-only rounded-md border border-border bg-background px-4 py-2 text-sm font-medium text-foreground shadow-lg outline-none focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:ring-2 focus:ring-primary"
       >
         Skip to main content
       </a>
@@ -65,6 +66,11 @@ export default function Home() {
           frozenPointer={isMobile ? [0.5, 0.25] : [0.85, 0.3]}
         />
         <Hero onOpenDemo={triggerDemo} />
+      </div>
+
+      {/* ── Frameworks ── */}
+      <div style={{ backgroundColor: PAGE_BG }} className="text-foreground">
+        <SocialProofStrip />
       </div>
 
       {/* ── Dark: Horus + Features ── */}
@@ -87,11 +93,6 @@ export default function Home() {
         <ComparisonTable />
       </div>
 
-      {/* ── About ── */}
-      <div style={{ backgroundColor: PAGE_BG }} className="text-foreground py-4 md:py-8">
-        <AboutSection />
-      </div>
-
       {/* ── Security strip ── */}
       <div style={{ backgroundColor: PAGE_BG }} className="text-foreground">
         <SecurityStrip />
@@ -109,6 +110,11 @@ export default function Home() {
       {/* ── FAQ ── */}
       <div style={{ backgroundColor: PAGE_BG }} className="text-foreground py-4 md:py-8">
         <LandingFaqAccordion />
+      </div>
+
+      {/* ── About (last before the closing action) ── */}
+      <div style={{ backgroundColor: PAGE_BG }} className="text-foreground py-4 md:py-8">
+        <AboutSection />
       </div>
 
       {/* ── Final CTA ── */}

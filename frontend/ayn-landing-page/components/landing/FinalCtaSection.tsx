@@ -23,7 +23,7 @@ export function FinalCtaSection({ onOpenDemo }: { onOpenDemo?: (type: "demo" | "
             Ready to operate
           </span>
 
-          <h2 className="text-3xl font-bold leading-[1.12] tracking-tight text-foreground sm:text-4xl md:text-[2.5rem]">
+          <h2 className="text-balance text-3xl font-bold leading-[1.12] tracking-tight text-foreground sm:text-4xl md:text-[2.5rem]">
             Deploy your compliance{" "}
             <span className="text-muted-foreground">infrastructure today.</span>
           </h2>

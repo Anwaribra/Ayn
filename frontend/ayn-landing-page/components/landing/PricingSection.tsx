@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { ArrowRight, Sparkles, Building2, Shield, TrendingUp, Users, CheckCircle } from "lucide-react"
+import { ArrowRight, Sparkles, Building2, Shield, TrendingUp, Users } from "lucide-react"
 import Link from "next/link"
 
 const BULLETS = [
@@ -58,35 +58,22 @@ export function PricingSection({ onOpenDemo }: { onOpenDemo?: (type: "demo" | "p
           className="light-panel relative border border-border/60 bg-card/40 px-8 py-10 shadow-[0_0_80px_rgba(37,99,235,0.12)] backdrop-blur-3xl transition-shadow duration-700 hover:shadow-[0_0_100px_rgba(37,99,235,0.18)] md:px-12 md:py-12"
         >
           <div className="flex flex-col items-center text-center">
-            <h3 className="mb-3 text-2xl font-bold tracking-tight text-foreground md:text-3xl">
-              See Horus in your workflow
-            </h3>
-            <p className="mb-8 max-w-2xl text-[15px] font-light leading-relaxed text-muted-foreground md:text-base">
-              We work with quality offices to match onboarding to real evidence volumes, review cycles, and accreditation timelines.
-            </p>
-
-            <div className="light-card w-full max-w-2xl border border-border/40 bg-card/30 px-6 py-6 text-left text-sm text-muted-foreground">
-              <p className="mb-4 flex items-center gap-2 font-semibold text-foreground/80">
-                <CheckCircle className="h-4 w-4 text-primary" />
-                What we cover in the demo
-              </p>
-              <ul className="space-y-3.5">
-                {BULLETS.map(({ icon: Icon, text }) => (
-                  <li key={text} className="flex items-start gap-3">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-lg border border-primary/10 bg-primary/[0.08]">
-                      <Icon className="h-3 w-3 text-primary" />
-                    </span>
-                    <span className="text-muted-foreground">{text}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <ul className="mb-8 w-full max-w-2xl space-y-3.5 text-left text-sm text-muted-foreground">
+              {BULLETS.map(({ icon: Icon, text }) => (
+                <li key={text} className="flex items-start gap-3">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-lg border border-primary/15 bg-primary/[0.08]">
+                    <Icon className="h-3 w-3 text-primary" />
+                  </span>
+                  <span className="text-muted-foreground">{text}</span>
+                </li>
+              ))}
+            </ul>
 
             <div className="mt-8 flex w-full max-w-lg flex-col gap-3 sm:flex-row">
               <button
                 type="button"
                 onClick={() => onOpenDemo?.("demo")}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-foreground px-7 py-3.5 text-sm font-semibold text-background shadow-[0_0_20px_rgba(255,255,255,0.08)] transition-all hover:scale-[1.02] hover:bg-foreground/90 active:scale-[0.98]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[linear-gradient(180deg,#548cee,#2b57b4)] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_10px_26px_-14px_rgba(43,87,180,0.95),inset_0_1px_0_rgba(255,255,255,0.3)] transition-all hover:scale-[1.02] hover:brightness-105 active:scale-[0.98]"
               >
                 Book a Demo
                 <ArrowRight className="h-4 w-4" />
@@ -99,24 +86,12 @@ export function PricingSection({ onOpenDemo }: { onOpenDemo?: (type: "demo" | "p
               </Link>
             </div>
 
-            <p className="mt-6 text-xs text-muted-foreground/60">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-primary/50" />
-                We respond within 24 hours
-              </span>
+            <p className="mt-6 max-w-lg text-xs leading-relaxed text-muted-foreground/80">
+              Entry is by request. Pricing is scoped with your institution on the demo call, so nothing is charged before you know the scope.
             </p>
           </div>
         </motion.div>
 
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4 }}
-          className="mt-8 text-center text-xs text-muted-foreground/50"
-        >
-          Built for quality teams preparing accreditation and compliance workflows
-        </motion.p>
       </div>
     </section>
   )

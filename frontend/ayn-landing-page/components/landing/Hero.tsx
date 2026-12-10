@@ -16,7 +16,7 @@ const STANDARDS = [
 
 export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") => void }) {
   return (
-    <section className="relative overflow-hidden px-4 py-16 sm:px-6 md:px-10 md:py-20 lg:px-14">
+    <section className="relative overflow-hidden px-4 pb-16 pt-16 sm:px-6 md:px-10 md:pb-20 md:pt-20 lg:px-14">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border/50 to-transparent z-20" />
         
@@ -43,7 +43,7 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
 
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center text-center">
         <motion.h1
-          className="mb-6 max-w-4xl text-5xl font-bold leading-[1.08] tracking-[-0.035em] text-foreground sm:text-6xl xl:text-7xl"
+          className="text-balance mb-6 max-w-4xl text-5xl font-bold leading-[1.08] tracking-[-0.035em] text-foreground sm:text-6xl xl:text-7xl"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.08 }}
@@ -60,7 +60,16 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.18 }}
         >
-          Map evidence to ISO, NCAAA, and global frameworks — then run guided compliance actions from the same AI workflow.
+          Map evidence to ISO, NCAAA, and global frameworks, then run guided compliance actions from the same AI workflow.
+        </motion.p>
+
+        <motion.p
+          className="mb-8 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground/80"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.22 }}
+        >
+          For quality assurance offices in universities and colleges
         </motion.p>
 
         <motion.div
@@ -103,7 +112,7 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1, duration: 0.8 }}
-          className="mt-10 w-full overflow-hidden md:mt-12"
+          className="mt-10 w-full overflow-hidden pb-1 md:mt-12"
           style={{
             maskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
             WebkitMaskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",

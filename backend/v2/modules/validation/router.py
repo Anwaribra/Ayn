@@ -12,6 +12,9 @@ from v2.modules.validation.models import Risk, RiskStatus, RiskSeverity
 from v2.modules.standards.models import CampusRequirement, RequirementStatus, Requirement, Criterion, Standard
 from v2.modules.evidence.models import EvidenceValidation, Evidence
 
+import logging
+logger = logging.getLogger(__name__)
+
 router = APIRouter(prefix="", tags=["validation"])
 
 @router.get("/action-center/summary")
@@ -23,6 +26,25 @@ async def get_action_center_summary(
     """
     Get aggregated summary count metrics for the Action Center dashboard.
     """
+    from v2.core.database import is_missing_schema_error
+    try:
+        return await _action_center_summary(campus_id, db, current_user)
+    except Exception as exc:
+        if is_missing_schema_error(exc):
+            logger.warning("v2 schema not provisioned; returning an empty action center summary")
+            zero = 0
+            return {
+                "tasks_count": zero, "risks_count": zero, "missing_evidence_count": zero,
+                "needs_review_count": zero, "expiring_documents_count": zero,
+                "covered_requirements_count": zero, "partial_requirements_count": zero,
+                "missing_requirements_count": zero, "open_tasks": zero, "overdue_tasks": zero,
+                "open_risks": zero, "critical_risks": zero, "missing_evidence": zero,
+                "needs_review": zero, "expiring_soon": zero, "overall_readiness": 0.0,
+            }
+        raise
+
+
+async def _action_center_summary(campus_id, db: AsyncSession, current_user: dict):
     active_campus = await get_active_campus_id(db, current_user["id"], campus_id)
     
     # 1. My Tasks Count (OPEN or IN_PROGRESS)

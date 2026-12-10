@@ -85,3 +85,14 @@ async def get_db_session() -> AsyncGenerator[AsyncSession, None]:
             yield session
         finally:
             await session.close()
+
+
+def is_missing_schema_error(exc: BaseException) -> bool:
+    """True when a query failed because a v2 table is not provisioned in this
+    database. The v2 schema comes from the alembic migrations; until they are
+    applied, a workspace should read empty rather than error."""
+    name = type(exc).__name__
+    message = str(getattr(exc, "orig", exc))
+    if name in {"UndefinedTableError", "ProgrammingError", "UndefinedObjectError"}:
+        return True
+    return "does not exist" in message and ("relation" in message or "table" in message)

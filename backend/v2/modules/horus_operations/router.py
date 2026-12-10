@@ -11,6 +11,9 @@ from v2.modules.horus_operations.models import V2HorusActionLog, V2MockAudit, V2
 from v2.modules.horus_operations.mock_audit import MockAuditService
 from v2.modules.horus_operations.briefing import BriefingService
 
+import logging
+logger = logging.getLogger(__name__)
+
 router = APIRouter(prefix="/horus", tags=["Horus Operations"])
 
 def verify_campus_isolation(campus_id: uuid.UUID, current_user: dict):
@@ -56,7 +59,14 @@ async def get_latest_briefing(
     verify_campus_isolation(campus_id, current_user)
     
     today = datetime.utcnow().date()
-    briefing = await BriefingService.get_or_generate_daily_briefing(db, campus_id, today)
+    from v2.core.database import is_missing_schema_error
+    try:
+        briefing = await BriefingService.get_or_generate_daily_briefing(db, campus_id, today)
+    except Exception as exc:
+        if is_missing_schema_error(exc):
+            logger.warning("v2 schema not provisioned; returning an empty briefing")
+            return {"id": None, "date": today.isoformat(), "summary_content": ""}
+        raise
     return {
         "id": str(briefing.id),
         "date": briefing.date.isoformat(),

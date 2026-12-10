@@ -234,6 +234,17 @@ async def list_standards(
     """
     List standards with aggregated campus readiness scores.
     """
+    from v2.core.database import is_missing_schema_error
+    try:
+        return await _list_standards(campus_id, db, current_user)
+    except Exception as exc:
+        if is_missing_schema_error(exc):
+            logger.warning("v2 schema not provisioned; returning an empty standards list")
+            return []
+        raise
+
+
+async def _list_standards(campus_id, db: AsyncSession, current_user: dict):
     active_campus = await get_active_campus_id(db, current_user["id"], campus_id)
     
     # Sync all standards from V1 if needed

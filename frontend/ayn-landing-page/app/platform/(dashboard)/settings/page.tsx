@@ -48,7 +48,7 @@ function SettingsContent() {
   const items = isArabic ? sectionsAr : sections
 
   return (
-    <div className={cn("mx-auto w-full platform-container-narrow pb-12", isArabic && "font-arabic")}>
+    <div className={cn("mx-auto w-full platform-container-wide pb-12", isArabic && "font-arabic")}>
       <header className="platform-page-header mb-4 pt-1">
         <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           {isArabic ? "إدارة النظام" : "Workspace"}

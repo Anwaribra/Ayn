@@ -50,13 +50,38 @@ async def get_action_logs(
         } for log in logs
     ]
 
+async def assert_campus_in_user_institution(db: AsyncSession, campus_id: uuid.UUID, current_user: dict):
+    """The campus must belong to the caller's institution.
+
+    The v2 campus id is its own uuid, so comparing it to the V1 institution id
+    on the user could only ever reject a legitimate request. The organization
+    row carries the institution id, so the membership test is made there.
+    """
+    institution_id = current_user.get("institutionId")
+    if not institution_id:
+        return
+    from v2.modules.organizations.models import Campus
+    stmt = select(Campus.id).where(
+        Campus.id == campus_id,
+        Campus.organization_id == uuid.UUID(str(institution_id)),
+    )
+    if (await db.execute(stmt)).scalar_one_or_none() is None:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Access denied. Campus ID does not match user institution boundary.",
+        )
+
+
 @router.get("/briefings/latest")
 async def get_latest_briefing(
-    campus_id: uuid.UUID, 
+    campus_id: uuid.UUID | None = None, 
     db: AsyncSession = Depends(get_db_session),
     current_user: dict = Depends(get_current_user)
 ):
-    verify_campus_isolation(campus_id, current_user)
+    if campus_id is None:
+        from v2.modules.standards.router import get_active_campus_id
+        campus_id = await get_active_campus_id(db, current_user["id"], None)
+    await assert_campus_in_user_institution(db, campus_id, current_user)
     
     today = datetime.utcnow().date()
     from v2.core.database import is_missing_schema_error

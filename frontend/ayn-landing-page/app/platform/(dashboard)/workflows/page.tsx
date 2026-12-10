@@ -262,13 +262,13 @@ export default function WorkflowsPage() {
     <ProtectedRoute>
       <div dir={isArabic ? "rtl" : "ltr"} className={cn("mx-auto platform-container-wide animate-fade-in-up pb-24", isArabic && "font-arabic")}>
         <div className="px-4 pb-4 pt-6 md:px-6">
-          <div className="glass-panel rounded-[32px] p-6 md:p-8 relative overflow-hidden">
+          <div className="border border-border bg-card rounded-xl p-6 md:p-8 relative overflow-hidden">
             <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-primary/15 blur-[120px] pointer-events-none" />
             <div className="absolute -bottom-28 -left-16 w-72 h-72 rounded-full bg-emerald-500/10 blur-[140px] pointer-events-none" />
             <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-[0.2em] text-destructive bg-destructive/15 border border-destructive/40">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold uppercase tracking-[0.14em] text-destructive bg-destructive/15 border border-destructive/40">
                     {isArabic ? "بيتا" : "Beta"}
                   </span>
                 </div>
@@ -282,7 +282,7 @@ export default function WorkflowsPage() {
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="button"
-                  className="flex items-center gap-2 px-5 py-2.5 min-h-[44px] bg-primary text-primary-foreground rounded-xl font-bold text-xs shadow-[0_10px_24px_-10px_rgba(37,99,235,0.45)] hover:bg-primary/90 transition-colors"
+                  className="flex items-center gap-2 px-5 py-2.5 min-h-[44px] bg-primary text-primary-foreground rounded-xl font-semibold text-xs hover:bg-primary/90 transition-colors"
                   onClick={() => openBuilder()}
                 >
                   <Plus className="w-3.5 h-3.5" />
@@ -295,7 +295,7 @@ export default function WorkflowsPage() {
 
         <div className="px-4 md:px-6 space-y-6">
           {platformPipelines.length > 0 && (
-            <div className="glass-panel glass-border rounded-2xl p-4">
+            <div className="border border-border bg-card rounded-xl p-4">
               <div className="mb-1 flex items-center gap-2">
                 <Activity className="h-4 w-4 text-primary" />
                 <h2 className="text-sm font-semibold text-foreground">
@@ -347,7 +347,7 @@ export default function WorkflowsPage() {
             isLoading={isLoading}
           />
 
-          <div className="glass-panel rounded-2xl p-2 flex flex-wrap gap-2 glass-border">
+          <div className="border border-border bg-card rounded-xl p-2 flex flex-wrap gap-2 glass-border">
             {[
               { key: "workflows" as const, label: isArabic ? "الأتمتة" : "Automations", icon: Workflow },
               { key: "runs" as const, label: isArabic ? "النشاط" : "Activity", icon: Activity },
@@ -358,7 +358,7 @@ export default function WorkflowsPage() {
                 onClick={() => setTab(item.key)}
                 className={cn(
                   "px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-widest ui-motion flex items-center gap-2",
-                  tab === item.key ? "bg-primary text-primary-foreground shadow-lg" : "glass-button text-muted-foreground",
+                  tab === item.key ? "bg-primary text-primary-foreground " : "border border-border bg-card text-muted-foreground",
                 )}
               >
                 <item.icon className="w-4 h-4" />

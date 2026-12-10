@@ -122,8 +122,8 @@ export default function NotificationsPage() {
               type="button"
               onClick={() => setFilter("all")}
               className={cn(
-                "min-h-[38px] rounded-[12px] px-3 text-sm font-medium transition-colors",
-                filter === "all" ? "bg-primary text-primary-foreground" : "glass-button text-muted-foreground hover:text-foreground",
+                "min-h-[38px] rounded-lg px-3 text-sm font-medium transition-colors",
+                filter === "all" ? "bg-primary text-primary-foreground" : "border border-border bg-card text-muted-foreground hover:text-foreground",
               )}
             >
               {isArabic ? "الكل" : "All"}
@@ -132,8 +132,8 @@ export default function NotificationsPage() {
               type="button"
               onClick={() => setFilter("unread")}
               className={cn(
-                "min-h-[38px] rounded-[12px] px-3 text-sm font-medium transition-colors",
-                filter === "unread" ? "bg-primary text-primary-foreground" : "glass-button text-muted-foreground hover:text-foreground",
+                "min-h-[38px] rounded-lg px-3 text-sm font-medium transition-colors",
+                filter === "unread" ? "bg-primary text-primary-foreground" : "border border-border bg-card text-muted-foreground hover:text-foreground",
               )}
             >
               {isArabic ? "غير مقروء" : "Unread"}
@@ -142,7 +142,7 @@ export default function NotificationsPage() {
               type="button"
               onClick={handleMarkAllRead}
               className={cn(
-                "flex min-h-[38px] items-center gap-1.5 rounded-[12px] px-3 text-sm font-medium text-primary glass-button transition-colors hover:bg-primary/10",
+                "flex min-h-[38px] items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-primary border border-border bg-card transition-colors hover:bg-primary/10",
                   "ms-2",
                   isArabic && "flex-row-reverse",
               )}
@@ -156,12 +156,12 @@ export default function NotificationsPage() {
 
       <div className="space-y-2">
         {isLoading ? (
-          <div className="flex items-center justify-center rounded-[20px] border border-[var(--glass-border)] bg-[var(--glass-soft-bg)] py-16">
+          <div className="flex items-center justify-center rounded-xl border border-border bg-card py-16">
             <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
           </div>
         ) : filteredNotifications.length === 0 ? (
-          <div className="rounded-[20px] border border-[var(--glass-border)] bg-[var(--glass-soft-bg)] p-10 text-center">
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-[16px] border border-[var(--glass-border-subtle)] bg-[var(--glass-bg)]">
+          <div className="rounded-xl border border-border bg-card p-10 text-center">
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-lg border border-border bg-card">
               <Bell className="h-5 w-5 text-muted-foreground" />
             </div>
             <h3 className="mb-2 text-base font-semibold text-foreground">
@@ -186,15 +186,15 @@ export default function NotificationsPage() {
                 }
               }}
               className={cn(
-                "group relative flex cursor-pointer gap-4 overflow-hidden rounded-[18px] border p-4 transition-colors",
+                "group relative flex cursor-pointer gap-4 overflow-hidden rounded-xl border p-4 transition-colors",
                 "focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900",
                 !n.isRead
                   ? "border-primary/25 bg-primary/5"
-                  : "border-[var(--glass-border)] bg-[var(--glass-soft-bg)] hover:bg-[var(--glass-strong-bg)]",
+                  : "border-border bg-card hover:bg-muted/40",
               )}
               onClick={() => navigateToRelated(n)}
             >
-              <div className={cn("mt-0.5 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-[14px] border border-[var(--glass-border-subtle)] bg-[var(--glass-bg)]", !n.isRead ? "" : "opacity-80")}>
+              <div className={cn("mt-0.5 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg border border-border bg-card", !n.isRead ? "" : "opacity-80")}>
                 {getIcon(n.type)}
               </div>
               <div className="min-w-0 flex-1">

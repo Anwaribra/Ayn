@@ -122,7 +122,7 @@ function ProgressBar({ value }: { value: number }) {
   return (
     <div className="relative h-2 overflow-hidden rounded-full bg-muted">
       <motion.div
-        className="h-full rounded-full bg-gradient-to-r from-primary to-primary/70"
+        className="h-full rounded-full bg-primary"
         initial={{ width: 0 }}
         animate={{ width: `${value}%` }}
         transition={{ duration: 0.8, ease: "easeOut" }}
@@ -171,14 +171,14 @@ function WorkspaceCreateModal({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/50"
             onClick={onClose}
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            className="relative w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-2xl"
+            className="relative w-full max-w-md rounded-xl border border-border bg-card p-6"
           >
             <h2 className="text-lg font-bold text-foreground">
               {isArabic ? "إنشاء مساحة عمل جديدة" : "Create new workspace"}
@@ -297,9 +297,8 @@ function UpgradeContent() {
       <motion.section
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-2xl border border-border/60 bg-gradient-to-br from-card via-card to-primary/[0.04] p-6 sm:p-8"
+        className="relative overflow-hidden rounded-xl border border-border bg-card p-6 sm:p-8"
       >
-        <div className="pointer-events-none absolute -inset-x-20 -top-20 h-64 bg-gradient-radial from-primary/8 to-transparent blur-3xl" />
 
         <div className={cn("relative flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between", isArabic && "sm:flex-row-reverse")}>
           <div className={cn("space-y-3", isArabic && "text-right")}>
@@ -319,7 +318,7 @@ function UpgradeContent() {
             <button
               type="button"
               onClick={() => setDemoOpen(true)}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 ui-motion hover:bg-primary/90 hover:shadow-primary/30 active:scale-[0.98]"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground ui-motion hover:bg-primary/90 active:scale-[0.98]"
             >
               {copy.requestDemo}
               <ArrowRight className={cn("h-4 w-4", isArabic && "rotate-180")} />
@@ -420,12 +419,12 @@ function UpgradeContent() {
           className={cn(
             "relative rounded-2xl border p-5 ui-motion",
             !hasHorus
-              ? "border-primary/30 bg-card shadow-lg shadow-primary/5"
+              ? "border-primary/40 bg-card"
               : "border-border bg-card/60",
           )}
         >
           {!hasHorus && (
-            <div className="absolute -top-2.5 left-4 inline-flex items-center gap-1 rounded-full border border-primary/30 bg-card px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-primary shadow-sm">
+            <div className="absolute -top-2.5 left-4 inline-flex items-center gap-1 rounded-full border border-primary/30 bg-card px-3 py-0.5 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
               <CheckCheck className="h-3 w-3" />
               {isArabic ? "خطتك الحالية" : "Your plan"}
             </div>
@@ -477,11 +476,11 @@ function UpgradeContent() {
           className={cn(
             "relative rounded-2xl border-2 p-5 ui-motion",
             hasHorus
-              ? "border-primary/40 bg-card shadow-xl shadow-primary/10"
+              ? "border-primary/40 bg-card"
               : "border-border bg-card/60",
           )}
         >
-          <div className="absolute -top-2.5 left-4 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-primary to-primary/80 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-lg">
+          <div className="absolute -top-2.5 left-4 inline-flex items-center gap-1 rounded-full bg-primary px-3 py-0.5 text-xs font-semibold uppercase tracking-[0.14em] text-primary-foreground">
             <Rocket className="h-3 w-3" />
             {isArabic ? "الأفضل" : "Recommended"}
           </div>
@@ -520,7 +519,7 @@ function UpgradeContent() {
             <button
               type="button"
               onClick={() => setDemoOpen(true)}
-              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 ui-motion hover:bg-primary/90 active:scale-[0.98]"
+              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground ui-motion hover:bg-primary/90 active:scale-[0.98]"
             >
               {copy.requestDemo}
               <ArrowRight className={cn("h-4 w-4", isArabic && "rotate-180")} />

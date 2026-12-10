@@ -113,7 +113,7 @@ function getStatusBadge(status: DerivedStatus, isArabic: boolean) {
       return {
         label: isArabic ? "لم يبدأ" : "Not Started",
         icon: Circle,
-        className: "border-[var(--border border-border)] bg-[var(--glass-soft-bg)] text-muted-foreground",
+        className: "border-border bg-[var(--glass-soft-bg)] text-muted-foreground",
       }
   }
 }
@@ -519,7 +519,7 @@ export default function StandardsPage() {
           />
 
           <div className={cn("mx-auto flex w-full platform-container-wide flex-col gap-6 px-4 pb-12 pt-3 md:px-6 xl:px-8", isArabic && "font-arabic")} dir={isArabic ? "rtl" : "ltr"}>
-            <section className="relative overflow-hidden rounded-xl border border-border bg-card/50 p-5 sm:p-7 lg:p-8 dark:border-white/10 dark:bg-white/[0.03]">
+            <section className="relative overflow-hidden rounded-xl border border-border bg-card p-5 sm:p-7 lg:p-8 dark:border-white/10 dark:bg-white/[0.03]">
 
               <div className="relative z-10 grid gap-6 xl:grid-cols-[minmax(0,1.1fr)_440px]">
                 <div className="space-y-5">
@@ -542,25 +542,25 @@ export default function StandardsPage() {
                   </div>
 
                   <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-                    <div className="rounded-2xl border border-border bg-card/60 p-4 dark:bg-white/[0.02] dark:border-white/8">
+                    <div className="border-s border-border ps-4 first:border-s-0 first:ps-0 dark:border-white/10">
                       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-foreground/70">
                         {isArabic ? "أطر المكتبة" : "Library frameworks"}
                       </p>
                       <p className="mt-2 text-2xl font-semibold text-foreground">{publicStandards.length}</p>
                     </div>
-                    <div className="rounded-2xl border border-border bg-card/60 p-4 dark:bg-white/[0.02] dark:border-white/8">
+                    <div className="border-s border-border ps-4 first:border-s-0 first:ps-0 dark:border-white/10">
                       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-foreground/70">
                         {isArabic ? "نقاط المعايير" : "Criteria Points"}
                       </p>
                       <p className="mt-2 text-2xl font-semibold text-foreground">{totalCriteria}</p>
                     </div>
-                    <div className="rounded-2xl border border-border bg-card/60 p-4 dark:bg-white/[0.02] dark:border-white/8">
+                    <div className="border-s border-border ps-4 first:border-s-0 first:ps-0 dark:border-white/10">
                       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-foreground/70">
                         {isArabic ? "تم تحليلها" : "Analyzed"}
                       </p>
                       <p className="mt-2 text-2xl font-semibold text-[var(--status-success)]">{analyzedFrameworks}</p>
                     </div>
-                    <div className="rounded-2xl border border-border bg-card/60 p-4 dark:bg-white/[0.02] dark:border-white/8">
+                    <div className="border-s border-border ps-4 first:border-s-0 first:ps-0 dark:border-white/10">
                       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-foreground/70">
                         {isArabic ? "متوسط التغطية" : "Avg Coverage"}
                       </p>
@@ -590,12 +590,12 @@ export default function StandardsPage() {
                               : "Import a framework or start analysis to surface readiness signals."}
                         </p>
                       </div>
-                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--border border-border-subtle)] bg-[var(--glass-bg)]">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-border bg-[var(--glass-bg)]">
                         <Activity className="h-5 w-5 text-muted-foreground" />
                       </div>
                     </div>
                     {weakestStandard && (
-                      <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-[var(--border border-border-subtle)] bg-[var(--glass-bg)] px-3 py-2.5">
+                      <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-border bg-[var(--glass-bg)] px-3 py-2.5">
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--status-critical-border)] bg-[var(--status-critical-bg)] px-2 py-0.5 text-xs font-bold text-[var(--status-critical)]">
                           {Math.round(insightsById.get(weakestStandard.id)?.coveragePct ?? 0)}%
                           {isArabic ? " تغطية" : " coverage"}
@@ -613,7 +613,7 @@ export default function StandardsPage() {
 
                   <div className="rounded-xl border border-border bg-card/80 p-5 dark:bg-white/[0.04] dark:border-white/10">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--border border-border-subtle)] bg-[var(--glass-bg)]">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-border bg-[var(--glass-bg)]">
                         <Layers3 className="h-5 w-5 text-primary" />
                       </div>
                       <div>
@@ -631,7 +631,7 @@ export default function StandardsPage() {
                       {categories.slice(0, 4).map((category) => (
                         <span
                           key={category}
-                          className="rounded-full border border-[var(--border border-border-subtle)] bg-[var(--glass-bg)] px-2.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                          className="rounded-full border border-border bg-[var(--glass-bg)] px-2.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
                           {category}
                         </span>
                       ))}
@@ -678,14 +678,14 @@ export default function StandardsPage() {
                       "rounded-2xl border px-3 py-1.5 text-xs font-semibold ui-motion",
                       activeTab === tab.id
                         ? "border-primary/40 bg-primary/10 text-primary"
-                        : "border-[var(--border border-border-subtle)] bg-[var(--glass-soft-bg)] text-muted-foreground hover:border-primary/25 hover:text-foreground",
+                        : "border-border bg-[var(--glass-soft-bg)] text-muted-foreground hover:border-primary/25 hover:text-foreground",
                     )}
                   >
                     {tab.label}
                   </button>
                 ))}
 
-                <div className="mx-1 h-4 w-px bg-[var(--border border-border-subtle)]" />
+                <div className="mx-1 h-4 w-px bg-border" />
 
                 {/* Compact filter selects */}
                 <select
@@ -791,7 +791,7 @@ export default function StandardsPage() {
                             </div>
                             <div className="min-w-0 space-y-2">
                               <div className="flex flex-wrap items-center gap-2">
-                                <span className="rounded-full border border-[var(--border border-border-subtle)] bg-[var(--glass-bg)] px-2 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+                                <span className="rounded-full border border-border bg-[var(--glass-bg)] px-2 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
                                   {standard.code || "STD-LIB"}
                                 </span>
                                 <span
@@ -813,7 +813,7 @@ export default function StandardsPage() {
                                   own direction instead of putting the ellipsis on the right. */}
                               <h3
                                 dir="auto"
-                                className="line-clamp-3 text-xl font-black leading-tight text-foreground transition-colors group-hover:text-primary sm:text-2xl"
+                                className="line-clamp-3 text-lg font-semibold leading-snug text-foreground transition-colors group-hover:text-primary"
                               >
                                 {getStandardDisplayTitle(standard, isArabic)}
                               </h3>
@@ -848,7 +848,7 @@ export default function StandardsPage() {
                           )}
                         </div>
 
-                        <div className="mt-4 rounded-lg border border-[var(--border border-border-subtle)] bg-[var(--glass-bg)] px-4 py-3">
+                        <div className="mt-4 rounded-lg border border-border bg-[var(--glass-bg)] px-4 py-3">
                           <CoverageBar
                             standardId={standard.id}
                             compact
@@ -1100,13 +1100,13 @@ export default function StandardsPage() {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-                      <div className="rounded-2xl border border-[var(--border border-border)] bg-[var(--glass-bg)] px-3.5 py-2.5 flex-1 min-w-[90px] sm:flex-none">
+                      <div className="rounded-2xl border border-border bg-[var(--glass-bg)] px-3.5 py-2.5 flex-1 min-w-[90px] sm:flex-none">
                         <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
                           {copy.criteriaLabel}
                         </p>
                         <p className="mt-1 text-lg font-black text-foreground">{selectedStandard.criteriaCount}</p>
                       </div>
-                      <div className="rounded-2xl border border-[var(--border border-border)] bg-[var(--glass-bg)] px-3.5 py-2.5 flex-1 min-w-[90px] sm:flex-none">
+                      <div className="rounded-2xl border border-border bg-[var(--glass-bg)] px-3.5 py-2.5 flex-1 min-w-[90px] sm:flex-none">
                         <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
                           {copy.coverageLabel}
                         </p>
@@ -1114,7 +1114,7 @@ export default function StandardsPage() {
                           {Math.round(selectedInsight?.coveragePct ?? 0)}%
                         </p>
                       </div>
-                      <div className="rounded-2xl border border-[var(--border border-border)] bg-[var(--glass-bg)] px-3.5 py-2.5 flex-1 min-w-[90px] sm:flex-none">
+                      <div className="rounded-2xl border border-border bg-[var(--glass-bg)] px-3.5 py-2.5 flex-1 min-w-[90px] sm:flex-none">
                         <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
                           {copy.mappedLabel}
                         </p>
@@ -1139,7 +1139,7 @@ export default function StandardsPage() {
                   <div className="flex items-center gap-2 mt-2 sm:mt-0 w-full sm:w-auto">
                     <Button
                       variant="outline"
-                      className="glass-button rounded-2xl border-[var(--border border-border)] text-foreground flex-1 sm:flex-none py-2 h-auto text-sm"
+                      className="glass-button rounded-2xl border-border text-foreground flex-1 sm:flex-none py-2 h-auto text-sm"
                       onClick={() => router.push(`/platform/standards/${selectedStandard.id}`)}
                     >
                       {copy.openStandardBtn}
@@ -1155,7 +1155,7 @@ export default function StandardsPage() {
 
                 <div className="flex flex-col flex-1 overflow-y-auto custom-scrollbar">
                   <div className="flex-1 bg-card/20 px-4 py-5 sm:px-10 sm:py-8">
-                  <div className="mb-6 rounded-[24px] border border-[var(--border border-border)] bg-[var(--glass-bg)] p-4">
+                  <div className="mb-6 rounded-[24px] border border-border bg-[var(--glass-bg)] p-4">
                     <CoverageBar
                       standardId={selectedStandard.id}
                       result={

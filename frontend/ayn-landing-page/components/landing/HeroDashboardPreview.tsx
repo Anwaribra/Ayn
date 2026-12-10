@@ -20,7 +20,10 @@ export function HeroDashboardPreview() {
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_160%_at_10%_-30%,rgba(59,111,217,0.14),transparent_60%)]" />
 
         <div className="relative flex items-center justify-between gap-3">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+          <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+            <span className="rounded-md border border-foreground/15 bg-foreground/[0.04] px-1.5 py-0.5 text-[10px] tracking-[0.14em] text-foreground/60">
+              Sample
+            </span>
             {HERO_MOCK.institution}
           </p>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-600/20 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-emerald-700">
@@ -62,6 +65,7 @@ export function HeroDashboardPreview() {
         </div>
 
         <p className="relative mt-7 border-t border-border/50 pt-4 text-[13px] leading-relaxed text-muted-foreground sm:text-sm">
+          <span className="text-muted-foreground/70">Illustrative workspace, not a customer. </span>
           {HERO_MOCK.reports.gapAnalyses} gap analyses across {HERO_MOCK.trackedStandards} tracked standards this cycle.
         </p>
       </div>

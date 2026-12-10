@@ -87,12 +87,26 @@ export function LandingNavbar({
   const pathname = usePathname()
   const { user, logout } = useAuth()
   const [isCompact, setIsCompact] = useState(false)
+  const [dockVisible, setDockVisible] = useState(false)
   const [activeSection, setActiveSection] = useState("home")
   const [menuOpen, setMenuOpen] = useState(false)
   const isScrollingRef = useRef(false)
+  const lastScrollY = useRef(0)
 
   useEffect(() => {
-    const onScroll = () => setIsCompact(window.scrollY > 24)
+    // The dock sits over the page, so it steps out of the way while the page
+    // scrolls down and comes back on the way up or when the page settles.
+    const onScroll = () => {
+      const y = window.scrollY
+      setIsCompact(y > 24)
+      const delta = y - lastScrollY.current
+      if (Math.abs(delta) > 6) {
+        // Only after the hero, and only on the way back up: the dock never sits
+        // over the first viewport and never covers copy while you read down.
+        setDockVisible(delta < 0 && y > 600)
+        lastScrollY.current = y
+      }
+    }
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
@@ -390,7 +404,20 @@ export function LandingNavbar({
 
       {/* Mobile dock, home page only: every tab has somewhere to go. */}
       {pathname === "/" && (
-        <div className="ayn-nav-dock ayn-nav-glass" role="navigation" aria-label="Sections">
+        <div
+          className="ayn-nav-dock ayn-nav-glass"
+          role="navigation"
+          aria-label="Sections"
+          aria-hidden={!dockVisible}
+          style={{
+            transform: dockVisible
+              ? "translateX(-50%) translateY(0)"
+              : "translateX(-50%) translateY(140%)",
+            opacity: dockVisible ? 1 : 0,
+            pointerEvents: dockVisible ? "auto" : "none",
+            transition: "transform 240ms ease, opacity 200ms ease",
+          }}
+        >
           {[
             { icon: Home, key: "home", label: "Home", id: "main-content" },
             { icon: Brain, key: "horus", label: "Horus", id: "horus-intelligence" },

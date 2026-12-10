@@ -28,8 +28,11 @@ export function SocialProofStrip() {
         transition={{ duration: 0.5 }}
         className="mx-auto max-w-5xl"
       >
-        <p className="mb-5 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-          Evidence maps to the frameworks quality offices already answer to
+        <p className="mb-2 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+          Frameworks Ayn covers
+        </p>
+        <p className="mb-5 text-center text-xs text-muted-foreground/70">
+          Standards the product maps evidence to. Not customers, logos or certifications.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
           {FRAMEWORKS.map((name) => (

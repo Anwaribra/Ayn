@@ -45,6 +45,9 @@ export function HorusIntelligenceSection() {
             <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
               Ask Horus
             </span>
+            <span className="rounded-md border border-foreground/15 bg-foreground/[0.04] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground/60">
+              Example
+            </span>
           </div>
           <div className="space-y-3 rounded-3xl border border-border/60 bg-card/50 p-4 text-left backdrop-blur-sm md:p-6">
             <div className="rounded-2xl border border-border/50 bg-background/60 px-5 py-4">

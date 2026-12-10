@@ -53,8 +53,6 @@ function truncateForCard(text: string, max = 190): string {
 }
 import { resolveStandardColorClass } from "@/lib/standard-color"
 import { usePageTitle } from "@/hooks/use-page-title"
-import { GlassCard } from "@/components/ui/glass-card"
-import { GlassPanel } from "@/components/ui/glass-panel"
 import { CoverageBar } from "@/components/platform/coverage-bar"
 
 type MappingState = "not_started" | "analyzing" | "complete"
@@ -631,7 +629,7 @@ export default function StandardsPage() {
                       {categories.slice(0, 4).map((category) => (
                         <span
                           key={category}
-                          className="rounded-full border border-border bg-[var(--glass-bg)] px-2.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                          className="rounded-full border border-border bg-[var(--glass-bg)] px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                           {category}
                         </span>
                       ))}
@@ -752,7 +750,7 @@ export default function StandardsPage() {
             <section className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-5">
               {isLoading || insightsLoading ? (
                 Array.from({ length: 6 }).map((_, i) => (
-                  <div key={i} className="h-[320px] animate-pulse rounded-xl glass-panel border border-border" />
+                  <div key={i} className="h-[320px] animate-pulse rounded-xl border border-border bg-card" />
                 ))
               ) : visibleStandards.length > 0 ? (
                   visibleStandards.map((standard) => {
@@ -762,13 +760,10 @@ export default function StandardsPage() {
                   const isRecommended = weakestStandard?.id === standard.id
 
                   return (
-                    <GlassCard
+                    <div
                       key={standard.id}
-                      variant={2}
-                      hoverEffect
-                      shine
                       className={cn(
-                        "group cursor-pointer rounded-xl p-6 ui-motion border border-border bg-card hover:border-primary/30 hover:dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-primary/40",
+                        "group cursor-pointer rounded-xl p-6 ui-motion border border-border bg-card hover:border-primary/30 dark:bg-white/[0.03] dark:hover:border-primary/40",
                         isUnmapped && "opacity-70",
                       )}
                     >
@@ -901,7 +896,7 @@ export default function StandardsPage() {
                           )}
                         </div>
                       </div>
-                    </GlassCard>
+                    </div>
                   )
                 })
               ) : null}
@@ -920,15 +915,15 @@ export default function StandardsPage() {
                 </div>
               )}
               {visibleStandards.length === 0 && filteredStandards.length === 0 && (
-                <GlassPanel className="col-span-full rounded-xl border-2 border-dashed border border-border py-20 text-center" hoverEffect>
-                  <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-border bg-card shadow-sm">
+                <div className="col-span-full rounded-xl border border-dashed border-border py-20 text-center">
+                  <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-border bg-card">
                     <Search className="h-8 w-8 text-muted-foreground/50" />
                   </div>
                   <h4 className="text-xl font-bold text-foreground">{copy.noFrameworks}</h4>
                   <p className="mx-auto mt-2 max-w-sm text-sm font-medium text-muted-foreground">
                     {copy.noFrameworksDesc}
                   </p>
-                </GlassPanel>
+                </div>
               )}
             </section>
           </div>
@@ -948,16 +943,15 @@ export default function StandardsPage() {
               }}
               onDrop={handleDrop}
             >
-              <GlassCard
-                variant={3}
+              <div
                 className={cn(
-                  "relative w-full max-w-lg overflow-hidden rounded-xl p-10 ui-motion duration-300 border border-border",
-                  isDragOver && "scale-[1.02] border-primary/50 ring-4 ring-primary/20 shadow-primary/20",
+                  "relative w-full max-w-lg overflow-hidden rounded-xl bg-card p-10 ui-motion duration-300 border border-border",
+                  isDragOver && "scale-[1.02] border-primary/50 ring-4 ring-primary/20",
                 )}
               >
 
                 <div className="flex flex-col items-center space-y-6 text-center">
-                  <div className="flex h-20 w-20 items-center justify-center rounded-[24px] bg-primary/10">
+                  <div className="flex h-20 w-20 items-center justify-center rounded-xl bg-primary/10">
                     <FileUp className="h-10 w-10 text-primary" />
                   </div>
                   <div className="space-y-2">
@@ -979,7 +973,7 @@ export default function StandardsPage() {
                     onDrop={handleDrop}
                     className={cn(
                       "group relative flex w-full cursor-pointer flex-col items-center rounded-xl border-2 border-dashed p-8 ui-motion duration-300",
-                      isDragOver ? "border-primary/50 bg-primary/5" : "border border-border glass-button",
+                      isDragOver ? "border-primary/50 bg-primary/5" : "border border-border bg-card",
                     )}
                   >
                     <input
@@ -1008,7 +1002,7 @@ export default function StandardsPage() {
                     ) : (
                       <>
                         <Upload className="mx-auto mb-4 h-8 w-8 text-muted-foreground transition-colors group-hover:text-primary" />
-                        <p className="text-sm font-semibold uppercase tracking-widest text-muted-foreground group-hover:text-primary">
+                        <p className="text-sm font-semibold uppercase tracking-[0.14em] text-muted-foreground group-hover:text-primary">
                           {copy.selectPDF}
                         </p>
                         <p className="mt-1 text-xs text-muted-foreground">{copy.dragDrop}</p>
@@ -1023,14 +1017,14 @@ export default function StandardsPage() {
                         setIsPDFModalOpen(false)
                         setSelectedFile(null)
                       }}
-                      className="glass-button h-14 flex-1 rounded-2xl border-2 text-foreground"
+                      className="h-14 flex-1 rounded-lg border border-border text-foreground"
                     >
                       {copy.cancel}
                     </Button>
                     <Button
                       onClick={handlePDFUpload}
                       disabled={isImporting || !selectedFile}
-                      className="h-14 flex-1 rounded-2xl bg-primary text-primary-foreground shadow-primary/20"
+                      className="h-14 flex-1 rounded-lg bg-primary text-primary-foreground"
                     >
                       {isImporting ? (
                         <>
@@ -1046,7 +1040,7 @@ export default function StandardsPage() {
                     </Button>
                   </div>
                 </div>
-              </GlassCard>
+              </div>
             </div>
           )}
         </AnimatePresence>
@@ -1059,7 +1053,7 @@ export default function StandardsPage() {
                   {/* Close button absolutely positioned on mobile to save space from the top */}
                   <button
                     onClick={() => setIsDetailsOpen(false)}
-                    className="absolute end-4 top-4 sm:hidden glass-button h-9 w-9 rounded-xl flex items-center justify-center p-0 ui-motion z-10"
+                    className="absolute end-4 top-4 sm:hidden h-9 w-9 rounded-lg border border-border flex items-center justify-center p-0 ui-motion z-10"
                   >
                     <X className="h-4 w-4 text-muted-foreground" />
                   </button>
@@ -1075,7 +1069,7 @@ export default function StandardsPage() {
                         <GraduationCap className="h-6 w-6 sm:h-10 sm:w-10" />
                       </div>
                       <div className="min-w-0">
-                        <h3 dir="auto" className="line-clamp-2 break-words text-xl font-black text-foreground sm:text-3xl">
+                        <h3 dir="auto" className="line-clamp-2 break-words text-xl font-semibold text-foreground">
                           {selectedStandard.title}
                         </h3>
                         <div className="mt-1.5 flex flex-wrap items-center gap-2 sm:gap-3 opacity-90">
@@ -1086,13 +1080,13 @@ export default function StandardsPage() {
                             formatFilterLabel(selectedStandard.region, "Global") && (
                             <>
                               <div className="hidden sm:block h-1 w-1 rounded-full bg-border" />
-                              <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground break-keep">
+                              <span className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground break-keep">
                                 {formatFilterLabel(selectedStandard.category)}
                               </span>
                             </>
                           )}
                           <div className="hidden sm:block h-1 w-1 rounded-full bg-border" />
-                          <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground break-keep">
+                          <span className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground break-keep">
                             {formatFilterLabel(selectedStandard.region, "Global")}
                           </span>
                         </div>
@@ -1100,25 +1094,25 @@ export default function StandardsPage() {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-                      <div className="rounded-2xl border border-border bg-[var(--glass-bg)] px-3.5 py-2.5 flex-1 min-w-[90px] sm:flex-none">
-                        <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                      <div className="border-s border-border ps-3.5 first:border-s-0 first:ps-0 flex-1 min-w-[90px] sm:flex-none">
+                        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                           {copy.criteriaLabel}
                         </p>
-                        <p className="mt-1 text-lg font-black text-foreground">{selectedStandard.criteriaCount}</p>
+                        <p className="mt-1 text-lg font-semibold text-foreground">{selectedStandard.criteriaCount}</p>
                       </div>
-                      <div className="rounded-2xl border border-border bg-[var(--glass-bg)] px-3.5 py-2.5 flex-1 min-w-[90px] sm:flex-none">
-                        <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                      <div className="border-s border-border ps-3.5 first:border-s-0 first:ps-0 flex-1 min-w-[90px] sm:flex-none">
+                        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                           {copy.coverageLabel}
                         </p>
-                        <p className="mt-1 text-lg font-black text-primary">
+                        <p className="mt-1 text-lg font-semibold text-primary">
                           {Math.round(selectedInsight?.coveragePct ?? 0)}%
                         </p>
                       </div>
-                      <div className="rounded-2xl border border-border bg-[var(--glass-bg)] px-3.5 py-2.5 flex-1 min-w-[90px] sm:flex-none">
-                        <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                      <div className="border-s border-border ps-3.5 first:border-s-0 first:ps-0 flex-1 min-w-[90px] sm:flex-none">
+                        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                           {copy.mappedLabel}
                         </p>
-                        <p className="mt-1 text-lg font-black text-foreground">
+                        <p className="mt-1 text-lg font-semibold text-foreground">
                           {selectedInsight?.mapped ?? 0}
                           <span className="ms-1 text-xs font-semibold text-muted-foreground">
                             / {selectedInsight?.totalMapped ?? selectedStandard.criteriaCount}
@@ -1139,14 +1133,14 @@ export default function StandardsPage() {
                   <div className="flex items-center gap-2 mt-2 sm:mt-0 w-full sm:w-auto">
                     <Button
                       variant="outline"
-                      className="glass-button rounded-2xl border-border text-foreground flex-1 sm:flex-none py-2 h-auto text-sm"
+                      className="rounded-lg border-border text-foreground flex-1 sm:flex-none py-2 h-auto text-sm"
                       onClick={() => router.push(`/platform/standards/${selectedStandard.id}`)}
                     >
                       {copy.openStandardBtn}
                     </Button>
                     <button
                       onClick={() => setIsDetailsOpen(false)}
-                      className="hidden sm:flex glass-button h-[44px] w-[44px] rounded-2xl items-center justify-center p-0 ui-motion"
+                      className="hidden sm:flex h-[44px] w-[44px] rounded-lg border border-border items-center justify-center p-0 ui-motion"
                     >
                       <X className="h-5 w-5 text-muted-foreground" />
                     </button>
@@ -1155,7 +1149,7 @@ export default function StandardsPage() {
 
                 <div className="flex flex-col flex-1 overflow-y-auto custom-scrollbar">
                   <div className="flex-1 bg-card/20 px-4 py-5 sm:px-10 sm:py-8">
-                  <div className="mb-6 rounded-[24px] border border-border bg-[var(--glass-bg)] p-4">
+                  <div className="mb-6 rounded-xl border border-border p-4">
                     <CoverageBar
                       standardId={selectedStandard.id}
                       result={
@@ -1171,14 +1165,14 @@ export default function StandardsPage() {
                     />
                   </div>
 
-                  <h4 className="mb-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">
+                  <h4 className="mb-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     <Activity className="h-4 w-4 text-primary" />
                     {copy.evidenceMapping}
                   </h4>
 
                         <div className="space-y-3">
                     {mappingStatus === "analyzing" ? (
-                      <div className="glass-panel border border-border flex flex-col items-center justify-center rounded-[24px] border border-dashed p-10 text-center">
+                      <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border p-10 text-center">
                         <Loader2 className="mb-4 h-8 w-8 animate-spin text-primary" />
                         <p className="font-bold text-muted-foreground">{copy.analysisInProgress}</p>
                       </div>
@@ -1188,7 +1182,7 @@ export default function StandardsPage() {
                         return (
                           <div
                             key={mapping.criterion_id}
-                            className="glass-panel border border-border flex flex-col gap-2 rounded-2xl p-5 transition-colors"
+                            className="border border-border rounded-xl p-4 transition-colors"
                           >
                             <div className="flex items-start justify-between gap-4">
                               <div className="flex min-w-0 items-start gap-3">
@@ -1219,7 +1213,7 @@ export default function StandardsPage() {
                         )
                       })
                     ) : (
-                      <div className="glass-panel border border-border flex flex-col items-center justify-center rounded-[24px] border border-dashed p-10 text-center">
+                      <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border p-10 text-center">
                         <Loader2 className="mb-3 h-6 w-6 animate-spin text-primary opacity-50" />
                         <p className="font-bold text-muted-foreground">{copy.loadingCriteria}</p>
                       </div>

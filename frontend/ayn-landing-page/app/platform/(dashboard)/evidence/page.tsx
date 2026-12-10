@@ -570,16 +570,13 @@ function EvidenceContent() {
         <div className="relative overflow-hidden rounded-xl sm:rounded-xl border border-border bg-card p-5 sm:p-7 ">
           <div className="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
-                {copy.title}
-              </h1>
-              <p className="mt-1 text-sm text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 {copy.subtitle}
               </p>
             </div>
 
             <label className={cn(
-              "group relative shrink-0 overflow-hidden rounded-2xl bg-primary text-primary-foreground px-6 py-3 font-semibold text-sm cursor-pointer hover:bg-primary/90 ui-motion flex items-center gap-2 active:scale-95 self-start",
+              "group relative shrink-0 overflow-hidden rounded-lg bg-primary text-primary-foreground px-6 py-3 font-semibold text-sm cursor-pointer hover:bg-primary/90 ui-motion flex items-center gap-2 active:scale-95 self-start",
               isUploading && "opacity-70 cursor-not-allowed"
             )}>
               <input
@@ -604,19 +601,19 @@ function EvidenceContent() {
           </div>
 
           <div className="relative z-10 mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div className="rounded-2xl border border-border bg-card px-4 py-3 ">
+            <div className="border-s border-border ps-4 first:border-s-0 first:ps-0 py-1 ">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{copy.total}</p>
               <p className="mt-1.5 text-xl font-semibold text-foreground">{vaultSummary.total}</p>
             </div>
-            <div className="rounded-2xl border border-border bg-card px-4 py-3 ">
+            <div className="border-s border-border ps-4 first:border-s-0 first:ps-0 py-1 ">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{copy.analyzed}</p>
               <p className="mt-1.5 text-xl font-semibold text-[var(--status-success)]">{vaultSummary.analyzed}</p>
             </div>
-            <div className="rounded-2xl border border-border bg-card px-4 py-3 ">
+            <div className="border-s border-border ps-4 first:border-s-0 first:ps-0 py-1 ">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{copy.linked}</p>
               <p className="mt-1.5 text-xl font-semibold text-primary">{vaultSummary.linked}</p>
             </div>
-            <div className="rounded-2xl border border-border bg-card px-4 py-3 ">
+            <div className="border-s border-border ps-4 first:border-s-0 first:ps-0 py-1 ">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{copy.confidence}</p>
               <p className="mt-1.5 text-xl font-semibold text-foreground">
                 {vaultSummary.avgConfidence > 0 ? `${vaultSummary.avgConfidence}%` : "—"}

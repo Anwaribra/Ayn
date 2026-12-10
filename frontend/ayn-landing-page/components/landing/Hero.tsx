@@ -9,14 +9,10 @@ import { ShinyButton } from "./landing-utils"
 
 const HeroDashboardPreview = dynamic(() => import("./HeroDashboardPreview").then(mod => mod.HeroDashboardPreview), { ssr: false })
 
-const STANDARDS = [
-  "ISO 21001", "NCAAA", "MOE Frameworks", "ABET", "QS Standards",
-  "EFQM", "CBUAE", "ISO 9001", "ANAB", "WASC",
-]
 
 export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") => void }) {
   return (
-    <section className="relative overflow-hidden px-4 py-16 sm:px-6 md:px-10 md:py-20 lg:px-14">
+    <section className="relative overflow-hidden px-4 pb-16 pt-16 sm:px-6 md:px-10 md:pb-20 md:pt-20 lg:px-14">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border/50 to-transparent z-20" />
         
@@ -43,7 +39,7 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
 
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center text-center">
         <motion.h1
-          className="mb-6 max-w-4xl text-5xl font-bold leading-[1.08] tracking-[-0.035em] text-foreground sm:text-6xl xl:text-7xl"
+          className="text-balance mb-6 max-w-4xl text-5xl font-bold leading-[1.08] tracking-[-0.035em] text-foreground sm:text-6xl xl:text-7xl"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.08 }}
@@ -60,7 +56,16 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.18 }}
         >
-          Map evidence to ISO, NCAAA, and global frameworks — then run guided compliance actions from the same AI workflow.
+          Map evidence to ISO, NCAAA, and global frameworks, then run guided compliance actions from the same AI workflow.
+        </motion.p>
+
+        <motion.p
+          className="mb-8 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground/80"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.22 }}
+        >
+          For quality assurance offices in universities and colleges
         </motion.p>
 
         <motion.div
@@ -72,7 +77,7 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
           <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} className="w-full sm:w-auto">
             <ShinyButton
               onClick={() => onOpenDemo("demo")}
-              className="w-full rounded-full bg-[#0A0A0A] px-8 py-5 text-base font-bold text-white shadow-[0_0_40px_rgba(0,0,0,0.2)] dark:shadow-[0_0_40px_rgba(255,255,255,0.1)] ui-motion sm:w-auto"
+              className="w-full rounded-full bg-[linear-gradient(180deg,#548cee,#2b57b4)] px-8 py-5 text-base font-bold text-white shadow-[0_10px_30px_-12px_rgba(43,87,180,0.9),inset_0_1px_0_rgba(255,255,255,0.35)] transition-all sm:w-auto"
             >
               Book a Demo
               <ArrowRight className="ml-2 h-5 w-5" />
@@ -83,7 +88,7 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
               size="lg"
               variant="outline"
               asChild
-              className="w-full rounded-full border-border/60 bg-background/50 backdrop-blur-md px-8 py-5 text-base font-medium text-foreground ui-motion sm:w-auto"
+              className="w-full rounded-full border-border/60 bg-background/50 backdrop-blur-md px-8 py-5 text-base font-medium text-foreground transition-all sm:w-auto"
             >
               <Link href="/signup">Create account</Link>
             </Button>
@@ -97,53 +102,6 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
           className="relative mt-4 w-full md:mt-6"
         >
           <HeroDashboardPreview />
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 0.8 }}
-          className="mt-10 w-full overflow-hidden md:mt-12"
-          style={{
-            maskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
-            WebkitMaskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
-          }}
-        >
-          <div className="flex group w-max">
-            <div className="hero-marquee flex items-center gap-8 md:gap-12">
-              {STANDARDS.map((s) => (
-                <span key={s} className="inline-flex shrink-0 items-center gap-3">
-                  <span className="whitespace-nowrap text-sm font-medium tracking-wide text-muted-foreground/70 md:text-base">
-                    {s}
-                  </span>
-                  <span className="h-1 w-1 rounded-full bg-primary/40" />
-                </span>
-              ))}
-            </div>
-            <div className="hero-marquee flex items-center gap-8 md:gap-12" aria-hidden>
-              {STANDARDS.map((s) => (
-                <span key={s + "_dup"} className="inline-flex shrink-0 items-center gap-3">
-                  <span className="whitespace-nowrap text-sm font-medium tracking-wide text-muted-foreground/70 md:text-base">
-                    {s}
-                  </span>
-                  <span className="h-1 w-1 rounded-full bg-primary/40" />
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <style>{`
-            @keyframes hero-marquee {
-              from { transform: translateX(0); }
-              to   { transform: translateX(-50%); }
-            }
-            .hero-marquee {
-              animation: hero-marquee 32s linear infinite;
-            }
-            .group:hover .hero-marquee {
-              animation-play-state: paused;
-            }
-          `}</style>
         </motion.div>
       </div>
     </section>

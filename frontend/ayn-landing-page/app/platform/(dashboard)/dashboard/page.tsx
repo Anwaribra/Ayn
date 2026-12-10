@@ -326,8 +326,8 @@ function DashboardContent() {
             </span>
           </div>
           <div
-            className="max-h-[160px] overflow-y-auto border-t border-border/70 pt-3 text-sm leading-relaxed text-muted-foreground custom-scrollbar whitespace-pre-wrap"
-            dir={isArabic ? "rtl" : "ltr"}
+            className="max-h-[160px] overflow-y-auto border-t border-border/70 pt-3 text-start text-sm leading-relaxed text-muted-foreground custom-scrollbar whitespace-pre-wrap"
+            dir="auto"
           >
             {latestBriefing ? latestBriefing.summary_content : (
               <div className="flex flex-col items-center justify-center py-6 text-muted-foreground">

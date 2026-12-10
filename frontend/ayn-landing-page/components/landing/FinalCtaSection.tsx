@@ -23,7 +23,7 @@ export function FinalCtaSection({ onOpenDemo }: { onOpenDemo?: (type: "demo" | "
             Ready to operate
           </span>
 
-          <h2 className="text-3xl font-bold leading-[1.12] tracking-tight text-foreground sm:text-4xl md:text-[2.5rem]">
+          <h2 className="text-balance text-3xl font-bold leading-[1.12] tracking-tight text-foreground sm:text-4xl md:text-[2.5rem]">
             Deploy your compliance{" "}
             <span className="text-muted-foreground">infrastructure today.</span>
           </h2>
@@ -37,7 +37,7 @@ export function FinalCtaSection({ onOpenDemo }: { onOpenDemo?: (type: "demo" | "
           <button
             type="button"
             onClick={() => onOpenDemo?.("demo")}
-            className="inline-flex items-center gap-2 rounded-full bg-[#0A0A0A] px-6 py-3 text-sm font-semibold text-white shadow-[0_4px_20px_rgba(0,0,0,0.1)] ui-motion hover:scale-[1.02] hover:bg-black"
+            className="inline-flex items-center gap-2 rounded-full bg-[linear-gradient(180deg,#548cee,#2b57b4)] px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_26px_-14px_rgba(43,87,180,0.95),inset_0_1px_0_rgba(255,255,255,0.3)] transition-all hover:scale-[1.02] hover:brightness-105"
           >
             Book a Demo
             <ArrowRight className="h-4 w-4" />

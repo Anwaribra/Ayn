@@ -5,8 +5,6 @@ import Link from "next/link"
 import { motion } from "framer-motion"
 import { Mail, Loader2 } from "lucide-react"
 import { toast } from "sonner"
-import { BuiltByThinker } from "@/components/built-by-thinker"
-import { AynLogo } from "@/components/ayn-logo"
 
 const CONTACT_EMAIL = "anwarmousa100@gmail.com"
 
@@ -26,7 +24,7 @@ const links = {
   ],
   Company: [
     { label: "About", href: "/#about" },
-    { label: "Security", href: "/security" },
+    { label: "Security", href: "/#security" },
     { label: "FAQ", href: "/faq" },
     { label: "Contact", href: `mailto:${CONTACT_EMAIL}` },
     { label: "Log in", href: "/login" },
@@ -85,7 +83,9 @@ export function LandingFooter({
         <div className="mb-12 grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-6">
           <div className="lg:col-span-3">
             <Link href="/" className="group mb-6 inline-block transition-opacity hover:opacity-90">
-              <AynLogo size="md" variant="on-dark" />
+              <span className="text-4xl font-bold tracking-tighter text-white flex items-center leading-none">
+                Ayn<span className="text-primary">.</span>
+              </span>
             </Link>
 
             <p className="mb-6 max-w-md text-[14px] font-light leading-relaxed text-white/50">
@@ -98,7 +98,7 @@ export function LandingFooter({
               <p className="mb-3 text-xs font-light text-white/40">Product updates and pilot announcements.</p>
               <form
                 onSubmit={handleNewsletter}
-                className="flex items-center rounded-[1.25rem] border border-white/10 bg-white/[0.03] p-1 ui-motion duration-300 focus-within:border-primary/50 focus-within:bg-white/[0.05]"
+                className="flex items-center rounded-[1.25rem] border border-white/10 bg-white/[0.03] p-1 transition-all duration-300 focus-within:border-primary/50 focus-within:bg-white/[0.05]"
               >
                 <input
                   type="email"
@@ -139,7 +139,7 @@ export function LandingFooter({
                       >
                         <span className="relative">
                           {label}
-                          <span className="absolute -bottom-1 left-0 h-px w-0 bg-white/30 ui-motion duration-300 group-hover:w-full" />
+                          <span className="absolute -bottom-1 left-0 h-px w-0 bg-white/30 transition-all duration-300 group-hover:w-full" />
                         </span>
                       </Link>
                     </li>
@@ -151,10 +151,9 @@ export function LandingFooter({
         </div>
 
         <div className="flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-8 sm:flex-row">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-light text-white/40">
-            <p>© {new Date().getFullYear()} Ayn Platform. All rights reserved.</p>
-            <BuiltByThinker className="text-white" />
-          </div>
+          <p className="text-[13px] font-light text-white/40">
+            © {new Date().getFullYear()} Ayn Platform. All rights reserved.
+          </p>
           <div className="flex items-center gap-6 text-[13px] font-light text-white/40">
             <Link href="/privacy" className="transition-colors hover:text-white">
               Privacy Policy

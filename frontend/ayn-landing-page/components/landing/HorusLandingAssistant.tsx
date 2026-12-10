@@ -157,13 +157,11 @@ export function HorusLandingAssistant() {
     <>
       {/* Floating Trigger Button */}
       <div className={cn(
-        "fixed z-[100] select-none ui-motion duration-300 ease-out",
+        "fixed z-[100] select-none transition-all duration-300 ease-out",
         // Desktop: bottom right
         "lg:bottom-8 lg:right-8 lg:top-auto lg:translate-y-0",
-        // Mobile: vertically centered on the right edge
-        "max-lg:top-1/2 max-lg:-translate-y-1/2 max-lg:right-0",
-        // Mobile tucking behavior (half hidden)
-        isOpen ? "translate-x-0" : "max-lg:translate-x-[26px] max-lg:hover:translate-x-0 lg:translate-x-0"
+        // Mobile: bottom right, clear of the reading column and the mobile dock
+        "max-lg:bottom-[5.25rem] max-lg:right-3 max-lg:top-auto max-lg:translate-y-0"
       )}>
         <motion.button
           onClick={() => setIsOpen(!isOpen)}
@@ -171,8 +169,8 @@ export function HorusLandingAssistant() {
           whileHover={{ scale: 1.06, rotate: 5 }}
           whileTap={{ scale: 0.95 }}
           className={cn(
-            "relative flex h-14 w-14 items-center rounded-full border border-black/10 bg-white/80 text-zinc-800 shadow-lg outline-none backdrop-blur-lg ui-motion duration-300 hover:bg-white/90 hover:text-primary active:scale-95 dark:border-white/10 dark:bg-zinc-900/80 dark:text-zinc-200 dark:hover:bg-zinc-800/90",
-            !isOpen ? "max-lg:justify-start max-lg:ps-2.5 justify-center shadow-[0_0_20px_rgba(59,130,246,0.3)] animate-pulse-glow" : "justify-center"
+            "relative flex h-12 w-12 items-center justify-center rounded-full border border-black/10 bg-white/90 text-zinc-700 shadow-[0_8px_24px_-10px_rgba(15,23,42,0.45)] outline-none backdrop-blur-lg transition-all duration-300 hover:bg-white hover:text-primary active:scale-95 lg:h-14 lg:w-14 dark:border-white/10 dark:bg-zinc-900/80 dark:text-zinc-200 dark:hover:bg-zinc-800/90",
+            !isOpen && "shadow-[0_8px_26px_-10px_rgba(59,111,217,0.55)]"
           )}
         >
           <AnimatePresence mode="wait">
@@ -236,7 +234,7 @@ export function HorusLandingAssistant() {
               </div>
               <button
                 onClick={() => setIsOpen(false)}
-                className="w-7 h-7 rounded-full flex items-center justify-center text-white/40 hover:text-white hover:bg-white/5 ui-motion"
+                className="w-7 h-7 rounded-full flex items-center justify-center text-white/40 hover:text-white hover:bg-white/5 transition-all"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -248,7 +246,7 @@ export function HorusLandingAssistant() {
                 <div
                   key={msg.id}
                   className={cn(
-                    "flex flex-col max-w-[80%] rounded-2xl p-3 text-xs leading-relaxed ui-motion",
+                    "flex flex-col max-w-[80%] rounded-2xl p-3 text-xs leading-relaxed transition-all",
                     msg.sender === "user"
                       ? "ms-auto bg-primary text-primary-foreground rounded-tr-none text-right"
                       : "bg-white/5 border border-white/5 text-white/90 rounded-tl-none text-left"
@@ -281,7 +279,7 @@ export function HorusLandingAssistant() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: i * 0.04 }}
                         onClick={() => handleSend(faq.q)}
-                        className="text-[10px] text-white/70 bg-white/5 hover:bg-white/10 border border-white/5 px-2.5 py-1 rounded-full ui-motion cursor-pointer whitespace-nowrap"
+                        className="text-[10px] text-white/70 bg-white/5 hover:bg-white/10 border border-white/5 px-2.5 py-1 rounded-full transition-all cursor-pointer whitespace-nowrap"
                       >
                         {faq.q}
                       </motion.button>
@@ -299,14 +297,14 @@ export function HorusLandingAssistant() {
                 onChange={e => setInputValue(e.target.value)}
                 onKeyDown={e => e.key === "Enter" && handleSend(inputValue)}
                 placeholder={isArabic ? "اسأل حورس أي شيء..." : "Ask Horus anything..."}
-                className="flex-1 h-9 px-3 rounded-xl bg-black/40 border border-white/5 text-xs text-white outline-none focus:border-primary/40 ui-motion placeholder:text-white/20"
+                className="flex-1 h-9 px-3 rounded-xl bg-black/40 border border-white/5 text-xs text-white outline-none focus:border-primary/40 transition-all placeholder:text-white/20"
                 dir={isArabic ? "rtl" : "ltr"}
               />
               <button
                 onClick={() => handleSend(inputValue)}
                 disabled={!inputValue.trim()}
                 className={cn(
-                  "w-9 h-9 rounded-xl flex items-center justify-center ui-motion cursor-pointer",
+                  "w-9 h-9 rounded-xl flex items-center justify-center transition-all cursor-pointer",
                   inputValue.trim()
                     ? "bg-primary text-primary-foreground shadow-sm shadow-primary/20 hover:bg-primary/90"
                     : "bg-white/5 text-white/20 cursor-not-allowed"

@@ -6,8 +6,10 @@ import { AuthProvider } from "@/lib/auth-context"
 import { Toaster } from "@/components/ui/sonner"
 import { ThemeProvider } from "@/components/theme-provider"
 import { UiLanguageProvider } from "@/lib/ui-language-context"
-import { Geist, Geist_Mono, Outfit, Noto_Sans_Arabic } from "next/font/google"
+import { Geist, Geist_Mono, Outfit, Noto_Sans_Arabic, Plus_Jakarta_Sans } from "next/font/google"
 import "./globals.css"
+
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-sans", display: "swap" })
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" })
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" })
@@ -60,7 +62,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body suppressHydrationWarning className={`font-sans antialiased ${geist.variable} ${geistMono.variable} ${outfit.variable} ${notoArabic.variable} ${geist.className}`}>
+      <body suppressHydrationWarning className={`font-sans antialiased ${jakarta.variable} ${jakarta.className} ${geist.variable} ${geistMono.variable} ${outfit.variable} ${notoArabic.variable} ${geist.className}`}>
         <AuthProvider>
           <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange storageKey="ayn-theme">
             <UiLanguageProvider>

@@ -96,3 +96,14 @@ def is_missing_schema_error(exc: BaseException) -> bool:
     if name in {"UndefinedTableError", "ProgrammingError", "UndefinedObjectError"}:
         return True
     return "does not exist" in message and ("relation" in message or "table" in message)
+
+
+async def v2_schema_ready(session) -> bool:
+    """True when the v2 tables exist in this database. Cheap enough to check
+    before work that would otherwise fail or stall against a missing schema."""
+    from sqlalchemy import text
+    try:
+        result = await session.execute(text("SELECT to_regclass('v2_standards') IS NOT NULL"))
+        return bool(result.scalar())
+    except Exception:
+        return False

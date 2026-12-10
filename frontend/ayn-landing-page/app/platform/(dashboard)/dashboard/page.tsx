@@ -143,7 +143,7 @@ function DashboardContent() {
   )
 
   const { data: v2Summary } = useSWR<any>(
-    campusId ? `/api/v2/validation/action-center?campus_id=${campusId}` : null,
+    campusId ? `/api/v2/action-center/summary?campus_id=${campusId}` : null,
     fetcher
   )
 

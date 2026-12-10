@@ -245,6 +245,10 @@ async def list_standards(
 
 
 async def _list_standards(campus_id, db: AsyncSession, current_user: dict):
+    from v2.core.database import v2_schema_ready
+    if not await v2_schema_ready(db):
+        logger.warning("v2 schema not provisioned; returning an empty standards list")
+        return []
     active_campus = await get_active_campus_id(db, current_user["id"], campus_id)
     
     # Sync all standards from V1 if needed

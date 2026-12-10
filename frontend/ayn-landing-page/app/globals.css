@@ -990,7 +990,9 @@ html {
   font-family: var(--font-noto-arabic), "Noto Sans Arabic", "Arial", sans-serif;
 }
 
-html[data-ui-language="ar"] body {
+html[data-ui-language="ar"] body,
+html[lang="ar"] body,
+html[dir="rtl"] body {
   font-family:
     var(--font-noto-arabic),
     var(--font-arabic),

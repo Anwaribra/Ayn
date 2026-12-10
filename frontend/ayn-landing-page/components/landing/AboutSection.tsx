@@ -81,7 +81,7 @@ export function AboutSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ delay: i * 0.1, duration: 0.5, ease: "easeOut" }}
-              className="light-card group relative border border-border/60 bg-card/50 p-7 ui-motion duration-500 hover:border-border/80 hover:bg-card/80"
+              className="light-card group relative border border-border/60 bg-card/50 p-7 transition-all duration-500 hover:border-border/80 hover:bg-card/80"
             >
               <div className="w-10 h-10 rounded-xl bg-primary/[0.06] border border-primary/10 flex items-center justify-center mb-5 group-hover:bg-primary/[0.1] transition-colors">
                 <v.icon className="w-5 h-5 text-primary" />

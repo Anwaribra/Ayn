@@ -88,7 +88,7 @@ export function LandingFaqAccordion() {
                 setSearchQuery(e.target.value)
                 setOpenIndex(null)
               }}
-              className="light-card w-full py-3.5 pl-12 pr-12 text-sm text-foreground outline-none ui-motion placeholder:text-muted-foreground/50 focus:border-primary/40 focus:bg-card/80 focus:outline-none border border-border/60 bg-card/50"
+              className="light-card w-full py-3.5 pl-12 pr-12 text-sm text-foreground outline-none transition-all placeholder:text-muted-foreground/50 focus:border-primary/40 focus:bg-card/80 focus:outline-none border border-border/60 bg-card/50"
             />
             {searchQuery && (
               <button
@@ -131,7 +131,7 @@ export function LandingFaqAccordion() {
                     <Icon className="w-4 h-4" strokeWidth={1.5} />
                   </motion.div>
                   <span className={cn(
-                    "flex-1 text-base md:text-lg font-semibold tracking-tight ui-motion duration-300",
+                    "flex-1 text-base md:text-lg font-semibold tracking-tight transition-all duration-300",
                     isOpen ? "text-foreground" : "text-muted-foreground group-hover:text-foreground"
                   )}>
                     {item.question}
@@ -187,7 +187,7 @@ export function LandingFaqAccordion() {
               </p>
               <button
                 onClick={() => setSearchQuery("")}
-                className="inline-flex items-center justify-center py-2 px-4 rounded-xl bg-foreground hover:bg-foreground/90 text-background text-xs font-bold ui-motion cursor-pointer shadow-sm"
+                className="inline-flex items-center justify-center py-2 px-4 rounded-xl bg-foreground hover:bg-foreground/90 text-background text-xs font-bold transition-all cursor-pointer shadow-sm"
               >
                 Clear Search Query
               </button>

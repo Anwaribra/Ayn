@@ -9,10 +9,6 @@ import { ShinyButton } from "./landing-utils"
 
 const HeroDashboardPreview = dynamic(() => import("./HeroDashboardPreview").then(mod => mod.HeroDashboardPreview), { ssr: false })
 
-const STANDARDS = [
-  "ISO 21001", "NCAAA", "MOE Frameworks", "ABET", "QS Standards",
-  "EFQM", "CBUAE", "ISO 9001", "ANAB", "WASC",
-]
 
 export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") => void }) {
   return (
@@ -106,53 +102,6 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
           className="relative mt-4 w-full md:mt-6"
         >
           <HeroDashboardPreview />
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 0.8 }}
-          className="mt-10 w-full overflow-hidden pb-1 md:mt-12"
-          style={{
-            maskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
-            WebkitMaskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
-          }}
-        >
-          <div className="flex group w-max">
-            <div className="hero-marquee flex items-center gap-8 md:gap-12">
-              {STANDARDS.map((s) => (
-                <span key={s} className="inline-flex shrink-0 items-center gap-3">
-                  <span className="whitespace-nowrap text-sm font-medium tracking-wide text-muted-foreground/70 md:text-base">
-                    {s}
-                  </span>
-                  <span className="h-1 w-1 rounded-full bg-primary/40" />
-                </span>
-              ))}
-            </div>
-            <div className="hero-marquee flex items-center gap-8 md:gap-12" aria-hidden>
-              {STANDARDS.map((s) => (
-                <span key={s + "_dup"} className="inline-flex shrink-0 items-center gap-3">
-                  <span className="whitespace-nowrap text-sm font-medium tracking-wide text-muted-foreground/70 md:text-base">
-                    {s}
-                  </span>
-                  <span className="h-1 w-1 rounded-full bg-primary/40" />
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <style>{`
-            @keyframes hero-marquee {
-              from { transform: translateX(0); }
-              to   { transform: translateX(-50%); }
-            }
-            .hero-marquee {
-              animation: hero-marquee 32s linear infinite;
-            }
-            .group:hover .hero-marquee {
-              animation-play-state: paused;
-            }
-          `}</style>
         </motion.div>
       </div>
     </section>

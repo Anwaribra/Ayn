@@ -148,17 +148,12 @@ function PlatformSidebarComponent({ open, onToggle }: SidebarProps) {
         open ? "w-[var(--sidebar-width)]" : "w-[var(--sidebar-collapsed)]"
       )}
     >
-      {/* Ambient Glow behind the sidebar */}
-      <div className="absolute inset-y-4 start-2.5 end-2.5 bg-gradient-to-tr from-primary/20 via-blue-500/5 to-transparent blur-3xl rounded-2xl pointer-events-none -z-10 opacity-70" />
-
 
       {/* Floating Curved Glass Sidebar Dock */}
       <div className={cn(
-        "relative flex-1 flex flex-col my-4 mx-2.5 backdrop-blur-2xl border shadow-[0_8px_32px_rgba(0,0,0,0.15)] ui-motion duration-300 z-10 overflow-hidden",
-        isCollapsed ? "rounded-2xl" : isArabic ? "rounded-r-2xl rounded-l-[100px]" : "rounded-l-2xl rounded-r-[100px]",
-        isDark 
-          ? "bg-black/15 border-white/5 shadow-black/60" 
-          : "bg-white/12 border-black/5 shadow-black/5"
+        "relative flex-1 flex flex-col my-4 mx-2.5 rounded-xl border bg-[var(--layer-1)] ui-motion duration-300 z-10 overflow-hidden",
+        isDark ? "border-white/10" : "border-border",
+        isCollapsed && "mx-2"
       )}>
         {/* Header / Logo */}
         <div
@@ -217,14 +212,14 @@ function PlatformSidebarComponent({ open, onToggle }: SidebarProps) {
                   href={item.href}
                   className={cn(
                     "flex items-center gap-3 p-2 ui-motion duration-300 outline-none border",
-                    isCollapsed ? "w-10 h-10 justify-center rounded-full" : "w-full justify-start rounded-xl",
+                    isCollapsed ? "w-10 h-10 justify-center rounded-lg" : "w-full justify-start rounded-lg",
                     active 
-                      ? "bg-primary/10 border-primary/20 shadow-sm" 
+                      ? "bg-primary/10 border-primary/20" 
                       : "border-transparent hover:bg-foreground/[0.04] dark:hover:bg-white/5"
                   )}>
                   <div className={cn(
                     "flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ui-motion duration-300",
-                    active ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground"
+                    active ? "bg-primary text-primary-foreground" : "text-muted-foreground"
                   )}>
                     <item.icon className="h-4 w-4" strokeWidth={active ? 2.5 : 2} />
                   </div>

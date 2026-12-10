@@ -29,14 +29,8 @@ export function ComplianceHealthBar({ covered, partial, missing, total, classNam
   return (
     <div
       ref={ref}
-      className={cn("platform-surface premium-surface border-border/50 p-3.5 sm:p-4", className)}
+      className={cn(className)}
     >
-      <div className="mb-3 flex items-start justify-end gap-3">
-        <span className="shrink-0 rounded-full border border-primary/20 bg-primary/10 px-2.5 py-1 text-xs font-semibold tabular-nums text-primary">
-          {pct}% {isArabic ? "مطابق" : "met"}
-        </span>
-      </div>
-
       <div className="h-2 w-full overflow-hidden rounded-full bg-muted/50 border border-border/50">
         {hasData && (
           <motion.div
@@ -56,9 +50,15 @@ export function ComplianceHealthBar({ covered, partial, missing, total, classNam
           <span className="h-3 w-px bg-border" aria-hidden="true" />
           <span>{missing} {isArabic ? "مفقود" : "missing"}</span>
         </div>
-        <span className="font-medium text-foreground">
-          {hasData ? `${covered + partial}/${total}` : "0/0"}
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="font-semibold tabular-nums text-primary">
+            {pct}% {isArabic ? "مطابق" : "met"}
+          </span>
+          <span className="h-3 w-px bg-border" aria-hidden="true" />
+          <span className="font-medium tabular-nums text-foreground">
+            {hasData ? `${covered + partial}/${total}` : "0/0"}
+          </span>
+        </div>
       </div>
     </div>
   )

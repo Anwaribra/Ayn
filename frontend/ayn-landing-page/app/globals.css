@@ -990,27 +990,14 @@ html {
   font-family: var(--font-noto-arabic), "Noto Sans Arabic", "Arial", sans-serif;
 }
 
-/* The Arabic body font has to win over the .font-sans utility on <body>,
-   which sits in a later cascade layer than this file, so specificity alone
-   does not decide it. Overriding the variable the utility reads does. */
-html[lang="ar"],
-html[dir="rtl"],
-html[data-ui-language="ar"] {
-  --font-sans: var(--font-noto-arabic), "Noto Sans Arabic", "Arial", sans-serif;
-}
-
-html[data-ui-language="ar"] body,
+/* Arabic body copy. Tailwind's .font-sans utility ships a literal stack and
+   wins over this rule on layer order, and the Noto variable lives on <body>
+   (from next/font), not on <html>, so the rule targets body and is marked
+   important rather than relying on specificity. */
 html[lang="ar"] body,
-html[dir="rtl"] body {
-  font-family:
-    var(--font-noto-arabic),
-    var(--font-arabic),
-    var(--font-inter),
-    var(--font-geist),
-    "Noto Sans Arabic",
-    "Inter",
-    "Segoe UI",
-    sans-serif;
+html[dir="rtl"] body,
+html[data-ui-language="ar"] body {
+  font-family: var(--font-noto-arabic), "Noto Sans Arabic", "Arial", sans-serif !important;
 }
 
 .auth-solid-input {

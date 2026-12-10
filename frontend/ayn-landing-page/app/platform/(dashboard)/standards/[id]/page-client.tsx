@@ -155,7 +155,7 @@ export function StandardDetailPageClient() {
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <Button
-              className="rounded-2xl bg-primary text-primary-foreground shadow-[0_18px_36px_-20px_rgba(37,99,235,0.45)]"
+              className="rounded-2xl bg-primary text-primary-foreground "
               onClick={() => router.push(`/platform/gap-analysis?standardId=${standardId}`)}
             >
               <ArrowUpRight className={cn("h-4 w-4", isArabic && "rotate-180")} />
@@ -177,7 +177,7 @@ export function StandardDetailPageClient() {
           {isArabic ? "العودة إلى المعايير" : "Back to standards"}
         </Link>
 
-        <section className="glass-card relative overflow-hidden rounded-[32px] p-6 sm:p-8">
+        <section className="border border-border bg-card relative overflow-hidden rounded-xl p-6 sm:p-8">
           <div className="pointer-events-none absolute right-0 top-0 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.14),transparent_70%)] blur-3xl" />
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(37,99,235,0.45),transparent)]" />
 
@@ -186,7 +186,7 @@ export function StandardDetailPageClient() {
               <div className="flex items-start gap-4">
                 <div
                   className={cn(
-                    "flex h-12 w-12 shrink-0 items-center justify-center rounded-[18px] bg-gradient-to-br text-white shadow-xl sm:h-16 sm:w-16 sm:rounded-[22px]",
+                    "flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary text-white sm:h-16 sm:w-16 sm:rounded-lg",
                     resolveStandardColorClass(standard.color),
                   )}
                 >
@@ -194,12 +194,12 @@ export function StandardDetailPageClient() {
                 </div>
                 <div className="min-w-0 space-y-3">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full border border-[var(--glass-border-subtle)] bg-[var(--glass-bg)] px-2.5 py-1 text-xs font-bold uppercase tracking-[0.16em] text-primary">
+                    <span className="rounded-full border border-[var(--glass-border-subtle)] bg-[var(--glass-bg)] px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
                       {standard.code || "STD-LIB"}
                     </span>
                     <span
                       className={cn(
-                        "rounded-full border px-2.5 py-1 text-xs font-bold uppercase tracking-[0.16em]",
+                        "rounded-full border px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.14em]",
                         readinessClass,
                       )}
                     >
@@ -221,25 +221,25 @@ export function StandardDetailPageClient() {
 
               <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 <div className="rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-soft-bg)] p-4">
-                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     {isArabic ? "المعايير الفرعية" : "Criteria"}
                   </p>
                   <p className="mt-2 text-2xl font-black text-foreground">{criteriaCount}</p>
                 </div>
                 <div className="rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-soft-bg)] p-4">
-                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     {isArabic ? "مغطاة" : "Covered"}
                   </p>
                   <p className="mt-2 text-2xl font-black text-[var(--status-success)]">{coveredCriteria}</p>
                 </div>
                 <div className="rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-soft-bg)] p-4">
-                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     {isArabic ? "التغطية" : "Coverage"}
                   </p>
                   <p className="mt-2 text-2xl font-black text-primary">{coveragePct}%</p>
                 </div>
                 <div className="rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-soft-bg)] p-4">
-                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     {isArabic ? "وقت الإعداد التقريبي" : "Estimated Setup"}
                   </p>
                   <p className="mt-2 text-lg font-black text-foreground">
@@ -250,7 +250,7 @@ export function StandardDetailPageClient() {
             </div>
 
             <div className="space-y-4">
-              <div className="rounded-[28px] border border-[var(--glass-border)] bg-[linear-gradient(180deg,var(--glass-soft-bg),color-mix(in_srgb,var(--glass-soft-bg)_72%,transparent))] p-5">
+              <div className="rounded-xl border border-[var(--glass-border)] bg-card p-5">
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
                   {isArabic ? "بيانات الإطار" : "Framework Metadata"}
                 </p>
@@ -285,7 +285,7 @@ export function StandardDetailPageClient() {
                 </div>
               </div>
 
-              <div className="rounded-[28px] border border-[var(--glass-border)] bg-[linear-gradient(180deg,var(--glass-soft-bg),color-mix(in_srgb,var(--glass-soft-bg)_72%,transparent))] p-5">
+              <div className="rounded-xl border border-[var(--glass-border)] bg-card p-5">
                 <CoverageBar
                   standardId={standardId}
                   result={{
@@ -300,7 +300,7 @@ export function StandardDetailPageClient() {
           </div>
         </section>
 
-        <section className="glass-panel rounded-[28px] border-[var(--glass-border)] p-5 sm:p-6">
+        <section className="border border-border bg-card rounded-xl border-[var(--glass-border)] p-5 sm:p-6">
           <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h3 className="text-xl font-bold text-foreground">
@@ -319,7 +319,7 @@ export function StandardDetailPageClient() {
                 className={cn(
                   "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ui-motion",
                   criteriaView === "tree"
-                    ? "bg-primary text-primary-foreground shadow-sm"
+                    ? "bg-primary text-primary-foreground "
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -331,7 +331,7 @@ export function StandardDetailPageClient() {
                 className={cn(
                   "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ui-motion",
                   criteriaView === "list"
-                    ? "bg-primary text-primary-foreground shadow-sm"
+                    ? "bg-primary text-primary-foreground "
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -345,7 +345,7 @@ export function StandardDetailPageClient() {
             <StandardsTreeV2 standardId={standardId} />
           ) : (
             !criteria || criteria.length === 0 ? (
-              <div className="rounded-[28px] border border-dashed border-[var(--glass-border)] py-16 text-center">
+              <div className="rounded-xl border border-dashed border-[var(--glass-border)] py-16 text-center">
                 <CheckCircle2 className="mx-auto mb-4 h-12 w-12 text-muted-foreground opacity-50" />
                 <p className="text-muted-foreground">
                   {isArabic ? "لا توجد معايير فرعية بعد" : "No criteria defined yet"}
@@ -356,7 +356,7 @@ export function StandardDetailPageClient() {
                 {criteria.map((criterion: Criterion, index: number) => (
                   <div
                     key={criterion.id}
-                    className="rounded-[24px] border border-[var(--glass-border-subtle)] bg-[var(--glass-bg)] p-4 transition-colors hover:border-[var(--glass-border)]"
+                    className="rounded-xl border border-[var(--glass-border-subtle)] bg-[var(--glass-bg)] p-4 transition-colors hover:border-[var(--glass-border)]"
                   >
                     <div className="flex items-start gap-4">
                       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--glass-border-subtle)] bg-[var(--glass-soft-bg)] text-sm font-bold text-foreground">

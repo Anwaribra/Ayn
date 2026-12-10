@@ -204,7 +204,7 @@ export function StandardsTemplates({ isOpen, onClose, onSelect }: StandardsTempl
                       >
                         <div className="flex items-start gap-4">
                           <div className={cn(
-                            "w-12 h-12 rounded-xl bg-gradient-to-br flex items-center justify-center flex-shrink-0",
+                            "w-12 h-12 rounded-lg bg-primary flex items-center justify-center flex-shrink-0",
                             template.color
                           )}>
                             <template.iconComponent className="w-6 h-6 text-white" />

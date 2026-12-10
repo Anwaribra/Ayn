@@ -72,7 +72,7 @@ export function Hero({ onOpenDemo }: { onOpenDemo: (type: "demo" | "pricing") =>
           <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} className="w-full sm:w-auto">
             <ShinyButton
               onClick={() => onOpenDemo("demo")}
-              className="w-full rounded-full bg-[#0A0A0A] px-8 py-5 text-base font-bold text-white shadow-[0_0_40px_rgba(0,0,0,0.2)] dark:shadow-[0_0_40px_rgba(255,255,255,0.1)] transition-all sm:w-auto"
+              className="w-full rounded-full bg-[linear-gradient(180deg,#548cee,#2b57b4)] px-8 py-5 text-base font-bold text-white shadow-[0_10px_30px_-12px_rgba(43,87,180,0.9),inset_0_1px_0_rgba(255,255,255,0.35)] transition-all sm:w-auto"
             >
               Book a Demo
               <ArrowRight className="ml-2 h-5 w-5" />

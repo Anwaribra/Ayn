@@ -92,3 +92,4 @@ frontend/ayn-landing-page/audit.js
 frontend/ayn-landing-page/check.mjs
 frontend/ayn-landing-page/check390.js
 frontend/ayn-landing-page/*.js
+frontend/ayn-landing-page/rb-*.js

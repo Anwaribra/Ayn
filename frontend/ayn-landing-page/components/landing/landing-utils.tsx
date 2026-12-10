@@ -100,12 +100,12 @@ export function ShinyButton({
     <div className="relative inline-block group">
       {href ? (
         <Link href={href}>
-          <Button size={size} className={`relative overflow-hidden transition-transform duration-300 hover:bg-[#0A0A0A] hover:text-white text-white ${className}`} {...props}>
+          <Button size={size} className={`relative overflow-hidden transition-transform duration-300 hover:bg-[#2b57b4] hover:text-white text-white ${className}`} {...props}>
             {buttonContent}
           </Button>
         </Link>
       ) : (
-        <Button size={size} className={`relative overflow-hidden transition-transform duration-300 hover:bg-[#0A0A0A] hover:text-white text-white ${className}`} {...props}>
+        <Button size={size} className={`relative overflow-hidden transition-transform duration-300 hover:bg-[#2b57b4] hover:text-white text-white ${className}`} {...props}>
           {buttonContent}
         </Button>
       )}

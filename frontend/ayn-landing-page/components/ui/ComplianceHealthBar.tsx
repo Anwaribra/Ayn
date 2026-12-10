@@ -51,25 +51,18 @@ export function ComplianceHealthBar({ covered, partial, missing, total, classNam
             initial={{ width: 0 }}
             animate={inView ? { width: barFill } : { width: 0 }}
             transition={{ duration: 0.8, ease: "circOut" }}
-            className="h-full rounded-full bg-gradient-to-r from-amber-500/80 via-primary to-emerald-500/90"
+            className="h-full rounded-full bg-primary"
           />
         )}
       </div>
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
-        <div className="flex flex-wrap gap-3">
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            {covered} {isArabic ? "مغطى" : "covered"}
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
-            {partial} {isArabic ? "جزئي" : "partial"}
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
-            {missing} {isArabic ? "مفقود" : "missing"}
-          </span>
+        <div className="flex flex-wrap items-center gap-3 tabular-nums">
+          <span>{covered} {isArabic ? "مغطى" : "covered"}</span>
+          <span className="h-3 w-px bg-border" aria-hidden="true" />
+          <span>{partial} {isArabic ? "جزئي" : "partial"}</span>
+          <span className="h-3 w-px bg-border" aria-hidden="true" />
+          <span>{missing} {isArabic ? "مفقود" : "missing"}</span>
         </div>
         <span className="font-medium text-foreground">
           {hasData ? `${covered + partial}/${total}` : "0/0"}

@@ -34,81 +34,6 @@ import { ComplianceHealthBar } from "@/components/ui/ComplianceHealthBar"
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json())
 
-// ─── Component: ReportsGauge ───────────────────────────────────────────────
-function ReportsGauge({ value, total }: { value: number; total: number }) {
-  const radius = 18
-  const strokeWidth = 3.5
-  const circumference = 2 * Math.PI * radius
-  const percent = Math.min((value / Math.max(total, 1)) * 100, 100)
-  const offset = circumference - (percent / 100) * circumference
-
-  return (
-    <div className="relative flex items-center justify-center h-12 w-12 shrink-0">
-      <svg className="w-full h-full transform -rotate-90" viewBox="0 0 44 44">
-        <circle
-          className="text-muted/30 dark:text-muted/10"
-          strokeWidth={strokeWidth}
-          stroke="currentColor"
-          fill="transparent"
-          r={radius}
-          cx="22"
-          cy="22"
-        />
-        <circle
-          className="text-emerald-500"
-          strokeWidth={strokeWidth}
-          strokeDasharray={circumference}
-          strokeDashoffset={offset}
-          strokeLinecap="round"
-          stroke="currentColor"
-          fill="transparent"
-          r={radius}
-          cx="22"
-          cy="22"
-        />
-      </svg>
-      <span className="absolute text-xs font-bold text-foreground">{value}</span>
-    </div>
-  )
-}
-
-// ─── Component: ComplianceGauge ────────────────────────────────────────────
-function ComplianceGauge({ value }: { value: number }) {
-  const radius = 16
-  const strokeWidth = 3
-  const circumference = 2 * Math.PI * radius
-  const offset = circumference - (value / 100) * circumference
-
-  return (
-    <div className="relative flex items-center justify-center h-10 w-10 shrink-0">
-      <svg className="w-full h-full transform -rotate-90" viewBox="0 0 38 38">
-        <circle
-          className="text-muted/30 dark:text-muted/10"
-          strokeWidth={strokeWidth}
-          stroke="currentColor"
-          fill="transparent"
-          r={radius}
-          cx="19"
-          cy="19"
-        />
-        <circle
-          className="text-emerald-500"
-          strokeWidth={strokeWidth}
-          strokeDasharray={circumference}
-          strokeDashoffset={offset}
-          strokeLinecap="round"
-          stroke="currentColor"
-          fill="transparent"
-          r={radius}
-          cx="19"
-          cy="19"
-        />
-      </svg>
-      <span className="absolute text-xs font-bold text-foreground">{value}</span>
-    </div>
-  )
-}
-
 export default function DashboardPage() {
   return (
     <ProtectedRoute>
@@ -285,9 +210,6 @@ function DashboardContent() {
               <p className="text-xs text-muted-foreground mt-1">{isArabic ? `${reportsTotal} إجمالي` : `${reportsTotal} total`}</p>
             </div>
           </div>
-          <div className="flex items-center justify-center">
-            <ReportsGauge value={reportsCount} total={reportsTotal} />
-          </div>
         </div>
       </div>
 
@@ -336,9 +258,6 @@ function DashboardContent() {
             <div className={isArabic ? "text-right" : ""}>
               <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">{isArabic ? "يتحسن" : "IMPROVING"}</p>
               <p className="text-xs font-semibold text-muted-foreground mt-0.5">{isArabic ? "صحة الامتثال" : "Compliance score"}</p>
-            </div>
-            <div className="flex items-center justify-center">
-              <ComplianceGauge value={readinessPercentage} />
             </div>
           </div>
           <p className="text-[28px] font-semibold text-foreground mt-4 tabular-nums tracking-tight">{readinessPercentage}%</p>

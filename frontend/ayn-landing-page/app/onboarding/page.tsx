@@ -422,6 +422,13 @@ export default function OnboardingPage() {
   const { isArabic } = useUiLanguage()
   const c = onbCopy(isArabic)
   const { user, isLoading: authLoading, refreshUser } = useAuth()
+  // The session is read from localStorage during the first render, so a signed-in
+  // visitor renders the wizard while the server rendered nothing. Hold the first
+  // client render to the server's output.
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => {
+    setMounted(true)
+  }, [])
   const [step, setStep] = useState(0)
   const [direction, setDirection] = useState(1)
   const [instName, setInstName] = useState("")
@@ -499,6 +506,8 @@ export default function OnboardingPage() {
     center: { x: 0, opacity: 1 },
     exit: (dir: number) => ({ x: dir * -80, opacity: 0 }),
   }
+
+  if (!mounted) return null
 
   if (authLoading || !user) return null
 

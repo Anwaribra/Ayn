@@ -122,7 +122,7 @@ function FileIcon({ mime, filename, className }: { mime?: string | null; filenam
       </div>
     )
   return (
-    <div className={cn("flex items-center justify-center rounded-lg bg-[var(--glass-soft-bg)] text-muted-foreground", className)}>
+    <div className={cn("flex items-center justify-center rounded-lg bg-card text-muted-foreground", className)}>
       <File className="h-4 w-4" />
     </div>
   )
@@ -174,14 +174,14 @@ function StatusBadge({ status, isArabic }: StatusBadgeProps) {
     pending: {
       label: "Pending",
       labelAr: "قيد الانتظار",
-      cls: "bg-[var(--glass-soft-bg)] text-muted-foreground border-[var(--glass-border)]",
+      cls: "bg-card text-muted-foreground border-border",
       icon: <Clock className="h-3 w-3" />,
     },
   }
   const info = map[s] ?? {
     label: status,
     labelAr: status,
-    cls: "bg-[var(--glass-soft-bg)] text-muted-foreground border-[var(--glass-border)]",
+    cls: "bg-card text-muted-foreground border-border",
     icon: <Clock className="h-3 w-3" />,
   }
   return (
@@ -202,7 +202,7 @@ function ConfidenceBar({ score }: { score?: number | null }) {
   const color = score >= 80 ? "bg-emerald-500" : score >= 60 ? "bg-yellow-400" : "bg-red-400"
   return (
     <div className="flex items-center gap-2">
-      <div className="h-1.5 w-16 overflow-hidden rounded-full bg-[var(--glass-border)]">
+      <div className="h-1.5 w-16 overflow-hidden rounded-full bg-border">
         <motion.div
           initial={{ width: 0 }}
           animate={{ width: `${score}%` }}
@@ -309,14 +309,14 @@ function UploadModal({ onClose, onDone, isArabic }: UploadModalProps) {
         animate={{ scale: 1, y: 0 }}
         exit={{ scale: 0.95, y: 12 }}
         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-        className="relative w-full max-w-xl overflow-hidden rounded-[32px] border border-[var(--glass-border-subtle)] bg-[var(--surface-modal)] p-7 shadow-xl"
+        className="relative w-full max-w-xl overflow-hidden rounded-xl border border-border bg-[var(--surface-modal)] p-7 "
         role="dialog"
         aria-modal="true"
       >
         {/* Header */}
         <div className="mb-5 flex items-center justify-between">
           <div>
-            <h2 className="text-lg font-black text-foreground">
+            <h2 className="text-lg font-semibold text-foreground">
               {isArabic ? "رفع الأدلة" : "Upload Evidence"}
             </h2>
             <p className="mt-0.5 text-xs text-muted-foreground">
@@ -325,7 +325,7 @@ function UploadModal({ onClose, onDone, isArabic }: UploadModalProps) {
           </div>
           <button
             onClick={onClose}
-            className="rounded-xl p-2 transition-colors hover:bg-[var(--glass-soft-bg)]"
+            className="rounded-xl p-2 transition-colors hover:bg-card"
             aria-label="Close"
           >
             <X className="h-4 w-4 text-muted-foreground" />
@@ -339,10 +339,10 @@ function UploadModal({ onClose, onDone, isArabic }: UploadModalProps) {
           onDrop={handleDrop}
           onClick={() => inputRef.current?.click()}
           className={cn(
-            "relative mb-4 flex min-h-[220px] cursor-pointer flex-col items-center justify-center gap-4 rounded-3xl border border-dashed p-8 ui-motion duration-200 ease-out",
+            "relative mb-4 flex min-h-[220px] cursor-pointer flex-col items-center justify-center gap-4 rounded-lg border border-dashed p-8 ui-motion duration-200 ease-out",
             isDragActive
-              ? "border-primary/60 bg-primary/10 shadow-md"
-              : "border-[var(--glass-border-subtle)] bg-[var(--glass-soft-bg)] hover:border-primary/30 hover:bg-primary/5",
+              ? "border-primary/60 bg-primary/10 "
+              : "border-border bg-card hover:border-primary/30 hover:bg-primary/5",
           )}
         >
           <input
@@ -353,7 +353,7 @@ function UploadModal({ onClose, onDone, isArabic }: UploadModalProps) {
             accept=".pdf,.docx,.doc,.txt,.png,.jpg,.jpeg,.webp"
             onChange={(e) => e.target.files && addFiles(e.target.files)}
           />
-          <div className="flex h-14 w-14 items-center justify-center rounded-3xl border border-[var(--glass-border-subtle)] bg-[var(--surface-modal)] shadow-sm">
+          <div className="flex h-14 w-14 items-center justify-center rounded-lg border border-border bg-[var(--surface-modal)] ">
             <Upload className="h-6 w-6 text-primary" />
           </div>
           <div className="text-center">
@@ -374,14 +374,14 @@ function UploadModal({ onClose, onDone, isArabic }: UploadModalProps) {
                 key={item.id}
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="flex items-center gap-3 rounded-xl border border-[var(--glass-border)] bg-[var(--glass-soft-bg)] px-3 py-2"
+                className="flex items-center gap-3 rounded-xl border border-border bg-card px-3 py-2"
               >
                 <FileIcon filename={item.file.name} className="h-8 w-8 shrink-0" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-xs font-medium text-foreground">{item.file.name}</p>
                   <p className="text-[10px] text-muted-foreground">{formatBytes(item.file.size)}</p>
                   {item.status === "uploading" && (
-                    <div className="mt-1 h-1 overflow-hidden rounded-full bg-[var(--glass-border)]">
+                    <div className="mt-1 h-1 overflow-hidden rounded-full bg-border">
                       <motion.div
                         initial={{ width: "10%" }}
                         animate={{ width: "90%" }}
@@ -424,14 +424,14 @@ function UploadModal({ onClose, onDone, isArabic }: UploadModalProps) {
         <div className="flex gap-3">
           <button
             onClick={onClose}
-            className="flex-1 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-soft-bg)] px-4 py-3 text-sm font-bold text-muted-foreground transition-colors hover:text-foreground"
+            className="flex-1 rounded-2xl border border-border bg-card px-4 py-3 text-sm font-bold text-muted-foreground transition-colors hover:text-foreground"
           >
             {isArabic ? "إلغاء" : "Cancel"}
           </button>
           <button
             onClick={handleUploadAll}
             disabled={queue.length === 0 || isUploading}
-            className="flex-[2] flex items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-3 text-sm font-bold text-primary-foreground shadow-xl shadow-primary/20 transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex-[2] flex items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-3 text-sm font-bold text-primary-foreground  transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isUploading ? (
               <>
@@ -478,14 +478,14 @@ function DeleteConfirm({ count, onConfirm, onCancel, isArabic }: DeleteConfirmPr
         animate={{ scale: 1, y: 0 }}
         exit={{ scale: 0.95, y: 8 }}
         transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-        className="relative w-full max-w-sm overflow-hidden rounded-[24px] border border-[var(--glass-border)] bg-[var(--surface-modal)] p-6 shadow-2xl"
+        className="relative w-full max-w-sm overflow-hidden rounded-xl border border-border bg-[var(--surface-modal)] p-6 "
         role="dialog"
         aria-modal="true"
       >
         <div className="mb-2 flex h-11 w-11 items-center justify-center rounded-2xl bg-destructive/10">
           <Trash2 className="h-5 w-5 text-destructive" />
         </div>
-        <h3 className="text-lg font-black text-foreground">
+        <h3 className="text-lg font-semibold text-foreground">
           {isArabic ? "تأكيد الحذف" : "Confirm Delete"}
         </h3>
         <p className="mt-1 mb-6 text-sm text-muted-foreground">
@@ -496,13 +496,13 @@ function DeleteConfirm({ count, onConfirm, onCancel, isArabic }: DeleteConfirmPr
         <div className="flex gap-3">
           <button
             onClick={onCancel}
-            className="flex-1 rounded-2xl border border-[var(--glass-border)] px-4 py-3 text-sm font-bold text-muted-foreground transition-colors hover:text-foreground"
+            className="flex-1 rounded-2xl border border-border px-4 py-3 text-sm font-bold text-muted-foreground transition-colors hover:text-foreground"
           >
             {isArabic ? "إلغاء" : "Cancel"}
           </button>
           <button
             onClick={onConfirm}
-            className="flex-[2] rounded-2xl bg-destructive px-4 py-3 text-sm font-bold text-destructive-foreground shadow-xl shadow-destructive/20 transition-colors hover:bg-destructive/90"
+            className="flex-[2] rounded-2xl bg-destructive px-4 py-3 text-sm font-bold text-destructive-foreground  transition-colors hover:bg-destructive/90"
           >
             {isArabic ? "حذف" : "Delete"}
           </button>
@@ -534,7 +534,7 @@ function FilterDropdown({ label, value, options, onChange }: FilterDropdownProps
           "flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium ui-motion cursor-pointer",
           value
             ? "border-primary/40 bg-primary/10 text-primary"
-            : "border-[var(--glass-border)] bg-[var(--glass-soft-bg)] text-muted-foreground hover:border-primary/30 hover:text-foreground",
+            : "border-border bg-card text-muted-foreground hover:border-primary/30 hover:text-foreground",
         )}
       >
         <Filter className="h-3 w-3" />
@@ -548,7 +548,7 @@ function FilterDropdown({ label, value, options, onChange }: FilterDropdownProps
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 4 }}
             transition={{ duration: 0.15 }}
-            className="absolute start-0 top-full z-50 mt-1 min-w-[140px] overflow-hidden rounded-xl border border-[var(--glass-border)] bg-[var(--surface-modal)] shadow-2xl"
+            className="absolute start-0 top-full z-50 mt-1 min-w-[140px] overflow-hidden rounded-xl border border-border bg-[var(--surface-modal)] "
           >
             {options.map((o) => (
               <button
@@ -558,7 +558,7 @@ function FilterDropdown({ label, value, options, onChange }: FilterDropdownProps
                   "block w-full px-3 py-2 text-start text-xs font-medium transition-colors cursor-pointer",
                   value === o.value
                     ? "bg-primary/10 text-primary"
-                    : "text-muted-foreground hover:bg-[var(--glass-soft-bg)] hover:text-foreground",
+                    : "text-muted-foreground hover:bg-card hover:text-foreground",
                 )}
               >
                 {o.label}
@@ -754,7 +754,7 @@ export function EvidenceVaultV2() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t.searchPlaceholder}
-            className="h-10 w-full rounded-2xl border border-[var(--glass-border-subtle)] bg-white dark:bg-background/50 border-[var(--glass-border)] dark:border-[var(--glass-border-subtle)] ps-9 pe-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none focus:ring-1 focus:ring-primary/30 ui-motion"
+            className="h-10 w-full rounded-2xl border border-border bg-white dark:bg-background/50 border-border dark:border-border ps-9 pe-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none focus:ring-1 focus:ring-primary/30 ui-motion"
           />
           {search && (
             <button
@@ -785,7 +785,7 @@ export function EvidenceVaultV2() {
           <button
             onClick={() => mutate()}
             title={isArabic ? "تحديث" : "Refresh"}
-            className="flex h-10 w-10 items-center justify-center rounded-2xl border border-[var(--glass-border-subtle)] bg-[var(--glass-soft-bg)] text-muted-foreground transition-colors hover:text-foreground cursor-pointer"
+            className="flex h-10 w-10 items-center justify-center rounded-2xl border border-border bg-card text-muted-foreground transition-colors hover:text-foreground cursor-pointer"
           >
             <RefreshCw className="h-3.5 w-3.5" />
           </button>
@@ -794,7 +794,7 @@ export function EvidenceVaultV2() {
           <button
             onClick={handleExport}
             disabled={exportLoading}
-            className="flex h-10 items-center gap-1.5 rounded-2xl border border-[var(--glass-border-subtle)] bg-[var(--glass-soft-bg)] px-3 text-xs font-black text-muted-foreground transition-colors hover:text-foreground disabled:opacity-50 cursor-pointer"
+            className="flex h-10 items-center gap-1.5 rounded-2xl border border-border bg-card px-3 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground disabled:opacity-50 cursor-pointer"
           >
             {exportLoading ? (
               <RefreshCw className="h-3.5 w-3.5 animate-spin" />
@@ -807,7 +807,7 @@ export function EvidenceVaultV2() {
           {/* Upload (Primary Highlighted Action) */}
           <button
             onClick={() => setIsUploadOpen(true)}
-            className="flex h-10 items-center gap-1.5 rounded-2xl bg-primary px-4 text-xs font-semibold text-primary-foreground shadow-md shadow-primary/20 ui-motion hover:bg-primary/90 active:scale-95 cursor-pointer border border-primary/20 relative overflow-hidden"
+            className="flex h-10 items-center gap-1.5 rounded-2xl bg-primary px-4 text-xs font-semibold text-primary-foreground   ui-motion hover:bg-primary/90 active:scale-95 cursor-pointer border border-primary/20 relative overflow-hidden"
           >
             <Upload className="h-3.5 w-3.5" />
             {isArabic ? "رفع أدلة جديدة" : "Upload Evidence"}
@@ -818,7 +818,7 @@ export function EvidenceVaultV2() {
       {/* ── Stats chips ── */}
       <div className="flex flex-wrap items-center gap-2">
         {[
-          { label: t.total, value: stats.total, cls: "text-foreground border-[var(--glass-border)]" },
+          { label: t.total, value: stats.total, cls: "text-foreground border-border" },
           { label: t.analyzed, value: stats.analyzed, cls: "text-emerald-600 dark:text-emerald-400 border-emerald-500/20 bg-emerald-500/5" },
           { label: t.needsReview, value: stats.needsReview, cls: "text-orange-600 dark:text-orange-400 border-orange-500/20 bg-orange-500/5" },
           { label: t.failed, value: stats.failed, cls: "text-red-600 dark:text-red-400 border-red-500/20 bg-red-500/5" },
@@ -843,15 +843,15 @@ export function EvidenceVaultV2() {
       </div>
 
       {/* ── Inner Tabs ── */}
-      <div className="flex items-center gap-1 rounded-xl border border-[var(--glass-border)] bg-[var(--glass-soft-bg)] p-1 self-start w-fit">
+      <div className="flex items-center gap-1 rounded-xl border border-border bg-card p-1 self-start w-fit">
         {innerTabs.map((tab) => (
           <button
             key={tab.key}
             onClick={() => setInnerTab(tab.key)}
             className={cn(
-              "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-black ui-motion cursor-pointer",
+              "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ui-motion cursor-pointer",
               innerTab === tab.key
-                ? "bg-[var(--surface-modal)] text-foreground shadow-sm"
+                ? "bg-[var(--surface-modal)] text-foreground "
                 : "text-muted-foreground hover:text-foreground",
             )}
           >
@@ -859,8 +859,8 @@ export function EvidenceVaultV2() {
             {tab.count > 0 && (
               <span
                 className={cn(
-                  "rounded-full px-1.5 py-0.5 text-[9px] font-black tabular-nums",
-                  innerTab === tab.key ? "bg-primary/15 text-primary" : "bg-[var(--glass-border)] text-muted-foreground",
+                  "rounded-full px-1.5 py-0.5 text-[9px] font-semibold tabular-nums",
+                  innerTab === tab.key ? "bg-primary/15 text-primary" : "bg-border text-muted-foreground",
                 )}
               >
                 {tab.count}
@@ -891,7 +891,7 @@ export function EvidenceVaultV2() {
               </button>
               <button
                 onClick={clearSelection}
-                className="rounded-xl border border-[var(--glass-border)] px-3 py-2 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground cursor-pointer"
+                className="rounded-xl border border-border px-3 py-2 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground cursor-pointer"
               >
                 {t.clearSelection}
               </button>
@@ -903,7 +903,7 @@ export function EvidenceVaultV2() {
       {/* ── Table ── */}
       <div className="premium-surface overflow-x-auto">
         {/* Table header */}
-        <div className="grid min-w-[980px] grid-cols-[auto_auto_1.8fr_1.2fr_1.2fr_1.8fr_1.2fr_auto] items-center gap-3 border-b border-[var(--glass-border-subtle)] bg-background/30 px-4 py-3 text-[11px] font-black uppercase tracking-widest text-muted-foreground">
+        <div className="grid min-w-[980px] grid-cols-[auto_auto_1.8fr_1.2fr_1.2fr_1.8fr_1.2fr_auto] items-center gap-3 border-b border-border bg-background/30 px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
           {/* Checkbox all */}
           <input
             type="checkbox"
@@ -923,30 +923,30 @@ export function EvidenceVaultV2() {
 
         {/* Rows */}
         {isLoading ? (
-          <div className="space-y-0 divide-y divide-[var(--glass-border)]">
+          <div className="space-y-0 divide-y divide-border">
             {Array.from({ length: 6 }).map((_, i) => (
               <div
                 key={i}
                 className="grid grid-cols-[auto_auto_1.8fr_1.2fr_1.2fr_1.8fr_1.2fr_auto] items-center gap-3 px-4 py-3 animate-pulse"
               >
-                <div className="h-3.5 w-3.5 rounded bg-[var(--glass-border)]" />
-                <div className="h-8 w-8 rounded-lg bg-[var(--glass-border)]" />
+                <div className="h-3.5 w-3.5 rounded bg-border" />
+                <div className="h-8 w-8 rounded-lg bg-border" />
                 <div className="space-y-1.5">
-                  <div className="h-3 w-40 rounded bg-[var(--glass-border)]" />
-                  <div className="h-2.5 w-24 rounded bg-[var(--glass-border)]/60" />
+                  <div className="h-3 w-40 rounded bg-border" />
+                  <div className="h-2.5 w-24 rounded bg-border/60" />
                 </div>
-                <div className="h-5 w-20 rounded-full bg-[var(--glass-border)]" />
-                <div className="h-3 w-16 rounded bg-[var(--glass-border)]" />
-                <div className="h-3 w-16 rounded bg-[var(--glass-border)]" />
-                <div className="h-3 w-12 rounded bg-[var(--glass-border)]" />
-                <div className="h-7 w-16 rounded-lg bg-[var(--glass-border)]" />
+                <div className="h-5 w-20 rounded-full bg-border" />
+                <div className="h-3 w-16 rounded bg-border" />
+                <div className="h-3 w-16 rounded bg-border" />
+                <div className="h-3 w-12 rounded bg-border" />
+                <div className="h-7 w-16 rounded-lg bg-border" />
               </div>
             ))}
           </div>
         ) : error ? (
           <div className="flex flex-col items-center justify-center py-16 text-center">
             <AlertTriangle className="mb-3 h-8 w-8 text-destructive/60" />
-            <p className="text-sm font-black text-muted-foreground">{t.errorLoad}</p>
+            <p className="text-sm font-semibold text-muted-foreground">{t.errorLoad}</p>
             <button
               onClick={() => mutate()}
               className="mt-3 rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
@@ -957,7 +957,7 @@ export function EvidenceVaultV2() {
         ) : filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 text-center">
             <FileText className="mb-3 h-9 w-9 text-muted-foreground/30" />
-            <p className="text-sm font-black text-muted-foreground">{t.noResults}</p>
+            <p className="text-sm font-semibold text-muted-foreground">{t.noResults}</p>
             {(search || statusFilter || typeFilter || innerTab !== "all") && (
               <button
                 onClick={() => { setSearch(""); setStatusFilter(""); setTypeFilter(""); setInnerTab("all") }}
@@ -968,7 +968,7 @@ export function EvidenceVaultV2() {
             )}
           </div>
         ) : (
-          <div className="divide-y divide-[var(--glass-border-subtle)]">
+          <div className="divide-y divide-border">
             <AnimatePresence initial={false}>
               {filtered.map((item, idx) => {
                 const name = item.title ?? item.originalFilename ?? item.fileName ?? "—"
@@ -1056,7 +1056,7 @@ export function EvidenceVaultV2() {
                           target="_blank"
                           rel="noopener noreferrer"
                           title={t.view}
-                          className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--glass-border)] bg-[var(--glass-soft-bg)] text-muted-foreground transition-colors hover:text-foreground"
+                          className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-card text-muted-foreground transition-colors hover:text-foreground"
                         >
                           <Eye className="h-4 w-4" />
                         </a>

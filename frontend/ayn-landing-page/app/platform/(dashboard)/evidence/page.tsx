@@ -55,7 +55,7 @@ function EvidencePageWithTabs() {
             className={cn(
               "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ui-motion",
               viewMode === "table"
-                ? "bg-primary text-primary-foreground shadow-sm"
+                ? "bg-primary text-primary-foreground "
                 : "text-muted-foreground hover:text-foreground",
             )}
           >
@@ -67,7 +67,7 @@ function EvidencePageWithTabs() {
             className={cn(
               "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ui-motion",
               viewMode === "gallery"
-                ? "bg-primary text-primary-foreground shadow-sm"
+                ? "bg-primary text-primary-foreground "
                 : "text-muted-foreground hover:text-foreground",
             )}
           >
@@ -562,12 +562,12 @@ function EvidenceContent() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/90 border-4 border-dashed border-primary/40 rounded-none pointer-events-none">
           <div className="text-center">
             <UploadCloud className="w-16 h-16 text-primary mx-auto mb-3" />
-            <p className="text-xl font-black text-primary">{copy.dropUpload}</p>
+            <p className="text-xl font-semibold text-primary">{copy.dropUpload}</p>
           </div>
         </div>
       )}
       <div className="pt-6">
-        <div className="relative overflow-hidden rounded-[28px] sm:rounded-[32px] border border-border bg-card p-5 sm:p-7 shadow-sm">
+        <div className="relative overflow-hidden rounded-xl sm:rounded-xl border border-border bg-card p-5 sm:p-7 ">
           <div className="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
@@ -604,21 +604,21 @@ function EvidenceContent() {
           </div>
 
           <div className="relative z-10 mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div className="rounded-2xl border border-border bg-card px-4 py-3 shadow-sm">
-              <p className="text-xs font-black uppercase tracking-[0.16em] text-muted-foreground">{copy.total}</p>
-              <p className="mt-1.5 text-xl font-black text-foreground">{vaultSummary.total}</p>
+            <div className="rounded-2xl border border-border bg-card px-4 py-3 ">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{copy.total}</p>
+              <p className="mt-1.5 text-xl font-semibold text-foreground">{vaultSummary.total}</p>
             </div>
-            <div className="rounded-2xl border border-border bg-card px-4 py-3 shadow-sm">
-              <p className="text-xs font-black uppercase tracking-[0.16em] text-muted-foreground">{copy.analyzed}</p>
-              <p className="mt-1.5 text-xl font-black text-[var(--status-success)]">{vaultSummary.analyzed}</p>
+            <div className="rounded-2xl border border-border bg-card px-4 py-3 ">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{copy.analyzed}</p>
+              <p className="mt-1.5 text-xl font-semibold text-[var(--status-success)]">{vaultSummary.analyzed}</p>
             </div>
-            <div className="rounded-2xl border border-border bg-card px-4 py-3 shadow-sm">
-              <p className="text-xs font-black uppercase tracking-[0.16em] text-muted-foreground">{copy.linked}</p>
-              <p className="mt-1.5 text-xl font-black text-primary">{vaultSummary.linked}</p>
+            <div className="rounded-2xl border border-border bg-card px-4 py-3 ">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{copy.linked}</p>
+              <p className="mt-1.5 text-xl font-semibold text-primary">{vaultSummary.linked}</p>
             </div>
-            <div className="rounded-2xl border border-border bg-card px-4 py-3 shadow-sm">
-              <p className="text-xs font-black uppercase tracking-[0.16em] text-muted-foreground">{copy.confidence}</p>
-              <p className="mt-1.5 text-xl font-black text-foreground">
+            <div className="rounded-2xl border border-border bg-card px-4 py-3 ">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{copy.confidence}</p>
+              <p className="mt-1.5 text-xl font-semibold text-foreground">
                 {vaultSummary.avgConfidence > 0 ? `${vaultSummary.avgConfidence}%` : "—"}
               </p>
             </div>
@@ -635,12 +635,12 @@ function EvidenceContent() {
       />
 
       {error ? (
-        <div className="flex flex-col items-center justify-center py-20 px-4 rounded-2xl border border-border bg-card shadow-sm">
+        <div className="flex flex-col items-center justify-center py-20 px-4 rounded-2xl border border-border bg-card ">
           <p className="text-muted-foreground text-center mb-4">{copy.failedLoad}</p>
           <button
             type="button"
             onClick={() => localMutate()}
-            className="px-4 py-2 rounded-xl bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors shadow-sm"
+            className="px-4 py-2 rounded-xl bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors "
           >
             {copy.retry}
           </button>
@@ -648,7 +648,7 @@ function EvidenceContent() {
       ) : isLoading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-            <div key={i} className="flex flex-col justify-between p-5 rounded-3xl bg-card border border-border animate-pulse h-[220px] shadow-sm">
+            <div key={i} className="flex flex-col justify-between p-5 rounded-lg bg-card border border-border animate-pulse h-[220px] ">
               <div className="flex justify-between items-start mb-4">
                 <div className="h-6 w-24 bg-muted rounded-full" />
                 <div className="h-6 w-6 rounded-full bg-muted/50" />
@@ -686,7 +686,7 @@ function EvidenceContent() {
               <button
                 type="button"
                 onClick={selectAllVisible}
-                className="rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/30 hover:text-foreground shadow-sm"
+                className="rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/30 hover:text-foreground "
               >
                 {copy.selectAll}
               </button>
@@ -703,7 +703,7 @@ function EvidenceContent() {
                   <button
                     type="button"
                     onClick={() => setIsBulkGapModalOpen(true)}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90 shadow-sm"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90 "
                   >
                     <Sparkles className="h-3 w-3" />
                     {copy.gapAnalysis}
@@ -728,7 +728,7 @@ function EvidenceContent() {
                 key={evidence.id}
                 onClick={() => setSelectedEvidence(evidence)}
                 className={cn(
-                  "group cursor-pointer relative rounded-[28px] overflow-hidden border border-border bg-card shadow-sm ui-motion duration-200 hover:-translate-y-1 hover:shadow-md",
+                  "group cursor-pointer relative rounded-xl overflow-hidden border border-border bg-card  ui-motion duration-200 hover:-translate-y-1 hover:",
                   selectedEvidenceIds.includes(evidence.id) && "ring-2 ring-primary ring-offset-2 ring-offset-background",
                   (highlightId === evidence.id || highlightId === evidence.originalFilename || highlightId === evidence.title) && "ring-2 ring-primary ring-offset-4 ring-offset-background animate-pulse ui-motion"
                 )}
@@ -750,7 +750,7 @@ function EvidenceContent() {
                   <Check className={cn("h-3.5 w-3.5", selectedEvidenceIds.includes(evidence.id) ? "opacity-100" : "opacity-0")} />
                 </button>
                 {selectedEvidenceIds.includes(evidence.id) && (
-                  <div className="pointer-events-none absolute end-3 top-3 z-10 rounded-full border border-primary/20 bg-primary/10 px-2.5 py-1 text-xs font-black uppercase tracking-[0.16em] text-primary">
+                  <div className="pointer-events-none absolute end-3 top-3 z-10 rounded-full border border-primary/20 bg-primary/10 px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
                     {copy.selected}
                   </div>
                 )}
@@ -777,7 +777,7 @@ function EvidenceContent() {
             style={{ margin: 0 }}
           >
           {/* Top bar */}
-          <div className="absolute top-0 inset-x-0 h-16 border-b border-border bg-card flex items-center justify-between px-5 z-20 gap-4 shadow-sm">
+          <div className="absolute top-0 inset-x-0 h-16 border-b border-border bg-card flex items-center justify-between px-5 z-20 gap-4 ">
             <div className="flex items-center gap-3 min-w-0">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border bg-card">
                 <FileText className="w-4 h-4 text-muted-foreground" />
@@ -810,7 +810,7 @@ function EvidenceContent() {
               <button
                 type="button"
                 onClick={() => setIsAnalyzeModalOpen(true)}
-                className="px-3 py-2 text-xs font-semibold bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg transition-colors flex items-center gap-1.5 shadow-sm"
+                className="px-3 py-2 text-xs font-semibold bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg transition-colors flex items-center gap-1.5 "
               >
                 <Sparkles className="w-3.5 h-3.5" /> {isArabic ? "تحليل" : "Analyze"}
               </button>
@@ -852,7 +852,7 @@ function EvidenceContent() {
               </div>
             ) : (
               <div className="flex-1 overflow-y-auto p-8 lg:p-12 custom-scrollbar">
-                <div className="platform-container-narrow mx-auto rounded-xl border border-border bg-card shadow-sm p-8 lg:p-12 min-h-full">
+                <div className="platform-container-narrow mx-auto rounded-xl border border-border bg-card  p-8 lg:p-12 min-h-full">
                   <div className="mb-8 pb-6 border-b border-border">
                     <h1 className="text-2xl font-bold text-foreground mb-2">{selectedEvidence.title || copy.untitled}</h1>
                     <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
@@ -914,7 +914,7 @@ function EvidenceContent() {
 
               {/* Confidence Score — only show when a real score exists */}
               {selectedEvidence.confidenceScore != null && selectedEvidence.confidenceScore > 0 && (
-                <div className="mb-6 flex items-center gap-5 rounded-2xl border border-border bg-card px-5 py-4 shadow-sm">
+                <div className="mb-6 flex items-center gap-5 rounded-2xl border border-border bg-card px-5 py-4 ">
                   <div className="w-14 h-14 shrink-0">
                     <svg viewBox="0 0 36 36" className="w-full h-full text-primary -rotate-90">
                       <path
@@ -929,7 +929,7 @@ function EvidenceContent() {
                     </svg>
                   </div>
                   <div>
-                    <div className="text-2xl font-black text-foreground">{selectedEvidence.confidenceScore}%</div>
+                    <div className="text-xl font-semibold text-foreground">{selectedEvidence.confidenceScore}%</div>
                     <div className="text-xs text-muted-foreground mt-0.5">{copy.alignmentScore}</div>
                   </div>
                 </div>
@@ -994,12 +994,12 @@ function EvidenceContent() {
             aria-hidden="true"
           />
           <div
-            className="relative w-full max-w-lg rounded-[32px] overflow-hidden flex flex-col p-6 animate-in zoom-in duration-200 border border-border bg-card shadow-xl"
+            className="relative w-full max-w-lg rounded-xl overflow-hidden flex flex-col p-6 animate-in zoom-in duration-200 border border-border bg-card "
             role="dialog"
             aria-modal="true"
             aria-labelledby="bulk-gap-modal-title"
           >
-            <h3 id="bulk-gap-modal-title" className="text-xl font-black text-foreground mb-1">{copy.bulkTitle}</h3>
+            <h3 id="bulk-gap-modal-title" className="text-xl font-semibold text-foreground mb-1">{copy.bulkTitle}</h3>
             <p className="text-sm font-medium text-muted-foreground mb-6">
               {copy.bulkSubtitle}
             </p>
@@ -1014,13 +1014,13 @@ function EvidenceContent() {
             </div>
 
             <div className="space-y-3 mb-8">
-              <label className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
+              <label className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
                 {copy.targetStandard}
               </label>
               <select
                 value={bulkStandardId}
                 onChange={(event) => setBulkStandardId(event.target.value)}
-                className="w-full h-11 bg-card border border-border text-foreground rounded-xl px-4 text-sm focus:outline-none focus:ring-1 focus:ring-ring shadow-sm"
+                className="w-full h-11 bg-card border border-border text-foreground rounded-xl px-4 text-sm focus:outline-none focus:ring-1 focus:ring-ring "
               >
                 <option value="">{copy.chooseLater}</option>
                 {standards?.map((standard: any) => (
@@ -1047,7 +1047,7 @@ function EvidenceContent() {
               <button
                 type="button"
                 onClick={handleOpenGapAnalysisForSelected}
-                className="flex-[2] px-4 py-3 text-sm font-bold bg-primary text-primary-foreground hover:bg-primary/90 rounded-2xl transition-colors flex items-center justify-center gap-2 shadow-xl shadow-primary/20"
+                className="flex-[2] px-4 py-3 text-sm font-bold bg-primary text-primary-foreground hover:bg-primary/90 rounded-2xl transition-colors flex items-center justify-center gap-2 "
               >
                 {copy.openGapAnalysis} <Sparkles className="w-4 h-4 ms-1" />
               </button>
@@ -1065,12 +1065,12 @@ function EvidenceContent() {
             aria-hidden="true"
           />
           <div 
-            className="relative w-full max-w-sm rounded-[32px] overflow-hidden flex flex-col p-6 animate-in zoom-in duration-200 border border-border bg-card shadow-xl"
+            className="relative w-full max-w-sm rounded-xl overflow-hidden flex flex-col p-6 animate-in zoom-in duration-200 border border-border bg-card "
             role="dialog"
             aria-modal="true"
             aria-labelledby="analyze-modal-title"
           >
-            <h3 id="analyze-modal-title" className="text-xl font-black text-foreground mb-1">{copy.analyzeEvidence}</h3>
+            <h3 id="analyze-modal-title" className="text-xl font-semibold text-foreground mb-1">{copy.analyzeEvidence}</h3>
             <p className="text-sm font-medium text-muted-foreground mb-6">{copy.selectFramework}</p>
 
             <div className="space-y-3 mb-8">
@@ -1098,7 +1098,7 @@ function EvidenceContent() {
                   />
                   <div>
                     <span className="text-sm font-bold block">{s.title}</span>
-                    <span className="text-xs text-muted-foreground uppercase opacity-80 font-black">{s.code}</span>
+                    <span className="text-xs text-muted-foreground uppercase opacity-80 font-semibold">{s.code}</span>
                   </div>
                 </label>
               ))}
@@ -1117,7 +1117,7 @@ function EvidenceContent() {
                 type="button"
                 onClick={handleAnalyze}
                 disabled={isAnalyzing}
-                className="flex-[2] px-4 py-3 text-sm font-bold bg-primary text-primary-foreground hover:bg-primary/90 rounded-2xl transition-colors flex items-center justify-center gap-2 shadow-xl shadow-primary/20 disabled:opacity-50"
+                className="flex-[2] px-4 py-3 text-sm font-bold bg-primary text-primary-foreground hover:bg-primary/90 rounded-2xl transition-colors flex items-center justify-center gap-2  disabled:opacity-50"
               >
                 {isAnalyzing ? (
                   <><Loader2 className="w-4 h-4 animate-spin" /> {copy.processing}</>
@@ -1139,12 +1139,12 @@ function EvidenceContent() {
             aria-hidden="true"
           />
           <div 
-            className="relative w-full max-w-sm rounded-[32px] overflow-hidden flex flex-col p-6 animate-in zoom-in duration-200 border border-border bg-card shadow-xl"
+            className="relative w-full max-w-sm rounded-xl overflow-hidden flex flex-col p-6 animate-in zoom-in duration-200 border border-border bg-card "
             role="dialog"
             aria-modal="true"
             aria-labelledby="delete-modal-title"
           >
-            <h3 id="delete-modal-title" className="text-xl font-black text-foreground mb-1">{copy.deleteEvidence}</h3>
+            <h3 id="delete-modal-title" className="text-xl font-semibold text-foreground mb-1">{copy.deleteEvidence}</h3>
             <p className="text-sm font-medium text-muted-foreground mb-6">{isArabic ? `هل أنت متأكد أنك تريد حذف "${evidenceToDelete.title}"؟ لا يمكن التراجع عن هذا الإجراء.` : `Are you sure you want to delete "${evidenceToDelete.title}"? This action cannot be undone.`}</p>
             <div className="flex gap-3">
               <button
@@ -1157,7 +1157,7 @@ function EvidenceContent() {
               <button
                 type="button"
                 onClick={confirmDelete}
-                className="flex-[2] px-4 py-3 text-sm font-bold bg-destructive text-destructive-foreground hover:bg-destructive/90 rounded-2xl transition-colors flex items-center justify-center gap-2 shadow-xl shadow-destructive/20"
+                className="flex-[2] px-4 py-3 text-sm font-bold bg-destructive text-destructive-foreground hover:bg-destructive/90 rounded-2xl transition-colors flex items-center justify-center gap-2 "
               >
                 <Trash2 className="w-4 h-4 ms-1" /> {copy.confirmDelete}
               </button>

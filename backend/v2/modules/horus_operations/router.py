@@ -50,26 +50,33 @@ async def get_action_logs(
         } for log in logs
     ]
 
-async def assert_campus_in_user_institution(db: AsyncSession, campus_id: uuid.UUID, current_user: dict):
-    """The campus must belong to the caller's institution.
+async def resolve_campus_for_caller(db: AsyncSession, campus_id: uuid.UUID, current_user: dict) -> uuid.UUID:
+    """Return the campus this request may act on.
 
-    The v2 campus id is its own uuid, so comparing it to the V1 institution id
-    on the user could only ever reject a legitimate request. The organization
-    row carries the institution id, so the membership test is made there.
+    The app sends the V1 institution id wherever it means "my campus", so that
+    value is resolved to the caller's real campus instead of being rejected.
+    Any other campus must belong to the caller's institution.
     """
     institution_id = current_user.get("institutionId")
     if not institution_id:
-        return
+        return campus_id
     from v2.modules.organizations.models import Campus
+    institution_uuid = uuid.UUID(str(institution_id))
+
+    if campus_id == institution_uuid:
+        from v2.modules.standards.router import get_active_campus_id
+        return await get_active_campus_id(db, current_user["id"], None)
+
     stmt = select(Campus.id).where(
         Campus.id == campus_id,
-        Campus.organization_id == uuid.UUID(str(institution_id)),
+        Campus.organization_id == institution_uuid,
     )
     if (await db.execute(stmt)).scalar_one_or_none() is None:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Access denied. Campus ID does not match user institution boundary.",
         )
+    return campus_id
 
 
 @router.get("/briefings/latest")
@@ -81,7 +88,7 @@ async def get_latest_briefing(
     if campus_id is None:
         from v2.modules.standards.router import get_active_campus_id
         campus_id = await get_active_campus_id(db, current_user["id"], None)
-    await assert_campus_in_user_institution(db, campus_id, current_user)
+    campus_id = await resolve_campus_for_caller(db, campus_id, current_user)
     
     today = datetime.utcnow().date()
     from v2.core.database import is_missing_schema_error

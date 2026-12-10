@@ -25,7 +25,6 @@ import {
 } from "lucide-react"
 
 import { ProtectedRoute } from "@/components/platform/protected-route"
-import { GlassCard } from "@/components/ui/glass-card"
 import { InlineEmptyState } from "@/components/platform/empty-state"
 import { usePageTitle } from "@/hooks/use-page-title"
 import { useUiLanguage } from "@/lib/ui-language-context"
@@ -178,12 +177,11 @@ function StatCard({
 }) {
   return (
     <motion.div variants={cardVariants}>
-      <GlassCard
+      <div
         className={cn(
-          "cursor-pointer p-5 ui-motion duration-200 hover:-translate-y-0.5 hover:shadow-lg",
-          isActive && "ring-1 ring-white/20"
+          "cursor-pointer rounded-xl border border-border bg-card p-5 ui-motion duration-200 hover:border-primary/30",
+          isActive && "border-primary/40",
         )}
-        hoverEffect
         onClick={onClick}
       >
         <div className="flex items-start justify-between mb-4">
@@ -192,7 +190,7 @@ function StatCard({
           </div>
           <span
             className={cn(
-              "text-2xl font-black tabular-nums",
+              "text-2xl font-semibold tabular-nums",
               count === 0 ? "text-muted-foreground" : "text-foreground"
             )}
           >
@@ -200,7 +198,7 @@ function StatCard({
           </span>
         </div>
         <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{label}</p>
-      </GlassCard>
+      </div>
     </motion.div>
   )
 }
@@ -281,7 +279,7 @@ function StatusDropdown({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -4 }}
             transition={{ duration: 0.12 }}
-            className="absolute z-50 top-full mt-1 end-0 min-w-[140px] rounded-xl border border-[var(--glass-border)] bg-[var(--surface-modal)] shadow-2xl overflow-hidden backdrop-blur-xl"
+            className="absolute z-50 top-full mt-1 end-0 min-w-[140px] rounded-xl border border-border bg-[var(--surface-modal)]  overflow-hidden backdrop-blur-xl"
           >
             {statuses.map((s) => (
               <button
@@ -475,7 +473,7 @@ function CreateTaskDialog({
             className="fixed inset-0 z-50 flex items-center justify-center p-4"
           >
             <div
-              className="w-full max-w-lg rounded-[24px] border border-[var(--glass-border)] bg-[var(--surface-modal)] shadow-2xl backdrop-blur-2xl overflow-hidden"
+              className="w-full max-w-lg rounded-xl border border-border bg-[var(--surface-modal)]  overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
@@ -845,7 +843,7 @@ function ActionCenterContent() {
         <button
           type="button"
           onClick={() => setDialogOpen(true)}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-bold ui-motion hover:bg-primary/90 hover:-translate-y-0.5 shadow-lg shadow-primary/20"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-bold ui-motion hover:bg-primary/90 hover:-translate-y-0.5 "
         >
           <Plus className="w-4 h-4" />
           {isArabic ? "مهمة جديدة" : "New Task"}
@@ -883,13 +881,13 @@ function ActionCenterContent() {
       )}
 
       {/* ── Readiness meter ───────────────────────────────────────────── */}
-      <GlassCard className="p-4 sm:p-5">
+      <div className="rounded-xl border border-border bg-card p-4 sm:p-5">
         <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
           <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
             {isArabic ? "مؤشر الجاهزية الكلي" : "Overall Readiness"}
           </span>
           <span className={cn(
-            "text-sm font-black tabular-nums",
+            "text-sm font-semibold tabular-nums",
             summary.overall_readiness >= 80 ? "text-emerald-400" :
             summary.overall_readiness >= 60 ? "text-amber-400" : "text-red-400"
           )}>
@@ -908,7 +906,7 @@ function ActionCenterContent() {
             transition={{ duration: 1, ease: [0.23, 1, 0.32, 1], delay: 0.3 }}
           />
         </div>
-      </GlassCard>
+      </div>
 
       {/* ── Filter tabs ───────────────────────────────────────────────── */}
       <div className="flex items-center gap-1 p-1 rounded-xl border border-[var(--border-subtle)] bg-white/[0.02] w-full overflow-x-auto scrollbar-none">
@@ -920,7 +918,7 @@ function ActionCenterContent() {
             className={cn(
               "flex-shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold ui-motion duration-200 whitespace-nowrap",
               activeFilter === tab.id
-                ? "bg-primary text-primary-foreground shadow-sm shadow-primary/30"
+                ? "bg-primary text-primary-foreground "
                 : "text-muted-foreground hover:text-foreground hover:bg-white/5"
             )}
           >
@@ -937,7 +935,7 @@ function ActionCenterContent() {
       </div>
 
       {/* ── Task list ─────────────────────────────────────────────────── */}
-      <GlassCard className="p-0 overflow-hidden">
+      <div className="overflow-hidden rounded-xl border border-border bg-card p-0">
         {/* Table header */}
         <div className="px-4 py-3 border-b border-[var(--border-subtle)] flex items-center gap-3">
           <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground flex-1">
@@ -1014,7 +1012,7 @@ function ActionCenterContent() {
             </AnimatePresence>
           </motion.div>
         )}
-      </GlassCard>
+      </div>
 
       {/* ── Overdue callout ───────────────────────────────────────────── */}
       {!tasksLoading && summary.overdue_tasks > 0 && (

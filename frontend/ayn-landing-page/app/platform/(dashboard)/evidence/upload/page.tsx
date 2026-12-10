@@ -165,7 +165,7 @@ export default function UploadEvidencePage() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="glass-panel glass-border rounded-xl p-6 space-y-6"
+            className="rounded-xl border border-border bg-card p-6 space-y-6"
           >
             {error && (
               <div className="p-3 text-sm text-destructive bg-destructive/10 border border-destructive/20 rounded-lg whitespace-pre-line">

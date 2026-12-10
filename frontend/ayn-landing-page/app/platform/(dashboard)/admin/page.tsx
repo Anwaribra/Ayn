@@ -18,7 +18,6 @@ import {
   ChevronDown,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { GlassCard } from "@/components/ui/glass-card"
 import { motion, AnimatePresence } from "framer-motion"
 import { toast } from "sonner"
 import { cn } from "@/lib/utils"
@@ -162,9 +161,9 @@ export default function AdminPage() {
           <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
         </div>
       ) : requests.length === 0 ? (
-        <GlassCard className="border-border p-12 text-center">
+        <div className="rounded-xl border border-border bg-card p-12 text-center">
           <p className="text-muted-foreground">{isArabic ? "لم يتم العثور على طلبات وصول" : "No access requests found"}</p>
-        </GlassCard>
+        </div>
       ) : (
         <div className="space-y-3">
           <AnimatePresence>
@@ -183,7 +182,7 @@ export default function AdminPage() {
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ delay: idx * 0.03 }}
                 >
-                  <GlassCard className="border-border overflow-hidden">
+                  <div className="rounded-xl border border-border bg-card overflow-hidden">
                     <div className="p-5">
                       <div className="flex items-start justify-between gap-4">
                         <div className="min-w-0 flex-1 space-y-3">
@@ -276,7 +275,7 @@ export default function AdminPage() {
                         </div>
                       )}
                     </div>
-                  </GlassCard>
+                  </div>
                 </motion.div>
               )
             })}

@@ -7,7 +7,6 @@ import { cn } from "@/lib/utils"
 import { ProtectedRoute } from "@/components/platform/protected-route"
 import { usePageTitle } from "@/hooks/use-page-title"
 import { useUiLanguage } from "@/lib/ui-language-context"
-import { GlassCard } from "@/components/ui/glass-card"
 import useSWR from "swr"
 import { useAuth } from "@/lib/auth-context"
 import { toast } from "sonner"
@@ -89,7 +88,7 @@ function HorusOperationsContent() {
       </div>
 
       {/* Tabs */}
-      <div className="flex space-x-2 border-b border-[var(--glass-border)] pb-px">
+      <div className="flex space-x-2 border-b border-border pb-px">
         {[
           { id: "dashboard", labelEn: "Dashboard & Briefings", labelAr: "لوحة القيادة", icon: Brain },
           { id: "audit", labelEn: "Action Audit Log", labelAr: "سجل التدقيق", icon: List },
@@ -102,7 +101,7 @@ function HorusOperationsContent() {
               "flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 transition-colors",
               activeTab === tab.id
                 ? "border-primary text-primary"
-                : "border-transparent text-muted-foreground hover:text-foreground hover:border-[var(--glass-border)]"
+                : "border-transparent text-muted-foreground hover:text-foreground hover:border-border"
             )}
           >
             <tab.icon className="w-4 h-4" />
@@ -121,7 +120,7 @@ function HorusOperationsContent() {
         >
           {activeTab === "dashboard" && (
             <div className="space-y-6">
-              <GlassCard className="p-6 border-primary/20 bg-primary/5">
+              <div className="rounded-xl border border-primary/20 bg-primary/5 p-6">
                 <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
                   <Cpu className="text-primary w-5 h-5" />
                   {isArabic ? "الملخص اليومي التنفيذي" : "Daily Executive Briefing"}
@@ -142,14 +141,14 @@ function HorusOperationsContent() {
                     </p>
                   </div>
                 )}
-              </GlassCard>
+              </div>
             </div>
           )}
 
           {activeTab === "audit" && (
-            <GlassCard className="p-0 overflow-hidden">
+            <div className="overflow-hidden rounded-xl border border-border bg-card p-0">
               <table className="w-full text-left text-sm">
-                <thead className="bg-[var(--glass-bg)] border-b border-[var(--glass-border)] text-muted-foreground">
+                <thead className="bg-card border-b border-border text-muted-foreground">
                   <tr>
                     <th className="px-4 py-3">{isArabic ? "الحدث المسبب" : "Event"}</th>
                     <th className="px-4 py-3">{isArabic ? "الإجراء المنفذ" : "Action"}</th>
@@ -157,7 +156,7 @@ function HorusOperationsContent() {
                     <th className="px-4 py-3">{isArabic ? "مستوى الثقة" : "Confidence"}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[var(--glass-border)]">
+                <tbody className="divide-y divide-border">
                   {actionLogs?.map((log: any) => (
                     <tr key={log.id} className="hover:bg-primary/5 transition-colors">
                       <td className="px-4 py-3 font-mono text-xs">{log.triggering_event}</td>
@@ -186,7 +185,7 @@ function HorusOperationsContent() {
                   )}
                 </tbody>
               </table>
-            </GlassCard>
+            </div>
           )}
 
           {activeTab === "mock_audit" && (
@@ -214,7 +213,7 @@ function HorusOperationsContent() {
                   <select 
                     value={activeStandardId}
                     onChange={(e) => setSelectedStandardId(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-[var(--glass-border)] bg-[var(--glass-bg)] backdrop-blur-md text-foreground focus:outline-none focus:border-primary text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl border border-border bg-card text-foreground focus:outline-none focus:border-primary text-sm"
                   >
                     {standards.map((std: any) => (
                       <option key={std.id} value={std.id} className="bg-black text-white">
@@ -230,7 +229,7 @@ function HorusOperationsContent() {
               <button
                 onClick={() => handleRunMockAudit(activeStandardId)}
                 disabled={isAuditing || !activeStandardId}
-                className="bg-primary text-primary-foreground font-bold px-6 py-3 rounded-2xl flex items-center gap-2 hover:opacity-90 transition-opacity disabled:opacity-50"
+                className="bg-primary text-primary-foreground font-bold px-6 py-3 rounded-xl flex items-center gap-2 hover:opacity-90 transition-opacity disabled:opacity-50"
               >
                 {isAuditing ? <RefreshCw className="w-4 h-4 animate-spin" /> : <RefreshCw className="w-4 h-4" />}
                 {isAuditing 
@@ -240,14 +239,14 @@ function HorusOperationsContent() {
               </button>
 
               {auditResult && (
-                <GlassCard className="w-full text-left p-6 space-y-6 mt-8 border-primary/20 bg-primary/5">
+                <div className="mt-8 w-full space-y-6 rounded-xl border border-primary/20 bg-primary/5 p-6 text-left">
                   <div className="flex items-center justify-between">
                     <div>
                       <h4 className="font-bold text-lg">{isArabic ? "نتائج محاكاة الامتثال" : "Simulation Results"}</h4>
                       <p className="text-xs text-muted-foreground">{isArabic ? "اكتملت بنجاح" : "Completed successfully"}</p>
                     </div>
                     <div className="text-right">
-                      <span className="text-3xl font-black text-primary">
+                      <span className="text-xl font-semibold text-primary">
                         {(auditResult.report_payload.overall_score * 100).toFixed(1)}%
                       </span>
                       <p className="text-xs uppercase tracking-wider text-muted-foreground">
@@ -256,7 +255,7 @@ function HorusOperationsContent() {
                     </div>
                   </div>
                   
-                  <div className="w-full bg-[var(--glass-border)] h-2.5 rounded-full overflow-hidden">
+                  <div className="w-full bg-border h-2.5 rounded-full overflow-hidden">
                     <div 
                       className="bg-primary h-full ui-motion duration-500" 
                       style={{ width: `${auditResult.report_payload.overall_score * 100}%` }}
@@ -264,13 +263,13 @@ function HorusOperationsContent() {
                   </div>
 
                   <div className="grid grid-cols-2 gap-4 text-center">
-                    <div className="p-3 bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-xl">
+                    <div className="p-3 bg-card border border-border rounded-xl">
                       <span className="text-2xl font-bold text-red-500">
                         {auditResult.report_payload.failed_criteria_count}
                       </span>
                       <p className="text-xs text-muted-foreground mt-0.5">{isArabic ? "المعايير الفرعية غير المطابقة" : "Failed Criteria"}</p>
                     </div>
-                    <div className="p-3 bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-xl">
+                    <div className="p-3 bg-card border border-border rounded-xl">
                       <span className="text-2xl font-bold text-amber-500">
                         {auditResult.report_payload.findings.length}
                       </span>
@@ -285,7 +284,7 @@ function HorusOperationsContent() {
                         {auditResult.report_payload.findings.map((f: any, idx: number) => (
                           <div 
                             key={idx} 
-                            className="p-3 rounded-xl border border-[var(--glass-border)] bg-[var(--glass-bg)] flex items-start justify-between gap-4 text-xs"
+                            className="p-3 rounded-xl border border-border bg-card flex items-start justify-between gap-4 text-xs"
                           >
                             <div className="space-y-1">
                               <span className="font-semibold text-foreground/90 block">{f.criterion}</span>
@@ -309,7 +308,7 @@ function HorusOperationsContent() {
                       {isArabic ? "جميع البنود مكتملة ومطابقة تماماً!" : "All criteria are fully satisfied! No gaps found."}
                     </p>
                   )}
-                </GlassCard>
+                </div>
               )}
             </div>
           )}
